@@ -1,0 +1,94 @@
+"""Argparse router for LuminaNT Ops bridge commands (PR1 surface)."""
+from __future__ import annotations
+
+import argparse
+import sys
+from typing import Sequence
+
+# PR1 known commands only. Everything else → BRIDGE_UNSUPPORTED exit 1.
+PR1_COMMANDS = frozenset({"status", "validate", "refresh", "learn"})
+
+
+def _unsupported(cmd: str) -> int:
+    """First line must be BRIDGE_UNSUPPORTED <cmd>; exit 1; no traceback."""
+    print(f"BRIDGE_UNSUPPORTED {cmd}")
+    print(
+        "classic_skills_bridge supports: status, validate, refresh, learn "
+        "(place-ack/settle/recommend land in later PRs).",
+        file=sys.stderr,
+    )
+    return 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="run_nt.py",
+        description="LuminaNT Ops bridge (classic skills desk) — not full engine nt",
+    )
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("status", help="Show equity, phase, daily risk")
+    sub.add_parser("validate", help="Validate classic + luminant ledgers")
+    sub.add_parser("refresh", help="Rebuild luminant state via sync_to_luminant")
+
+    p_learn = sub.add_parser(
+        "learn",
+        help="Rebuild learning buckets (mults locked until min_sample)",
+    )
+    p_learn.add_argument(
+        "--proposals",
+        action="store_true",
+        help="Show pending learning proposals (usually empty in bridge)",
+    )
+    p_learn.add_argument("--accept", default=None, help="Accept proposal id (bridge no-op)")
+    p_learn.add_argument("--reject", default=None, help="Reject proposal id (bridge no-op)")
+
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    raw = list(sys.argv[1:] if argv is None else argv)
+
+    if not raw:
+        return _unsupported("(no command)")
+
+    cmd = raw[0]
+    # Flags masquerading as commands still unsupported
+    if cmd.startswith("-"):
+        return _unsupported(cmd)
+
+    if cmd not in PR1_COMMANDS:
+        return _unsupported(cmd)
+
+    parser = build_parser()
+    try:
+        args = parser.parse_args(raw)
+    except SystemExit as e:
+        # argparse already printed help/error; map to exit code
+        code = e.code
+        if code is None:
+            return 0
+        return int(code) if isinstance(code, int) else 1
+
+    if args.cmd == "status":
+        from nt_bridge.commands.status import run
+
+        return run()
+    if args.cmd == "validate":
+        from nt_bridge.commands.validate import run
+
+        return run()
+    if args.cmd == "refresh":
+        from nt_bridge.commands.refresh import run
+
+        return run()
+    if args.cmd == "learn":
+        from nt_bridge.commands.learn import run
+
+        return run(
+            accept=getattr(args, "accept", None),
+            reject=getattr(args, "reject", None),
+            proposals=bool(getattr(args, "proposals", False)),
+        )
+
+    return _unsupported(str(args.cmd))

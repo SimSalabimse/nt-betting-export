@@ -1,0 +1,102 @@
+"""Read data/state JSON and invoke bridge rebuild (sync_to_luminant)."""
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+STATE = DATA / "state"
+
+
+def load_json(path: Path, default: Any = None) -> Any:
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return default
+
+
+def bankroll() -> dict[str, Any]:
+    return load_json(STATE / "bankroll.json", {}) or {}
+
+
+def phase() -> dict[str, Any]:
+    return load_json(STATE / "phase.json", {}) or {}
+
+
+def risk() -> dict[str, Any]:
+    return load_json(STATE / "risk.json", {}) or {}
+
+
+def learning() -> dict[str, Any]:
+    return load_json(STATE / "learning.json", {}) or {}
+
+
+def learning_proposals() -> dict[str, Any]:
+    return load_json(STATE / "learning_proposals.json", {}) or {}
+
+
+def status_md() -> str:
+    p = STATE / "status.md"
+    if not p.exists():
+        return ""
+    return p.read_text(encoding="utf-8")
+
+
+def _load_module(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load {path}")
+    mod = importlib.util.module_from_spec(spec)
+    # Register so relative imports / re-import behave if needed
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def run_sync() -> dict[str, Any]:
+    """Call ``scripts/sync_to_luminant.sync()`` and return figures dict."""
+    path = ROOT / "scripts" / "sync_to_luminant.py"
+    if not path.exists():
+        raise FileNotFoundError(f"missing sync script: {path}")
+    mod = _load_module("sync_to_luminant", path)
+    return mod.sync()
+
+
+def run_odds_structured() -> None:
+    """Call ``scripts/inbox_odds_to_structured.main()`` if raw odds present."""
+    path = ROOT / "scripts" / "inbox_odds_to_structured.py"
+    if not path.exists():
+        return
+    mod = _load_module("inbox_odds_to_structured", path)
+    mod.main()
+
+
+def odds_needs_rebuild() -> bool:
+    """K12: rebuild structured odds only if newest raw txt is newer than structured out."""
+    candidates = [
+        ROOT / "nt-betting-tracker" / "inbox" / "odds",
+        ROOT / "inbox" / "odds",
+        ROOT / "inbox",
+    ]
+    raw_files: list[Path] = []
+    for d in candidates:
+        if d.is_dir():
+            raw_files.extend(d.glob("current_odds*.txt"))
+    if not raw_files:
+        return False
+    max_raw = max(f.stat().st_mtime for f in raw_files)
+    structured = [
+        DATA / "odds" / "latest.json",
+        ROOT / "artifacts" / "odds_structured.json",
+    ]
+    existing = [p for p in structured if p.exists()]
+    if not existing:
+        return True
+    max_out = max(p.stat().st_mtime for p in existing)
+    return max_raw > max_out
