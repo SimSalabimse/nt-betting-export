@@ -9,11 +9,25 @@ description: Manage bankroll calculations, pending risk tracking, Equity/Liquid 
 
 ```
 Equity = 500 + SUM(realized P_L_NOK in live bet_log.csv)
-Pending at Risk = SUM(Stake_NOK where Result = Pending)
-Liquid Available = Equity - Pending at Risk
+  where Result is terminal (Win/Loss/Void/Refunded/HalfWin/HalfLoss)
+  — Abandoned is NOT realized and does NOT change Equity
+
+Open risk (Pending at Risk) = SUM(Stake_NOK where Result in {Pending, ConfirmedPlaced})
+  — Abandoned is NOT open risk
+
+Liquid Available = Equity - Open risk
 ```
 
 Pre-reset archives under `bet_log_archives/` are **historical only** — do not add them into Equity.
+
+### Result / open-risk taxonomy
+
+| Result | Counts as open risk | Counts as realized P/L |
+|--------|---------------------|------------------------|
+| Pending | Yes | No |
+| ConfirmedPlaced | Yes | No |
+| Abandoned | No | No |
+| Win / Loss / Void / Refunded / Half* | No | Yes |
 
 ## Instructions
 
@@ -26,8 +40,8 @@ python nt-betting-tracker/scripts/safe_bet_log_edit.py recalc_bankroll
 Checklist:
 
 - [ ] Row count matches expectation
-- [ ] Equity uses live log only (post-reset)
-- [ ] Pending matches open Pending stakes
-- [ ] Liquid = Equity − Pending
+- [ ] Equity uses live log only (post-reset); Abandoned excluded from realized
+- [ ] Open risk matches Pending + ConfirmedPlaced stakes
+- [ ] Liquid = Equity − open risk
 
 Do not hand-write conflicting Equity figures.

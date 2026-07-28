@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-Process inbox/results.txt → settle pending rows via safe_bet_log_edit.
+Process inbox/results.txt → settle open-risk rows via safe_bet_log_edit.
+
+Open set (settle-eligible): Pending + ConfirmedPlaced.
+Abandoned is excluded from open risk and is not settled here.
 
 Run BEFORE scanning new odds (daily order).
 
@@ -28,14 +31,23 @@ LOG = BASE / "bet_log.csv"
 EDIT = BASE / "scripts" / "safe_bet_log_edit.py"
 ARCHIVE_DIR = INBOX / "results_archive"
 
+# Align with safe_bet_log_edit.OPEN_RESULTS (Pending | ConfirmedPlaced)
+OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
 
-def load_pending() -> list[dict]:
+
+def load_open() -> list[dict]:
+    """Load settle-eligible rows: Pending and ConfirmedPlaced."""
     rows = []
     with LOG.open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if (r.get("Result") or "").strip().lower() == "pending":
+            if (r.get("Result") or "").strip().lower() in OPEN_RESULTS:
                 rows.append(r)
     return rows
+
+
+def load_pending() -> list[dict]:
+    """Legacy name — same open set as load_open()."""
+    return load_open()
 
 
 def parse_line(line: str) -> dict | None:
@@ -71,11 +83,12 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").strip().lower())
 
 
-def find_pending(pending: list[dict], item: dict) -> dict | None:
+def find_open(open_rows: list[dict], item: dict) -> dict | None:
+    """Match a results line to an open (Pending|ConfirmedPlaced) log row."""
     m, sel = norm(item["match"]), norm(item["selection"])
     d = norm(item["date"])
     candidates = []
-    for row in pending:
+    for row in open_rows:
         if norm(row.get("Match")) == m and norm(row.get("Selection")) == sel:
             if d and norm(row.get("Date")) != d:
                 continue
@@ -90,10 +103,15 @@ def find_pending(pending: list[dict], item: dict) -> dict | None:
                     return c
         return candidates[0]
     # fuzzy: selection contains or match contains
-    for row in pending:
+    for row in open_rows:
         if m and m in norm(row.get("Match")) and sel and sel in norm(row.get("Selection")):
             return row
     return None
+
+
+def find_pending(pending: list[dict], item: dict) -> dict | None:
+    """Legacy alias for find_open."""
+    return find_open(pending, item)
 
 
 def settle_one(row: dict, item: dict, dry_run: bool) -> None:
@@ -125,8 +143,6 @@ def archive_results() -> None:
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     dest = ARCHIVE_DIR / f"results_{ts}.txt"
     shutil.copy2(RESULTS, dest)
-    # Reset template
-    template = Path(__file__).resolve().parent.parent / "inbox" / "results.txt"
     # keep header comments only
     lines = RESULTS.read_text(encoding="utf-8").splitlines()
     header = [ln for ln in lines if ln.strip().startswith("#") or not ln.strip()]
@@ -165,23 +181,26 @@ def main() -> int:
         print("No result lines to process (file empty or comments only).")
         return 0
 
-    pending = load_pending()
-    print(f"Pending in log: {len(pending)}; result lines: {len(items)}")
+    open_rows = load_open()
+    print(
+        f"Open in log (Pending|ConfirmedPlaced): {len(open_rows)}; "
+        f"result lines: {len(items)}"
+    )
 
     ok, miss = 0, 0
     for item in items:
-        row = find_pending(pending, item)
+        row = find_open(open_rows, item)
         if not row:
-            print(f"MISS no pending match for: {item}")
+            print(f"MISS no open match for: {item}")
             miss += 1
             continue
         try:
             settle_one(row, item, args.dry_run)
             ok += 1
-            # remove from local pending list so we don't double-hit
-            pending = [
+            # remove from local open list so we don't double-hit
+            open_rows = [
                 p
-                for p in pending
+                for p in open_rows
                 if not (
                     norm(p.get("Match")) == norm(row.get("Match"))
                     and norm(p.get("Selection")) == norm(row.get("Selection"))

@@ -34,6 +34,12 @@ BETS_OUT = DATA / "bets.csv"
 BASELINE = 500.0
 ERA_START = "2026-07-28"
 
+# Open risk / settle-eligible (align with classic safe_bet_log_edit; design K4)
+OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
+TERMINAL_RESULTS = frozenset(
+    {"win", "loss", "void", "refunded", "halfwin", "halfloss"}
+)
+
 LUMINA_HEADER = [
     "bet_id",
     "date",
@@ -167,12 +173,15 @@ def guess_sport(match: str, selection: str) -> str:
 
 
 def normalize_result(raw: str) -> str:
+    """Canonical Result labels for Lumina / classic taxonomy."""
     r = (raw or "").strip()
     if not r:
         return "Pending"
-    low = r.lower()
+    low = r.lower().replace(" ", "").replace("_", "")
     mapping = {
         "pending": "Pending",
+        "confirmedplaced": "ConfirmedPlaced",
+        "abandoned": "Abandoned",
         "win": "Win",
         "loss": "Loss",
         "void": "Void",
@@ -180,7 +189,10 @@ def normalize_result(raw: str) -> str:
         "halfwin": "HalfWin",
         "halfloss": "HalfLoss",
     }
-    return mapping.get(low, r[:1].upper() + r[1:] if r else "Pending")
+    if low in mapping:
+        return mapping[low]
+    # Title-case fallback is wrong for multi-word tokens; prefer exact known only
+    return r[:1].upper() + r[1:] if r else "Pending"
 
 
 def read_classic_rows() -> list[dict]:
@@ -274,10 +286,14 @@ def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
         except ValueError:
             pl = 0.0
 
+        is_open = result in ("Pending", "ConfirmedPlaced")
+
         if result == "Win" and odds > 0 and stake > 0 and not pl_s:
             pl = round(stake * (odds - 1), 2)
         if result == "Loss" and not pl_s:
             pl = -stake
+        if result == "Abandoned" and not pl_s:
+            pl = 0.0
 
         if result == "Win":
             payout = round(stake * odds, 2) if odds and stake else 0.0
@@ -304,8 +320,8 @@ def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
                 "decimal_odds": f"{odds:.2f}" if odds else odds_s,
                 "stake_nok": f"{stake:.0f}" if stake == int(stake) else f"{stake}",
                 "result": result,
-                "p_l_nok": f"{pl:g}" if result != "Pending" else (pl_s or ""),
-                "payout_nok": f"{payout:g}" if result != "Pending" else "",
+                "p_l_nok": f"{pl:g}" if not is_open else (pl_s or ""),
+                "payout_nok": f"{payout:g}" if not is_open else "",
                 "sport": guess_sport(match, selection),
                 "market_type": mtype,
                 "odds_band": odds_band(odds) if odds else "",
@@ -314,7 +330,7 @@ def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
                 "notes": notes,
                 "source": "classic_skills",
                 "created_at": day_iso,
-                "updated_at": day_iso if result == "Pending" else ts,
+                "updated_at": day_iso if is_open else ts,
             }
         )
     return out
@@ -330,12 +346,17 @@ def write_bets_csv(rows: list[dict]) -> None:
 
 
 def figures_from_rows(rows: list[dict]) -> dict:
+    """Bankroll figures with open-risk taxonomy (Pending + ConfirmedPlaced).
+
+    Abandoned is excluded from open risk and from realized P/L.
+    """
     realized = 0.0
     pending = 0.0
     settled_n = 0
     pending_n = 0
+    abandoned_n = 0
     for r in rows:
-        res = (r.get("result") or "").strip()
+        res = (r.get("result") or "").strip().lower()
         try:
             stake = float(r.get("stake_nok") or 0)
         except ValueError:
@@ -344,14 +365,17 @@ def figures_from_rows(rows: list[dict]) -> dict:
             pl = float(r.get("p_l_nok") or 0) if r.get("p_l_nok") not in ("", None) else 0.0
         except ValueError:
             pl = 0.0
-        if res.lower() == "pending":
+        if res in OPEN_RESULTS:
             pending += stake
             pending_n += 1
+        elif res == "abandoned":
+            abandoned_n += 1
         else:
             realized += pl
             settled_n += 1
     equity = BASELINE + realized
     liquid = equity - pending
+    total = settled_n + pending_n + abandoned_n
     return {
         "baseline_nok": BASELINE,
         "realized_pl_nok": round(realized, 2),
@@ -361,13 +385,14 @@ def figures_from_rows(rows: list[dict]) -> dict:
         "settled_count": settled_n,
         "pending_count": pending_n,
         "era_archive_bets": 0,
-        "post_archive_bets": settled_n + pending_n,
-        "total_bets": settled_n + pending_n,
+        "post_archive_bets": total,
+        "total_bets": total,
         "era_start": ERA_START,
         "updated_at": _now_iso(),
         "formula": (
             "equity = baseline + sum(terminal P/L in data/bets.csv); "
-            "open_risk = Pending; classic source nt-betting-tracker/bet_log.csv"
+            "open_risk = Pending + ConfirmedPlaced; Abandoned excluded; "
+            "classic source nt-betting-tracker/bet_log.csv"
         ),
     }
 

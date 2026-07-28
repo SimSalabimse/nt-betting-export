@@ -11,6 +11,9 @@ description: Use for full end-to-end betting round processing. ALWAYS process in
 
 ### Stage 0 — Settlements (do this first)
 
+**Open-risk settle set:** settle rows with Result `Pending` **or** `ConfirmedPlaced`.  
+`Abandoned` is not open risk and is not settled here. Do not treat Stage 0 as Pending-only.
+
 1. Read `nt-betting-tracker/inbox/results.txt` (also via root `inbox/results.txt` junction).
 2. If there are non-comment result lines:
    ```bash
@@ -18,8 +21,8 @@ description: Use for full end-to-end betting round processing. ALWAYS process in
    # optional after clean settle:
    python nt-betting-tracker/scripts/settle_from_results.py --archive
    ```
-   Or settle each line with `safe_bet_log_edit.py settle_bet …`.
-3. Re-read `bet_log.csv` + bankroll. Confirm pending count dropped.
+   Or settle each line with `safe_bet_log_edit.py settle_bet …` (matches Pending **or** ConfirmedPlaced).
+3. Re-read `bet_log.csv` + bankroll. Confirm open-risk count dropped (Pending + ConfirmedPlaced).
 4. If results file is empty/comments only → note “no settlements” and continue.
 5. Only then open odds.
 

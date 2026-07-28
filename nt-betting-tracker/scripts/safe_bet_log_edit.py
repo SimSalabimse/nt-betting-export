@@ -4,7 +4,8 @@ safe_bet_log_edit.py - Local nt-bet-log-manager + nt-bankroll-tracker
 
 Local-first (no GitHub). Rules:
 - Append ONLY new pending bets at the bottom.
-- Settlements: match Date/Match/Selection on a Pending row; update ONLY Result + P_L_NOK.
+- Settlements: match Date/Match/Selection on an open row (Pending or ConfirmedPlaced);
+  update ONLY Result + P_L_NOK. Abandoned is not open risk and not settleable.
 - Always backup to bet_log_archives/ before mutation.
 - Validate row counts pre/post.
 - Equity (PC reset era 2026-07-28+): 500 + realized P/L from live bet_log.csv only.
@@ -27,6 +28,13 @@ BANKROLL = BASE_DIR / "current_bankroll.md"
 BASELINE_EQUITY = 500.0
 ERA_LABEL = "2026-07-28 PC reset"
 EXPECTED_COLS = 7  # Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
+
+# Open risk / settle-eligible (Lumina taxonomy; design K4/K14)
+OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
+# Terminal performance sample — excludes open risk and Abandoned
+TERMINAL_RESULTS = frozenset(
+    {"win", "loss", "void", "refunded", "halfwin", "halfloss"}
+)
 
 
 def backup_log() -> Path:
@@ -65,7 +73,11 @@ def validate_csv_integrity():
 
 
 def compute_bankroll_figures():
-    """Equity from live log only (post PC-reset era)."""
+    """Equity from live log only (post PC-reset era).
+
+    Open risk = Pending + ConfirmedPlaced stakes (OPEN_RESULTS).
+    Abandoned is neither open risk nor realized P/L.
+    """
     live_pl = 0.0
     live_realized_n = 0
     pending_risk = 0.0
@@ -83,9 +95,12 @@ def compute_bankroll_figures():
                 pl = float(row[6]) if row[6] else 0.0
             except (ValueError, IndexError):
                 continue
-            if result == "pending":
+            if result in OPEN_RESULTS:
                 pending_risk += stake
                 pending_count += 1
+            elif result == "abandoned":
+                # Not open risk; not realized sample (P/L stays 0)
+                continue
             else:
                 live_pl += pl
                 live_realized_n += 1
@@ -119,16 +134,16 @@ Pre-reset files under `bet_log_archives/` are historical only and do not affect 
 **Current Equity**: {figs['equity']:.2f} NOK
 **Total Realized P/L**: {figs['realized_pl']:.2f} NOK ({figs['live_realized_n']} settled rows)
 
-**Pending at Risk**: {figs['pending_risk']:.2f} NOK ({figs['pending_count']} pending bets)
+**Pending at Risk**: {figs['pending_risk']:.2f} NOK ({figs['pending_count']} open bets: Pending + ConfirmedPlaced)
 
-**Liquid Available**: {figs['liquid']:.2f} NOK (Equity - Pending)
+**Liquid Available**: {figs['liquid']:.2f} NOK (Equity - open risk)
 
 **Last Updated**: {ts} via `scripts/safe_bet_log_edit.py`
 
 ## Verification Checklist
 - [x] bet_log.csv row count: {figs['data_rows']} data rows
 - [x] Equity from live log only (post-reset era)
-- [x] Pending risk from live Pending stakes only
+- [x] Open risk from Pending + ConfirmedPlaced stakes (Abandoned excluded)
 - [x] Backup policy: timestamped copy in bet_log_archives/ before mutations
 - [x] Mutations only via this script (append_pending / settle_bet)
 
@@ -196,7 +211,21 @@ def append_pending(date, match, selection, decimal_odds, stake_nok, short_note="
     return True
 
 
+def _canonical_settle_result(new_result: str) -> str:
+    """Map settle token to stored Result (HalfWin/HalfLoss need special case)."""
+    low = new_result.strip().lower()
+    special = {
+        "halfwin": "HalfWin",
+        "halfloss": "HalfLoss",
+        "refunded": "Refunded",
+    }
+    if low in special:
+        return special[low]
+    return low.capitalize()
+
+
 def settle_bet(date, match, selection, new_result, p_l_nok, additional_note=""):
+    """Settle an open-risk row (Pending or ConfirmedPlaced)."""
     allowed = {"win", "loss", "void", "halfwin", "halfloss", "refunded"}
     if new_result.lower() not in allowed:
         raise ValueError(f"Invalid result. Use one of: {sorted(allowed)}")
@@ -223,20 +252,25 @@ def settle_bet(date, match, selection, new_result, p_l_nok, additional_note=""):
                 (row[1] or "").strip().lower(),
                 (row[2] or "").strip().lower(),
             )
+            row_result = (row[5] or "").strip().lower()
             if (
                 row_key == target_key
-                and (row[5] or "").strip().lower() == "pending"
+                and row_result in OPEN_RESULTS
                 and not updated
             ):
-                row[5] = new_result.capitalize()
+                row[5] = _canonical_settle_result(new_result)
                 row[6] = str(p_l_nok)
                 updated = True
-                print(f"Updated row for {date} | {match} | {selection}")
+                print(
+                    f"Updated row for {date} | {match} | {selection} "
+                    f"(was {row_result})"
+                )
             rows.append(row)
 
     if not updated:
         raise ValueError(
-            f"No matching PENDING bet for: {date} / {match} / {selection}"
+            f"No matching open bet (Pending|ConfirmedPlaced) for: "
+            f"{date} / {match} / {selection}"
         )
 
     with open(BET_LOG, "w", newline="", encoding="utf-8") as f:

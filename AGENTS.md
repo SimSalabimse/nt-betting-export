@@ -42,10 +42,21 @@ python scripts/inbox_odds_to_structured.py  # odds board for LuminaNT
 ## Bankroll era
 
 ```
-Equity = 500 + live settled P/L
-Pending = sum Pending stakes
-Liquid = Equity - Pending
+Equity = 500 + live terminal P/L (Win/Loss/Void/Refunded/Half*; not Abandoned)
+Open risk = sum stakes where Result in {Pending, ConfirmedPlaced}
+Liquid = Equity - Open risk
 ```
+
+## Result vocabulary (open risk)
+
+| Result | Open risk | Settleable (Stage 0) | Realized sample |
+|--------|-----------|----------------------|-----------------|
+| Pending | Yes | Yes | No |
+| ConfirmedPlaced | Yes | Yes | No |
+| Abandoned | No | No | No |
+| Win / Loss / Void / Refunded / Half* | No | — | Yes |
+
+`settle_bet` / `settle_from_results` settle **Pending and ConfirmedPlaced** (not Pending-only).
 
 ## Hard rules
 
