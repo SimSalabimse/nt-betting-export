@@ -20,9 +20,38 @@
 
 ## Core Betting Workflow (Skills-Driven, Short Notes, Reliable)
 
+### Skills Fidelity Checklist (mandatory every round)
+
+Follow in order. Auto-confirm / user “just log it” does **not** skip web attempt or Notes evidence tokens.
+
+1. **Stage 0 results first** if any unprocessed lines in `inbox/results.txt`
+2. **Bankroll verify** (Equity / open risk / liquid) after settlements or before new risk
+3. **Stage 1** full odds scan (`inbox/odds/current_odds_*.txt`)
+4. **Stage 2**: attempt live web research per shortlisted pick
+5. **Each logged pick Notes** must include `sources=` **or** `NO_WEB=` (see token grammar below)
+6. **Diversify** + min stake **10 NOK** (max 2/category; ≥2 sports/types)
+7. **Log only** on user confirm / auto-confirm path — never invent Pending rows
+8. **After every settle batch in the same turn:** run **post-settlement-learning-reviewer** (then **nt-learning-reviewer** tracker note if edges change)
+
+#### Notes evidence tokens (Short Notes Rule)
+
+Mutually exclusive preference: if both present, prefer `sources=` and ignore `NO_WEB` for evidence.
+
+| Token | Grammar | When |
+|-------|---------|------|
+| `sources=` | pipe-separated absolute https URLs | Live web succeeded for the pick |
+| `NO_WEB=` | one of `timeout` \| `no_results` \| `offline` \| `user_skip` | Best-effort web failed or was skipped |
+
+Examples (keep rest of Notes short; still <400 chars total):
+
+```
+p_model=0.55; EV=+0.10; grade=B; cat=HUB; sources=https://a.example/x|https://b.example/y;
+p_model=0.55; EV=+0.10; grade=B; cat=HUB; NO_WEB=no_results;
+```
+
 ### 1. Research Depth & Breadth
 - Stage 1 (Rough EV Scan): Scan every line in odds file. Flag rough EV >=7-8%+.
-- Stage 2 (Deep Research): Thorough per promising line using tools (web_search, browse_page, x_keyword_search etc.) with explicit proof. Required: form, H2H, xG, injuries, motivation, pace, specific stats, weather/venue if relevant. Per-line targeted research mandatory.
+- Stage 2 (Deep Research): Thorough per promising line using tools (web_search, browse_page, x_keyword_search etc.) with explicit proof. Required: form, H2H, xG, injuries, motivation, pace, specific stats, weather/venue if relevant. Per-line targeted research mandatory. **Best-effort live web per pick**; append `sources=` or `NO_WEB=` before portfolio log.
 - First-principles + multi-agent simulation (Value Agent, Risk Manager, Data Hunter, Contrarian) with bias reset.
 - Goal: Evidence-based recs across broad edges. Replace any that fail full criteria.
 
@@ -30,7 +59,7 @@
 - Clear tables with exact bets (Match, Selection, Decimal Odds, Stake NOK, any notes).
 - **Hard Min Stake Filter**: <10 NOK skipped entirely. Borderline only exactly 10 NOK if EV still >=+5% post-adjust.
 - **Diversification Rule**: Max 2 bets per category/type per round. Every portfolio must include bets from >=2 different sports or distinctly different bet types. Track recent types to avoid repeats without fresh data.
-- Immediately append new pending bets (short Notes) to bet_log.csv via nt-bet-log-manager or safe_bet_log_edit.py. Update current_bankroll.md (short note, correct Equity rule) and round file.
+- Immediately append new pending bets (short Notes with `sources=` or `NO_WEB=`) to bet_log.csv via nt-bet-log-manager or safe_bet_log_edit.py. Update current_bankroll.md (short note, correct Equity rule) and round file.
 
 ### 3. bet_log.csv & Bankroll Handling (Strict - Fixes Past Issues)
 - Exact header: Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK,Notes
@@ -40,7 +69,8 @@
 - Bankroll: Equity = 500 + SUM(realized P/L). Adjust ONLY on settlements (+P/L profit Win, -stake Loss). Pending at Risk tracked separately. Liquid = Equity - Pending. Short verification note only. This keeps it always correct.
 
 ### 4. Post-Settlement Process
-- Trigger post-settlement-learning-reviewer + nt-learning-reviewer skills.
+- **Always same turn as the settle batch** — not optional / not deferred: run **post-settlement-learning-reviewer** immediately after Stage 0 (or any settle batch).
+- Then **nt-learning-reviewer** when edges/tracker need update after that review.
 - Deep dive (concise) in round file: result vs pre-bet hyp, key factors, lesson for filters.
 - Update edges/filters in sport_edges_and_filters.md (additive, concise).
 - Verify/update bankroll (correct rule, short note).

@@ -106,6 +106,21 @@ Liquid = Equity - Open risk
 - Daily risk ~**40 NOK** at 500 equity; portfolio open ≤ **18% liquid**
 - Short Notes Rule; complete validate before reply
 
+## Fidelity checklist
+
+Full detail: **`nt-betting-tracker/playbook.md`** → Skills Fidelity Checklist.
+
+1. Stage 0 results first if any
+2. Bankroll verify
+3. Stage 1 full odds scan
+4. Stage 2: attempt live web per pick
+5. Logged Notes: `sources=` **or** `NO_WEB=` (`timeout` \| `no_results` \| `offline` \| `user_skip`); if both, prefer `sources=`
+6. Diversify + min stake 10
+7. Log only on confirm / auto-confirm
+8. After every settle batch **same turn**: post-settlement-learning-reviewer (+ nt-learning-reviewer if edges change)
+
+**Auto-confirm does not skip** the Stage 2 web attempt or the requirement to append `sources=` / `NO_WEB=` before log.
+
 ## Guidelines summary
 
 See **`docs/GUIDELINES_OVERVIEW.md`** for max risk, stake bands, phase ladder, and live interpretation.  
