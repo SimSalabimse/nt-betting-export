@@ -1,12 +1,36 @@
-"""Skills-mode coverage_health + deep_queue builders (Task 6 / A3)."""
+"""Skills-mode coverage_health + deep_queue builders (Task 6 / A3) + phase progress (Task 7 / A4)."""
 
 from __future__ import annotations
 
-from nt_bridge.skills_state import build_coverage_health, build_deep_queue, open_rows
+from nt_bridge.skills_state import (
+    build_coverage_health,
+    build_deep_queue,
+    equity_progress_pct,
+    open_rows,
+)
 
 
 NOW = "2026-07-28T12:00:00Z"
 DAY = "2026-07-28"
+
+
+def test_phase_progress_1a_toward_1b():
+    # equity 531.85, 1A enter 0, 1B enter 580 → ~91.7%
+    pct = equity_progress_pct(equity=531.85, enter=0.0, next_enter=580.0)
+    assert 90.0 <= pct <= 93.0
+    assert pct == round(531.85 / 580.0 * 100, 1)
+
+
+def test_phase_progress_at_next_enter_is_100():
+    assert equity_progress_pct(equity=580.0, enter=0.0, next_enter=580.0) == 100.0
+
+
+def test_phase_progress_top_phase_no_next():
+    assert equity_progress_pct(equity=6000.0, enter=5000.0, next_enter=None) == 100.0
+
+
+def test_phase_progress_clamped_below_enter():
+    assert equity_progress_pct(equity=-10.0, enter=0.0, next_enter=580.0) == 0.0
 
 
 def test_open_rows_case_insensitive_pending_confirmed():

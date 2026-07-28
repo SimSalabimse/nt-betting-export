@@ -11,6 +11,24 @@ from typing import Any
 from nt_bridge.ledger import OPEN_RESULTS
 
 
+def equity_progress_pct(
+    equity: float, enter: float, next_enter: float | None
+) -> float:
+    """Percent progress (0..100) from current phase enter equity toward next.
+
+    Example: 1A enter=0, 1B enter=580, equity=531.85 → ~91.7.
+    When next_enter is None (top phase), returns 100.0.
+    """
+    if next_enter is None:
+        progress = 1.0
+    elif equity >= next_enter:
+        progress = 1.0
+    else:
+        span = max(1e-9, float(next_enter) - float(enter))
+        progress = max(0.0, min(1.0, (float(equity) - float(enter)) / span))
+    return round(progress * 100, 1)
+
+
 def _norm_result(value: str) -> str:
     return (value or "").strip().lower().replace(" ", "").replace("_", "")
 
