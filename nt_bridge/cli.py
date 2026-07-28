@@ -20,6 +20,24 @@ def _unsupported(cmd: str) -> int:
     return 1
 
 
+def _unsupported_label(raw: Sequence[str]) -> str:
+    """Join leading non-flag tokens (up to 2) for K15-friendly phrases.
+
+    Examples:
+      capital unfreeze --confirm → "capital unfreeze"
+      place-ack --ids x → "place-ack"
+      definitely-not-a-cmd → "definitely-not-a-cmd"
+    """
+    words: list[str] = []
+    for tok in raw:
+        if tok.startswith("-"):
+            break
+        words.append(tok)
+        if len(words) >= 2:
+            break
+    return " ".join(words) if words else "(no command)"
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="run_nt.py",
@@ -53,12 +71,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _unsupported("(no command)")
 
     cmd = raw[0]
-    # Flags masquerading as commands still unsupported
+    # Root help for operators (subcommand help still works after known-cmd gate)
+    if cmd in ("-h", "--help"):
+        build_parser().print_help()
+        return 0
+
+    # Other bare flags remain unsupported
     if cmd.startswith("-"):
         return _unsupported(cmd)
 
     if cmd not in PR1_COMMANDS:
-        return _unsupported(cmd)
+        return _unsupported(_unsupported_label(raw))
 
     parser = build_parser()
     try:

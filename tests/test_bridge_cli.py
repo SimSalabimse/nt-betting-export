@@ -1,6 +1,7 @@
-"""PR1 bridge CLI smoke tests: unknown cmd, status, validate, bet_id parity."""
+"""PR1 bridge CLI smoke tests: unknown cmd, status, validate, refresh/learn, bet_id."""
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -9,6 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 RUN_NT = ROOT / "run_nt.py"
+CLASSIC_LOG = ROOT / "nt-betting-tracker" / "bet_log.csv"
 
 
 def _run(*args: str) -> subprocess.CompletedProcess[str]:
@@ -38,6 +40,27 @@ def test_unknown_command_bare_word():
     assert (r.stdout or "").splitlines()[0].startswith("BRIDGE_UNSUPPORTED")
 
 
+def test_unknown_empty_argv():
+    r = _run()
+    assert r.returncode == 1
+    first = (r.stdout or "").splitlines()[0] if r.stdout else ""
+    assert first.startswith("BRIDGE_UNSUPPORTED")
+
+
+def test_unknown_multi_token_phrase():
+    r = _run("capital", "unfreeze", "--confirm", "--actor", "x")
+    assert r.returncode == 1
+    first = (r.stdout or "").splitlines()[0] if r.stdout else ""
+    assert first == "BRIDGE_UNSUPPORTED capital unfreeze", r.stdout
+
+
+def test_root_help_exit_0():
+    r = _run("--help")
+    assert r.returncode == 0, r.stderr + r.stdout
+    assert "status" in (r.stdout or "")
+    assert "BRIDGE_UNSUPPORTED" not in (r.stdout or "")
+
+
 def test_status_smoke():
     r = _run("status")
     assert r.returncode == 0, r.stderr + r.stdout
@@ -49,12 +72,40 @@ def test_status_smoke():
 
 def test_validate_smoke():
     r = _run("validate")
-    # Live desk data should validate clean; still assert structure
     out = r.stdout
     assert "Classic rows:" in out
     assert "Luminant rows:" in out
     assert "Errors:" in out
-    assert r.returncode in (0, 1)
+    assert "Open risk:" in out
+    # Live desk ledger in this repo should be clean after refresh path
+    assert r.returncode == 0, out + r.stderr
+
+
+def test_refresh_pure_json_and_classic_invariant():
+    before = CLASSIC_LOG.read_bytes() if CLASSIC_LOG.exists() else b""
+    before_n = before.count(b"\n")
+    r = _run("refresh")
+    assert r.returncode == 0, r.stderr + r.stdout
+    assert "Traceback" not in (r.stdout or "") + (r.stderr or "")
+    # stdout must be pure JSON (no sync progress lines)
+    payload = json.loads(r.stdout)
+    assert payload.get("bridge") == "classic_skills_bridge"
+    assert "bankroll" in payload
+    after = CLASSIC_LOG.read_bytes() if CLASSIC_LOG.exists() else b""
+    assert after == before, "refresh must not mutate classic bet_log.csv"
+    assert after.count(b"\n") == before_n
+
+
+def test_learn_pure_json_and_classic_invariant():
+    before = CLASSIC_LOG.read_bytes() if CLASSIC_LOG.exists() else b""
+    r = _run("learn")
+    assert r.returncode == 0, r.stderr + r.stdout
+    assert "Traceback" not in (r.stdout or "") + (r.stderr or "")
+    payload = json.loads(r.stdout)
+    assert payload.get("bridge") == "classic_skills_bridge"
+    assert payload.get("stake_mult_locked") is True
+    after = CLASSIC_LOG.read_bytes() if CLASSIC_LOG.exists() else b""
+    assert after == before, "learn must not mutate classic bet_log.csv"
 
 
 def test_bet_id_matches_sync():
@@ -69,3 +120,18 @@ def test_bet_id_matches_sync():
     b = sync.bet_id("2026-07-28", "A vs B", "HUB: A", "2.05")
     assert a == b
     assert len(a) == 12
+
+
+def test_odds_needs_rebuild_uses_resolve_odds_dir():
+    sys.path.insert(0, str(ROOT))
+    from nt_bridge import state
+
+    odds_dir = state.resolve_odds_dir()
+    # Same first candidate that has current_odds*.txt as the converter
+    from nt_bridge.state import _load_module
+
+    odds_mod = _load_module(
+        "inbox_odds_to_structured_test",
+        ROOT / "scripts" / "inbox_odds_to_structured.py",
+    )
+    assert odds_dir == odds_mod.resolve_odds_dir()

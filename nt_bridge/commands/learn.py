@@ -1,4 +1,7 @@
-"""``learn`` — rebuild learning state via sync (mults locked until n>=10)."""
+"""``learn`` — rebuild learning state via sync (mults locked until n>=10).
+
+Stdout is a single JSON document (sync progress goes to stderr).
+"""
 from __future__ import annotations
 
 import json
@@ -54,8 +57,8 @@ def run(accept: str | None = None, reject: str | None = None, proposals: bool = 
         print(json.dumps(props, indent=2, default=str))
         return 0
 
-    # Rebuild learning as part of full sync
-    state.run_sync()
+    # Rebuild learning as part of full sync (quiet → pure JSON on stdout)
+    state.run_sync(quiet=True)
     learning = state.learning()
     summary = learning.get("summary") or {}
     sports = learning.get("sports") or {}

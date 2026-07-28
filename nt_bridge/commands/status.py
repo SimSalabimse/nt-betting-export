@@ -33,5 +33,7 @@ def run() -> int:
     print(f"Daily cap:  {_f(daily_cap)} NOK (remaining {_f(remaining)})")
     print(f"Can bet:    {can_bet}")
     print(f"Mode:       classic_skills_bridge")
-    print(f"Status:     {state.STATE / 'status.md'}")
+    blurb = state.status_md_blurb(max_lines=1)
+    if blurb:
+        print(f"Status:     {blurb}")
     return 0

@@ -1,8 +1,49 @@
-"""``validate`` — classic + luminant integrity checks."""
+"""``validate`` — classic + luminant integrity + open-risk math checks."""
 from __future__ import annotations
 
 from nt_bridge import ledger, state
-from nt_bridge.ledger import ROOT
+from nt_bridge.ledger import OPEN_RESULTS, ROOT
+
+# Match sync_to_luminant / config baseline for PC-reset era
+BASELINE_NOK = 500.0
+# Tolerate tiny float noise when comparing recomputed vs state JSON
+_EPS = 0.02
+
+
+def _classic_figures(classic: list[dict[str, str]]) -> dict[str, float | int]:
+    """Recompute equity / open risk from classic SSOT (PR1: Pending + ConfirmedPlaced)."""
+    realized = 0.0
+    pending = 0.0
+    pending_n = 0
+    settled_n = 0
+    for row in classic:
+        res = (row.get("Result") or "").strip().lower()
+        try:
+            stake = float(row.get("Stake_NOK") or 0)
+        except ValueError:
+            stake = 0.0
+        try:
+            pl_s = row.get("P_L_NOK")
+            pl = float(pl_s) if pl_s not in ("", None) else 0.0
+        except ValueError:
+            pl = 0.0
+        if res in OPEN_RESULTS:
+            pending += stake
+            pending_n += 1
+        elif res == "abandoned":
+            continue
+        else:
+            realized += pl
+            settled_n += 1
+    equity = BASELINE_NOK + realized
+    return {
+        "baseline_nok": BASELINE_NOK,
+        "realized_pl_nok": round(realized, 2),
+        "equity_nok": round(equity, 2),
+        "pending_at_risk_nok": round(pending, 2),
+        "pending_count": pending_n,
+        "settled_count": settled_n,
+    }
 
 
 def run() -> int:
@@ -69,15 +110,60 @@ def run() -> int:
         if not res:
             errors.append(f"classic L{i}: empty Result")
 
+    # Open-risk / equity math: classic SSOT vs data/state bankroll.json
+    figs = _classic_figures(classic)
     br = state.bankroll()
-    equity = br.get("equity_nok", "?")
-    baseline = br.get("baseline_nok", "?")
-    pl = br.get("realized_pl_nok", "?")
+    if br:
+        try:
+            st_eq = float(br.get("equity_nok"))
+            st_pend = float(br.get("pending_at_risk_nok"))
+            st_pl = float(br.get("realized_pl_nok"))
+            if abs(st_eq - float(figs["equity_nok"])) > _EPS:
+                errors.append(
+                    f"equity mismatch: state={st_eq} classic_recompute={figs['equity_nok']} "
+                    f"(baseline {BASELINE_NOK} + PL) — run refresh"
+                )
+            if abs(st_pl - float(figs["realized_pl_nok"])) > _EPS:
+                errors.append(
+                    f"realized P/L mismatch: state={st_pl} classic_recompute={figs['realized_pl_nok']} "
+                    f"— run refresh"
+                )
+            if abs(st_pend - float(figs["pending_at_risk_nok"])) > _EPS:
+                errors.append(
+                    f"pending risk mismatch: state={st_pend} "
+                    f"classic_recompute={figs['pending_at_risk_nok']} — run refresh"
+                )
+        except (TypeError, ValueError):
+            errors.append("bankroll.json has non-numeric equity/pending fields — run refresh")
+    elif classic:
+        errors.append("missing data/state/bankroll.json — run refresh")
+
+    # Cross-check risk.json open pending when present
+    rk = state.risk()
+    if rk and br:
+        try:
+            rk_pend = float(rk.get("open_pending_risk_nok"))
+            st_pend = float(br.get("pending_at_risk_nok"))
+            if abs(rk_pend - st_pend) > _EPS:
+                errors.append(
+                    f"risk.open_pending_risk_nok ({rk_pend}) != bankroll.pending_at_risk_nok "
+                    f"({st_pend}) — run refresh"
+                )
+        except (TypeError, ValueError):
+            pass
+
+    equity = br.get("equity_nok", figs["equity_nok"]) if br else figs["equity_nok"]
+    baseline = br.get("baseline_nok", BASELINE_NOK) if br else BASELINE_NOK
+    pl = br.get("realized_pl_nok", figs["realized_pl_nok"]) if br else figs["realized_pl_nok"]
 
     print(f"Classic rows:  {counts['classic_n']}  ({counts['classic_path']})")
     print(f"Luminant rows: {counts['luminant_n']}  ({counts['luminant_path']})")
     print(f"Errors:        {len(errors)}")
     print(f"Equity:        {equity} (baseline {baseline} + PL {pl})")
+    print(
+        f"Open risk:     {figs['pending_at_risk_nok']} NOK "
+        f"({figs['pending_count']} open; classic recompute)"
+    )
     for e in errors[:20]:
         print(f" ERROR: {e}")
     if len(errors) > 20:

@@ -20,11 +20,12 @@ Optional: `python -m nt_bridge status` (same router).
 
 | Command | Behavior |
 |---------|----------|
-| `status` | Read `data/state/{bankroll,phase,risk}.json` — equity / pending / phase / daily cap |
-| `validate` | Classic 7-col log + luminant `data/bets.csv` integrity; dual-ledger counts; exit **1** on hard fail |
-| `refresh` | `scripts/sync_to_luminant.sync()`; structured odds rebuild **only if** raw `current_odds*.txt` mtime &gt; structured output |
-| `learn` | Rebuild learning via sync; mults stay **1.0** until `min_sample` (10); `--accept`/`--reject` soft no-op |
+| `status` | Read `data/state/{bankroll,phase,risk}.json` — equity / pending / phase / daily cap + short status blurb |
+| `validate` | Classic 7-col + luminant integrity; dual-ledger counts; open-risk math vs `bankroll.json`; exit **1** on hard fail |
+| `refresh` | `scripts/sync_to_luminant.sync()`; structured odds rebuild **only if** raw mtime &gt; structured (same odds root as converter). **Stdout = pure JSON**; progress on stderr |
+| `learn` | Rebuild learning via sync; mults stay **1.0** until `min_sample` (10); `--accept`/`--reject` soft no-op. **Stdout = pure JSON** |
 
+Root help: `python run_nt.py --help` (exit 0).
 ## Unknown / future commands
 
 Any command not implemented in the current PR prints a first line:
