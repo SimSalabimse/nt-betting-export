@@ -7,9 +7,11 @@ Always follow this AGENTS.md by the letter.
 1. **Results first** — `inbox/results.txt` (junction from repo root `inbox/`)
    ```bash
    python nt-betting-tracker/scripts/settle_from_results.py
+   # or: python run_nt.py settle --results inbox/results.txt
    ```
 2. **Then odds** — `inbox/odds/current_odds_*.txt` only after settlements
 3. Stage 1 + Stage 2 → portfolio → confirm → log
+4. After log / place live on NT: `python run_nt.py refresh` (or rely on auto-sync), then place-ack when confirmed live
 
 Never scan new odds while unprocessed results sit in `results.txt`.
 
@@ -27,7 +29,14 @@ nt-betting-tracker/inbox/     (= repo root inbox/ via junction)
 | Consumer | Root | Needs |
 |----------|------|--------|
 | Grok skills | this repo | skills + classic log |
-| LuminaNT | **this repo root** | `config.yaml` + `data/` |
+| LuminaNT | **this repo root** | `config.yaml` + `data/` + `run_nt.py` |
+
+| Role | Path |
+|------|------|
+| **Classic SSOT** | `nt-betting-tracker/bet_log.csv` |
+| **Lumina projection** | `data/bets.csv` + `data/state/*.json` |
+
+**Do not hand-edit `data/bets.csv` as primary.** It is rebuilt by `sync_to_luminant` / `run_nt.py refresh`.
 
 ## Classic mutators
 
@@ -38,6 +47,36 @@ python nt-betting-tracker/scripts/settle_from_results.py
 python scripts/sync_to_luminant.py          # auto after edit
 python scripts/inbox_odds_to_structured.py  # odds board for LuminaNT
 ```
+
+## Bridge CLI (Lumina Ops)
+
+```bash
+python run_nt.py status
+python run_nt.py validate
+python run_nt.py refresh
+python run_nt.py learn
+python run_nt.py place-ack --ids <bet_id>
+python run_nt.py abandon --ids <bet_id> --reason not_placed
+python run_nt.py settle --draft | --items-json PATH | --results PATH
+python run_nt.py research board
+python run_nt.py research ready
+python run_nt.py recommend --dry-run    # guidance only; never invents bets
+python run_nt.py capital status
+python run_nt.py calibrate rebuild
+```
+
+Skills remain the **sole recommend brain**. Ops Recommend does not append Pending rows.
+
+## Migrate / dual-ledger recovery
+
+If Lumina dashboard and classic log disagree (counts, open risk, missing tickets):
+
+1. Treat **`nt-betting-tracker/bet_log.csv` as SSOT** — fix classic first via skills / `safe_bet_log_edit`.
+2. `python run_nt.py validate` — hard fail means repair classic (or luminant integrity) before continuing.
+3. `python run_nt.py refresh` — rebuilds `data/bets.csv` + `data/state/*` (+ evidence/calibration).
+4. In LuminaNT: **Refresh Data**.
+
+Do **not** hand-edit `data/bets.csv` to “fix” the dashboard. Re-run refresh from classic.
 
 ## Bankroll era
 
@@ -56,7 +95,9 @@ Liquid = Equity - Open risk
 | Abandoned | No | No | No |
 | Win / Loss / Void / Refunded / Half* | No | — | Yes |
 
-`settle_bet` / `settle_from_results` settle **Pending and ConfirmedPlaced** (not Pending-only).
+`settle_bet` / `settle_from_results` / bridge `settle` settle **Pending and ConfirmedPlaced** (not Pending-only).  
+`place-ack` moves Pending → ConfirmedPlaced (still open risk).  
+`abandon` moves open → Abandoned (P/L 0; frees open risk).
 
 ## Hard rules
 
@@ -67,7 +108,8 @@ Liquid = Equity - Open risk
 
 ## Guidelines summary
 
-See **`docs/GUIDELINES_OVERVIEW.md`** for max risk, stake bands, phase ladder, and live interpretation.
+See **`docs/GUIDELINES_OVERVIEW.md`** for max risk, stake bands, phase ladder, and live interpretation.  
+Bridge limits: **`docs/LUMINANT_LIMITATIONS.md`**.
 
 ## Skills
 
