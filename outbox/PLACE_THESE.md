@@ -1,6 +1,6 @@
 # PLACE_THESE
 
-Classic skills bridge — place on NT manually. Place-ack requires full engine (python -m nt).
+Classic skills bridge — place on NT manually, then: python run_nt.py place-ack --ids <bet_id>.
 
 | # | Match | Selection | Odds | Stake | EV | Grade | Band |
 |---|-------|-----------|------|-------|----|-------|------|

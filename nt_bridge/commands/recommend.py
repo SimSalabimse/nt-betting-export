@@ -68,7 +68,7 @@ def run(
     print("3. Stage 2: deep research survivors; min stake 10 NOK")
     print("4. Append Pending only via safe_bet_log_edit / nt-bet-log-manager")
     print("5. python run_nt.py refresh  # dual-ledger projection")
-    print("6. Place on Norsk Tipping manually; place-ack lands in later PRs")
+    print("6. Place on Norsk Tipping manually; then: python run_nt.py place-ack --ids <bet_id> when live")
     print("")
     print(f"PLACE_THESE: {PLACE_THESE.relative_to(ROOT).as_posix()}")
     if PLACE_THESE.is_file():

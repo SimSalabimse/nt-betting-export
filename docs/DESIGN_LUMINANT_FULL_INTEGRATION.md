@@ -239,7 +239,7 @@ Lumina callers and required bridge handling:
 | `calibrate rebuild` / `report` | Calibration | Rebuild/report from notes p_model |
 | `control-signals emit …` | Calibration force-review | **Soft-refuse (K15)**: **exit 1**, first line `BRIDGE_UNSUPPORTED control-signals emit`, short reason — **not exit 0** (UI would toast “temp_gate_raise emitted”) |
 | `control-signals list` / `revoke` | (if used) | list: exit 0 + empty JSON ok (read-only); revoke: soft-refuse **exit 1** `BRIDGE_UNSUPPORTED` if no real signals |
-| Unknown command | — | exit 1, first line `BRIDGE_UNSUPPORTED: <cmd>` — **no traceback** |
+| Unknown command | — | exit 1, first line `BRIDGE_UNSUPPORTED <cmd>` (space form, K15) — **no traceback** |
 
 **Exit code policy:**
 

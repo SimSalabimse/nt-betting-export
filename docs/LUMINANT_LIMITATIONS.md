@@ -21,7 +21,7 @@ Full engine: `nt-betting-tracker` with `python -m nt …` (reference only; not r
 | Case File / decisions / reasoning chains | **Thin / optional** | Synthetic decisions from notes + evidence links |
 | Calibration report | **Works with bridge semantics** | From notes `p_model` + settled |
 | Capital strip / Variant A SECURE display | **Works with bridge semantics** | Display skim math; classic bankroll.md has no SECURE line |
-| Capital unfreeze / unlock-secure | **Soft refuse** | exit 1 + `BRIDGE_UNSUPPORTED capital unfreeze` |
+| Capital unfreeze / unlock-secure | **Soft refuse** | exit 1 + `BRIDGE_UNSUPPORTED capital unfreeze` / `… capital unlock-secure` |
 | Ops status / validate / refresh / learn | **Works with bridge semantics** | `python run_nt.py …` |
 | Ops Board / Ready | **Soft stub** | D14 sticky / odds existence; not engine shortlist |
 | Ops Recommend | **Soft guidance** | Never invents bets; skills remain brain |
@@ -130,7 +130,11 @@ These print `BRIDGE_UNSUPPORTED …` on the **first stdout line** and exit **1**
 
 ```powershell
 python run_nt.py capital unfreeze --confirm
+# → BRIDGE_UNSUPPORTED capital unfreeze
+python run_nt.py capital unlock-secure
+# → BRIDGE_UNSUPPORTED capital unlock-secure
 python run_nt.py control-signals emit --kind temp_gate_raise
+# → BRIDGE_UNSUPPORTED control-signals emit
 ```
 
 `capital status|segments`, `calibrate rebuild|report`, and `control-signals list` work

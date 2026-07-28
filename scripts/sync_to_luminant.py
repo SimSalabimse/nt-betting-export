@@ -595,7 +595,7 @@ def write_place_these(rows: list[dict]) -> None:
     lines = [
         "# PLACE_THESE",
         "",
-        "Classic skills bridge — place on NT manually. Place-ack requires full engine (python -m nt).",
+        "Classic skills bridge — place on NT manually, then: python run_nt.py place-ack --ids <bet_id>.",
         "",
         "| # | Match | Selection | Odds | Stake | EV | Grade | Band |",
         "|---|-------|-----------|------|-------|----|-------|------|",
@@ -981,7 +981,8 @@ def ensure_place_these() -> None:
             "# PLACE_THESE\n\n"
             "Classic skills workflow: confirm bets in Grok, then log via "
             "`nt-betting-tracker/scripts/safe_bet_log_edit.py`.\n"
-            "Engine `python -m nt recommend` is not wired in this export.\n",
+            "Place on NT manually, then: python run_nt.py place-ack --ids <bet_id>.\n"
+            "Engine `python -m nt recommend` is not wired — skills are the sole pick brain.\n",
             encoding="utf-8",
         )
 
@@ -1006,9 +1007,8 @@ def ensure_docs_stubs() -> None:
             "Requirements met: `config.yaml` + `data/bets.csv` + `data/state/*`.\n\n"
             "After classic log edits, run `python scripts/sync_to_luminant.py` "
             "(automatic from safe_bet_log_edit.py).\n\n"
-            "**Note:** CLI buttons that run `python -m nt …` need the full engine repo "
-            "(`nt-betting-tracker` with `nt/` package). Dashboard, ledger, bankroll, "
-            "and charts work from this bridge.\n",
+            "Ops CLI: `python run_nt.py …` (bridge `nt_bridge`). Fidelity matrix: "
+            "`docs/LUMINANT_LIMITATIONS.md`. Skills remain sole recommend brain.\n",
         ),
     ]:
         path = docs / name
