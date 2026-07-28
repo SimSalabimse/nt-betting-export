@@ -85,6 +85,7 @@ python run_nt.py settle --results inbox\results.txt
 - UI outcomes: `win`/`loss`/`refund` → classic `Win`/`Loss`/`Refunded` (refund maps to Refunded).
 - Default P/L: Win stake×(odds−1), Loss −stake, Refunded/Void 0.
 - Missing YAML template falls back to `inbox/results.txt`.
+- **Skills desk:** after any successful settle batch (not dry-run), run **post-settlement-learning-reviewer** same turn before Stage 1 odds (`settle_from_results.py` prints `POST_SETTLE_LEARNING_REQUIRED`).
 
 ---
 

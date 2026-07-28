@@ -215,6 +215,12 @@ def main() -> int:
             miss += 1
 
     print(f"Done. settled={ok} missed={miss} dry_run={args.dry_run}")
+    if ok > 0 and not args.dry_run:
+        print(
+            "POST_SETTLE_LEARNING_REQUIRED: "
+            "run post-settlement-learning-reviewer (+ nt-learning-reviewer if edges change) "
+            "in this same operator turn before new odds Stage 1."
+        )
     if args.archive and ok and not args.dry_run and miss == 0:
         archive_results()
     return 0 if miss == 0 else 2
