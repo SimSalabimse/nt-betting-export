@@ -42,9 +42,15 @@ def _now_iso() -> str:
 
 
 def parse_notes_meta(notes: str) -> dict[str, Any]:
-    """Extract p_model / EV / grade from classic or luminant notes strings."""
+    """Extract p_model / EV / grade / sources / NO_WEB from classic or luminant notes."""
     text = notes or ""
-    out: dict[str, Any] = {"p_model": None, "ev": None, "grade": None}
+    out: dict[str, Any] = {
+        "p_model": None,
+        "ev": None,
+        "grade": None,
+        "sources": [],
+        "no_web": None,
+    }
     m = re.search(r"p_model\s*=\s*([0-9]*\.?[0-9]+)", text, re.I)
     if m:
         try:
@@ -60,6 +66,15 @@ def parse_notes_meta(notes: str) -> dict[str, Any]:
     m = re.search(r"grade\s*=\s*([A-Za-z]+)", text, re.I)
     if m:
         out["grade"] = m.group(1).upper()
+    m = re.search(r"sources\s*=\s*([^;]+)", text, re.I)
+    if m:
+        raw = m.group(1).strip()
+        out["sources"] = [
+            u.strip() for u in raw.split("|") if u.strip().startswith("http")
+        ]
+    m = re.search(r"NO_WEB\s*=\s*([A-Za-z0-9_\-]+)", text, re.I)
+    if m:
+        out["no_web"] = m.group(1).strip()
     return out
 
 
@@ -236,6 +251,20 @@ def build_evidence_payload(
     if not summary:
         summary = f"{match} / {selection}".strip(" /")
 
+    # Prefer sources= web URLs over NO_WEB when both present.
+    note_sources = note_meta.get("sources") or []
+    if note_sources:
+        for url in reversed(note_sources):
+            sources.insert(0, {"url": url, "takeaway": "Stage 2 web source"})
+    elif note_meta.get("no_web"):
+        sources.insert(
+            0,
+            {
+                "url": "NO_WEB",
+                "takeaway": f"Web research not available: {note_meta['no_web']}",
+            },
+        )
+
     if not sources:
         sources.append(
             {
@@ -245,7 +274,8 @@ def build_evidence_payload(
                 else "Minimal stub — no rounds/*.md match",
             }
         )
-    elif notes and "p_model=" in notes.lower():
+    elif notes and "p_model=" in notes.lower() and not note_sources:
+        # Avoid duplicating noisy notes takeaway when web sources already lead.
         sources.append(
             {
                 "url": "bet_notes",
@@ -257,6 +287,7 @@ def build_evidence_payload(
         "bet_id": bid,
         "match": match,
         "selection": selection,
+        "label": match,
         "p_model": p_model,
         "ev": ev,
         "summary": summary,
