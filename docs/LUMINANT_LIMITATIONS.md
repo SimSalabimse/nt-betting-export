@@ -13,28 +13,46 @@ Full engine: `nt-betting-tracker` with `python -m nt …`.
 | EV / p_model on tickets | Yes in **notes** when researched (`p_model=` / `EV=`) | Written by recommend |
 | Learnings view | Yes — mults **locked 1.0 until n≥10** per sport/market/band | `nt learn` |
 | Evidence packs | Minimal JSON stubs under `evidence/` | Deep research packs |
-| **Place-ack / Abandon** | **Yes (PR3)** — classic SSOT + sync | Yes |
-| SettleDesk `--items-json` / draft | **Later (PR4)** | Yes |
-| Recommend live | **No** — skills brain; soft guidance later (PR5) | Engine recommend |
+| Ops Board / Ready | **Soft stub** — odds exist + D14 mtime sticky file; not engine shortlist | Full shortlist pipeline |
+| Ops **Recommend** | **Guidance only** — exit 0, `NO_ENGINE_RECOMMEND`, **zero ledger mutations**; skills remain the pick brain | Engine sizes / may append Pending |
+| Place-ack / Abandon | **No** — needs full engine or later bridge PRs | Yes |
 | Secure Variant A **skim** | Display only (`secure_nok=0` until thresholds + engine) | Live capital_v2 |
 | Calibration bins | Only bets with p_model in notes + settled | Full |
 
-## Place-ack / Abandon (bridge)
+## Recommend = guidance (skills brain)
 
-Ops **Place-ack** and **Abandon** work via `run_nt.py` (no full `nt/` package required):
+Ops **Recommend** on this root does **not** generate picks and does **not** append
+`Pending` rows (K11). First stdout line is `NO_ENGINE_RECOMMEND` / `BRIDGE_GUIDANCE`.
 
-```powershell
-cd C:\Users\Sander\Documents\GitHub\nt-betting-export
-python run_nt.py place-ack --ids <bet_id>[,<bet_id>…]
-python run_nt.py abandon --ids <bet_id> --reason not_placed
-```
+| Mode | Exit | Ledger |
+|------|------|--------|
+| `--dry-run` | 0 | unchanged |
+| live (no dry-run) | 0 | unchanged |
 
-- **place-ack:** classic `Pending` → `ConfirmedPlaced` (still open risk); then `sync_to_luminant`.
-- **abandon:** open (`Pending`|`ConfirmedPlaced`) → `Abandoned`, `P_L_NOK=0`, excluded from open risk; sync.
-- **IDs:** 12-char `bet_id` from `data/bets.csv` (same as classic `sha1(date|match|selection|odds)[:12]`).
-- **Settle after place-ack:** Stage 0 / `settle_bet` accepts **Pending and ConfirmedPlaced** (PR2). SettleDesk items-json lands in PR4.
+Workflow: Grok skills (`nt-betting-workflow` Stage 0–2) → `safe_bet_log_edit` append →
+`python run_nt.py refresh` → place on NT manually.
 
-Alias: `place_ack` is accepted the same as `place-ack`.
+Stock Lumina confirm text may still say recommend “will append Pending rows” — that
+copy is **over-scary but harmless** in bridge mode (no mutation). Skills remain SSOT
+for pick generation.
+
+## Board / Ready soft stubs (D14)
+
+- **Board:** checks odds file exists, optional structured rebuild, writes
+  `data/state/board_sticky.json` (odds path + mtime ms). Prints `BOARD_OK path=…`.
+- **Ready:** odds present + remaining risk ≥ min stake → `READY`, else `NOT_READY`
+  with reasons. Exit 0 when odds exist (sticky-usable even if risk-blocked).
+
+Not the engine research shortlist / evidence scaffold pipeline.
+
+## Place-ack button
+
+Ops **Place-ack** runs the Python engine (`place-ack`).  
+This export has **no `nt/` package**, so the button will fail or no-op until a later
+bridge PR.
+
+Workflow here: place on Norsk Tipping manually → keep ledger **Pending** or settle via `results.txt`.  
+To use Place-ack, connect LuminaNT to the full engine repo.
 
 ## Secure Variant A
 

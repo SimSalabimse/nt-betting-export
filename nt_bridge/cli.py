@@ -1,4 +1,4 @@
-"""Argparse router for LuminaNT Ops bridge commands (PR1 + PR3 + PR4 surface)."""
+"""Argparse router for LuminaNT Ops bridge commands (PR1 + PR3–PR5 surface)."""
 from __future__ import annotations
 
 import argparse
@@ -6,7 +6,6 @@ import sys
 from typing import Sequence
 
 # Known bridge commands. Unknown → BRIDGE_UNSUPPORTED exit 1.
-# place_ack is accepted as an alias of place-ack (Lumina uses hyphen form).
 KNOWN_COMMANDS = frozenset(
     {
         "status",
@@ -17,10 +16,11 @@ KNOWN_COMMANDS = frozenset(
         "place_ack",
         "abandon",
         "settle",
+        "research",
+        "recommend",
     }
 )
 
-# Normalize argv[0] so argparse subparser names stay hyphenated.
 _CMD_ALIASES = {
     "place_ack": "place-ack",
 }
@@ -31,7 +31,8 @@ def _unsupported(cmd: str) -> int:
     print(f"BRIDGE_UNSUPPORTED {cmd}")
     print(
         "classic_skills_bridge supports: status, validate, refresh, learn, "
-        "place-ack, abandon, settle (research/recommend/capital land in later PRs).",
+        "place-ack, abandon, settle, research board/ready, recommend (guidance) "
+        "(capital/calibrate land in later PRs).",
         file=sys.stderr,
     )
     return 1
@@ -124,6 +125,57 @@ def build_parser() -> argparse.ArgumentParser:
         help="Classic results.txt path (YAML template falls back to inbox/results.txt)",
     )
 
+    p_rs = sub.add_parser(
+        "research",
+        help="Research soft stubs: board (D14 sticky) / ready gate",
+    )
+    rs = p_rs.add_subparsers(dest="research_cmd", required=True)
+
+    rs_board = rs.add_parser(
+        "board",
+        help="Soft board: verify odds, stamp D14 sticky mtime file",
+    )
+    rs_board.add_argument(
+        "--odds",
+        default=None,
+        help="Odds dump path (inbox/odds/…); falls back to newest current_odds_*.txt",
+    )
+    rs_board.add_argument(
+        "--write-scaffolds",
+        action="store_true",
+        help="Bridge: touch coverage_health only (no engine evidence scaffolds)",
+    )
+
+    rs_ready = rs.add_parser(
+        "ready",
+        help="Soft ready: odds present + remaining risk >= min stake",
+    )
+    rs_ready.add_argument(
+        "--odds",
+        default=None,
+        help="Odds dump path (same resolution as board)",
+    )
+
+    p_rec = sub.add_parser(
+        "recommend",
+        help="Guidance only — NO_ENGINE_RECOMMEND; never appends bets",
+    )
+    p_rec.add_argument(
+        "--odds",
+        default=None,
+        help="Odds path (accepted; not used for pick generation)",
+    )
+    p_rec.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Accepted for Lumina parity (bridge never mutates either way)",
+    )
+    p_rec.add_argument(
+        "--allow-low-coverage",
+        action="store_true",
+        help="Accepted no-op (bridge has no coverage soft-gate mutator)",
+    )
+
     return parser
 
 
@@ -196,6 +248,26 @@ def main(argv: Sequence[str] | None = None) -> int:
             no_fetch=bool(getattr(args, "no_fetch", False)),
             items_json=getattr(args, "items_json", None),
             results=getattr(args, "results", None),
+        )
+    if args.cmd == "research":
+        from nt_bridge.commands.research import run_board, run_ready
+
+        subc = getattr(args, "research_cmd", None)
+        if subc == "board":
+            return run_board(
+                odds=getattr(args, "odds", None),
+                write_scaffolds=bool(getattr(args, "write_scaffolds", False)),
+            )
+        if subc == "ready":
+            return run_ready(odds=getattr(args, "odds", None))
+        return _unsupported(f"research {subc or ''}".strip())
+    if args.cmd == "recommend":
+        from nt_bridge.commands.recommend import run
+
+        return run(
+            odds=getattr(args, "odds", None),
+            dry_run=bool(getattr(args, "dry_run", False)),
+            allow_low_coverage=bool(getattr(args, "allow_low_coverage", False)),
         )
 
     return _unsupported(str(args.cmd))
