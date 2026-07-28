@@ -25,12 +25,12 @@ def _run(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def test_unknown_command_no_traceback():
-    # place-ack is implemented in PR3 — use a still-unsupported mutation cmd
-    r = _run("settle", "--items-json", "x")
+    # place-ack/settle are known after PR3+PR4 — use a never-implemented cmd
+    r = _run("engine-only-mutate")
     assert r.returncode == 1
     first = (r.stdout or "").splitlines()[0] if r.stdout else ""
     assert first.startswith("BRIDGE_UNSUPPORTED"), r.stdout
-    assert "settle" in first
+    assert "engine-only-mutate" in first
     combined = (r.stdout or "") + (r.stderr or "")
     assert "Traceback" not in combined
 

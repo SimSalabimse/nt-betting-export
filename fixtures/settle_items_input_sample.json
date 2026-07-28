@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "bet_id": "aabbccddeeff",
+      "outcome": "win",
+      "score": "2-1",
+      "research_quality_retro": "ok"
+    },
+    {
+      "bet_id": "112233445566",
+      "outcome": "refund"
+    },
+    {
+      "bet_id": "deadbeef0001",
+      "outcome": "loss"
+    }
+  ]
+}

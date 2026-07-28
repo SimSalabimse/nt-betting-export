@@ -1,4 +1,4 @@
-"""Argparse router for LuminaNT Ops bridge commands (PR1 + PR3 surface)."""
+"""Argparse router for LuminaNT Ops bridge commands (PR1 + PR3 + PR4 surface)."""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +16,7 @@ KNOWN_COMMANDS = frozenset(
         "place-ack",
         "place_ack",
         "abandon",
+        "settle",
     }
 )
 
@@ -30,20 +31,14 @@ def _unsupported(cmd: str) -> int:
     print(f"BRIDGE_UNSUPPORTED {cmd}")
     print(
         "classic_skills_bridge supports: status, validate, refresh, learn, "
-        "place-ack, abandon (settle/recommend land in later PRs).",
+        "place-ack, abandon, settle (research/recommend/capital land in later PRs).",
         file=sys.stderr,
     )
     return 1
 
 
 def _unsupported_label(raw: Sequence[str]) -> str:
-    """Join leading non-flag tokens (up to 2) for K15-friendly phrases.
-
-    Examples:
-      capital unfreeze --confirm → "capital unfreeze"
-      place-ack --ids x → "place-ack"
-      definitely-not-a-cmd → "definitely-not-a-cmd"
-    """
+    """Join leading non-flag tokens (up to 2) for K15-friendly phrases."""
     words: list[str] = []
     for tok in raw:
         if tok.startswith("-"):
@@ -102,6 +97,33 @@ def build_parser() -> argparse.ArgumentParser:
         help="Why abandoned (audit; default not_placed)",
     )
 
+    p_settle = sub.add_parser(
+        "settle",
+        help="SettleDesk E2E: --draft | --items-json | --results",
+    )
+    p_settle.add_argument(
+        "--draft",
+        action="store_true",
+        help="Print pure JSON draft of open bets (Pending + ConfirmedPlaced)",
+    )
+    p_settle.add_argument(
+        "--no-fetch",
+        action="store_true",
+        help="With --draft: skip auto result fetch (accepted; bridge has no fetchers)",
+    )
+    p_settle.add_argument(
+        "--items-json",
+        default=None,
+        metavar="PATH",
+        help="Settle from JSON {results:[...]} by bet_id (SettleDesk primary apply)",
+    )
+    p_settle.add_argument(
+        "--results",
+        default=None,
+        metavar="PATH",
+        help="Classic results.txt path (YAML template falls back to inbox/results.txt)",
+    )
+
     return parser
 
 
@@ -112,19 +134,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _unsupported("(no command)")
 
     cmd = raw[0]
-    # Root help for operators (subcommand help still works after known-cmd gate)
     if cmd in ("-h", "--help"):
         build_parser().print_help()
         return 0
 
-    # Other bare flags remain unsupported
     if cmd.startswith("-"):
         return _unsupported(cmd)
 
     if cmd not in KNOWN_COMMANDS:
         return _unsupported(_unsupported_label(raw))
 
-    # Alias place_ack → place-ack for argparse
     if cmd in _CMD_ALIASES:
         raw = list(raw)
         raw[0] = _CMD_ALIASES[cmd]
@@ -133,7 +152,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         args = parser.parse_args(raw)
     except SystemExit as e:
-        # argparse already printed help/error; map to exit code
         code = e.code
         if code is None:
             return 0
@@ -169,6 +187,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         return run(
             ids=getattr(args, "ids", "") or "",
             reason=getattr(args, "reason", None),
+        )
+    if args.cmd == "settle":
+        from nt_bridge.commands.settle import run as settle_run
+
+        return settle_run(
+            draft=bool(getattr(args, "draft", False)),
+            no_fetch=bool(getattr(args, "no_fetch", False)),
+            items_json=getattr(args, "items_json", None),
+            results=getattr(args, "results", None),
         )
 
     return _unsupported(str(args.cmd))

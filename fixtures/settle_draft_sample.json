@@ -1,0 +1,38 @@
+{
+  "n_pending": 2,
+  "n_auto_suggested": 0,
+  "n_high_confidence": 0,
+  "suggestions_by_fetcher": {},
+  "fetchers_available": [],
+  "draft": [
+    {
+      "bet_id": "5490df3d627c",
+      "date": "2026-07-28",
+      "match": "Eala, Alexandra vs Zheng, Qinwen",
+      "selection": "Vinner: Eala, Alexandra",
+      "decimal_odds": 2.05,
+      "stake_nok": 15,
+      "sport": "tennis",
+      "research_grade": "B",
+      "suggested_outcome": null,
+      "needs_manual": true,
+      "include": false
+    },
+    {
+      "bet_id": "aabbccddeeff",
+      "date": "2026-07-28",
+      "match": "Team A vs Team B",
+      "selection": "Team A",
+      "decimal_odds": 2.0,
+      "stake_nok": 10,
+      "sport": "football",
+      "research_grade": "",
+      "result_open": "ConfirmedPlaced",
+      "suggested_outcome": null,
+      "needs_manual": true,
+      "include": false
+    }
+  ],
+  "generated_at": "2026-07-28T12:00:00Z",
+  "bridge": "classic_skills_bridge"
+}

@@ -1,0 +1,28 @@
+{
+  "settled": [
+    {
+      "bet_id": "aabbccddeeff",
+      "result": "Win",
+      "p_l_nok": 10.0,
+      "match": "Team A vs Team B",
+      "selection": "Team A"
+    },
+    {
+      "bet_id": "112233445566",
+      "result": "Refunded",
+      "p_l_nok": 0.0,
+      "match": "X vs Y",
+      "selection": "Over 2.5"
+    }
+  ],
+  "errors": [],
+  "equity": 525.6,
+  "phase": "1A",
+  "daily_cap": 41.25,
+  "review": {
+    "summary": "bridge settle",
+    "narrative": ["Settled 2 via classic_bridge"],
+    "n_proposals": 0
+  },
+  "bridge": "classic_skills_bridge"
+}
