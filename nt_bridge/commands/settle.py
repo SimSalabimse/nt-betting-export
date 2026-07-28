@@ -164,15 +164,10 @@ def _open_by_bet_id() -> dict[str, dict[str, str]]:
 
 
 def _guess_sport(match: str, selection: str) -> str:
-    """Lightweight sport label for draft rows (best-effort)."""
-    blob = f"{match} {selection}".lower()
-    if any(k in blob for k in ("vinner:", "vs", "set", "game")):
-        # tennis-ish selection prefix used on desk
-        if "vinner:" in blob or "sets" in blob:
-            return "tennis"
-    if any(k in blob for k in ("over/under", "hub:", "totalt antall", "mål")):
-        return "football"
-    return ""
+    """Lightweight sport label for draft rows (shared classifier)."""
+    from nt_bridge.sport_label import guess_sport
+
+    return guess_sport(match, selection)
 
 
 def build_draft(*, no_fetch: bool = False) -> dict[str, Any]:

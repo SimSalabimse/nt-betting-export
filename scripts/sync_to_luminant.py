@@ -131,50 +131,21 @@ def _looks_like_tennis_match(match: str) -> bool:
 
 
 def guess_sport(match: str, selection: str) -> str:
-    text = f"{match} {selection}".lower()
+    """Delegate to shared classifier (baseball/tennis before football)."""
+    try:
+        from nt_bridge.sport_label import guess_sport as _gs
 
-    # Tennis first — player-name fixtures must not become football via " vs "
-    if _looks_like_tennis_match(match):
-        return "tennis"
-    if any(
-        k in text
-        for k in (
-            "set",
-            "game handikap",
-            "totalt antall games",
-            "wimbledon",
-            " atp",
-            "atp ",
-            " wta",
-            "wta ",
-            "vinner minimum et sett",
-        )
-    ):
-        return "tennis"
-
-    if any(
-        k in text
-        for k in ("lol", "cs2", "dota", "map handikap", "esprit", "pirates")
-    ):
-        return "esports"
-
-    if any(
-        k in text
-        for k in (
-            "fc ",
-            "uavgjort",
-            "m\u00e5l",
-            "btts",
-            "handikap",
-            "hub",
-            "begge lag",
-            " vs ",
-            " - ",
-        )
-    ):
-        return "football"
-
-    return ""
+        return _gs(match, selection)
+    except Exception:
+        # Fallback if package import fails mid-bootstrap
+        text = f"{match} {selection}".lower()
+        if "innings" in text or "mlb" in text:
+            return "baseball"
+        if _looks_like_tennis_match(match):
+            return "tennis"
+        if any(k in text for k in ("hub:", "uavgjort", "m\u00e5l", "btts")):
+            return "football"
+        return ""
 
 
 def normalize_result(raw: str) -> str:
