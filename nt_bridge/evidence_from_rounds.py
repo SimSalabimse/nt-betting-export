@@ -347,16 +347,19 @@ def write_evidence_links(
     ts = _now_iso()
     for p in payloads:
         bid = p.get("bet_id") or "unknown"
-        entry = {
+        match = p.get("match") or ""
+        entry: dict[str, Any] = {
             "bet_id": bid,
             "path": f"evidence/{bid}.json",
-            "match": p.get("match"),
-            "selection": p.get("selection"),
-            "round_path": p.get("round_path"),
+            "match": match,
+            "selection": p.get("selection") or "",
+            "label": p.get("label") or match or bid,
             "has_p_model": p.get("p_model") is not None,
             "updated_at": ts,
             "source": "classic_bridge_k18",
         }
+        if p.get("round_path"):
+            entry["round_path"] = p["round_path"]
         lines.append(json.dumps(entry, ensure_ascii=False))
     path.write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
     return path

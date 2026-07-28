@@ -674,12 +674,15 @@ def write_evidence_stubs(rows: list[dict]) -> None:
             "schema": "classic_bridge_v1",
         }
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        match = r.get("match") or ""
         links.append(
             {
                 "bet_id": bid,
                 "path": f"evidence/{bid}.json",
-                "match": r.get("match"),
-                "selection": r.get("selection"),
+                "match": match,
+                "selection": r.get("selection") or "",
+                "label": payload.get("label") or match or bid,
+                "has_p_model": payload.get("p_model") is not None,
                 "updated_at": ts,
                 "source": "classic_bridge_k18",
             }
