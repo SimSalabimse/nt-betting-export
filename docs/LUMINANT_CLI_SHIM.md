@@ -27,7 +27,7 @@ Optional: `python -m nt_bridge status` (same router).
 |---------|----------|
 | `status` | Read `data/state/{bankroll,phase,risk}.json` — equity / pending / phase / daily cap + short status blurb |
 | `validate` | Classic 7-col + luminant integrity; dual-ledger counts; open-risk math vs `bankroll.json`; exit **1** on hard fail |
-| `refresh` | `scripts/sync_to_luminant.sync()`; structured odds rebuild **only if** raw mtime &gt; structured (same odds root as converter). **Stdout = pure JSON**; progress on stderr. Also rebuilds evidence from `rounds/*.md` + notes (K18) and calibration |
+| `refresh` | `scripts/sync_to_luminant.sync()`; structured odds rebuild **only if** raw `current_odds*.txt` mtime &gt; structured (`data/odds/latest.json`, `artifacts/odds_structured.json`). **Stdout = pure JSON**; progress on stderr. Also: evidence (match/label + `sources=`/`NO_WEB=`), coverage_health + deep_queue (`classic_skills` shortlist), learning (min_sample=10 lock), live BANKROLL_PLAN / phase equity progress, calibration |
 | `learn` | Rebuild learning via sync; mults stay **1.0** until `min_sample` (10); `--accept`/`--reject` soft no-op. **Stdout = pure JSON** |
 | `place-ack --ids …` | Classic `Pending` → `ConfirmedPlaced` (still open risk); dual-ledger sync. Alias: `place_ack` |
 | `abandon --ids …` | Open (`Pending`\|`ConfirmedPlaced`) → `Abandoned`, `P_L_NOK=0`; dual-ledger sync |
