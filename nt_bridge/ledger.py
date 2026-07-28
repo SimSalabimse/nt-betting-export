@@ -22,7 +22,7 @@ CLASSIC_HEADER = [
     "P_L_NOK",
 ]
 
-# Open-risk set (PR2 will use ConfirmedPlaced fully). Documented early for shared use.
+# Open-risk set (PR2): Pending + ConfirmedPlaced.
 OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
 TERMINAL_RESULTS = frozenset(
     {"win", "loss", "void", "refunded", "halfwin", "halfloss"}
@@ -85,3 +85,131 @@ def dual_ledger_counts() -> dict[str, Any]:
         "classic_path": str(CLASSIC_LOG),
         "luminant_path": str(BETS_CSV),
     }
+
+
+def classic_row_bet_id(row: dict[str, str]) -> str:
+    """Compute bridge bet_id for a classic 7-col row."""
+    return bet_id(
+        (row.get("Date") or "").strip(),
+        (row.get("Match") or "").strip(),
+        (row.get("Selection") or "").strip(),
+        (row.get("Decimal_Odds") or "").strip(),
+    )
+
+
+def classic_bet_id_map(
+    rows: list[dict[str, str]] | None = None,
+) -> dict[str, dict[str, str]]:
+    """Map bet_id → classic row (first occurrence wins)."""
+    out: dict[str, dict[str, str]] = {}
+    for row in rows if rows is not None else read_classic_rows():
+        bid = classic_row_bet_id(row)
+        if bid and bid not in out:
+            out[bid] = row
+    return out
+
+
+def luminant_bet_id_map(
+    rows: list[dict[str, str]] | None = None,
+) -> dict[str, dict[str, str]]:
+    """Map bet_id → luminant (data/bets.csv) row."""
+    out: dict[str, dict[str, str]] = {}
+    for row in rows if rows is not None else read_luminant_rows():
+        bid = (row.get("bet_id") or "").strip()
+        if bid and bid not in out:
+            out[bid] = row
+    return out
+
+
+def parse_ids_arg(ids: str | None) -> list[str]:
+    """Parse comma-separated --ids into a de-duplicated ordered list."""
+    if not ids:
+        return []
+    seen: set[str] = set()
+    out: list[str] = []
+    for part in ids.split(","):
+        bid = part.strip()
+        if not bid or bid in seen:
+            continue
+        seen.add(bid)
+        out.append(bid)
+    return out
+
+
+def resolve_bet_ids(
+    ids: list[str],
+    *,
+    classic_rows: list[dict[str, str]] | None = None,
+    luminant_rows: list[dict[str, str]] | None = None,
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    """Resolve bet_ids → classic rows via classic SSOT + luminant map.
+
+    Returns (resolved, missing, desync) where each resolved item is::
+
+        {
+          "bet_id": str,
+          "date": str,
+          "match": str,
+          "selection": str,
+          "odds": str,
+          "result": str,   # classic Result
+          "stake": str,
+          "classic": dict, # full classic row
+        }
+
+    * missing — id not in classic or luminant
+    * desync — id in luminant (data/bets.csv) but no classic row with same key
+      (operator should run refresh/sync)
+    """
+    classic = classic_rows if classic_rows is not None else read_classic_rows()
+    luminant = luminant_rows if luminant_rows is not None else read_luminant_rows()
+    by_classic = classic_bet_id_map(classic)
+    by_luminant = luminant_bet_id_map(luminant)
+
+    # Also index classic by (date, match, selection, odds) for luminant→classic
+    classic_by_key: dict[tuple[str, str, str, str], dict[str, str]] = {}
+    for row in classic:
+        key = (
+            (row.get("Date") or "").strip(),
+            (row.get("Match") or "").strip(),
+            (row.get("Selection") or "").strip(),
+            (row.get("Decimal_Odds") or "").strip(),
+        )
+        if key not in classic_by_key:
+            classic_by_key[key] = row
+
+    resolved: list[dict[str, Any]] = []
+    missing: list[str] = []
+    desync: list[str] = []
+
+    for bid in ids:
+        crow = by_classic.get(bid)
+        if crow is None and bid in by_luminant:
+            # UI ids come from data/bets.csv — map fields back to classic row
+            lrow = by_luminant[bid]
+            key = (
+                (lrow.get("date") or "").strip(),
+                (lrow.get("match") or "").strip(),
+                (lrow.get("selection") or "").strip(),
+                (lrow.get("decimal_odds") or "").strip(),
+            )
+            crow = classic_by_key.get(key)
+            if crow is None:
+                desync.append(bid)
+                continue
+        if crow is None:
+            missing.append(bid)
+            continue
+        resolved.append(
+            {
+                "bet_id": bid,
+                "date": (crow.get("Date") or "").strip(),
+                "match": (crow.get("Match") or "").strip(),
+                "selection": (crow.get("Selection") or "").strip(),
+                "odds": (crow.get("Decimal_Odds") or "").strip(),
+                "result": (crow.get("Result") or "").strip(),
+                "stake": (crow.get("Stake_NOK") or "").strip(),
+                "classic": crow,
+            }
+        )
+    return resolved, missing, desync

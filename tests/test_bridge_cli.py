@@ -25,11 +25,22 @@ def _run(*args: str) -> subprocess.CompletedProcess[str]:
 
 
 def test_unknown_command_no_traceback():
-    r = _run("place-ack", "--ids", "x")
+    # place-ack is implemented in PR3 — use a still-unsupported mutation cmd
+    r = _run("settle", "--items-json", "x")
     assert r.returncode == 1
     first = (r.stdout or "").splitlines()[0] if r.stdout else ""
     assert first.startswith("BRIDGE_UNSUPPORTED"), r.stdout
-    assert "place-ack" in first
+    assert "settle" in first
+    combined = (r.stdout or "") + (r.stderr or "")
+    assert "Traceback" not in combined
+
+
+def test_place_ack_is_supported_not_bridge_unsupported():
+    """PR3: place-ack is a known command (unknown id still fails with JSON, not BRIDGE_UNSUPPORTED)."""
+    r = _run("place-ack", "--ids", "x")
+    assert r.returncode != 0
+    first = (r.stdout or "").splitlines()[0] if r.stdout else ""
+    assert not first.startswith("BRIDGE_UNSUPPORTED"), r.stdout
     combined = (r.stdout or "") + (r.stderr or "")
     assert "Traceback" not in combined
 

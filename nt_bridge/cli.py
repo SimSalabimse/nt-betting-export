@@ -1,20 +1,36 @@
-"""Argparse router for LuminaNT Ops bridge commands (PR1 surface)."""
+"""Argparse router for LuminaNT Ops bridge commands (PR1 + PR3 surface)."""
 from __future__ import annotations
 
 import argparse
 import sys
 from typing import Sequence
 
-# PR1 known commands only. Everything else → BRIDGE_UNSUPPORTED exit 1.
-PR1_COMMANDS = frozenset({"status", "validate", "refresh", "learn"})
+# Known bridge commands. Unknown → BRIDGE_UNSUPPORTED exit 1.
+# place_ack is accepted as an alias of place-ack (Lumina uses hyphen form).
+KNOWN_COMMANDS = frozenset(
+    {
+        "status",
+        "validate",
+        "refresh",
+        "learn",
+        "place-ack",
+        "place_ack",
+        "abandon",
+    }
+)
+
+# Normalize argv[0] so argparse subparser names stay hyphenated.
+_CMD_ALIASES = {
+    "place_ack": "place-ack",
+}
 
 
 def _unsupported(cmd: str) -> int:
     """First line must be BRIDGE_UNSUPPORTED <cmd>; exit 1; no traceback."""
     print(f"BRIDGE_UNSUPPORTED {cmd}")
     print(
-        "classic_skills_bridge supports: status, validate, refresh, learn "
-        "(place-ack/settle/recommend land in later PRs).",
+        "classic_skills_bridge supports: status, validate, refresh, learn, "
+        "place-ack, abandon (settle/recommend land in later PRs).",
         file=sys.stderr,
     )
     return 1
@@ -61,6 +77,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_learn.add_argument("--accept", default=None, help="Accept proposal id (bridge no-op)")
     p_learn.add_argument("--reject", default=None, help="Reject proposal id (bridge no-op)")
 
+    p_ack = sub.add_parser(
+        "place-ack",
+        help="Confirm open Pending tickets as ConfirmedPlaced (live on NT)",
+    )
+    p_ack.add_argument(
+        "--ids",
+        default="",
+        help="Comma-separated bet_id list (from data/bets.csv)",
+    )
+
+    p_ab = sub.add_parser(
+        "abandon",
+        help="Abandon open Pending/ConfirmedPlaced (P/L 0; free open risk)",
+    )
+    p_ab.add_argument(
+        "--ids",
+        default="",
+        help="Comma-separated bet_id list (from data/bets.csv)",
+    )
+    p_ab.add_argument(
+        "--reason",
+        default="not_placed",
+        help="Why abandoned (audit; default not_placed)",
+    )
+
     return parser
 
 
@@ -80,8 +121,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     if cmd.startswith("-"):
         return _unsupported(cmd)
 
-    if cmd not in PR1_COMMANDS:
+    if cmd not in KNOWN_COMMANDS:
         return _unsupported(_unsupported_label(raw))
+
+    # Alias place_ack → place-ack for argparse
+    if cmd in _CMD_ALIASES:
+        raw = list(raw)
+        raw[0] = _CMD_ALIASES[cmd]
 
     parser = build_parser()
     try:
@@ -112,6 +158,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             accept=getattr(args, "accept", None),
             reject=getattr(args, "reject", None),
             proposals=bool(getattr(args, "proposals", False)),
+        )
+    if args.cmd == "place-ack":
+        from nt_bridge.commands.place_ack import run
+
+        return run(ids=getattr(args, "ids", "") or "")
+    if args.cmd == "abandon":
+        from nt_bridge.commands.abandon import run
+
+        return run(
+            ids=getattr(args, "ids", "") or "",
+            reason=getattr(args, "reason", None),
         )
 
     return _unsupported(str(args.cmd))

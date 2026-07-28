@@ -6,6 +6,8 @@ Local-first (no GitHub). Rules:
 - Append ONLY new pending bets at the bottom.
 - Settlements: match Date/Match/Selection on an open row (Pending or ConfirmedPlaced);
   update ONLY Result + P_L_NOK. Abandoned is not open risk and not settleable.
+- place_ack: Pending → ConfirmedPlaced (still open risk).
+- abandon: Pending|ConfirmedPlaced → Abandoned, P/L 0 (frees open risk).
 - Always backup to bet_log_archives/ before mutation.
 - Validate row counts pre/post.
 - Equity (PC reset era 2026-07-28+): 500 + realized P/L from live bet_log.csv only.
@@ -149,7 +151,7 @@ Pre-reset files under `bet_log_archives/` are historical only and do not affect 
 - [x] Equity from live log only (post-reset era)
 - [x] Open risk from Pending + ConfirmedPlaced stakes (Abandoned excluded)
 - [x] Backup policy: timestamped copy in bet_log_archives/ before mutations
-- [x] Mutations only via this script (append_pending / settle_bet)
+- [x] Mutations only via this script (append_pending / settle_bet / place_ack / abandon)
 
 **Single source of bet truth**: `bet_log.csv`
 **Derived view**: `current_bankroll.md`
@@ -294,6 +296,155 @@ def settle_bet(date, match, selection, new_result, p_l_nok, additional_note=""):
     return True
 
 
+def place_ack(date, match, selection):
+    """Pending → ConfirmedPlaced (ticket confirmed live on Norsk Tipping).
+
+    Still open risk until Win/Loss/Void/…  Already ConfirmedPlaced is a no-op success.
+    """
+    pre_count = get_row_count()
+    print(f"Pre-place_ack row count (data): {pre_count}")
+    backup_log()
+
+    rows = []
+    header = None
+    updated = False
+    already = False
+    target_key = (
+        date.strip().lower(),
+        match.strip().lower(),
+        selection.strip().lower(),
+    )
+    prev_result = ""
+
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        for row in reader:
+            row_key = (
+                (row[0] or "").strip().lower(),
+                (row[1] or "").strip().lower(),
+                (row[2] or "").strip().lower(),
+            )
+            row_result = norm_result_token(row[5] if len(row) > 5 else "")
+            if row_key == target_key and not updated and not already:
+                if row_result == "confirmedplaced":
+                    already = True
+                    prev_result = row[5]
+                    print(
+                        f"Already ConfirmedPlaced: {date} | {match} | {selection}"
+                    )
+                elif row_result == "pending":
+                    prev_result = row[5]
+                    row[5] = "ConfirmedPlaced"
+                    if len(row) > 6 and (row[6] is None or str(row[6]).strip() == ""):
+                        row[6] = ""
+                    updated = True
+                    print(
+                        f"place_ack: {date} | {match} | {selection} "
+                        f"Pending → ConfirmedPlaced"
+                    )
+            rows.append(row)
+
+    if already:
+        post_count = get_row_count()
+        if post_count != pre_count:
+            raise RuntimeError("Row count changed unexpectedly during place_ack!")
+        print("place_ack: already confirmed (no write).")
+        recalc_bankroll()
+        return {"ok": True, "already": True, "prev": prev_result or "ConfirmedPlaced"}
+
+    if not updated:
+        raise ValueError(
+            f"No matching Pending bet for place_ack: {date} / {match} / {selection}"
+        )
+
+    with open(BET_LOG, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+    post_count = get_row_count()
+    if post_count != pre_count:
+        raise RuntimeError("Row count changed unexpectedly during place_ack!")
+
+    print("place_ack successful.")
+    recalc_bankroll()
+    return {
+        "ok": True,
+        "already": False,
+        "prev": "Pending",
+        "result": "ConfirmedPlaced",
+    }
+
+
+def abandon(date, match, selection, reason=""):
+    """Pending|ConfirmedPlaced → Abandoned (P/L 0; free open risk; keep audit row)."""
+    pre_count = get_row_count()
+    print(f"Pre-abandon row count (data): {pre_count}")
+    backup_log()
+
+    rows = []
+    header = None
+    updated = False
+    target_key = (
+        date.strip().lower(),
+        match.strip().lower(),
+        selection.strip().lower(),
+    )
+    prev_result = ""
+    reason_s = (reason or "unspecified").strip()
+
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        for row in reader:
+            row_key = (
+                (row[0] or "").strip().lower(),
+                (row[1] or "").strip().lower(),
+                (row[2] or "").strip().lower(),
+            )
+            row_result = norm_result_token(row[5] if len(row) > 5 else "")
+            if (
+                row_key == target_key
+                and row_result in OPEN_RESULTS
+                and not updated
+            ):
+                prev_result = row[5]
+                row[5] = "Abandoned"
+                row[6] = "0"
+                updated = True
+                print(
+                    f"abandon: {date} | {match} | {selection} "
+                    f"{prev_result} → Abandoned (reason={reason_s})"
+                )
+            rows.append(row)
+
+    if not updated:
+        raise ValueError(
+            f"No matching open bet (Pending|ConfirmedPlaced) for abandon: "
+            f"{date} / {match} / {selection}"
+        )
+
+    with open(BET_LOG, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+    post_count = get_row_count()
+    if post_count != pre_count:
+        raise RuntimeError("Row count changed unexpectedly during abandon!")
+
+    print("Abandon successful. Row kept for audit; open risk freed.")
+    recalc_bankroll()
+    return {
+        "ok": True,
+        "prev": prev_result,
+        "result": "Abandoned",
+        "reason": reason_s,
+        "p_l_nok": "0",
+    }
+
+
 def main():
     if len(sys.argv) < 2:
         print("Usage: python safe_bet_log_edit.py <action> [params...]")
@@ -303,11 +454,13 @@ def main():
         print(
             "  settle_bet <date> <match> <selection> <result> <p_l_nok> [additional_note]"
         )
+        print("  place_ack <date> <match> <selection>")
+        print("  abandon <date> <match> <selection> [reason]")
         print("  validate")
         print("  recalc_bankroll")
         sys.exit(1)
 
-    action = sys.argv[1].lower()
+    action = sys.argv[1].lower().replace("-", "_")
 
     if action == "append_pending":
         if len(sys.argv) < 8:
@@ -322,6 +475,19 @@ def main():
         date, match, selection, result, pl = sys.argv[2:7]
         add_note = sys.argv[7] if len(sys.argv) > 7 else ""
         settle_bet(date, match, selection, result, pl, add_note)
+    elif action == "place_ack":
+        if len(sys.argv) < 5:
+            print("Missing params for place_ack: <date> <match> <selection>")
+            sys.exit(1)
+        date, match, selection = sys.argv[2:5]
+        place_ack(date, match, selection)
+    elif action == "abandon":
+        if len(sys.argv) < 5:
+            print("Missing params for abandon: <date> <match> <selection> [reason]")
+            sys.exit(1)
+        date, match, selection = sys.argv[2:5]
+        reason = sys.argv[5] if len(sys.argv) > 5 else ""
+        abandon(date, match, selection, reason)
     elif action == "validate":
         count, _ = validate_csv_integrity()
         print(f"Validation OK. {count} data rows. Full integrity confirmed.")
