@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-07-28T18:03:00Z",
+  "source": "classic_bridge",
+  "day": "2026-07-28",
+  "preferred_share": 0.0,
+  "short_main_share": 0.0,
+  "deep_queue_composition": {
+    "n": 0,
+    "preferred_n": 0,
+    "short_main_n": 0,
+    "preferred_share": 0.0,
+    "short_main_share": 0.0,
+    "meets_preferred_floor": true,
+    "meets_short_main_cap": true
+  },
+  "deep_queue": []
+}

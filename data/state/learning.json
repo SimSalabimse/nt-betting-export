@@ -1,0 +1,302 @@
+{
+  "enabled": true,
+  "updated_at": "2026-07-28T18:03:00Z",
+  "version": 1,
+  "config_snapshot": {
+    "min_sample": 10,
+    "recent_window": 30,
+    "recent_weight": 0.4,
+    "weight_mode": "weighted",
+    "stake_mult_min": 1.0,
+    "stake_mult_max": 1.0,
+    "ev_boost_min": 0.0,
+    "ev_boost_max": 0.0,
+    "block_min_sample": 20,
+    "note": "classic_bridge: mults locked at 1.0 until n>=min_sample per bucket"
+  },
+  "sports": {
+    "football": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.2,
+      "n": 2,
+      "roi": 1.1636,
+      "roi_blended": 1.1636,
+      "roi_recent": 1.1636,
+      "n_recent": 2,
+      "pl": 25.6,
+      "winrate": 1.0,
+      "stake": 22.0,
+      "layers": {
+        "short": {
+          "n": 2,
+          "roi": 1.1636
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    },
+    "tennis": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.1,
+      "n": 1,
+      "roi": -1.0,
+      "roi_blended": -1.0,
+      "roi_recent": -1.0,
+      "n_recent": 1,
+      "pl": -10.0,
+      "winrate": 0.0,
+      "stake": 10.0,
+      "layers": {
+        "short": {
+          "n": 1,
+          "roi": -1.0
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    }
+  },
+  "markets": {
+    "HUB": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.1,
+      "n": 1,
+      "roi": 1.3,
+      "roi_blended": 1.3,
+      "roi_recent": 1.3,
+      "n_recent": 1,
+      "pl": 15.6,
+      "winrate": 1.0,
+      "stake": 12.0,
+      "layers": {
+        "short": {
+          "n": 1,
+          "roi": 1.3
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    },
+    "Totalt antall mål - Over/Under 2.5": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.1,
+      "n": 1,
+      "roi": 1.0,
+      "roi_blended": 1.0,
+      "roi_recent": 1.0,
+      "n_recent": 1,
+      "pl": 10.0,
+      "winrate": 1.0,
+      "stake": 10.0,
+      "layers": {
+        "short": {
+          "n": 1,
+          "roi": 1.0
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    },
+    "Vinner": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.1,
+      "n": 1,
+      "roi": -1.0,
+      "roi_blended": -1.0,
+      "roi_recent": -1.0,
+      "n_recent": 1,
+      "pl": -10.0,
+      "winrate": 0.0,
+      "stake": 10.0,
+      "layers": {
+        "short": {
+          "n": 1,
+          "roi": -1.0
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    }
+  },
+  "bands": {
+    "2.2-2.5": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.1,
+      "n": 1,
+      "roi": 1.3,
+      "roi_blended": 1.3,
+      "roi_recent": 1.3,
+      "n_recent": 1,
+      "pl": 15.6,
+      "winrate": 1.0,
+      "stake": 12.0,
+      "layers": {
+        "short": {
+          "n": 1,
+          "roi": 1.3
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    },
+    "1.8-2.2": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.1,
+      "n": 1,
+      "roi": 1.0,
+      "roi_blended": 1.0,
+      "roi_recent": 1.0,
+      "n_recent": 1,
+      "pl": 10.0,
+      "winrate": 1.0,
+      "stake": 10.0,
+      "layers": {
+        "short": {
+          "n": 1,
+          "roi": 1.0
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    },
+    "<1.5": {
+      "stake_mult": 1.0,
+      "ev_boost": 0.0,
+      "blocked": false,
+      "status": "thin",
+      "confidence": 0.1,
+      "n": 1,
+      "roi": -1.0,
+      "roi_blended": -1.0,
+      "roi_recent": -1.0,
+      "n_recent": 1,
+      "pl": -10.0,
+      "winrate": 0.0,
+      "stake": 10.0,
+      "layers": {
+        "short": {
+          "n": 1,
+          "roi": -1.0
+        },
+        "medium": {
+          "n": 0,
+          "roi": 0.0
+        },
+        "long": {
+          "n": 0,
+          "roi": 0.0
+        }
+      }
+    }
+  },
+  "lessons": [
+    {
+      "level": "info",
+      "title": "Learning floor",
+      "detail": "No stake× or EV boost until each sport/market/band has n>=10 settled. Current settled n=3."
+    },
+    {
+      "level": "info",
+      "title": "Bridge mode",
+      "detail": "Learnings built by scripts/sync_to_luminant.py — not python -m nt learn."
+    }
+  ],
+  "recent_settlements": [
+    {
+      "sport": "football",
+      "market": "HUB",
+      "band": "2.2-2.5",
+      "pl": 15.6,
+      "stake": 12.0
+    },
+    {
+      "sport": "football",
+      "market": "Totalt antall mål - Over/Under 2.5",
+      "band": "1.8-2.2",
+      "pl": 10.0,
+      "stake": 10.0
+    },
+    {
+      "sport": "tennis",
+      "market": "Vinner",
+      "band": "<1.5",
+      "pl": -10.0,
+      "stake": 10.0
+    }
+  ],
+  "multiplier_moves": [],
+  "summary": {
+    "n_settled": 3,
+    "era_roi": 0.4875,
+    "era_pl": 15.6,
+    "n_sports_active": 2,
+    "n_blocked_sports": 0,
+    "n_moves": 0,
+    "best_sports": [],
+    "worst_sports": [],
+    "min_sample": 10
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "match": "Hearts vs Sturm Graz",
+  "selection": "Totalt antall mål - Over/Under 2.5: Over 2.5",
+  "bet_id": "8f20898b849f",
+  "p_model": 0.72,
+  "ev": 0.066,
+  "summary": "p_model=0.7200; EV=+0.066; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "classic_skills_bridge",
+      "takeaway": "Research captured in Grok Stage 2 notes"
+    }
+  ],
+  "schema": "classic_bridge_v1"
+}

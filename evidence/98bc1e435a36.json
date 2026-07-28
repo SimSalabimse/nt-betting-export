@@ -1,0 +1,16 @@
+{
+  "match": "Majchrzak, Kamil vs Paul, Tommy",
+  "selection": "Vinner: Paul, Tommy",
+  "bet_id": "98bc1e435a36",
+  "p_model": 0.86,
+  "ev": 0.049,
+  "summary": "p_model=0.8600; EV=+0.049; grade=C; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "classic_skills_bridge",
+      "takeaway": "Research captured in Grok Stage 2 notes"
+    }
+  ],
+  "schema": "classic_bridge_v1"
+}

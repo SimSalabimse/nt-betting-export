@@ -1,0 +1,16 @@
+{
+  "match": "Lincoln Red Imps FC vs Mjallby",
+  "selection": "Totalt antall mål - Over/Under 2.5: Under 2.5",
+  "bet_id": "31c395dd4866",
+  "p_model": 0.55,
+  "ev": 0.1,
+  "summary": "p_model=0.5500; EV=+0.100; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "classic_skills_bridge",
+      "takeaway": "Research captured in Grok Stage 2 notes"
+    }
+  ],
+  "schema": "classic_bridge_v1"
+}

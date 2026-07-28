@@ -1,0 +1,16 @@
+{
+  "collected_at": "2026-07-28T14:53:25.498071+00:00",
+  "n_events": 22,
+  "by_sport": {
+    "Tennis": 14,
+    "Football": 6,
+    "LoL": 2
+  },
+  "source": "inbox_txt_converter",
+  "odds_dir": "C:\\Users\\Sander\\Documents\\GitHub\\nt-betting-export\\nt-betting-tracker\\inbox\\odds",
+  "files": [
+    "current_odds_2026-07-28_1323.txt",
+    "current_odds_2026-07-28_1323_props.txt",
+    "current_odds_2026-07-28_all_sports.txt"
+  ]
+}

@@ -1,0 +1,160 @@
+# NT Betting Export — LuminaNT-compatible config
+# Classic Grok skills workflow + dashboard companion layout.
+# Equity SSOT after PC reset: baseline + sum(settled P/L in data/bets.csv)
+
+project:
+  name: nt-betting-export
+  currency: NOK
+  operator: Norsk Tipping Oddsen
+  mode: classic_skills_bridge  # not full python -m nt engine
+
+bankroll:
+  baseline_nok: 500.0
+  era_start: "2026-07-28"
+  # PC reset era — no pre-reset archive in equity
+  include_era_archive: false
+
+norsk_tipping:
+  min_stake_nok: 10.0
+  max_legs_in_combo: 3
+  totalgrense:
+    enabled: true
+    residual_buffer_nok: 5000
+    daily_limit_nok: null
+    monthly_limit_nok: null
+
+# Phase ladder (same bands as LuminaNT demo / engine v4 simplified)
+phases:
+  "1A":
+    label: Protect
+    enter_equity: 0
+    enter_settled: 0
+    stake_min: 10
+    stake_max: 12
+    max_bets_per_round: 5
+    max_doubles_per_round: 0
+    daily_risk_pct: 0.08
+    daily_risk_floor: 30
+    daily_risk_ceil: 42
+    next: "1B"
+  "1B":
+    label: Stabilize
+    enter_equity: 580
+    enter_settled: 60
+    stake_min: 10
+    stake_max: 15
+    max_bets_per_round: 4
+    max_doubles_per_round: 0
+    daily_risk_pct: 0.09
+    daily_risk_floor: 38
+    daily_risk_ceil: 52
+    next: "2"
+  "2":
+    label: Build
+    enter_equity: 750
+    enter_settled: 90
+    stake_min: 12
+    stake_max: 18
+    max_bets_per_round: 5
+    max_doubles_per_round: 1
+    daily_risk_pct: 0.10
+    daily_risk_floor: 50
+    daily_risk_ceil: 75
+    next: "3"
+  "3":
+    label: Expand
+    enter_equity: 1200
+    enter_settled: 130
+    stake_min: 15
+    stake_max: 28
+    max_bets_per_round: 6
+    max_doubles_per_round: 2
+    daily_risk_pct: 0.09
+    daily_risk_floor: 70
+    daily_risk_ceil: 140
+    next: "4"
+  "4":
+    label: Mature
+    enter_equity: 2500
+    enter_settled: 180
+    stake_min: 18
+    stake_max: 45
+    max_bets_per_round: 7
+    max_doubles_per_round: 2
+    daily_risk_pct: 0.07
+    daily_risk_floor: 100
+    daily_risk_ceil: 250
+    next: "5"
+  "5":
+    label: Scale
+    enter_equity: 5000
+    enter_settled: 250
+    stake_min: 20
+    stake_max: 70
+    max_bets_per_round: 8
+    max_doubles_per_round: 3
+    daily_risk_pct: 0.06
+    daily_risk_floor: 120
+    daily_risk_ceil: 400
+    next: null
+
+phase_stability:
+  min_rolling_settled: 25
+  min_rolling_roi: 0.0
+  demote_if_rolling_roi_below: -0.10
+  demote_min_settled: 25
+  demote_drawdown_pct_of_peak: 0.12
+
+risk:
+  stop_day_loss_pct_of_equity: 0.08
+  stop_day_loss_floor_nok: 40
+  loss_streak_grade_a_only: 3
+
+selection:
+  probability_haircut: 0.05
+  standard_min_ev: 0.03
+  high_odds_threshold: 2.5
+  high_odds_min_grade: A
+  high_odds_min_ev: 0.08
+  high_odds_stake_multiplier: 0.6
+  high_odds_max_per_round: 2
+  empty_slip_ok: true
+
+learning:
+  enabled: true
+  # Do not change stake× / EV boost until each sport/market/band has this many settled.
+  min_sample: 10
+  recent_window: 30
+  recent_weight: 0.40
+  stake_mult_min: 1.0
+  stake_mult_max: 1.0
+  ev_boost_min: 0.0
+  ev_boost_max: 0.0
+
+# capital_v2 display (Lumina strip). Full engine apply needs `python -m nt`.
+capital_v2:
+  enabled: true
+  # Secure Variant A (soft 1.25× ref @ 15%, hard 1.50× @ 30%). Inactive until thresholds.
+  secure_variant: A
+  secure_soft_equity_mult: 1.25
+  secure_soft_skim_pct: 0.15
+  secure_hard_equity_mult: 1.50
+  secure_hard_skim_pct: 0.30
+
+paths:
+  bets: data/bets.csv
+  state_dir: data/state
+  inbox: inbox
+  inbox_odds: inbox/odds
+  inbox_results: inbox/results.txt
+  outbox: outbox
+  evidence: evidence
+  # Classic skill ledger (source of truth for Grok workflows)
+  classic_bet_log: nt-betting-tracker/bet_log.csv
+  classic_bankroll_md: nt-betting-tracker/current_bankroll.md
+  status: data/state/status.md
+  bankroll_md: data/state/current_bankroll.md
+  edges_jsonl: data/edges.jsonl
+
+git:
+  auto_commit: false

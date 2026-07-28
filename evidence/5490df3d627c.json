@@ -1,0 +1,16 @@
+{
+  "match": "Eala, Alexandra vs Zheng, Qinwen",
+  "selection": "Vinner: Eala, Alexandra",
+  "bet_id": "5490df3d627c",
+  "p_model": 0.6,
+  "ev": 0.23,
+  "summary": "p_model=0.6000; EV=+0.230; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "classic_skills_bridge",
+      "takeaway": "Research captured in Grok Stage 2 notes"
+    }
+  ],
+  "schema": "classic_bridge_v1"
+}

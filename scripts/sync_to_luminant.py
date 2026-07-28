@@ -1,0 +1,985 @@
+#!/usr/bin/env python3
+"""
+Bridge classic nt-betting-export ledger → LuminaNT layout.
+
+Canonical classic (skills / Grok workflow):
+  nt-betting-tracker/bet_log.csv
+  nt-betting-tracker/current_bankroll.md
+
+LuminaNT expects tracker root = this project root:
+  config.yaml
+  data/bets.csv
+  data/state/{bankroll,phase,risk,status,...}.json|md
+  inbox/ outbox/ evidence/
+
+Run after every classic mutation (safe_bet_log_edit does this automatically):
+  python scripts/sync_to_luminant.py
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CLASSIC_LOG = ROOT / "nt-betting-tracker" / "bet_log.csv"
+CLASSIC_BANKROLL_MD = ROOT / "nt-betting-tracker" / "current_bankroll.md"
+DATA = ROOT / "data"
+STATE = DATA / "state"
+BETS_OUT = DATA / "bets.csv"
+BASELINE = 500.0
+ERA_START = "2026-07-28"
+
+LUMINA_HEADER = [
+    "bet_id",
+    "date",
+    "match",
+    "selection",
+    "decimal_odds",
+    "stake_nok",
+    "result",
+    "p_l_nok",
+    "payout_nok",
+    "sport",
+    "market_type",
+    "odds_band",
+    "research_grade",
+    "phase",
+    "notes",
+    "source",
+    "created_at",
+    "updated_at",
+]
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _oslo_day() -> str:
+    # Approximate local calendar day (machine local)
+    return datetime.now().strftime("%Y-%m-%d")
+
+
+def _week_id() -> str:
+    return datetime.now().strftime("%G-W%V")
+
+
+def bet_id(date: str, match: str, selection: str, odds: str) -> str:
+    raw = f"{date}|{match}|{selection}|{odds}".encode("utf-8")
+    return hashlib.sha1(raw).hexdigest()[:12]
+
+
+def odds_band(odds: float) -> str:
+    if odds < 1.5:
+        return "<1.5"
+    if odds < 1.8:
+        return "1.5-1.8"
+    if odds < 2.2:
+        return "1.8-2.2"
+    if odds < 2.5:
+        return "2.2-2.5"
+    if odds < 3.0:
+        return "2.5-3.0"
+    return ">=3.0"
+
+
+def _looks_like_tennis_match(match: str) -> bool:
+    """Detect Last, First vs Last, First player fixtures (NT tennis board style)."""
+    m = (match or "").strip()
+    if not m:
+        return False
+    if " vs " in m.lower():
+        parts = re.split(r"\s+vs\s+", m, maxsplit=1, flags=re.I)
+    elif " - " in m:
+        parts = m.split(" - ", 1)
+    else:
+        return False
+    if len(parts) != 2:
+        return False
+    a, b = parts[0].strip(), parts[1].strip()
+    name_pat = re.compile(
+        r"^[A-Za-z\u00C0-\u024F'\u2019.\- ]+,\s*[A-Za-z\u00C0-\u024F'\u2019.\- ]+$"
+    )
+    if name_pat.match(a) and name_pat.match(b):
+        return True
+    club_markers = (
+        " fc", "fc ", " if", " bk", " sk",
+        "united", "city", "club", "imps", "bois",
+    )
+    low = m.lower()
+    if any(x in low for x in club_markers):
+        return False
+    if "," in a and "," in b:
+        return True
+    return False
+
+
+def guess_sport(match: str, selection: str) -> str:
+    text = f"{match} {selection}".lower()
+
+    # Tennis first — player-name fixtures must not become football via " vs "
+    if _looks_like_tennis_match(match):
+        return "tennis"
+    if any(
+        k in text
+        for k in (
+            "set",
+            "game handikap",
+            "totalt antall games",
+            "wimbledon",
+            " atp",
+            "atp ",
+            " wta",
+            "wta ",
+            "vinner minimum et sett",
+        )
+    ):
+        return "tennis"
+
+    if any(
+        k in text
+        for k in ("lol", "cs2", "dota", "map handikap", "esprit", "pirates")
+    ):
+        return "esports"
+
+    if any(
+        k in text
+        for k in (
+            "fc ",
+            "uavgjort",
+            "m\u00e5l",
+            "btts",
+            "handikap",
+            "hub",
+            "begge lag",
+            " vs ",
+            " - ",
+        )
+    ):
+        return "football"
+
+    return ""
+
+
+def normalize_result(raw: str) -> str:
+    r = (raw or "").strip()
+    if not r:
+        return "Pending"
+    low = r.lower()
+    mapping = {
+        "pending": "Pending",
+        "win": "Win",
+        "loss": "Loss",
+        "void": "Void",
+        "refunded": "Refunded",
+        "halfwin": "HalfWin",
+        "halfloss": "HalfLoss",
+    }
+    return mapping.get(low, r[:1].upper() + r[1:] if r else "Pending")
+
+
+def read_classic_rows() -> list[dict]:
+    if not CLASSIC_LOG.exists():
+        return []
+    rows: list[dict] = []
+    with CLASSIC_LOG.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            rows.append(row)
+    return rows
+
+
+
+# Research metadata for known tickets (classic skills bridge).
+# Used so LuminaNT charts/shortlist can show EV / p_model without the full engine.
+RESEARCH_META = {
+    # key: lower match substring | selection substring
+    ("eala", "eala"): {"p_model": 0.60, "ev": 0.23, "grade": "B", "market": "Vinner"},
+    ("sabah", "sabah"): {"p_model": 0.50, "ev": 0.15, "grade": "B", "market": "HUB"},
+    ("norrk", "norrk"): {"p_model": 0.52, "ev": 0.066, "grade": "B", "market": "HUB"},
+    ("mjallby", "under 2.5"): {"p_model": 0.55, "ev": 0.10, "grade": "B", "market": "Totalt antall mål - Over/Under 2.5"},
+    ("lincoln", "under 2.5"): {"p_model": 0.55, "ev": 0.10, "grade": "B", "market": "Totalt antall mål - Over/Under 2.5"},
+    ("paul", "paul"): {"p_model": 0.86, "ev": 0.049, "grade": "C", "market": "Vinner"},
+    ("majchrzak", "paul"): {"p_model": 0.86, "ev": 0.049, "grade": "C", "market": "Vinner"},
+    ("hearts", "over 2.5"): {"p_model": 0.72, "ev": 0.066, "grade": "B", "market": "Totalt antall mål - Over/Under 2.5"},
+    ("sturm", "over 2.5"): {"p_model": 0.72, "ev": 0.066, "grade": "B", "market": "Totalt antall mål - Over/Under 2.5"},
+}
+
+MIN_LEARNING_SAMPLE = 10  # user rule: no mult changes until n >= 10 per bucket
+
+
+def lookup_research(match: str, selection: str) -> dict:
+    m = f"{match} {selection}".lower()
+    for (a, b), meta in RESEARCH_META.items():
+        if a in m and b in m:
+            return dict(meta)
+    # fallback: implied-prob as p_model with 0 EV (unknown)
+    return {}
+
+
+def guess_market_type(selection: str, meta_market: str = "") -> str:
+    if meta_market:
+        return meta_market
+    s = (selection or "").lower()
+    if "hub" in s or s.startswith("vinner"):
+        return "HUB" if "hub" in s else "Vinner"
+    if "over/under" in s or "over " in s or "under " in s:
+        return "Totalt antall mål - Over/Under"
+    if "handikap" in s:
+        return "Handikap"
+    return ""
+
+
+def build_notes(meta: dict, stake: float, odds: float, extra: str = "") -> str:
+    parts = []
+    if meta.get("p_model") is not None:
+        parts.append(f"p_model={meta['p_model']:.4f}")
+    if meta.get("ev") is not None:
+        parts.append(f"EV={meta['ev']:+.3f}")
+    if meta.get("grade"):
+        parts.append(f"grade={meta['grade']}")
+    parts.append("rules=br_v2.0.0;size_mode=NORMAL;unit=10.0")
+    parts.append("source=classic_skills_bridge")
+    if extra:
+        parts.append(extra)
+    return "; ".join(parts)
+
+
+def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
+    out = []
+    ts = _now_iso()
+    for row in classic:
+        date = (row.get("Date") or row.get("date") or "").strip()
+        match = (row.get("Match") or row.get("match") or "").strip()
+        selection = (row.get("Selection") or row.get("selection") or "").strip()
+        odds_s = (row.get("Decimal_Odds") or row.get("decimal_odds") or "").strip()
+        stake_s = (row.get("Stake_NOK") or row.get("stake_nok") or "").strip()
+        result = normalize_result(row.get("Result") or row.get("result") or "")
+        pl_s = (row.get("P_L_NOK") or row.get("p_l_nok") or "").strip()
+        try:
+            odds = float(odds_s) if odds_s else 0.0
+        except ValueError:
+            odds = 0.0
+        try:
+            stake = float(stake_s) if stake_s else 0.0
+        except ValueError:
+            stake = 0.0
+        try:
+            pl = float(pl_s) if pl_s not in ("", None) else 0.0
+        except ValueError:
+            pl = 0.0
+
+        if result == "Win" and odds > 0 and stake > 0 and not pl_s:
+            pl = round(stake * (odds - 1), 2)
+        if result == "Loss" and not pl_s:
+            pl = -stake
+
+        if result == "Win":
+            payout = round(stake * odds, 2) if odds and stake else 0.0
+        elif result in ("Void", "Refunded"):
+            payout = stake
+        else:
+            payout = 0.0
+
+        raw_notes = (row.get("Notes") or row.get("notes") or "").strip()
+        meta = lookup_research(match, selection)
+        mtype = guess_market_type(selection, meta.get("market", ""))
+        grade = meta.get("grade") or ""
+        notes = raw_notes
+        if "p_model=" not in notes.lower():
+            notes = build_notes(meta, stake, odds, raw_notes)
+        # Stable timestamps: prefer date kickoff for chart axis
+        day_iso = f"{date}T12:00:00Z" if date else ts
+        out.append(
+            {
+                "bet_id": bet_id(date, match, selection, odds_s),
+                "date": date,
+                "match": match,
+                "selection": selection,
+                "decimal_odds": f"{odds:.2f}" if odds else odds_s,
+                "stake_nok": f"{stake:.0f}" if stake == int(stake) else f"{stake}",
+                "result": result,
+                "p_l_nok": f"{pl:g}" if result != "Pending" else (pl_s or ""),
+                "payout_nok": f"{payout:g}" if result != "Pending" else "",
+                "sport": guess_sport(match, selection),
+                "market_type": mtype,
+                "odds_band": odds_band(odds) if odds else "",
+                "research_grade": grade,
+                "phase": "1A",
+                "notes": notes,
+                "source": "classic_skills",
+                "created_at": day_iso,
+                "updated_at": day_iso if result == "Pending" else ts,
+            }
+        )
+    return out
+
+
+def write_bets_csv(rows: list[dict]) -> None:
+    DATA.mkdir(parents=True, exist_ok=True)
+    with BETS_OUT.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=LUMINA_HEADER, lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: r.get(k, "") for k in LUMINA_HEADER})
+
+
+def figures_from_rows(rows: list[dict]) -> dict:
+    realized = 0.0
+    pending = 0.0
+    settled_n = 0
+    pending_n = 0
+    for r in rows:
+        res = (r.get("result") or "").strip()
+        try:
+            stake = float(r.get("stake_nok") or 0)
+        except ValueError:
+            stake = 0.0
+        try:
+            pl = float(r.get("p_l_nok") or 0) if r.get("p_l_nok") not in ("", None) else 0.0
+        except ValueError:
+            pl = 0.0
+        if res.lower() == "pending":
+            pending += stake
+            pending_n += 1
+        else:
+            realized += pl
+            settled_n += 1
+    equity = BASELINE + realized
+    liquid = equity - pending
+    return {
+        "baseline_nok": BASELINE,
+        "realized_pl_nok": round(realized, 2),
+        "equity_nok": round(equity, 2),
+        "pending_at_risk_nok": round(pending, 2),
+        "liquid_nok": round(liquid, 2),
+        "settled_count": settled_n,
+        "pending_count": pending_n,
+        "era_archive_bets": 0,
+        "post_archive_bets": settled_n + pending_n,
+        "total_bets": settled_n + pending_n,
+        "era_start": ERA_START,
+        "updated_at": _now_iso(),
+        "formula": (
+            "equity = baseline + sum(terminal P/L in data/bets.csv); "
+            "open_risk = Pending; classic source nt-betting-tracker/bet_log.csv"
+        ),
+    }
+
+
+def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
+    # Ascending by enter_equity — last match wins (equity-primary).
+    ladder = [
+        # pid, label, enter_eq, enter_settled, smin, smax, max_bets, max_dbl, risk_pct, floor, ceil
+        ("1A", "Protect", 0, 0, 10, 12, 5, 0, 0.08, 30, 42),
+        ("1B", "Stabilize", 580, 60, 10, 15, 4, 0, 0.09, 38, 52),
+        ("2", "Build", 750, 90, 12, 18, 5, 1, 0.10, 50, 75),
+        ("3", "Expand", 1200, 130, 15, 28, 6, 2, 0.09, 70, 140),
+        ("4", "Mature", 2500, 180, 18, 45, 7, 2, 0.07, 100, 250),
+        ("5", "Scale", 5000, 250, 20, 70, 8, 3, 0.06, 120, 400),
+    ]
+    chosen = ladder[0]
+    for row in ladder:
+        _pid, _lab, eq_need, _set_need, *_rest = row
+        if equity >= eq_need:
+            chosen = row
+    pid, lab, _eq, _sn, smin, smax, mb, md, drp, drf, drc = chosen
+    next_map = {"1A": "1B", "1B": "2", "2": "3", "3": "4", "4": "5", "5": None}
+    phase = {
+        "phase_id": pid,
+        "label": lab,
+        "stake_min": float(smin),
+        "stake_max": float(smax),
+        "max_bets_per_round": mb,
+        "max_doubles_per_round": md,
+        "daily_risk_pct": drp,
+        "daily_risk_floor": float(drf),
+        "daily_risk_ceil": float(drc),
+        "next": next_map.get(pid),
+        "equity_phase": pid,
+        "count_phase": pid,
+        "rolling_roi": None,
+        "peak_equity_nok": float(equity),
+        "drawdown_from_peak_pct": 0.0,
+        "reasons": [
+            f"equity_phase={pid} (equity {equity:.2f})",
+            f"settled_count={settled}",
+            f"peak_equity={equity:.2f}",
+            "synced from classic skills ledger via scripts/sync_to_luminant.py",
+        ],
+        "equity_nok": float(equity),
+        "settled_count": settled,
+        "phase_model": "classic_bridge_v1",
+        "research_only": False,
+        "high_odds_stress_block": False,
+    }
+    return pid, lab, phase
+
+
+def daily_cap(equity: float, phase: dict) -> float:
+    raw = equity * float(phase["daily_risk_pct"])
+    return round(
+        max(float(phase["daily_risk_floor"]), min(float(phase["daily_risk_ceil"]), raw)),
+        2,
+    )
+
+
+
+def _bucket_from_rows(label_rows: list[dict], min_sample: int = MIN_LEARNING_SAMPLE) -> dict:
+    """Build thin learning buckets; mults stay 1.0 until n >= min_sample."""
+    from collections import defaultdict
+    groups: dict[str, list] = defaultdict(list)
+    for r in label_rows:
+        key = r["key"] or "(empty)"
+        groups[key].append(r)
+    out = {}
+    for key, items in groups.items():
+        n = len(items)
+        stake = sum(i["stake"] for i in items)
+        pl = sum(i["pl"] for i in items)
+        wins = sum(1 for i in items if i["win"])
+        roi = (pl / stake) if stake else 0.0
+        wr = (wins / n) if n else 0.0
+        thin = n < min_sample
+        out[key] = {
+            "stake_mult": 1.0,  # frozen until min_sample
+            "ev_boost": 0.0,
+            "blocked": False,
+            "status": "thin" if thin else "stable",
+            "confidence": min(1.0, n / float(min_sample)),
+            "n": n,
+            "roi": round(roi, 4),
+            "roi_blended": round(roi, 4),
+            "roi_recent": round(roi, 4),
+            "n_recent": n,
+            "pl": round(pl, 2),
+            "winrate": round(wr, 4),
+            "stake": round(stake, 2),
+            "layers": {
+                "short": {"n": n, "roi": round(roi, 4)},
+                "medium": {"n": 0, "roi": 0.0},
+                "long": {"n": 0, "roi": 0.0},
+            },
+        }
+    return out
+
+
+def build_learning_state(rows: list[dict]) -> dict:
+    """LuminaNT Learnings view SSOT — no mult changes before n>=10 per type."""
+    settled = []
+    for r in rows:
+        res = (r.get("result") or "").lower()
+        if res in ("pending", "confirmedplaced", "abandoned", ""):
+            continue
+        try:
+            stake = float(r.get("stake_nok") or 0)
+        except ValueError:
+            stake = 0.0
+        try:
+            pl = float(r.get("p_l_nok") or 0) if r.get("p_l_nok") not in ("", None) else 0.0
+        except ValueError:
+            pl = 0.0
+        win = res == "win"
+        settled.append({
+            "sport": r.get("sport") or "(empty)",
+            "market": r.get("market_type") or "(empty)",
+            "band": r.get("odds_band") or "(empty)",
+            "stake": stake,
+            "pl": pl,
+            "win": win,
+        })
+    sport_rows = [{"key": s["sport"], **s} for s in settled]
+    market_rows = [{"key": s["market"], **s} for s in settled]
+    band_rows = [{"key": s["band"], **s} for s in settled]
+    sports = _bucket_from_rows(sport_rows)
+    markets = _bucket_from_rows(market_rows)
+    bands = _bucket_from_rows(band_rows)
+    n = len(settled)
+    total_stake = sum(s["stake"] for s in settled) or 1.0
+    era_pl = sum(s["pl"] for s in settled)
+    return {
+        "enabled": True,
+        "updated_at": _now_iso(),
+        "version": 1,
+        "config_snapshot": {
+            "min_sample": MIN_LEARNING_SAMPLE,
+            "recent_window": 30,
+            "recent_weight": 0.4,
+            "weight_mode": "weighted",
+            "stake_mult_min": 1.0,
+            "stake_mult_max": 1.0,
+            "ev_boost_min": 0.0,
+            "ev_boost_max": 0.0,
+            "block_min_sample": 20,
+            "note": "classic_bridge: mults locked at 1.0 until n>=min_sample per bucket",
+        },
+        "sports": sports,
+        "markets": markets,
+        "bands": bands,
+        "lessons": [
+            {
+                "level": "info",
+                "title": "Learning floor",
+                "detail": f"No stake× or EV boost until each sport/market/band has n>={MIN_LEARNING_SAMPLE} settled. Current settled n={n}.",
+            },
+            {
+                "level": "info",
+                "title": "Bridge mode",
+                "detail": "Learnings built by scripts/sync_to_luminant.py — not python -m nt learn.",
+            },
+        ],
+        "recent_settlements": [
+            {
+                "sport": s["sport"],
+                "market": s["market"],
+                "band": s["band"],
+                "pl": s["pl"],
+                "stake": s["stake"],
+            }
+            for s in settled[-10:]
+        ],
+        "multiplier_moves": [],
+        "summary": {
+            "n_settled": n,
+            "era_roi": round(era_pl / total_stake, 4),
+            "era_pl": round(era_pl, 2),
+            "n_sports_active": len(sports),
+            "n_blocked_sports": 0,
+            "n_moves": 0,
+            "best_sports": [],
+            "worst_sports": [],
+            "min_sample": MIN_LEARNING_SAMPLE,
+        },
+    }
+
+
+def write_place_these(rows: list[dict]) -> None:
+    """Engine-shaped PLACE_THESE for Shortlist cards (EV / grade / band)."""
+    pending = [r for r in rows if (r.get("result") or "").lower() == "pending"]
+    lines = [
+        "# PLACE_THESE",
+        "",
+        "Classic skills bridge — place on NT manually. Place-ack requires full engine (python -m nt).",
+        "",
+        "| # | Match | Selection | Odds | Stake | EV | Grade | Band |",
+        "|---|-------|-----------|------|-------|----|-------|------|",
+    ]
+    notes = ["", "## Notes", ""]
+    for i, r in enumerate(pending, 1):
+        odds = r.get("decimal_odds") or ""
+        stake = r.get("stake_nok") or ""
+        notes_s = r.get("notes") or ""
+        ev_m = re.search(r"EV\s*=\s*([+-]?[0-9.]+)", notes_s, re.I)
+        ev = ev_m.group(1) if ev_m else "0"
+        grade = r.get("research_grade") or "B"
+        band = r.get("odds_band") or ""
+        match = r.get("match") or ""
+        sel = r.get("selection") or ""
+        lines.append(
+            f"| {i} | {match} | {sel} | {odds} | {stake} | {ev} | {grade} | {band} |"
+        )
+        notes.append(f"- {match} / {sel}: {notes_s}")
+    if not pending:
+        lines.append("| — | NO BETS | — | — | — | — | — | — |")
+    body = "\n".join(lines + notes) + "\n"
+    outbox = ROOT / "outbox"
+    outbox.mkdir(parents=True, exist_ok=True)
+    (outbox / "PLACE_THESE.md").write_text(body, encoding="utf-8")
+
+
+def write_evidence_stubs(rows: list[dict]) -> None:
+    """Minimal evidence JSON so Evidence view is not empty."""
+    ev_dir = ROOT / "evidence"
+    ev_dir.mkdir(parents=True, exist_ok=True)
+    for r in rows:
+        bid = r.get("bet_id") or "unknown"
+        meta = lookup_research(r.get("match", ""), r.get("selection", ""))
+        if not meta and (r.get("result") or "").lower() == "pending":
+            # still write a stub for open research
+            pass
+        path = ev_dir / f"{bid}.json"
+        if path.exists():
+            continue
+        pm = meta.get("p_model")
+        payload = {
+            "match": r.get("match"),
+            "selection": r.get("selection"),
+            "bet_id": bid,
+            "p_model": pm,
+            "ev": meta.get("ev"),
+            "summary": (r.get("notes") or "")[:240],
+            "failure_modes": "Variance; odds movement; unaccounted injuries.",
+            "sources": [
+                {"url": "classic_skills_bridge", "takeaway": "Research captured in Grok Stage 2 notes"},
+            ],
+            "schema": "classic_bridge_v1",
+        }
+        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def write_state(figs: dict, phase: dict) -> None:
+    STATE.mkdir(parents=True, exist_ok=True)
+    equity = figs["equity_nok"]
+    pending = figs["pending_at_risk_nok"]
+    liquid = figs["liquid_nok"]
+    settled = figs["settled_count"]
+    day = _oslo_day()
+    week = _week_id()
+    cap = daily_cap(equity, phase)
+    remaining = max(0.0, round(cap - pending, 2))
+    unit = float(phase["stake_min"])
+    portfolio_cap = round(liquid * 0.18, 2)
+    portfolio_room = max(0.0, round(portfolio_cap - pending, 2))
+    daily_loss = round(max(40.0 * 0.5, equity * 0.04), 2)  # ~4% floor-ish
+
+    bankroll = dict(figs)
+    (STATE / "bankroll.json").write_text(
+        json.dumps(bankroll, indent=2) + "\n", encoding="utf-8"
+    )
+
+    (STATE / "phase.json").write_text(
+        json.dumps(phase, indent=2) + "\n", encoding="utf-8"
+    )
+
+    risk = {
+        "date": day,
+        "equity_nok": equity,
+        "phase_id": phase["phase_id"],
+        "daily_risk_cap_nok": cap,
+        "daily_risk_pct": phase["daily_risk_pct"],
+        "open_pending_risk_nok": pending,
+        "remaining_risk_nok": remaining,
+        "today_realized_pl_nok": 0.0,
+        "stop_day_loss_limit_nok": daily_loss,
+        "stopped": False,
+        "can_bet": remaining >= 10 and not phase.get("research_only"),
+        "reasons": [
+            f"classic_bridge: equity {equity:.2f}, pending {pending:.2f}, phase {phase['phase_id']}",
+            "REGIME note: exploration until settled>=40 or equity>=650",
+        ],
+        "formula": "classic_bridge: remaining=max(0, daily_cap-pending); unit=phase.stake_min",
+        "capital_v2_enabled": True,
+        "secure_variant": "A",
+        "secure_nok": 0.0,
+        "working_equity_nok": equity,
+        "riskable_liquid_nok": liquid,
+        "liquid_start_of_day_nok": liquid,
+        "liquid_start_of_week_nok": liquid,
+        "unit_size_nok": unit,
+        "unit_size_sod_nok": unit,
+        "peak_equity_nok": equity,
+        "drawdown_from_peak": 0.0,
+        "size_mode": "NORMAL",
+        "size_mode_capital": "NORMAL",
+        "research_only": False,
+        "high_odds_stress_block": False,
+        "freeze_manual": False,
+        "dd_frozen": False,
+        "week_id": week,
+        "week_realized_pl_nok": 0.0,
+        "daily_loss_limit_nok": daily_loss,
+        "weekly_loss_limit_nok": round(daily_loss * 2, 2),
+        "daily_hard_stopped": False,
+        "weekly_hard_stopped": False,
+        "portfolio_open_risk_cap_nok": portfolio_cap,
+        "portfolio_open_room_nok": portfolio_room,
+        "portfolio_open_max_pct": 0.18,
+        "phase_remaining_before_portfolio_nok": remaining,
+        "min_stake_nok": 10.0,
+        "bankroll_regime": "exploration" if settled < 40 and equity < 650 else "survival",
+        "bankroll_regime_label": "Exploration" if settled < 40 and equity < 650 else "Survival",
+        "regime_open_risk_cap_nok": 50.0 if settled < 40 else 80.0,
+        "regime_min_ev": 0.04,
+        "regime_prefer_mid_odds": True,
+        "regime_settled_count": settled,
+        "regime_week_id": week,
+        "regime_weekly_explore_used": 0,
+        "regime_weekly_explore_max": 2,
+        "regime_explore_min_ev": 0.02,
+        "regime_explore_max_ev": 0.04,
+        "totalgrense_enabled": True,
+        "totalgrense_active": False,
+        "totalgrense_buffer_nok": 5000.0,
+        "daily_totalgrense_remaining": None,
+        "monthly_totalgrense_remaining": None,
+    }
+    (STATE / "risk.json").write_text(
+        json.dumps(risk, indent=2) + "\n", encoding="utf-8"
+    )
+
+    capital = {
+        "schema_version": 1,
+        "rule_bundle_version": "br_v2.0.0",
+        "secure_nok": 0.0,
+        "secure_variant": "A",
+        "secure_variant_note": (
+            "Variant A: soft skim when equity>=1.25x ref (15% of overage); "
+            "hard skim at 1.50x (30%). Inactive until thresholds hit. "
+            "Engine apply requires python -m nt capital refresh."
+        ),
+        "secure_transfers": [],
+        "unit_hwm_reset_equity_nok": BASELINE,
+        "secure_lock_settled_count": 0,
+        "last_manual_unlock_at": None,
+        "secure_unlocks": [],
+        "freeze": {
+            "active": False,
+            "reason": None,
+            "activated_at": None,
+            "unfreeze_requires": "manual",
+        },
+        "day_snapshot": {
+            "oslo_date": day,
+            "liquid_start_nok": liquid,
+            "unit_size_nok": unit,
+            "realized_pl_nok": 0.0,
+        },
+        "week_snapshot": {
+            "week_id": week,
+            "liquid_start_nok": liquid,
+            "unit_size_nok": unit,
+            "realized_pl_nok": 0.0,
+        },
+        "updated_at": _now_iso(),
+    }
+    (STATE / "capital_segments.json").write_text(
+        json.dumps(capital, indent=2) + "\n", encoding="utf-8"
+    )
+
+    # Empty / minimal optional SSOT files
+    for name, content in [
+        ("learning.json", {"enabled": True, "groups": {}, "updated_at": _now_iso()}),
+        ("learning_proposals.json", {"proposals": []}),
+        (
+            "coverage_health.json",
+            {
+                "schema_version": 1,
+                "source": "classic_bridge",
+                "updated_at": _now_iso(),
+                "shortlist_n": 0,
+                "shortlist_with_deep_n": 0,
+                "shortlist_deep_pct": 0.0,
+                "deep_n": 0,
+                "deep_survivable_n": 0,
+                "deep_survivable_pct": 0.0,
+                "mid_unresearched_n": 0,
+                "empty_slip_risk": False,
+                "level": "ok",
+                "reasons": ["classic skills mode — no engine deep queue"],
+                "force_coverage_active": False,
+                "soft_gate": False,
+            },
+        ),
+        (
+            "deep_queue.json",
+            {
+                "schema_version": 1,
+                "updated_at": _now_iso(),
+                "source": "classic_bridge",
+                "day": day,
+                "preferred_share": 0.0,
+                "short_main_share": 0.0,
+                "deep_queue_composition": {
+                    "n": 0,
+                    "preferred_n": 0,
+                    "short_main_n": 0,
+                    "preferred_share": 0.0,
+                    "short_main_share": 0.0,
+                    "meets_preferred_floor": True,
+                    "meets_short_main_cap": True,
+                },
+                "deep_queue": [],
+            },
+        ),
+    ]:
+        (STATE / name).write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
+
+    for empty_jsonl in [
+        "bet_decisions.jsonl",
+        "stake_decisions.jsonl",
+        "evidence_links.jsonl",
+        "calibration.jsonl",
+        "learning_history.jsonl",
+        "control_signals.jsonl",
+        "settlement_reviews.jsonl",
+        "reasoning_chains.jsonl",
+    ]:
+        p = STATE / empty_jsonl
+        if not p.exists():
+            p.write_text("", encoding="utf-8")
+
+    edges = DATA / "edges.jsonl"
+    if not edges.exists():
+        edges.write_text("", encoding="utf-8")
+
+    status = f"""# NT Status (classic skills bridge → LuminaNT)
+
+## Bankroll
+- **Equity**: {equity:.2f} NOK
+- Realized P/L: {figs['realized_pl_nok']:+.2f} NOK (baseline {BASELINE:.1f})
+- Pending risk: {pending:.2f} NOK
+- Liquid: {liquid:.2f} NOK
+- Ledger: {figs['total_bets']} bets (classic `nt-betting-tracker/bet_log.csv`)
+
+## Phase
+- **{phase['phase_id']}** — {phase['label']}
+- Stake band: {phase['stake_min']:.0f}–{phase['stake_max']:.0f} NOK
+- Max bets/round: {phase['max_bets_per_round']} | Max doubles: {phase['max_doubles_per_round']}
+
+## Daily risk
+- Cap: **{cap:.2f} NOK**
+- Open pending: {pending:.2f}
+- Remaining today: **{remaining:.2f} NOK**
+- Can bet: **{str(risk['can_bet']).capitalize()}**
+
+## Sync
+- Updated: {figs['updated_at']}
+- Bridge: `scripts/sync_to_luminant.py`
+- Grok skills remain source of truth for append/settle via `nt-betting-tracker/scripts/safe_bet_log_edit.py`
+"""
+    (STATE / "status.md").write_text(status, encoding="utf-8")
+
+    # Mirror bankroll markdown for Lumina paths + classic
+    md = CLASSIC_BANKROLL_MD.read_text(encoding="utf-8") if CLASSIC_BANKROLL_MD.exists() else status
+    (STATE / "current_bankroll.md").write_text(md, encoding="utf-8")
+
+    summary = STATE / "edges_summary.md"
+    if not summary.exists():
+        summary.write_text(
+            "# Edges summary\n\nClassic mode: see `nt-betting-tracker/sport_edges_and_filters.md`.\n",
+            encoding="utf-8",
+        )
+
+
+def ensure_place_these() -> None:
+    outbox = ROOT / "outbox"
+    outbox.mkdir(parents=True, exist_ok=True)
+    p = outbox / "PLACE_THESE.md"
+    if not p.exists():
+        p.write_text(
+            "# PLACE_THESE\n\n"
+            "Classic skills workflow: confirm bets in Grok, then log via "
+            "`nt-betting-tracker/scripts/safe_bet_log_edit.py`.\n"
+            "Engine `python -m nt recommend` is not wired in this export.\n",
+            encoding="utf-8",
+        )
+
+
+def ensure_docs_stubs() -> None:
+    docs = ROOT / "docs"
+    docs.mkdir(parents=True, exist_ok=True)
+    for name, body in [
+        (
+            "PHASE_PLAN.md",
+            "# Phase plan\n\nUses config.yaml phase ladder. Classic bridge does not run the full engine phase model.\n",
+        ),
+        (
+            "BANKROLL_PLAN.md",
+            "# Bankroll plan\n\nBaseline 500 NOK (PC reset 2026-07-28). Equity = 500 + live settled P/L.\n",
+        ),
+        (
+            "LUMINANT_BRIDGE.md",
+            "# LuminaNT bridge\n\n"
+            "Point LuminaNT **Tracker repository** at:\n\n"
+            "`C:\\Users\\Sander\\Documents\\GitHub\\nt-betting-export`\n\n"
+            "Requirements met: `config.yaml` + `data/bets.csv` + `data/state/*`.\n\n"
+            "After classic log edits, run `python scripts/sync_to_luminant.py` "
+            "(automatic from safe_bet_log_edit.py).\n\n"
+            "**Note:** CLI buttons that run `python -m nt …` need the full engine repo "
+            "(`nt-betting-tracker` with `nt/` package). Dashboard, ledger, bankroll, "
+            "and charts work from this bridge.\n",
+        ),
+    ]:
+        path = docs / name
+        if not path.exists():
+            path.write_text(body, encoding="utf-8")
+
+
+def sync() -> dict:
+    classic = read_classic_rows()
+    rows = classic_to_luminant_rows(classic)
+    write_bets_csv(rows)
+    figs = figures_from_rows(rows)
+    _pid, _lab, phase = pick_phase(figs["equity_nok"], figs["settled_count"])
+    write_state(figs, phase)
+
+    # Learning (min_sample=10 lock) + shortlist + evidence
+    learning = build_learning_state(rows)
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "learning.json").write_text(
+        json.dumps(learning, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    hist_path = STATE / "learning_history.jsonl"
+    hist_line = json.dumps(
+        {
+            "ts": _now_iso(),
+            "n_settled": learning["summary"]["n_settled"],
+            "era_roi": learning["summary"]["era_roi"],
+            "n_moves": 0,
+            "sports": {
+                k: {"stake_mult": 1.0, "n": v.get("n"), "status": v.get("status")}
+                for k, v in learning.get("sports", {}).items()
+            },
+            "markets": {
+                k: {"stake_mult": 1.0, "n": v.get("n"), "status": v.get("status")}
+                for k, v in learning.get("markets", {}).items()
+            },
+            "bands": {
+                k: {"stake_mult": 1.0, "n": v.get("n"), "status": v.get("status")}
+                for k, v in learning.get("bands", {}).items()
+            },
+        },
+        ensure_ascii=False,
+    )
+    # Keep last history line only if empty, else append if day changed
+    prev = hist_path.read_text(encoding="utf-8").strip() if hist_path.exists() else ""
+    if not prev:
+        hist_path.write_text(hist_line + "\n", encoding="utf-8")
+    else:
+        # replace last line with latest snapshot (bridge not full history engine)
+        lines = prev.splitlines()
+        lines[-1] = hist_line
+        hist_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    (STATE / "learning_proposals.json").write_text(
+        json.dumps(
+            {
+                "updated_at": _now_iso(),
+                "proposals": [],
+                "last_batch_summary": (
+                    f"n_settled={learning['summary']['n_settled']}; "
+                    f"min_sample={MIN_LEARNING_SAMPLE}; mults locked at 1.0"
+                ),
+                "last_narrative": [
+                    (
+                        "No multiplier proposals until each sport/market/band reaches "
+                        f"{MIN_LEARNING_SAMPLE} settled bets."
+                    ),
+                ],
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    write_place_these(rows)
+    write_evidence_stubs(rows)
+    ensure_docs_stubs()
+    (ROOT / "artifacts").mkdir(parents=True, exist_ok=True)
+    print(
+        f"LuminaNT sync OK: bets={len(rows)} equity={figs['equity_nok']:.2f} "
+        f"liquid={figs['liquid_nok']:.2f} pending={figs['pending_at_risk_nok']:.2f} "
+        f"phase={phase['phase_id']} learning_sports={list(learning.get('sports', {}))} "
+        f"→ {BETS_OUT}"
+    )
+    return figs
+
+
+if __name__ == "__main__":
+    sync()

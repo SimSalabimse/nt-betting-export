@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""
+safe_bet_log_edit.py - Local nt-bet-log-manager + nt-bankroll-tracker
+
+Local-first (no GitHub). Rules:
+- Append ONLY new pending bets at the bottom.
+- Settlements: match Date/Match/Selection on a Pending row; update ONLY Result + P_L_NOK.
+- Always backup to bet_log_archives/ before mutation.
+- Validate row counts pre/post.
+- Equity (PC reset era 2026-07-28+): 500 + realized P/L from live bet_log.csv only.
+  Pre-reset archives are historical and must NOT affect Equity.
+- Short Notes Rule: details go in rounds/*.md, not bloated CSV cells.
+"""
+
+from __future__ import annotations
+
+import csv
+import shutil
+import sys
+from datetime import datetime
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+BET_LOG = BASE_DIR / "bet_log.csv"
+ARCHIVES = BASE_DIR / "bet_log_archives"
+BANKROLL = BASE_DIR / "current_bankroll.md"
+BASELINE_EQUITY = 500.0
+ERA_LABEL = "2026-07-28 PC reset"
+EXPECTED_COLS = 7  # Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
+
+
+def backup_log() -> Path:
+    ARCHIVES.mkdir(parents=True, exist_ok=True)
+    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_path = ARCHIVES / f"bet_log_{ts}.csv"
+    shutil.copy2(BET_LOG, backup_path)
+    print(f"Backup created: {backup_path}")
+    return backup_path
+
+
+def get_row_count() -> int:
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        return sum(1 for _ in f) - 1
+
+
+def read_full_log() -> str:
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        return f.read()
+
+
+def validate_csv_integrity():
+    rows = []
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        if len(header) != EXPECTED_COLS:
+            raise ValueError(
+                f"Header column count mismatch: {len(header)} != {EXPECTED_COLS}"
+            )
+        for i, row in enumerate(reader, 1):
+            if len(row) != EXPECTED_COLS:
+                raise ValueError(f"Row {i} column count mismatch: {len(row)}")
+            rows.append(row)
+    return len(rows), rows
+
+
+def compute_bankroll_figures():
+    """Equity from live log only (post PC-reset era)."""
+    live_pl = 0.0
+    live_realized_n = 0
+    pending_risk = 0.0
+    pending_count = 0
+    data_rows = 0
+
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        next(reader)  # header
+        for row in reader:
+            data_rows += 1
+            try:
+                stake = float(row[4]) if row[4] else 0.0
+                result = (row[5] or "").strip().lower()
+                pl = float(row[6]) if row[6] else 0.0
+            except (ValueError, IndexError):
+                continue
+            if result == "pending":
+                pending_risk += stake
+                pending_count += 1
+            else:
+                live_pl += pl
+                live_realized_n += 1
+
+    equity = BASELINE_EQUITY + live_pl
+    liquid = equity - pending_risk
+
+    return {
+        "equity": equity,
+        "liquid": liquid,
+        "realized_pl": live_pl,
+        "pending_risk": pending_risk,
+        "pending_count": pending_count,
+        "data_rows": data_rows,
+        "live_realized_n": live_realized_n,
+    }
+
+
+def recalc_bankroll():
+    """Update current_bankroll.md from live bet_log.csv only."""
+    figs = compute_bankroll_figures()
+    ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    content = f"""# Current Bankroll (Local Grok Build - {ERA_LABEL})
+
+**Baseline**: {BASELINE_EQUITY:.2f} NOK ({ERA_LABEL} - locked in)
+
+**Equity rule**: Equity = {BASELINE_EQUITY:.0f} + SUM(realized P_L_NOK in live `bet_log.csv`).
+Pre-reset files under `bet_log_archives/` are historical only and do not affect Equity.
+
+**Current Equity**: {figs['equity']:.2f} NOK
+**Total Realized P/L**: {figs['realized_pl']:.2f} NOK ({figs['live_realized_n']} settled rows)
+
+**Pending at Risk**: {figs['pending_risk']:.2f} NOK ({figs['pending_count']} pending bets)
+
+**Liquid Available**: {figs['liquid']:.2f} NOK (Equity - Pending)
+
+**Last Updated**: {ts} via `scripts/safe_bet_log_edit.py`
+
+## Verification Checklist
+- [x] bet_log.csv row count: {figs['data_rows']} data rows
+- [x] Equity from live log only (post-reset era)
+- [x] Pending risk from live Pending stakes only
+- [x] Backup policy: timestamped copy in bet_log_archives/ before mutations
+- [x] Mutations only via this script (append_pending / settle_bet)
+
+**Single source of bet truth**: `bet_log.csv`
+**Derived view**: `current_bankroll.md`
+**Round detail**: `rounds/*.md` (Short Notes Rule)
+"""
+    with open(BANKROLL, "w", encoding="utf-8") as f:
+        f.write(content)
+    print(
+        f"Bankroll updated. Equity={figs['equity']:.2f}, "
+        f"Liquid={figs['liquid']:.2f}, Pending={figs['pending_risk']:.2f}"
+    )
+    _sync_luminant()
+    return figs
+
+
+def _sync_luminant() -> None:
+    """Push classic ledger into LuminaNT data/ layout (best-effort)."""
+    try:
+        import importlib.util
+
+        sync_path = BASE_DIR.parent / "scripts" / "sync_to_luminant.py"
+        if not sync_path.is_file():
+            print(f"LuminaNT sync skipped (missing {sync_path})")
+            return
+        spec = importlib.util.spec_from_file_location("sync_to_luminant", sync_path)
+        if spec is None or spec.loader is None:
+            return
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.sync()
+    except Exception as exc:  # noqa: BLE001 — never block classic mutations
+        print(f"LuminaNT sync warning: {exc}")
+
+
+def append_pending(date, match, selection, decimal_odds, stake_nok, short_note=""):
+    if short_note and len(short_note) > 300:
+        print(
+            "Warning: short_note long; put details in rounds/*.md. "
+            "Proceeding with core bet columns only."
+        )
+
+    pre_count = get_row_count()
+    print(f"Pre-append row count (data): {pre_count}")
+    backup_log()
+
+    with open(BET_LOG, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
+        writer.writerow(
+            [date, match, selection, decimal_odds, stake_nok, "Pending", ""]
+        )
+
+    post_count = get_row_count()
+    print(f"Post-append row count (data): {post_count}")
+    if post_count != pre_count + 1:
+        raise RuntimeError("Row count validation FAILED after append!")
+
+    last = read_full_log().splitlines()[-1]
+    if "Pending" not in last:
+        raise RuntimeError("Full content verification FAILED - last row not Pending")
+
+    print("Append successful. Record short note in rounds/*.md.")
+    recalc_bankroll()
+    return True
+
+
+def settle_bet(date, match, selection, new_result, p_l_nok, additional_note=""):
+    allowed = {"win", "loss", "void", "halfwin", "halfloss", "refunded"}
+    if new_result.lower() not in allowed:
+        raise ValueError(f"Invalid result. Use one of: {sorted(allowed)}")
+
+    pre_count = get_row_count()
+    print(f"Pre-settle row count (data): {pre_count}")
+    backup_log()
+
+    rows = []
+    header = None
+    updated = False
+    target_key = (
+        date.strip().lower(),
+        match.strip().lower(),
+        selection.strip().lower(),
+    )
+
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        for row in reader:
+            row_key = (
+                (row[0] or "").strip().lower(),
+                (row[1] or "").strip().lower(),
+                (row[2] or "").strip().lower(),
+            )
+            if (
+                row_key == target_key
+                and (row[5] or "").strip().lower() == "pending"
+                and not updated
+            ):
+                row[5] = new_result.capitalize()
+                row[6] = str(p_l_nok)
+                updated = True
+                print(f"Updated row for {date} | {match} | {selection}")
+            rows.append(row)
+
+    if not updated:
+        raise ValueError(
+            f"No matching PENDING bet for: {date} / {match} / {selection}"
+        )
+
+    with open(BET_LOG, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
+        writer.writerow(header)
+        writer.writerows(rows)
+
+    post_count = get_row_count()
+    if post_count != pre_count:
+        raise RuntimeError("Row count changed unexpectedly during settle!")
+
+    print(
+        "Settle successful. Details belong in rounds/*.md."
+        + (f" Note: {additional_note[:80]}" if additional_note else "")
+    )
+    recalc_bankroll()
+    return True
+
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python safe_bet_log_edit.py <action> [params...]")
+        print(
+            "  append_pending <date> <match> <selection> <odds> <stake> <short_notes>"
+        )
+        print(
+            "  settle_bet <date> <match> <selection> <result> <p_l_nok> [additional_note]"
+        )
+        print("  validate")
+        print("  recalc_bankroll")
+        sys.exit(1)
+
+    action = sys.argv[1].lower()
+
+    if action == "append_pending":
+        if len(sys.argv) < 8:
+            print("Missing params for append_pending")
+            sys.exit(1)
+        date, match, selection, odds, stake, notes = sys.argv[2:8]
+        append_pending(date, match, selection, odds, stake, notes)
+    elif action == "settle_bet":
+        if len(sys.argv) < 7:
+            print("Missing params for settle_bet")
+            sys.exit(1)
+        date, match, selection, result, pl = sys.argv[2:7]
+        add_note = sys.argv[7] if len(sys.argv) > 7 else ""
+        settle_bet(date, match, selection, result, pl, add_note)
+    elif action == "validate":
+        count, _ = validate_csv_integrity()
+        print(f"Validation OK. {count} data rows. Full integrity confirmed.")
+        recalc_bankroll()
+    elif action == "recalc_bankroll":
+        recalc_bankroll()
+    else:
+        print(f"Unknown action: {action}")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

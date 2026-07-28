@@ -1,0 +1,17 @@
+﻿# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Editor / Grok session noise
+.grok/sessions/
+*.log
+_smoke/
+
+# classic archives
+nt-betting-tracker/bet_log_archives/bet_log_20*.csv
+__pycache__/
+

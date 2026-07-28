@@ -1,0 +1,16 @@
+{
+  "match": "KuPS vs Sabah Futbol Klubu",
+  "selection": "HUB: Sabah Futbol Klubu",
+  "bet_id": "e6d0677ab549",
+  "p_model": 0.5,
+  "ev": 0.15,
+  "summary": "p_model=0.5000; EV=+0.150; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "classic_skills_bridge",
+      "takeaway": "Research captured in Grok Stage 2 notes"
+    }
+  ],
+  "schema": "classic_bridge_v1"
+}

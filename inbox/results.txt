@@ -1,0 +1,18 @@
+﻿# RESULTS — process before new odds
+# One settled outcome per line. Blank lines and # comments are ignored.
+#
+# Formats (any of these):
+#   A) CSV:  date,match,selection,result,p_l_nok
+#   B) Pipe: date | match | selection | result | p_l_nok
+#   C) Short: match | selection | result | p_l_nok
+#   D) Freeform blocks (also OK):
+#        Paul Tommy
+#        Winner
+#        loss
+#
+# result: Win | Loss | Void | Refunded
+# p_l_nok: optional if Win/Loss and stake/odds known in log
+#
+# After filling, ask Grok: "process results"
+# or: python nt-betting-tracker/scripts/settle_from_results.py
+
