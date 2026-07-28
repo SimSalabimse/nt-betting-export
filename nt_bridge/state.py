@@ -13,12 +13,21 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 STATE = DATA / "state"
 
-# Same candidate order as scripts/inbox_odds_to_structured.py
-INBOX_ODDS_CANDIDATES = [
-    ROOT / "nt-betting-tracker" / "inbox" / "odds",
-    ROOT / "inbox" / "odds",
-    ROOT / "inbox",  # legacy fallback
-]
+
+def inbox_odds_candidates() -> list[Path]:
+    """Same candidate order as scripts/inbox_odds_to_structured.py.
+
+    Derived from current ``ROOT`` so tests can monkeypatch ``ROOT``/``DATA``.
+    """
+    return [
+        ROOT / "nt-betting-tracker" / "inbox" / "odds",
+        ROOT / "inbox" / "odds",
+        ROOT / "inbox",  # legacy fallback
+    ]
+
+
+# Back-compat for importers; prefer ``inbox_odds_candidates()`` when ROOT may change.
+INBOX_ODDS_CANDIDATES = inbox_odds_candidates()
 
 
 def load_json(path: Path, default: Any = None) -> Any:
@@ -141,19 +150,23 @@ def run_odds_structured(*, quiet: bool = True) -> None:
 
 def resolve_odds_dir() -> Path:
     """Same resolution order as ``inbox_odds_to_structured.resolve_odds_dir``."""
-    for d in INBOX_ODDS_CANDIDATES:
+    candidates = inbox_odds_candidates()
+    for d in candidates:
         if d.is_dir() and list(d.glob("current_odds*.txt")):
             return d
-    for d in INBOX_ODDS_CANDIDATES:
+    for d in candidates:
         if d.is_dir():
             return d
-    return INBOX_ODDS_CANDIDATES[0]
+    return candidates[0]
 
 
 def odds_needs_rebuild() -> bool:
     """K12: rebuild structured odds only if newest raw txt is newer than structured out.
 
-    Decision uses the **same** odds root the converter will scan (resolve_odds_dir).
+    True when newest ``current_odds*.txt`` mtime is greater than the max mtime of
+    structured outputs (``data/odds/latest.json``, ``artifacts/odds_structured.json``),
+    or when structured outputs are missing. Decision uses the same odds root the
+    converter will scan (``resolve_odds_dir``).
     """
     odds_dir = resolve_odds_dir()
     raw_files = list(odds_dir.glob("current_odds*.txt")) if odds_dir.is_dir() else []

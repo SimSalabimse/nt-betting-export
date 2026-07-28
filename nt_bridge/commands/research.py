@@ -50,7 +50,7 @@ def resolve_odds_path(odds_arg: str | None) -> Path | None:
             )
             # If arg is just a filename, try odds dirs
             if len(raw.parts) == 1:
-                for d in state.INBOX_ODDS_CANDIDATES:
+                for d in state.inbox_odds_candidates():
                     candidates.append(d / raw.name)
 
     for p in candidates:

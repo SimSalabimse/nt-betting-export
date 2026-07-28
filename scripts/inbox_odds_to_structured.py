@@ -194,6 +194,7 @@ def main() -> None:
     raw = json.dumps(payload, ensure_ascii=False, indent=2)
     OUT_LATEST.write_text(raw + "\n", encoding="utf-8")
     OUT_ART.write_text(raw + "\n", encoding="utf-8")
+    newest = max(files, key=lambda p: p.stat().st_mtime)
     meta = {
         "collected_at": datetime.now(timezone.utc).isoformat(),
         "n_events": len(merged),
@@ -201,6 +202,11 @@ def main() -> None:
         "source": "inbox_txt_converter",
         "odds_dir": str(inbox),
         "files": [f.name for f in files],
+        "newest_raw_file": newest.name,
+        "newest_raw_mtime": newest.stat().st_mtime,
+        "newest_raw_mtime_iso": datetime.fromtimestamp(
+            newest.stat().st_mtime, tz=timezone.utc
+        ).isoformat(),
     }
     for e in merged:
         s = e.get("sport") or "Unknown"
