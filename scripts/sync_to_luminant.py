@@ -871,51 +871,10 @@ def write_state(figs: dict, phase: dict) -> None:
         json.dumps(capital, indent=2) + "\n", encoding="utf-8"
     )
 
-    # Empty / minimal optional SSOT files
+    # Empty / minimal optional SSOT files (coverage_health + deep_queue written in sync())
     for name, content in [
         ("learning.json", {"enabled": True, "groups": {}, "updated_at": _now_iso()}),
         ("learning_proposals.json", {"proposals": []}),
-        (
-            "coverage_health.json",
-            {
-                "schema_version": 1,
-                "source": "classic_bridge",
-                "updated_at": _now_iso(),
-                "shortlist_n": 0,
-                "shortlist_with_deep_n": 0,
-                "shortlist_deep_pct": 0.0,
-                "deep_n": 0,
-                "deep_survivable_n": 0,
-                "deep_survivable_pct": 0.0,
-                "mid_unresearched_n": 0,
-                "empty_slip_risk": False,
-                "level": "ok",
-                "reasons": ["classic skills mode — no engine deep queue"],
-                "force_coverage_active": False,
-                "soft_gate": False,
-            },
-        ),
-        (
-            "deep_queue.json",
-            {
-                "schema_version": 1,
-                "updated_at": _now_iso(),
-                "source": "classic_bridge",
-                "day": day,
-                "preferred_share": 0.0,
-                "short_main_share": 0.0,
-                "deep_queue_composition": {
-                    "n": 0,
-                    "preferred_n": 0,
-                    "short_main_n": 0,
-                    "preferred_share": 0.0,
-                    "short_main_share": 0.0,
-                    "meets_preferred_floor": True,
-                    "meets_short_main_cap": True,
-                },
-                "deep_queue": [],
-            },
-        ),
     ]:
         (STATE / name).write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
 
@@ -1075,9 +1034,10 @@ def sync() -> dict:
                     f"min_sample={MIN_LEARNING_SAMPLE}; mults locked at 1.0"
                 ),
                 "last_narrative": [
+                    "Skills learning updates sport_edges_and_filters.md (additive).",
                     (
-                        "No multiplier proposals until each sport/market/band reaches "
-                        f"{MIN_LEARNING_SAMPLE} settled bets."
+                        f"Lumina mult proposals stay empty until min_sample="
+                        f"{MIN_LEARNING_SAMPLE} per bucket; mults locked at 1.0."
                     ),
                 ],
             },
@@ -1086,6 +1046,28 @@ def sync() -> dict:
         + "\n",
         encoding="utf-8",
     )
+
+    # Honest skills-mode coverage_health + deep_queue from open pending
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from nt_bridge.skills_state import (  # type: ignore
+            build_coverage_health,
+            build_deep_queue,
+        )
+
+        now = _now_iso()
+        day = _oslo_day()
+        coverage = build_coverage_health(rows, now_iso=now)
+        deep_q = build_deep_queue(rows, day=day, now_iso=now)
+        (STATE / "coverage_health.json").write_text(
+            json.dumps(coverage, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        (STATE / "deep_queue.json").write_text(
+            json.dumps(deep_q, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    except Exception as exc:  # noqa: BLE001
+        print(f"skills coverage/deep_queue write skipped: {exc}", file=sys.stderr)
 
     write_place_these(rows)
     write_evidence_stubs(rows)
