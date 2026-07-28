@@ -624,33 +624,110 @@ def write_place_these(rows: list[dict]) -> None:
 
 
 def write_evidence_stubs(rows: list[dict]) -> None:
-    """Minimal evidence JSON so Evidence view is not empty."""
+    """K18: rebuild evidence/{bet_id}.json from rounds/*.md + notes (not thin-only).
+
+    Falls back to note/meta stubs when no round matches. Also rewrites
+    data/state/evidence_links.jsonl (one link per evidence file).
+    """
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from nt_bridge.evidence_from_rounds import (  # type: ignore
+            write_evidence_from_rounds,
+            write_evidence_links,
+        )
+
+        payloads = write_evidence_from_rounds(
+            rows,
+            root=ROOT,
+            research_lookup=lookup_research,
+        )
+        write_evidence_links(payloads, state_dir=STATE)
+        return
+    except Exception as exc:  # noqa: BLE001 — never break sync on evidence
+        print(f"evidence K18 helper failed ({exc}); using inline stub path", file=sys.stderr)
+
+    # Inline fallback (same shape as classic_bridge_v1)
     ev_dir = ROOT / "evidence"
     ev_dir.mkdir(parents=True, exist_ok=True)
+    links: list[dict] = []
+    ts = _now_iso()
     for r in rows:
         bid = r.get("bet_id") or "unknown"
         meta = lookup_research(r.get("match", ""), r.get("selection", ""))
-        if not meta and (r.get("result") or "").lower() == "pending":
-            # still write a stub for open research
-            pass
         path = ev_dir / f"{bid}.json"
-        if path.exists():
-            continue
-        pm = meta.get("p_model")
+        notes = r.get("notes") or ""
         payload = {
             "match": r.get("match"),
             "selection": r.get("selection"),
             "bet_id": bid,
-            "p_model": pm,
+            "p_model": meta.get("p_model"),
             "ev": meta.get("ev"),
-            "summary": (r.get("notes") or "")[:240],
+            "summary": notes[:240] if notes else f"{r.get('match')} / {r.get('selection')}",
             "failure_modes": "Variance; odds movement; unaccounted injuries.",
             "sources": [
-                {"url": "classic_skills_bridge", "takeaway": "Research captured in Grok Stage 2 notes"},
+                {
+                    "url": "classic_skills_bridge",
+                    "takeaway": "Research captured in Grok Stage 2 notes",
+                },
             ],
             "schema": "classic_bridge_v1",
         }
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        links.append(
+            {
+                "bet_id": bid,
+                "path": f"evidence/{bid}.json",
+                "match": r.get("match"),
+                "selection": r.get("selection"),
+                "updated_at": ts,
+                "source": "classic_bridge_k18",
+            }
+        )
+    STATE.mkdir(parents=True, exist_ok=True)
+    (STATE / "evidence_links.jsonl").write_text(
+        "\n".join(json.dumps(x, ensure_ascii=False) for x in links) + ("\n" if links else ""),
+        encoding="utf-8",
+    )
+
+
+def _variant_a_secure(equity: float, pending: float, phase: dict) -> dict:
+    """Display Variant A skim — pure math; see DESIGN clamp table."""
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from nt_bridge.capital_math import variant_a_secure  # type: ignore
+
+        return variant_a_secure(
+            equity,
+            pending,
+            ref=BASELINE,
+            daily_risk_floor=float(phase.get("daily_risk_floor") or 30.0),
+        )
+    except Exception:  # noqa: BLE001
+        ref = BASELINE
+        floor = float(phase.get("daily_risk_floor") or 30.0)
+        if equity >= 1.50 * ref:
+            secure_raw = 0.30 * (equity - 1.50 * ref)
+            band = "hard"
+        elif equity >= 1.25 * ref:
+            secure_raw = 0.15 * (equity - 1.25 * ref)
+            band = "soft"
+        else:
+            secure_raw = 0.0
+            band = "below"
+        liquid = equity - pending
+        secure = min(secure_raw, max(0.0, liquid - floor))
+        return {
+            "secure_raw_nok": round(secure_raw, 2),
+            "secure_nok": round(secure, 2),
+            "band": band,
+            "ref_nok": ref,
+            "daily_risk_floor_nok": floor,
+            "liquid_nok": round(liquid, 2),
+            "working_equity_nok": round(equity - secure, 2),
+            "riskable_liquid_nok": round(liquid - secure, 2),
+        }
 
 
 def write_state(figs: dict, phase: dict) -> None:
@@ -667,6 +744,10 @@ def write_state(figs: dict, phase: dict) -> None:
     portfolio_cap = round(liquid * 0.18, 2)
     portfolio_room = max(0.0, round(portfolio_cap - pending, 2))
     daily_loss = round(max(40.0 * 0.5, equity * 0.04), 2)  # ~4% floor-ish
+    skim = _variant_a_secure(equity, pending, phase)
+    secure_nok = float(skim["secure_nok"])
+    working_eq = float(skim["working_equity_nok"])
+    riskable_liq = float(skim["riskable_liquid_nok"])
 
     bankroll = dict(figs)
     (STATE / "bankroll.json").write_text(
@@ -692,13 +773,14 @@ def write_state(figs: dict, phase: dict) -> None:
         "reasons": [
             f"classic_bridge: equity {equity:.2f}, pending {pending:.2f}, phase {phase['phase_id']}",
             "REGIME note: exploration until settled>=40 or equity>=650",
+            f"secure Variant A display: band={skim.get('band')} secure={secure_nok:.2f}",
         ],
         "formula": "classic_bridge: remaining=max(0, daily_cap-pending); unit=phase.stake_min",
         "capital_v2_enabled": True,
         "secure_variant": "A",
-        "secure_nok": 0.0,
-        "working_equity_nok": equity,
-        "riskable_liquid_nok": liquid,
+        "secure_nok": secure_nok,
+        "working_equity_nok": working_eq,
+        "riskable_liquid_nok": riskable_liq,
         "liquid_start_of_day_nok": liquid,
         "liquid_start_of_week_nok": liquid,
         "unit_size_nok": unit,
@@ -746,18 +828,22 @@ def write_state(figs: dict, phase: dict) -> None:
     capital = {
         "schema_version": 1,
         "rule_bundle_version": "br_v2.0.0",
-        "secure_nok": 0.0,
+        "secure_nok": secure_nok,
         "secure_variant": "A",
+        "secure_band": skim.get("band"),
+        "secure_raw_nok": skim.get("secure_raw_nok"),
         "secure_variant_note": (
-            "Variant A: soft skim when equity>=1.25x ref (15% of overage); "
-            "hard skim at 1.50x (30%). Inactive until thresholds hit. "
-            "Engine apply requires python -m nt capital refresh."
+            "Variant A display: soft skim when equity>=1.25x ref (15% of overage); "
+            "hard skim at 1.50x (30%); clamp so liquid-secure >= daily_risk_floor. "
+            "No capital_v2 engine apply / unfreeze in classic_skills_bridge."
         ),
         "secure_transfers": [],
         "unit_hwm_reset_equity_nok": BASELINE,
         "secure_lock_settled_count": 0,
         "last_manual_unlock_at": None,
         "secure_unlocks": [],
+        "working_equity_nok": working_eq,
+        "riskable_liquid_nok": riskable_liq,
         "freeze": {
             "active": False,
             "reason": None,
@@ -830,11 +916,10 @@ def write_state(figs: dict, phase: dict) -> None:
     ]:
         (STATE / name).write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
 
+    # evidence_links + calibration rewritten later in sync(); ensure files only
     for empty_jsonl in [
         "bet_decisions.jsonl",
         "stake_decisions.jsonl",
-        "evidence_links.jsonl",
-        "calibration.jsonl",
         "learning_history.jsonl",
         "control_signals.jsonl",
         "settlement_reviews.jsonl",
@@ -1001,6 +1086,20 @@ def sync() -> dict:
 
     write_place_these(rows)
     write_evidence_stubs(rows)
+
+    # Calibration from notes p_model (settled Win/Loss); bridge display only
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from nt_bridge.commands.calibrate import write_calibration  # type: ignore
+
+        write_calibration()  # reads data/bets.csv just written
+    except Exception as exc:  # noqa: BLE001
+        print(f"calibration rebuild skipped: {exc}", file=sys.stderr)
+        cal_path = STATE / "calibration.jsonl"
+        if not cal_path.exists():
+            cal_path.write_text("", encoding="utf-8")
+
     ensure_docs_stubs()
     (ROOT / "artifacts").mkdir(parents=True, exist_ok=True)
     print(

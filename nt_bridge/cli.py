@@ -1,4 +1,4 @@
-"""Argparse router for LuminaNT Ops bridge commands (PR1 + PR3–PR5 surface)."""
+"""Argparse router for LuminaNT Ops bridge commands (full bridge surface)."""
 from __future__ import annotations
 
 import argparse
@@ -6,6 +6,7 @@ import sys
 from typing import Sequence
 
 # Known bridge commands. Unknown → BRIDGE_UNSUPPORTED exit 1.
+# place_ack is accepted as an alias of place-ack (Lumina uses hyphen form).
 KNOWN_COMMANDS = frozenset(
     {
         "status",
@@ -18,9 +19,13 @@ KNOWN_COMMANDS = frozenset(
         "settle",
         "research",
         "recommend",
+        "capital",
+        "calibrate",
+        "control-signals",
     }
 )
 
+# Normalize argv[0] so argparse subparser names stay hyphenated.
 _CMD_ALIASES = {
     "place_ack": "place-ack",
 }
@@ -31,15 +36,22 @@ def _unsupported(cmd: str) -> int:
     print(f"BRIDGE_UNSUPPORTED {cmd}")
     print(
         "classic_skills_bridge supports: status, validate, refresh, learn, "
-        "place-ack, abandon, settle, research board/ready, recommend (guidance) "
-        "(capital/calibrate land in later PRs).",
+        "place-ack, abandon, settle, research board/ready, recommend (guidance), "
+        "capital status|segments, calibrate rebuild|report, control-signals list "
+        "(unfreeze/emit soft-refuse).",
         file=sys.stderr,
     )
     return 1
 
 
 def _unsupported_label(raw: Sequence[str]) -> str:
-    """Join leading non-flag tokens (up to 2) for K15-friendly phrases."""
+    """Join leading non-flag tokens (up to 2) for K15-friendly phrases.
+
+    Examples:
+      capital unfreeze --confirm → "capital unfreeze"
+      place-ack --ids x → "place-ack"
+      definitely-not-a-cmd → "definitely-not-a-cmd"
+    """
     words: list[str] = []
     for tok in raw:
         if tok.startswith("-"):
@@ -48,6 +60,17 @@ def _unsupported_label(raw: Sequence[str]) -> str:
         if len(words) >= 2:
             break
     return " ".join(words) if words else "(no command)"
+
+
+def _first_action(raw: Sequence[str], default: str) -> str:
+    """Second non-flag token after the command, else default."""
+    if len(raw) < 2:
+        return default
+    for tok in raw[1:]:
+        if tok.startswith("-"):
+            break
+        return tok
+    return default
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -176,6 +199,34 @@ def build_parser() -> argparse.ArgumentParser:
         help="Accepted no-op (bridge has no coverage soft-gate mutator)",
     )
 
+    p_cap = sub.add_parser("capital", help="Capital strip status / soft-refuse unfreeze")
+    cap_sub = p_cap.add_subparsers(dest="capital_action", required=False)
+    cap_sub.add_parser("status", help="Display Variant A secure skim + freeze")
+    cap_sub.add_parser("segments", help="Dump capital_segments with display overlay")
+    p_unf = cap_sub.add_parser("unfreeze", help="Soft-refuse (K15) — no freeze engine")
+    p_unf.add_argument("--confirm", action="store_true")
+    p_unf.add_argument("--actor", default="")
+    p_unf.add_argument("--reason", default="")
+
+    p_cal = sub.add_parser("calibrate", help="Rebuild/report calibration from notes p_model")
+    cal_sub = p_cal.add_subparsers(dest="calibrate_action", required=False)
+    cal_sub.add_parser("rebuild", help="Rewrite calibration.jsonl from settled notes")
+    cal_sub.add_parser("report", help="Print bin report")
+
+    p_cs = sub.add_parser(
+        "control-signals",
+        help="List empty signals; emit/revoke soft-refuse (K15)",
+    )
+    cs_sub = p_cs.add_subparsers(dest="cs_action", required=False)
+    p_emit = cs_sub.add_parser("emit", help="Soft-refuse (K15) — no engine signal")
+    p_emit.add_argument("rest", nargs="*", default=[])
+    p_emit.add_argument("--kind", default="")
+    p_emit.add_argument("--reason", default="")
+    cs_sub.add_parser("list", help="List control signals (usually empty)")
+    p_rev = cs_sub.add_parser("revoke", help="Soft-refuse (K15)")
+    p_rev.add_argument("rest", nargs="*", default=[])
+    p_rev.add_argument("--id", default="")
+
     return parser
 
 
@@ -192,6 +243,27 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if cmd.startswith("-"):
         return _unsupported(cmd)
+
+    # Soft-refuse paths: handle before argparse so first line is always exact
+    if cmd == "capital":
+        action = _first_action(raw, "status")
+        if action == "unfreeze":
+            from nt_bridge.commands.capital import run as capital_run
+
+            return capital_run("unfreeze")
+        if action not in ("status", "segments", "segment") and not action.startswith("-"):
+            return _unsupported(f"capital {action}")
+
+    if cmd == "control-signals":
+        action = _first_action(raw, "list")
+        if action == "emit":
+            from nt_bridge.commands.control_signals import run as cs_run
+
+            return cs_run("emit")
+        if action == "revoke":
+            from nt_bridge.commands.control_signals import run as cs_run
+
+            return cs_run("revoke")
 
     if cmd not in KNOWN_COMMANDS:
         return _unsupported(_unsupported_label(raw))
@@ -269,5 +341,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             dry_run=bool(getattr(args, "dry_run", False)),
             allow_low_coverage=bool(getattr(args, "allow_low_coverage", False)),
         )
+    if args.cmd == "capital":
+        from nt_bridge.commands.capital import run as capital_run
+
+        act = getattr(args, "capital_action", None) or "status"
+        return capital_run(act)
+    if args.cmd == "calibrate":
+        from nt_bridge.commands.calibrate import run as cal_run
+
+        act = getattr(args, "calibrate_action", None) or "report"
+        return cal_run(act)
+    if args.cmd == "control-signals":
+        from nt_bridge.commands.control_signals import run as cs_run
+
+        act = getattr(args, "cs_action", None) or "list"
+        return cs_run(act)
 
     return _unsupported(str(args.cmd))
