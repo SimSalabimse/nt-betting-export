@@ -22,10 +22,21 @@ import csv
 import hashlib
 import json
 import re
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Classic ledger taxonomy SSOT (OPEN_RESULTS / TERMINAL_RESULTS / fold)
+_TAX_DIR = ROOT / "nt-betting-tracker" / "scripts"
+if str(_TAX_DIR) not in sys.path:
+    sys.path.insert(0, str(_TAX_DIR))
+from result_taxonomy import (  # noqa: E402
+    OPEN_RESULTS,
+    TERMINAL_RESULTS,
+    norm_result_token,
+)
+
 CLASSIC_LOG = ROOT / "nt-betting-tracker" / "bet_log.csv"
 CLASSIC_BANKROLL_MD = ROOT / "nt-betting-tracker" / "current_bankroll.md"
 DATA = ROOT / "data"
@@ -33,12 +44,6 @@ STATE = DATA / "state"
 BETS_OUT = DATA / "bets.csv"
 BASELINE = 500.0
 ERA_START = "2026-07-28"
-
-# Open risk / settle-eligible (align with classic safe_bet_log_edit; design K4)
-OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
-TERMINAL_RESULTS = frozenset(
-    {"win", "loss", "void", "refunded", "halfwin", "halfloss"}
-)
 
 LUMINA_HEADER = [
     "bet_id",
@@ -177,7 +182,7 @@ def normalize_result(raw: str) -> str:
     r = (raw or "").strip()
     if not r:
         return "Pending"
-    low = r.lower().replace(" ", "").replace("_", "")
+    low = norm_result_token(r)
     mapping = {
         "pending": "Pending",
         "confirmedplaced": "ConfirmedPlaced",
@@ -286,7 +291,7 @@ def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
         except ValueError:
             pl = 0.0
 
-        is_open = result in ("Pending", "ConfirmedPlaced")
+        is_open = norm_result_token(result) in OPEN_RESULTS
 
         if result == "Win" and odds > 0 and stake > 0 and not pl_s:
             pl = round(stake * (odds - 1), 2)
@@ -356,7 +361,7 @@ def figures_from_rows(rows: list[dict]) -> dict:
     pending_n = 0
     abandoned_n = 0
     for r in rows:
-        res = (r.get("result") or "").strip().lower()
+        res = norm_result_token(r.get("result"))
         try:
             stake = float(r.get("stake_nok") or 0)
         except ValueError:
@@ -370,9 +375,10 @@ def figures_from_rows(rows: list[dict]) -> dict:
             pending_n += 1
         elif res == "abandoned":
             abandoned_n += 1
-        else:
+        elif res in TERMINAL_RESULTS:
             realized += pl
             settled_n += 1
+        # Unknown tokens: neither open risk nor realized
     equity = BASELINE + realized
     liquid = equity - pending
     total = settled_n + pending_n + abandoned_n

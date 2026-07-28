@@ -21,6 +21,16 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+# Sibling taxonomy SSOT (OPEN_RESULTS / TERMINAL_RESULTS / norm_result_token)
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+from result_taxonomy import (  # noqa: E402
+    OPEN_RESULTS,
+    TERMINAL_RESULTS,
+    norm_result_token,
+)
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 BET_LOG = BASE_DIR / "bet_log.csv"
 ARCHIVES = BASE_DIR / "bet_log_archives"
@@ -28,13 +38,6 @@ BANKROLL = BASE_DIR / "current_bankroll.md"
 BASELINE_EQUITY = 500.0
 ERA_LABEL = "2026-07-28 PC reset"
 EXPECTED_COLS = 7  # Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
-
-# Open risk / settle-eligible (Lumina taxonomy; design K4/K14)
-OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
-# Terminal performance sample — excludes open risk and Abandoned
-TERMINAL_RESULTS = frozenset(
-    {"win", "loss", "void", "refunded", "halfwin", "halfloss"}
-)
 
 
 def backup_log() -> Path:
@@ -91,7 +94,7 @@ def compute_bankroll_figures():
             data_rows += 1
             try:
                 stake = float(row[4]) if row[4] else 0.0
-                result = (row[5] or "").strip().lower()
+                result = norm_result_token(row[5] if len(row) > 5 else "")
                 pl = float(row[6]) if row[6] else 0.0
             except (ValueError, IndexError):
                 continue
@@ -101,9 +104,10 @@ def compute_bankroll_figures():
             elif result == "abandoned":
                 # Not open risk; not realized sample (P/L stays 0)
                 continue
-            else:
+            elif result in TERMINAL_RESULTS:
                 live_pl += pl
                 live_realized_n += 1
+            # Unknown tokens: neither open risk nor realized
 
     equity = BASELINE_EQUITY + live_pl
     liquid = equity - pending_risk
@@ -213,7 +217,7 @@ def append_pending(date, match, selection, decimal_odds, stake_nok, short_note="
 
 def _canonical_settle_result(new_result: str) -> str:
     """Map settle token to stored Result (HalfWin/HalfLoss need special case)."""
-    low = new_result.strip().lower()
+    low = norm_result_token(new_result)
     special = {
         "halfwin": "HalfWin",
         "halfloss": "HalfLoss",
@@ -252,7 +256,7 @@ def settle_bet(date, match, selection, new_result, p_l_nok, additional_note=""):
                 (row[1] or "").strip().lower(),
                 (row[2] or "").strip().lower(),
             )
-            row_result = (row[5] or "").strip().lower()
+            row_result = norm_result_token(row[5] if len(row) > 5 else "")
             if (
                 row_key == target_key
                 and row_result in OPEN_RESULTS

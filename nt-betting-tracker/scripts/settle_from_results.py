@@ -31,8 +31,11 @@ LOG = BASE / "bet_log.csv"
 EDIT = BASE / "scripts" / "safe_bet_log_edit.py"
 ARCHIVE_DIR = INBOX / "results_archive"
 
-# Align with safe_bet_log_edit.OPEN_RESULTS (Pending | ConfirmedPlaced)
-OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
+# Shared taxonomy SSOT (same OPEN_RESULTS as safe_bet_log_edit / sync)
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+from result_taxonomy import OPEN_RESULTS, norm_result_token  # noqa: E402
 
 
 def load_open() -> list[dict]:
@@ -40,7 +43,7 @@ def load_open() -> list[dict]:
     rows = []
     with LOG.open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            if (r.get("Result") or "").strip().lower() in OPEN_RESULTS:
+            if norm_result_token(r.get("Result")) in OPEN_RESULTS:
                 rows.append(r)
     return rows
 

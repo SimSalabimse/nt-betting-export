@@ -151,6 +151,7 @@ def test_settle_from_results_open_set(settle_mod, tmp_path, monkeypatch):
             ["2026-07-28", "C vs D", "C", "1.5", "12", "ConfirmedPlaced", ""],
             ["2026-07-28", "E vs F", "E", "2.0", "50", "Abandoned", "0"],
             ["2026-07-28", "G vs H", "G", "2.0", "10", "Win", "10"],
+            ["2026-07-28", "I vs J", "I", "2.0", "8", "confirmed_placed", ""],
         ],
     )
     monkeypatch.setattr(settle_mod, "LOG", log)
@@ -159,12 +160,38 @@ def test_settle_from_results_open_set(settle_mod, tmp_path, monkeypatch):
     results = {(r["Match"], r["Result"]) for r in open_rows}
     assert ("A vs B", "Pending") in results
     assert ("C vs D", "ConfirmedPlaced") in results
-    assert len(open_rows) == 2
+    assert ("I vs J", "confirmed_placed") in results
+    assert len(open_rows) == 3
     # Abandoned and terminal must not appear
     assert all(
-        (r.get("Result") or "").strip().lower() in settle_mod.OPEN_RESULTS
+        settle_mod.norm_result_token(r.get("Result")) in settle_mod.OPEN_RESULTS
         for r in open_rows
     )
 
     # Legacy alias
-    assert len(settle_mod.load_pending()) == 2
+    assert len(settle_mod.load_pending()) == 3
+
+
+def test_find_open_matches_confirmed(settle_mod, tmp_path, monkeypatch):
+    """Issue 6: Stage 0 match path finds ConfirmedPlaced from a results line."""
+    log = tmp_path / "bet_log.csv"
+    _write_log(
+        log,
+        [
+            ["2026-07-28", "Team A vs Team B", "Team A", "2.0", "10", "ConfirmedPlaced", ""],
+            ["2026-07-28", "X vs Y", "Over 2.5", "1.8", "12", "Pending", ""],
+        ],
+    )
+    monkeypatch.setattr(settle_mod, "LOG", log)
+    open_rows = settle_mod.load_open()
+    item = {
+        "date": "2026-07-28",
+        "match": "Team A vs Team B",
+        "selection": "Team A",
+        "result": "win",
+        "p_l_nok": "10",
+    }
+    row = settle_mod.find_open(open_rows, item)
+    assert row is not None
+    assert row["Result"] == "ConfirmedPlaced"
+    assert row["Match"] == "Team A vs Team B"
