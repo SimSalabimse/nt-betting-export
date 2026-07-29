@@ -17,6 +17,12 @@ from pathlib import Path
 from typing import Any
 
 CEST = timezone(timedelta(hours=2))
+try:
+    from zoneinfo import ZoneInfo
+
+    OSLO_TZ = ZoneInfo("Europe/Oslo")
+except Exception:  # pragma: no cover — tzdata / zoneinfo unavailable
+    OSLO_TZ = CEST
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -271,7 +277,7 @@ def format_nt_dump(events: list[dict]) -> str:
 
 
 def parse_oslo_hhmm(s: str, day: date | str) -> datetime:
-    """Parse HH:MM (or H:MM) on a given calendar day as Europe/Oslo (CEST +02 ok)."""
+    """Parse HH:MM (or H:MM) on a given calendar day as Europe/Oslo."""
     s = str(s).strip()
     if isinstance(day, str):
         d = date.fromisoformat(day[:10])
@@ -283,7 +289,7 @@ def parse_oslo_hhmm(s: str, day: date | str) -> datetime:
     h, mi = int(m.group(1)), int(m.group(2))
     if not (0 <= h <= 23 and 0 <= mi <= 59):
         raise ValueError(f"invalid time {s!r}")
-    return datetime(d.year, d.month, d.day, h, mi, tzinfo=CEST)
+    return datetime(d.year, d.month, d.day, h, mi, tzinfo=OSLO_TZ)
 
 
 def parse_oslo_window(
@@ -295,9 +301,10 @@ def parse_oslo_window(
     Parse kickoff window bounds in Europe/Oslo.
 
     Accepts HH:MM (uses day, default today Oslo) or YYYY-MM-DD HH:MM / ISO-ish.
+    Uses ZoneInfo("Europe/Oslo") when available, else fixed CEST (+02) fallback.
     """
     if day is None:
-        day_d = datetime.now(CEST).date()
+        day_d = datetime.now(OSLO_TZ).date()
     elif isinstance(day, date) and not isinstance(day, datetime):
         day_d = day
     else:
@@ -314,7 +321,7 @@ def parse_oslo_window(
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
                 # date only → start of day
                 d = date.fromisoformat(raw)
-                return datetime(d.year, d.month, d.day, 0, 0, tzinfo=CEST)
+                return datetime(d.year, d.month, d.day, 0, 0, tzinfo=OSLO_TZ)
             # append seconds if needed
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{1,2}:\d{2}", raw):
                 raw = raw + ":00"
@@ -987,13 +994,22 @@ def write_collect_outputs(
     art = root / "artifacts"
     art.mkdir(parents=True, exist_ok=True)
 
-    # Board SSOT: same shape as scripts/inbox_odds_to_structured.py
-    board_events = structured_events_from_dump(dump)
-    board_json = json.dumps(board_events, ensure_ascii=False, indent=2) + "\n"
     latest = odds_dir / "latest.json"
-    latest.write_text(board_json, encoding="utf-8")
     structured_path = art / "odds_structured.json"
-    structured_path.write_text(board_json, encoding="utf-8")
+    n_collected = len(events)
+    empty = n_collected == 0
+
+    # Board SSOT: same shape as scripts/inbox_odds_to_structured.py
+    # Never wipe a prior good board with an empty collect.
+    if empty:
+        board_events: list[dict] = []
+        board_overwritten = False
+    else:
+        board_events = structured_events_from_dump(dump)
+        board_json = json.dumps(board_events, ensure_ascii=False, indent=2) + "\n"
+        latest.write_text(board_json, encoding="utf-8")
+        structured_path.write_text(board_json, encoding="utf-8")
+        board_overwritten = True
 
     # Audit: keep full collector-serializable payload (+ window / audits)
     serial = events_to_serializable(events)
@@ -1006,8 +1022,9 @@ def write_collect_outputs(
                 "window_to": window_to,
                 "live": live,
                 "day": day_str,
-                "n_events": len(events),
+                "n_events": n_collected,
                 "n_events_board": len(board_events),
+                "board_overwritten": board_overwritten,
                 "audits": audits or [],
                 "events": serial,
             },
@@ -1023,24 +1040,38 @@ def write_collect_outputs(
         s = e.get("sport") or "Unknown"
         by_sport[s] = by_sport.get(s, 0) + 1
 
+    if empty:
+        note = (
+            "Empty collect: structured odds board not overwritten "
+            "(data/odds/latest.json and artifacts/odds_structured.json preserved)."
+        )
+    else:
+        note = (
+            "Personal-use rate-limited collection. "
+            "Structured odds rebuilt via inbox dump parser."
+        )
+
     meta: dict[str, Any] = {
-        "ok": True,
+        "ok": not empty,
         "collected_at": utc_now(),
         "window_from": window_from,
         "window_to": window_to,
         "live": live,
         "day": day_str,
         "n_events": len(board_events),
-        "n_events_collected": len(events),
+        "n_events_collected": n_collected,
         "by_sport": by_sport,
         "dump_path": str(dump_path),
         "odds_latest": str(latest),
         "odds_structured": str(structured_path),
         "collection_path": str(coll_path),
         "source": "dump_parser_ssot",
+        "board_overwritten": board_overwritten,
         "audits": audits or [],
-        "note": "Personal-use rate-limited collection. Structured odds rebuilt via inbox dump parser.",
+        "note": note,
     }
+    if empty:
+        meta["error"] = "empty_collect"
     (odds_dir / "latest_meta.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
@@ -1059,7 +1090,8 @@ def collect_all(
     """
     Required window_from/window_to (HH:MM or YYYY-MM-DD HH:MM) Europe/Oslo.
     live: include live markets.
-    mode_network: when False, skip API (offline; empty events still write paths).
+    mode_network: when False, skip API (offline; empty events still write dump/meta,
+    but do not overwrite structured odds board).
     Returns meta dict with ok, n_events, dump_path, error?.
     """
     cc = collector_cfg(cfg)

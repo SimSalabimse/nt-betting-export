@@ -159,3 +159,63 @@ def test_write_collect_outputs(tmp_path, monkeypatch):
     # Audit collection keeps rich collector payload
     audit = json.loads(colls[0].read_text(encoding="utf-8"))
     assert "events" in audit and audit["events"][0].get("idfoevent") == "1"
+    assert audit.get("board_overwritten") is True
+
+
+def test_write_collect_outputs_empty_preserves_board(tmp_path, monkeypatch):
+    """Empty events must not wipe data/odds/latest.json or artifacts board."""
+    import json
+    from nt_bridge import collector as col
+
+    monkeypatch.setattr(col, "ROOT", tmp_path)
+    (tmp_path / "nt-betting-tracker" / "inbox" / "odds").mkdir(parents=True)
+    odds_dir = tmp_path / "data" / "odds"
+    odds_dir.mkdir(parents=True)
+    art = tmp_path / "artifacts"
+    art.mkdir(parents=True)
+
+    prior_board = [
+        {
+            "event": "Keep - Me",
+            "sport": "Football",
+            "competition": "Prior League",
+            "kickoff_iso": "2026-07-29T18:00:00+02:00",
+            "sport_source": "inbox_txt",
+            "markets": [],
+        }
+    ]
+    prior_json = json.dumps(prior_board, ensure_ascii=False, indent=2) + "\n"
+    latest = odds_dir / "latest.json"
+    structured = art / "odds_structured.json"
+    latest.write_text(prior_json, encoding="utf-8")
+    structured.write_text(prior_json, encoding="utf-8")
+
+    meta = col.write_collect_outputs(
+        [],
+        window_from="14:00",
+        window_to="23:00",
+        live=False,
+        day="2026-07-29",
+        now=datetime(2026, 7, 29, 15, 0, tzinfo=CEST),
+    )
+
+    assert meta["ok"] is False
+    assert meta["n_events"] == 0
+    assert meta["n_events_collected"] == 0
+    assert meta.get("board_overwritten") is False
+    assert meta.get("error") == "empty_collect"
+    assert "not overwritten" in (meta.get("note") or "").lower()
+
+    # Prior board intact
+    assert latest.read_text(encoding="utf-8") == prior_json
+    assert structured.read_text(encoding="utf-8") == prior_json
+    board = json.loads(latest.read_text(encoding="utf-8"))
+    assert board[0]["event"] == "Keep - Me"
+
+    # Dump + collection meta still written
+    assert Path(meta["dump_path"]).is_file()
+    assert Path(meta["collection_path"]).is_file()
+    assert (odds_dir / "latest_meta.json").is_file()
+    coll = json.loads(Path(meta["collection_path"]).read_text(encoding="utf-8"))
+    assert coll["n_events"] == 0
+    assert coll.get("board_overwritten") is False
