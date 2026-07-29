@@ -42,10 +42,11 @@ def run(
     print("BRIDGE_GUIDANCE")
     print("bridge: classic_skills_bridge")
     print(
-        "Engine recommend is not implemented here — Grok skills remain the pick brain."
+        "Engine recommend is not implemented here — Grok skills /desk-run remain "
+        "the sole pick brain. Place sheet = skills outbox/PLACE_THESE.md only."
     )
     mode = "dry-run" if dry_run else "live"
-    print(f"mode: {mode} (both modes: zero ledger mutations)")
+    print(f"mode: {mode} (both modes: zero ledger mutations; never append_pending)")
     if allow_low_coverage:
         print("flag: --allow-low-coverage accepted (no-op in bridge)")
 
@@ -63,22 +64,27 @@ def run(
 
     print("")
     print("## Skills checklist (do this instead of engine recommend)")
-    print("1. Stage 0: settle open results via inbox/results.txt if needed")
-    print("2. Stage 1: rough EV scan on odds (betting-value-calculator)")
-    print("3. Stage 2: deep research survivors; min stake 10 NOK")
-    print("4. Append Pending only via safe_bet_log_edit / nt-bet-log-manager")
-    print("5. python run_nt.py refresh  # dual-ledger projection")
-    print("6. Place on Norsk Tipping manually; then: python run_nt.py place-ack --ids <bet_id> when live")
+    print("1. Stage 0: settle + learn= table (desk-run / post-settlement-learning-reviewer)")
+    print("2. assert-can-bet; halt if exit 1")
+    print("3. collect --from/--to/--live (or desk-run window) then Stage 1 EV scan")
+    print("4. Stage 2 deep research; sources= or NO_WEB=; min stake 10 NOK")
+    print("5. Append Pending only via safe_bet_log_edit / desk-run auto-log (not this command)")
+    print("6. Skills write outbox/PLACE_THESE.md — operator places on NT manually")
+    print("7. python run_nt.py refresh  # dual-ledger projection")
+    print("8. python run_nt.py place-ack --ids <bet_id> when live")
     print("")
     print(f"PLACE_THESE: {PLACE_THESE.relative_to(ROOT).as_posix()}")
     if PLACE_THESE.is_file():
         body = PLACE_THESE.read_text(encoding="utf-8", errors="replace").strip()
         preview = "\n".join(body.splitlines()[:24])
-        print("--- PLACE_THESE preview ---")
+        print("--- PLACE_THESE preview (skills sheet; read-only) ---")
         print(preview)
         print("--- end preview ---")
     else:
-        print("(no PLACE_THESE.md yet — produce via skills research notes + sync)")
+        print(
+            "(no PLACE_THESE.md yet — produce via /desk-run or skills research; "
+            "this command never creates bets or PLACE_THESE)"
+        )
 
     pending = _pending_inventory()
     print("")
@@ -107,7 +113,7 @@ def run(
 
     print("")
     print(
-        "NO_ENGINE_RECOMMEND: this command never appends bets. "
-        "Skills decide; classic bet_log is SSOT."
+        "NO_ENGINE_RECOMMEND: zero mutations — never append_pending / invent seats. "
+        "Skills decide; classic bet_log is SSOT; PLACE_THESE is skills-authored only."
     )
     return 0
