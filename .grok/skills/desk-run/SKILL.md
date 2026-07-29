@@ -1,0 +1,225 @@
+---
+name: desk-run
+description: Primary daily desk orchestrator. Activate on /desk-run, “full run”, “daily desk run”, or when the operator supplies a kick-off window (from/to/live) for settle → learn → can_bet → collect → Stage 1–2 research → auto-log → PLACE_THESE. Requires from, to, live. Never auto-places on Norsk Tipping.
+---
+
+# Desk-run (primary daily entry)
+
+**Single operator day path.** Skills remain the sole pick author. Classic `bet_log.csv` is SSOT. Bridge CLI is helpers only.
+
+**Place mode B:** auto-log Pending + write `outbox/PLACE_THESE.md` + print place-ack checklist. **Never** submit tickets on the NT website/API.
+
+## Required arguments
+
+| Arg | Required | Meaning |
+|-----|----------|---------|
+| `from` | **Yes** | Kick-off window start Europe/Oslo (`HH:MM` or `YYYY-MM-DD HH:MM`) |
+| `to` | **Yes** | Kick-off window end Europe/Oslo |
+| `live` | **Yes** | `yes` \| `no` |
+| `date` | No | Calendar day for HH:MM window (default: today Europe/Oslo) |
+| `hold` | No | Research + PLACE_THESE only; **no** `append_pending` |
+| `odds` | No | Path to existing odds dump; skip collect (still after Stage 0) |
+
+Example: `/desk-run from=14:00 to=23:00 live=yes`
+
+**Halt immediately** if `from`, `to`, or `live` is missing. No silent default window.
+
+## Stage order (hard law)
+
+### 0a — Detect results update
+
+- Read `nt-betting-tracker/inbox/results.txt` (also root `inbox/results.txt` junction).
+- Dirty if any non-comment, non-blank body line exists (see `nt_bridge/results_dirty.py` helpers).
+- Freeform multi-line blocks are the **default** user format (also pipe/CSV).
+
+### 0b — Settle if updates
+
+If dirty:
+
+```powershell
+python nt-betting-tracker/scripts/settle_from_results.py --archive
+```
+
+- Open-risk settle set: Result `Pending` **or** `ConfirmedPlaced` (not `Abandoned`).
+- Re-read `bet_log.csv` + `current_bankroll.md`. Confirm open-risk count dropped.
+- **MISS on any result line** → report; default **STOP** before collect.
+- If results clean/empty → note “no settlements” and continue.
+
+Then project state:
+
+```powershell
+python run_nt.py refresh
+```
+
+### 0c — Learning D (same turn as settle)
+
+**Always** run **post-settlement-learning-reviewer** in the same turn as any settle batch (not optional, not deferred). Then **nt-learning-reviewer** if edges/tracker change.
+
+Classify each settled bet with exactly one:
+
+| Token | Meaning | May update `sport_edges_and_filters.md` |
+|-------|---------|----------------------------------------|
+| `learn=process_miss` | Should have been knowable pre-match | **Yes** (additive, sample discipline) |
+| `learn=unforeseeable` | Not fairly knowable / pure variance / late news | **No** |
+| `learn=mixed` | Both | **Only process_miss half** |
+| `learn=monitor` | Unclear / small sample | **No** hard edge |
+
+**Edge gate (hard):**
+
+```text
+unforeseeable | monitor → no additive edges from that bet alone
+process_miss            → may propose additive edges
+mixed                   → may propose only process_miss clause
+```
+
+Best-effort post-match verification when tools allow → `result_sources=https://…|…` or `NO_WEB_RESULT=timeout|no_results|offline|user_skip`.
+
+**Must print a learning block in the operator chat every settle batch** (never silent-skip). Include one row per settled bet with `learn=` tag.
+
+### 0d — can_bet halt
+
+```powershell
+python run_nt.py assert-can-bet
+```
+
+- Exit **0** → continue.
+- Exit **1** (`can_bet` false/missing) → **STOP after learning** (no collect, no new picks). Still deliver Stage 0 + learning + halt reason in the reply.
+
+Print remaining risk / daily cap from the command output (and `data/state/risk.json` if needed).
+
+### 1 — Collect (unless `--odds`)
+
+If `odds` path supplied: use that dump; skip network collect; rebuild structured odds if needed (`scripts/inbox_odds_to_structured.py` / refresh path).
+
+Else:
+
+```powershell
+python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM-DD]
+```
+
+- Empty board / non-zero exit → **fail closed**; do **not** invent a board.
+- Expect dump under `nt-betting-tracker/inbox/odds/current_odds_*.txt` with `Sport:`, `Kick-off:`, `Event:`.
+- Structured: `data/odds/latest.json`, `artifacts/odds_structured.json`.
+
+### 2 — Stage 1 rough EV scan
+
+- Parse every market in the dump (`nt-betting-workflow` Stage 1).
+- Flag rough positive EV (prob × odds > 1.05+) or misprices.
+- Shortlist **8–15** candidates with rough EV + why. Never skip a major market category.
+
+### 3 — Stage 2 deep research + live web
+
+- Invoke **betting-value-calculator** for EV/stakes.
+- Best-effort live web per shortlisted seat (web_search / browse / Firecrawl as available).
+- Before auto-log, every candidate Notes string **must** append either:
+  - `sources=https://…|https://…` — pipe-separated absolute https URLs, **or**
+  - `NO_WEB=timeout|no_results|offline|user_skip`
+- If both tokens appear, prefer `sources=`.
+- Prefer **drop seat** over log without a sources token.
+- Hard filters: max **2** per category; ≥ **2** sports/types; stake **≥ 10 NOK**; phase band + daily/portfolio caps; no doubles in 1A.
+
+### 4 — Portfolio
+
+- Final place set only: min stake 10 NOK, diversification, daily/phase caps from `config.yaml` + `current_bankroll.md` / `risk.json`.
+- Skills sole author — never invent Pending rows outside this research path.
+
+### 5 — Auto-log (unless `--hold`)
+
+**Do not wait for “Confirm A”.** After Stage 2 portfolio is ready, append immediately unless `hold` / dry-run / user said do not log.
+
+```powershell
+python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <match_kickoff_date> <match> <selection> <odds> <stake> "p_model=…; EV=…; sources=https://…|…"
+```
+
+- **Date** = Kick-off calendar day from odds (script resolves when possible), **not** session “today”.
+- One `append_pending` per seat; Result=`Pending`.
+- Round notes → `nt-betting-tracker/rounds/YYYY-MM-DD_*.md`.
+- If `--hold`: write PLACE_THESE / DESK_RUN with proposed portfolio only; **no** append.
+
+### 6 — Refresh Lumina projection
+
+```powershell
+python run_nt.py refresh
+```
+
+Rebuilds `data/bets.csv` + `data/state/*` from classic SSOT. Operator may Refresh Data in LuminaNT.
+
+### 7 — PLACE_THESE + place-ack checklist
+
+Write (overwrite each run):
+
+| Artifact | Path |
+|----------|------|
+| Place sheet | `outbox/PLACE_THESE.md` |
+| Run checklist | `outbox/DESK_RUN_YYYY-MM-DD.md` (session calendar day Europe/Oslo) |
+
+#### PLACE_THESE content
+
+- Header: place on NT **manually**, then place-ack command.
+- Table: Match | Selection | Odds | Stake | EV | Grade | bet_id (or row key) | Notes tokens.
+- Empty portfolio: explicit NO BETS row (do not invent).
+
+#### Place-ack checklist (always print in chat + DESK_RUN)
+
+After operator places on Oddsen:
+
+```text
+python run_nt.py place-ack --ids <id>[,<id>…]
+```
+
+Include every newly logged Pending `bet_id` (from sync / ledger / PLACE_THESE table). If hold / no log: print proposed table only and omit live place-ack ids (or note “not logged — no place-ack yet”).
+
+Abandon path (not placed):
+
+```text
+python run_nt.py abandon --ids <id> --reason not_placed
+```
+
+### 8 — Operator reply (mandatory sections)
+
+End every desk-run turn with:
+
+1. **Args** — from / to / live / date / hold / odds  
+2. **Stage 0** — settled count (or none); MISS if any  
+3. **Learning D** — table with `learn=` per settled bet; edge proposals or “none”  
+4. **can_bet** — true/false + remaining risk; halt reason if stopped  
+5. **Collect meta** — n_events, dump path (or `--odds` path); or “skipped (halt)”  
+6. **Portfolio** — table + bet_ids (or hold / empty)  
+7. **Sources** — confirm each logged seat has `sources=` or `NO_WEB=`  
+8. **Next** — place-ack command line with ids  
+
+If halted early (MISS / can_bet / empty collect): still print learning + halt reason; skip collect/research/log.
+
+## Sources rules (summary)
+
+| Phase | Required token |
+|-------|----------------|
+| Stage 2 place | `sources=` **or** `NO_WEB=` before auto-log |
+| Stage 0 results | `result_sources=` **or** `NO_WEB_RESULT=` best-effort |
+| Learning | `learn=process_miss\|unforeseeable\|mixed\|monitor` per settled bet |
+
+Auto-log does **not** skip Stage 2 web or sources tokens.
+
+## Anti-patterns (never)
+
+- Invent odds board when collect empty or failed  
+- Wait for “Confirm A” before `append_pending` (unless `--hold` / user hold)  
+- Auto-place or browser/API submit on Norsk Tipping  
+- Silent default collect window  
+- Skip learning print after settle  
+- Update edges from `unforeseeable` / `monitor` alone  
+- Hand-edit `data/bets.csv` as primary (refresh from classic)  
+- Ops Recommend inventing Pending rows  
+
+## Related skills
+
+| Skill | Role under desk-run |
+|-------|---------------------|
+| `nt-betting-workflow` | Stage 1–2 narrative detail (sub-steps) |
+| `betting-value-calculator` | EV / stakes |
+| `nt-bet-log-manager` | append_pending / settle discipline |
+| `nt-bankroll-tracker` | Equity / open risk verify |
+| `post-settlement-learning-reviewer` | Stage 0c same-turn learning |
+| `nt-learning-reviewer` | Edge tracker when process_miss allows |
+
+For partial days (settle-only, research-only), you may use `nt-betting-workflow` alone — but **full day with window** → this skill.

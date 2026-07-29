@@ -20,18 +20,23 @@
 
 ## Core Betting Workflow (Skills-Driven, Short Notes, Reliable)
 
+### Desk-run entry (primary daily path)
+
+For a full operator day with an explicit Oddsen kick-off window, use Grok skill **`desk-run`** (`/desk-run from=… to=… live=yes|no`). It runs Stage 0 settle + learning taxonomy D, `assert-can-bet` halt, native collect, Stage 1–2 research (this playbook + `nt-betting-workflow`), auto-log Pending (unless hold), Lumina refresh, and `outbox/PLACE_THESE.md` + place-ack checklist. **Never** auto-submits tickets on Norsk Tipping — operator places manually, then `python run_nt.py place-ack --ids …`. Partial rounds may still follow the checklist below without the full skill.
+
 ### Skills Fidelity Checklist (mandatory every round)
 
 Follow in order. Auto-confirm / user “just log it” does **not** skip web attempt or Notes evidence tokens.
 
-1. **Stage 0 results first** if any unprocessed lines in `inbox/results.txt`
-2. **Bankroll verify** (Equity / open risk / liquid) after settlements or before new risk
+1. **Stage 0 results first** if any unprocessed content in `inbox/results.txt` — **freeform blocks are the default** (match / selection hint / result / optional payout); pipe CSV also accepted
+2. **Bankroll verify** + **surface post-settlement learning in the reply** (never silent)
 3. **Stage 1** full odds scan (`inbox/odds/current_odds_*.txt`)
 4. **Stage 2**: attempt live web research per shortlisted pick
-5. **Each logged pick Notes** must include `sources=` **or** `NO_WEB=` (see token grammar below)
+5. **Each logged pick Notes** must include `sources=` **or** `NO_WEB=` (see token grammar below) — stored in bet_log `Notes` column + rounds
 6. **Diversify** + min stake **10 NOK** (max 2/category; ≥2 sports/types)
-7. **Log only** on user confirm / auto-confirm path — never invent Pending rows
-8. **After every settle batch in the same turn:** run **post-settlement-learning-reviewer** (then **nt-learning-reviewer** tracker note if edges change)
+7. **Auto-log** portfolio after Stage 2 (user permanent rule) — do **not** wait for Confirm A unless user says hold
+8. **Date** on every row = **match Kick-off day** from odds (not log session day); Lumina chart uses that day only
+9. **After every settle batch in the same turn:** run **post-settlement-learning-reviewer** (then **nt-learning-reviewer** tracker note if edges change)
 
 #### Notes evidence tokens (Short Notes Rule)
 

@@ -4,14 +4,41 @@ Always follow this AGENTS.md by the letter.
 
 ## Daily order (mandatory)
 
+**Primary entry:** skill **`desk-run`** (`/desk-run`, “full run”, “daily desk run”).  
+**Required every full day:** `from`, `to`, `live` (no silent default window). Optional: `date`, `hold`, `odds`.
+
+Full path (skill orchestrates; CLI helpers only):
+
+1. **Stage 0** — results first → settle → same-turn learning D → `assert-can-bet` (halt after learning if exit 1)
+2. **Collect** — `python run_nt.py collect --from … --to … --live yes|no` (unless `--odds`)
+3. **Stage 1–2** — research with live web → `sources=` or `NO_WEB=` → portfolio
+4. **Auto-log** Pending (unless `--hold`) → `refresh` → `outbox/PLACE_THESE.md` + place-ack checklist
+5. Operator places on NT **manually** → `python run_nt.py place-ack --ids …`
+
+Manual / partial fallback (same laws):
+
 1. **Results first** — `inbox/results.txt` (junction from repo root `inbox/`)
    ```bash
-   python nt-betting-tracker/scripts/settle_from_results.py
+   python nt-betting-tracker/scripts/settle_from_results.py --archive
    # or: python run_nt.py settle --results inbox/results.txt
    ```
-2. **Then odds** — `inbox/odds/current_odds_*.txt` only after settlements
-3. Stage 1 + Stage 2 → portfolio → confirm → log
-4. After log / place live on NT: `python run_nt.py refresh` (or rely on auto-sync), then place-ack when confirmed live
+   Freeform blocks are the **default user format** (not optional). Parser must accept them.
+2. **Same turn:** bankroll verify + **post-settlement-learning-reviewer** (report learnings in the reply — do not silent-skip)
+3. **Then odds** — collect with explicit window/live, or `inbox/odds/current_odds_*.txt` only after settlements
+4. Stage 1 + Stage 2 (live web per pick → `sources=` or `NO_WEB=`) → **auto-log portfolio**
+5. After log / place live on NT: `python run_nt.py refresh` (or rely on auto-sync), then place-ack when ticket is live
+
+### Auto-log (permanent — user rule)
+
+- **Do not wait for “Confirm A”.** After Stage 1+2 portfolio is ready, **append_pending immediately**.
+- Only skip auto-log if user explicitly says hold / dry-run / do not log.
+- Auto-log does **not** skip Stage 2 web or `sources=` / `NO_WEB=`.
+
+### Date = match played day (permanent)
+
+- Classic `Date` and Lumina `date` / chart timestamps = **Kick-off calendar day** from odds (`Kick-off: YYYY-MM-DD`), not the session “today” when we logged or settled.
+- `append_pending` resolves Kick-off via odds index when possible.
+- Sync must **not** set `updated_at` to sync clock for charting (match day only).
 
 Never scan new odds while unprocessed results sit in `results.txt`.
 
@@ -55,6 +82,8 @@ python run_nt.py status
 python run_nt.py validate
 python run_nt.py refresh
 python run_nt.py learn
+python run_nt.py assert-can-bet          # exit 1 → desk-run stops after learning
+python run_nt.py collect --from HH:MM --to HH:MM --live yes|no [--date YYYY-MM-DD]
 python run_nt.py place-ack --ids <bet_id>
 python run_nt.py abandon --ids <bet_id> --reason not_placed
 python run_nt.py settle --draft | --items-json PATH | --results PATH
@@ -110,16 +139,16 @@ Liquid = Equity - Open risk
 
 Full detail: **`nt-betting-tracker/playbook.md`** → Skills Fidelity Checklist.
 
-1. Stage 0 results first if any
-2. Bankroll verify
+1. Stage 0 results first if any (**freeform results.txt supported**)
+2. Bankroll verify + **print settlement + learning summary in the user reply**
 3. Stage 1 full odds scan
-4. Stage 2: attempt live web per pick
+4. Stage 2: attempt live web per pick (and for result verification when settling)
 5. Logged Notes: `sources=` **or** `NO_WEB=` (`timeout` \| `no_results` \| `offline` \| `user_skip`); if both, prefer `sources=`
 6. Diversify + min stake 10
-7. Log only on confirm / auto-confirm
-8. After every settle batch **same turn**: post-settlement-learning-reviewer (+ nt-learning-reviewer if edges change)
+7. **Auto-log** portfolio when Stage 2 complete (no confirm gate unless user holds)
+8. After every settle batch **same turn**: post-settlement-learning-reviewer (+ nt-learning-reviewer if edges change) — **surface the learning block in chat**
 
-**Auto-confirm does not skip** the Stage 2 web attempt or the requirement to append `sources=` / `NO_WEB=` before log.
+**Auto-log does not skip** the Stage 2 web attempt or the requirement to append `sources=` / `NO_WEB=` before log.
 
 ## Guidelines summary
 
@@ -130,7 +159,8 @@ Bridge limits: **`docs/LUMINANT_LIMITATIONS.md`**.
 
 | Skill | When |
 |-------|------|
-| `nt-betting-workflow` | Full day: Stage 0 results → odds → portfolio |
+| **`desk-run`** | **Primary daily entry** — settle → learn → can_bet → collect → research → auto-log → PLACE_THESE (`from`/`to`/`live` required) |
+| `nt-betting-workflow` | Stage 1–2 detail / partial days; full day with window → prefer `desk-run` |
 | `betting-value-calculator` | EV / stakes |
 | `nt-bet-log-manager` | Append / settle |
 | `nt-bankroll-tracker` | After log changes |
