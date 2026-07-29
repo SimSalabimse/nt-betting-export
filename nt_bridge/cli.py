@@ -18,6 +18,8 @@ KNOWN_COMMANDS = frozenset(
         "abandon",
         "settle",
         "collect",
+        "assert-can-bet",
+        "assert_can_bet",
         "research",
         "recommend",
         "capital",
@@ -29,6 +31,7 @@ KNOWN_COMMANDS = frozenset(
 # Normalize argv[0] so argparse subparser names stay hyphenated.
 _CMD_ALIASES = {
     "place_ack": "place-ack",
+    "assert_can_bet": "assert-can-bet",
 }
 
 
@@ -38,6 +41,7 @@ def _unsupported(cmd: str) -> int:
     print(
         "classic_skills_bridge supports: status, validate, refresh, learn, "
         "place-ack, abandon, settle, collect --from --to --live, "
+        "assert-can-bet, "
         "research board/ready, recommend (guidance), "
         "capital status|segments, calibrate rebuild|report, control-signals list "
         "(unfreeze/emit soft-refuse).",
@@ -148,6 +152,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         metavar="PATH",
         help="Classic results.txt path (YAML template falls back to inbox/results.txt)",
+    )
+
+    sub.add_parser(
+        "assert-can-bet",
+        help="Exit 0 if risk.json can_bet true; else 1 (desk-run halt gate)",
     )
 
     p_collect = sub.add_parser(
@@ -361,6 +370,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         # Re-parse collect flags in the command module (single source of validation).
         rest = raw[1:]
         return collect_run(rest)
+    if args.cmd == "assert-can-bet":
+        from nt_bridge.commands.assert_can_bet import run as assert_can_bet_run
+
+        return assert_can_bet_run()
     if args.cmd == "research":
         from nt_bridge.commands.research import run_board, run_ready
 
