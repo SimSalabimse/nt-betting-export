@@ -153,6 +153,11 @@ Write (overwrite each run):
 | Place sheet | `outbox/PLACE_THESE.md` |
 | Run checklist | `outbox/DESK_RUN_YYYY-MM-DD.md` (session calendar day Europe/Oslo) |
 
+**Templates (copy structure from each run):**
+
+- `docs/templates/PLACE_THESE_TEMPLATE.md` → fill → `outbox/PLACE_THESE.md`
+- `docs/templates/DESK_RUN_TEMPLATE.md` → fill → `outbox/DESK_RUN_YYYY-MM-DD.md`
+
 #### PLACE_THESE content
 
 - Header: place on NT **manually**, then place-ack command.
