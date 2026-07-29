@@ -55,6 +55,14 @@ python run_nt.py refresh
 
 **Always** run **post-settlement-learning-reviewer** in the same turn as any settle batch (not optional, not deferred). Then **nt-learning-reviewer** if edges/tracker change.
 
+#### Required: `learn=` classification table (hard)
+
+After every settle batch (including zero-MISS clean settles), **before** Stage 0d `assert-can-bet`:
+
+1. **Chat** — print a learning table with **one row per settled bet**, each with exactly one `learn=` token (never silent-skip; if no settles this turn, one-line “no settlements — learning N/A”).
+2. **Round file** — the settlement round note under `nt-betting-tracker/rounds/` **must** include the same `learn=` table (Match | Selection | Result | P/L | learn= | edge allowed? | result_sources/NO_WEB_RESULT). Prefer the DESK_RUN learning section shape.
+3. Do **not** proceed to collect / Stage 1 until (1) and (2) are done for that settle batch.
+
 Classify each settled bet with exactly one:
 
 | Token | Meaning | May update `sport_edges_and_filters.md` |
@@ -64,7 +72,15 @@ Classify each settled bet with exactly one:
 | `learn=mixed` | Both | **Only process_miss half** |
 | `learn=monitor` | Unclear / small sample | **No** hard edge |
 
-**Edge gate (hard):**
+**Edge gate (hard)** — use `nt_bridge.learning_tags.may_update_edges(learn)`:
+
+```text
+may_update_edges("process_miss") → True  (may propose additive edges)
+may_update_edges("mixed")        → True  (process_miss half only)
+may_update_edges("unforeseeable")→ False
+may_update_edges("monitor")      → False
+may_update_edges(None)           → False
+```
 
 ```text
 unforeseeable | monitor → no additive edges from that bet alone
@@ -74,7 +90,7 @@ mixed                   → may propose only process_miss clause
 
 Best-effort post-match verification when tools allow → `result_sources=https://…|…` or `NO_WEB_RESULT=timeout|no_results|offline|user_skip`.
 
-**Must print a learning block in the operator chat every settle batch** (never silent-skip). Include one row per settled bet with `learn=` tag.
+**Notes path (optional):** prefer the round settlement file for `learn=` audit. If the classic log has an 8th Notes column, you may also append a short `learn=…` token via `settle_bet` additional_note or a Notes helper — **only when clean** (do not bloat Notes; Short Notes Rule). Round file remains the required SSOT for the classification table.
 
 ### 0d — can_bet halt
 
@@ -186,7 +202,7 @@ End every desk-run turn with:
 
 1. **Args** — from / to / live / date / hold / odds  
 2. **Stage 0** — settled count (or none); MISS if any  
-3. **Learning D** — table with `learn=` per settled bet; edge proposals or “none”  
+3. **Learning D** — required `learn=` table (chat + round file) per settled bet; edge proposals only if `may_update_edges` else “none”  
 4. **can_bet** — true/false + remaining risk; halt reason if stopped  
 5. **Collect meta** — n_events, dump path (or `--odds` path); or “skipped (halt)”  
 6. **Portfolio** — table + bet_ids (or hold / empty)  
