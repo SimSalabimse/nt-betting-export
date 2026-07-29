@@ -135,7 +135,7 @@ def _looks_like_tennis_match(match: str) -> bool:
 
 
 def guess_sport(match: str, selection: str) -> str:
-    """Delegate to shared classifier (baseball/snooker/tennis before football)."""
+    """Odds collection Sport: first, then heuristics (nt_bridge.sport_label)."""
     from nt_bridge.sport_label import guess_sport as _gs
 
     return _gs(match, selection)
@@ -232,6 +232,13 @@ def build_notes(meta: dict, stake: float, odds: float, extra: str = "") -> str:
 
 
 def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
+    # Bust odds→sport index so new inbox Sport: lines apply this sync
+    try:
+        from nt_bridge.sport_label import clear_odds_sport_index_cache
+
+        clear_odds_sport_index_cache()
+    except Exception:
+        pass
     out = []
     ts = _now_iso()
     for row in classic:

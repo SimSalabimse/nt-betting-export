@@ -146,6 +146,13 @@ def run_odds_structured(*, quiet: bool = True) -> None:
         print("odds: structured rebuild done", file=sys.stderr)
     else:
         mod.main()
+    # Sport labels for bets use odds Sport: index — bust cache after rebuild
+    try:
+        from nt_bridge.sport_label import clear_odds_sport_index_cache
+
+        clear_odds_sport_index_cache()
+    except Exception:
+        pass
 
 
 def resolve_odds_dir() -> Path:

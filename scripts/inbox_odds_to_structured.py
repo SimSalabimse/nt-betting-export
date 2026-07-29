@@ -26,6 +26,19 @@ OUT_LATEST = ROOT / "data" / "odds" / "latest.json"
 OUT_ART = ROOT / "artifacts" / "odds_structured.json"
 
 
+def _clear_sport_index_cache() -> None:
+    try:
+        import sys
+
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from nt_bridge.sport_label import clear_odds_sport_index_cache
+
+        clear_odds_sport_index_cache()
+    except Exception:
+        pass
+
+
 def resolve_odds_dir() -> Path:
     for d in INBOX_ODDS_CANDIDATES:
         if d.is_dir() and list(d.glob("current_odds*.txt")):
@@ -215,6 +228,7 @@ def main() -> None:
         json.dumps(meta, indent=2) + "\n", encoding="utf-8"
     )
     print(f"Wrote {len(merged)} events → {OUT_LATEST} and {OUT_ART}")
+    _clear_sport_index_cache()
 
 
 if __name__ == "__main__":
