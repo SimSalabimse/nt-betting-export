@@ -39,6 +39,48 @@ _MLB_TEAMS = (
     "mlb",
 )
 
+_SNOOKER_MARKERS = (
+    "snooker",
+    "partier",
+    "parti handikap",
+    "antall partier",
+    "frame",
+    "frames",
+    "shanghai masters",
+    "uk championship",
+    "world championship",
+    "masters snooker",
+)
+
+# High-signal surnames / names seen on NT desk + major tour (lowercase)
+_SNOOKER_PLAYERS = (
+    "higgins",
+    "lisowski",
+    "murphy",
+    "yuelong",
+    "o'sullivan",
+    "osullivan",
+    "trump",
+    "robertson",
+    "selby",
+    "williams",
+    "bingtao",
+    "brecel",
+    "allen",
+    "wilson",
+    "vafaei",
+    "ding",
+    "zhao",
+    "si",
+    "xiao",
+    "judd",
+    "mark selby",
+    "shaun murphy",
+    "john higgins",
+    "jack lisowski",
+    "zhou yuelong",
+)
+
 _TENNIS_MARKERS = (
     "set",
     "game handikap",
@@ -50,6 +92,8 @@ _TENNIS_MARKERS = (
     "wta ",
     "vinner minimum et sett",
     "vinner minst ett sett",
+    "1. sett",
+    "2. sett",
 )
 
 _ESPORTS_MARKERS = (
@@ -57,8 +101,27 @@ _ESPORTS_MARKERS = (
     "cs2",
     "dota",
     "map handikap",
+    "kart handikap",
+    "totalt antall kart",
     "league of legends",
     "counter-strike",
+    "lck",
+    " lpl",
+    "lpl ",
+)
+
+_BASKETBALL_MARKERS = (
+    "wnba",
+    "nba",
+    "basketball",
+    "overtid",
+    "inkludert overtid",
+    "storm",
+    "fever",
+    "aces",
+    "liberty",
+    "sparks",
+    "portland fire",
 )
 
 _BASEBALL_MARKERS = (
@@ -149,15 +212,29 @@ def _looks_like_tennis_match(match: str) -> bool:
     return False
 
 
+def _looks_like_snooker(match: str, selection: str, text: str) -> bool:
+    if any(k in text for k in _SNOOKER_MARKERS):
+        return True
+    # Surname tokens in match/selection (Higgins, John vs Lisowski, Jack)
+    blob = f"{match or ''} {selection or ''}".lower()
+    if any(p in blob for p in _SNOOKER_PLAYERS):
+        return True
+    return False
+
+
 def guess_sport(match: str, selection: str) -> str:
-    """Return lowercase sport label: tennis, baseball, esports, football, or \"\"."""
+    """Return lowercase sport: baseball, snooker, tennis, esports, basketball, football, or \"\"."""
     text = f"{match or ''} {selection or ''}".lower()
 
-    # Baseball before tennis/football — "Vinner (inkludert ekstra innings)" and MLB teams
+    # Baseball before racket/cue — "Vinner (inkludert ekstra innings)" and MLB teams
     if any(k in text for k in _BASEBALL_MARKERS):
         return "baseball"
     if any(t in text for t in _MLB_TEAMS):
         return "baseball"
+
+    # Snooker BEFORE tennis — same "Surname, First vs …" + Vinner: shape on NT
+    if _looks_like_snooker(match or "", selection or "", text):
+        return "snooker"
 
     # Tennis — player fixtures / set markets
     if _looks_like_tennis_match(match or ""):
@@ -171,6 +248,9 @@ def guess_sport(match: str, selection: str) -> str:
 
     if any(k in text for k in _ESPORTS_MARKERS):
         return "esports"
+
+    if any(k in text for k in _BASKETBALL_MARKERS):
+        return "basketball"
 
     # Football — market markers only (NOT bare " vs " / " - ")
     if any(k in text for k in _FOOTBALL_MARKERS):

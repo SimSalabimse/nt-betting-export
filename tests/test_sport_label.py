@@ -50,3 +50,32 @@ def test_football_totals():
 def test_bare_vs_not_auto_football():
     # No market markers — unknown is safer than wrong sport
     assert guess_sport("Something vs Otherthing", "Winner") in ("", "tennis", "baseball")
+
+
+def test_snooker_vinner_not_tennis():
+    """NT snooker uses same Surname, First + Vinner: shape as tennis — must not mislabel."""
+    s = guess_sport(
+        "Higgins, John vs Lisowski, Jack",
+        "Vinner: Higgins, John",
+    )
+    assert s == "snooker"
+
+
+def test_snooker_partier_market():
+    assert (
+        guess_sport(
+            "Murphy, Shaun vs Yuelong, Zhou",
+            "Antall partier 9.5: Under 9.5",
+        )
+        == "snooker"
+    )
+
+
+def test_tennis_still_tennis_with_set_market():
+    assert (
+        guess_sport(
+            "Brooksby, Jenson vs Moutet, Corentin",
+            "Vinner: Brooksby, Jenson",
+        )
+        == "tennis"
+    )
