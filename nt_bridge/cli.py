@@ -17,6 +17,7 @@ KNOWN_COMMANDS = frozenset(
         "place_ack",
         "abandon",
         "settle",
+        "collect",
         "research",
         "recommend",
         "capital",
@@ -36,7 +37,8 @@ def _unsupported(cmd: str) -> int:
     print(f"BRIDGE_UNSUPPORTED {cmd}")
     print(
         "classic_skills_bridge supports: status, validate, refresh, learn, "
-        "place-ack, abandon, settle, research board/ready, recommend (guidance), "
+        "place-ack, abandon, settle, collect --from --to --live, "
+        "research board/ready, recommend (guidance), "
         "capital status|segments, calibrate rebuild|report, control-signals list "
         "(unfreeze/emit soft-refuse).",
         file=sys.stderr,
@@ -146,6 +148,38 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         metavar="PATH",
         help="Classic results.txt path (YAML template falls back to inbox/results.txt)",
+    )
+
+    p_collect = sub.add_parser(
+        "collect",
+        help="Oddsen collect: required --from --to --live yes|no [--date]",
+    )
+    p_collect.add_argument(
+        "--from",
+        dest="window_from",
+        required=True,
+        metavar="HH:MM",
+        help="Kickoff window start (Europe/Oslo)",
+    )
+    p_collect.add_argument(
+        "--to",
+        dest="window_to",
+        required=True,
+        metavar="HH:MM",
+        help="Kickoff window end (Europe/Oslo)",
+    )
+    p_collect.add_argument(
+        "--live",
+        required=True,
+        choices=("yes", "no"),
+        help="Include live markets (yes|no)",
+    )
+    p_collect.add_argument(
+        "--date",
+        dest="day",
+        default=None,
+        metavar="YYYY-MM-DD",
+        help="Calendar day for HH:MM window (default: today Europe/Oslo)",
     )
 
     p_rs = sub.add_parser(
@@ -321,6 +355,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             items_json=getattr(args, "items_json", None),
             results=getattr(args, "results", None),
         )
+    if args.cmd == "collect":
+        from nt_bridge.commands.collect import run as collect_run
+
+        # Re-parse collect flags in the command module (single source of validation).
+        rest = raw[1:]
+        return collect_run(rest)
     if args.cmd == "research":
         from nt_bridge.commands.research import run_board, run_ready
 
