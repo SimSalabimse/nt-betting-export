@@ -25,6 +25,8 @@ KNOWN_COMMANDS = frozenset(
         "capital",
         "calibrate",
         "control-signals",
+        "desk-event",
+        "desk_event",
     }
 )
 
@@ -32,6 +34,7 @@ KNOWN_COMMANDS = frozenset(
 _CMD_ALIASES = {
     "place_ack": "place-ack",
     "assert_can_bet": "assert-can-bet",
+    "desk_event": "desk-event",
 }
 
 
@@ -44,7 +47,7 @@ def _unsupported(cmd: str) -> int:
         "assert-can-bet, "
         "research board/ready, recommend (guidance), "
         "capital status|segments, calibrate rebuild|report, control-signals list "
-        "(unfreeze/emit soft-refuse).",
+        "(unfreeze/emit soft-refuse), desk-event.",
         file=sys.stderr,
     )
     return 1
@@ -270,6 +273,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_rev.add_argument("rest", nargs="*", default=[])
     p_rev.add_argument("--id", default="")
 
+    p_de = sub.add_parser(
+        "desk-event",
+        help="Append or tail data/state/desk_run_events.jsonl (Phase F progress)",
+    )
+    p_de.add_argument("--stage", default=None)
+    p_de.add_argument(
+        "--status",
+        default="ok",
+        choices=("ok", "warn", "error", "skipped"),
+    )
+    p_de.add_argument("--run-id", default=None, dest="run_id")
+    p_de.add_argument("--detail", default=None)
+    p_de.add_argument("--halt", action="store_true")
+    p_de.add_argument("--tail", type=int, default=None)
+
     return parser
 
 
@@ -409,5 +427,10 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         act = getattr(args, "cs_action", None) or "list"
         return cs_run(act)
+    if args.cmd == "desk-event":
+        from nt_bridge.commands.desk_event import run as desk_event_run
+
+        # Re-parse in command module for consistent flags
+        return desk_event_run(raw[1:])
 
     return _unsupported(str(args.cmd))

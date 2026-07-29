@@ -9,6 +9,39 @@ description: Primary daily desk orchestrator. Activate on /desk-run, “full run
 
 **Place mode B:** auto-log Pending + write `outbox/PLACE_THESE.md` + print place-ack checklist. **Never** submit tickets on the NT website/API.
 
+## Phase F — sub-agents + mutation monopoly
+
+| Stage | Owner | Side-effects |
+|-------|--------|--------------|
+| 0a–0c | **settle-learn** | settle + learn= table; edges only if `may_update_edges` |
+| 0d | orchestrator | `assert-can-bet`; halt if exit 1 |
+| 1 collect | **collect** | `run_nt.py collect`; empty → fail closed |
+| 2 stage1 | **stage1-scan** | shortlist 8–15; **board quality gate** |
+| 3 research | **research-seat** × **N ≤ 4** (parallel) | **none** on ledger — see `research-seat.md` |
+| 4 portfolio | **portfolio** | proposal only; **no** append |
+| 5–7 | **mutator** only | `append_pending` + refresh + PLACE_THESE — see `mutator.md` |
+| 8 reply | orchestrator | operator sections |
+
+**Mutation monopoly (hard):** research-seat and portfolio **must not** call `append_pending`, place-ack, abandon, or settle. Only the mutator step may append Pending after portfolio.
+
+**Board quality gate:** after stage1 shortlist, evaluate with `nt_bridge.board_quality.assess_board(events, shortlist)`. If `action=rebuild_shortlist`, rebuild across market families (not 2× HUB-only when diversifying markets exist). Optional re-collect once if board thin.
+
+**Events:** emit progress via:
+
+```powershell
+python run_nt.py desk-event --stage <start|settle|learn|can_bet|collect|stage1|research|portfolio|auto_log|place_these|done|halt> --status ok|warn|error|skipped [--detail "{...}"] [--halt]
+```
+
+Log path: `data/state/desk_run_events.jsonl`.
+
+**hold / dry:**
+
+| Mode | Research | append_pending | PLACE_THESE |
+|------|----------|----------------|------------|
+| normal | yes | **yes** (mutator) | final + bet_ids |
+| `hold` | yes | **no** `append_pending` | proposed only |
+| `dry=yes` | yes | **no** | proposed only |
+
 ## Required arguments
 
 | Arg | Required | Meaning |
@@ -18,6 +51,7 @@ description: Primary daily desk orchestrator. Activate on /desk-run, “full run
 | `live` | **Yes** | `yes` \| `no` |
 | `date` | No | Calendar day for HH:MM window (default: today Europe/Oslo) |
 | `hold` | No | Research + PLACE_THESE only; **no** `append_pending` |
+| `dry` | No | Same as hold for mutator (no append); still emit events |
 | `odds` | No | Path to existing odds dump; skip collect (still after Stage 0) |
 
 Example: `/desk-run from=14:00 to=23:00 live=yes`
@@ -122,28 +156,34 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 - Parse every market in the dump (`nt-betting-workflow` Stage 1).
 - Flag rough positive EV (prob × odds > 1.05+) or misprices.
 - Shortlist **8–15** candidates with rough EV + why. Never skip a major market category.
-- **Board quality gate:** if the dump is essentially HUB-only (no totals/HC/props/other sports), **do not** silently ship a 2× HUB football slip. Re-collect / fix collect enrichment, or widen shortlist across available market families and sports. Diversify rule is max 2/category and ≥2 sports **or** types — selection philosophy stays classic (mixed HUB + totals + individual sports), **not** “HUB-only because collect was thin.”
+- **Board quality gate (Phase F):** run `assess_board` on structured events + shortlist (`cat` tags). If `rebuild_shortlist`, force diversify across TOTALS/BTTS/ML/HC/GAMES when those markets exist. If the dump is essentially HUB-only with no diversify markets, re-collect once or accept thin board honestly — **do not** invent non-board markets. Never silently ship 2× HUB football when other sports/markets are on the board.
 - Web sources are **evidence**, not a reason to shrink the portfolio to fewer market types.
+- Emit: `desk-event --stage stage1 --status ok|warn`.
 
-### 3 — Stage 2 deep research + live web
+### 3 — Stage 2 deep research + live web (**research-seat** × N≤4)
 
-- Invoke **betting-value-calculator** for EV/stakes.
-- Best-effort live web per shortlisted seat (web_search / browse / Firecrawl as available).
-- Before auto-log, every candidate Notes string **must** append either:
+- Spawn parallel **research-seat** agents (see `research-seat.md`); cap **N ≤ 4**.
+- Invoke **betting-value-calculator** for EV/stakes (orchestrator or seat).
+- Best-effort live web per shortlisted seat.
+- Before mutator, every candidate Notes string **must** append either:
   - `sources=https://…|https://…` — pipe-separated absolute https URLs, **or**
   - `NO_WEB=timeout|no_results|offline|user_skip`
 - If both tokens appear, prefer `sources=`.
 - Prefer **drop seat** over log without a sources token.
 - Hard filters: max **2** per category; ≥ **2** sports/types; stake **≥ 10 NOK**; phase band + daily/portfolio caps; no doubles in 1A.
+- **Research seats never append Pending.**
+- Emit: `desk-event --stage research --status ok`.
 
 ### 4 — Portfolio
 
 - Final place set only: min stake 10 NOK, diversification, daily/phase caps from `config.yaml` + `current_bankroll.md` / `risk.json`.
 - Skills sole author — never invent Pending rows outside this research path.
+- Portfolio agent: **proposal only** (no append).
+- Emit: `desk-event --stage portfolio --status ok`.
 
-### 5 — Auto-log (unless `--hold`)
+### 5 — Auto-log via **mutator** (unless `--hold` / dry)
 
-**Do not wait for “Confirm A”.** After Stage 2 portfolio is ready, append immediately unless `hold` / dry-run / user said do not log.
+**Do not wait for “Confirm A”.** After Stage 2 portfolio is ready, mutator appends immediately unless `hold` / `dry` / user said do not log. See `mutator.md`.
 
 ```powershell
 python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <match_kickoff_date> <match> <selection> <odds> <stake> "p_model=…; EV=…; sources=https://…|…"

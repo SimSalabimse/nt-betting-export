@@ -13,6 +13,8 @@ Full engine: `nt-betting-tracker` with `python -m nt …` (reference only; not r
 | Workspace / capability | Fidelity | Notes |
 |------------------------|----------|--------|
 | **Daily desk-run** (`/desk-run`) | **Works fully** (skills orchestrator) | Requires `from`/`to`/`live`; Stage 0 settle → learn=` table → assert-can-bet → collect → Stage 1–2 → auto-log → PLACE_THESE; never auto-places on NT |
+| **desk_run_events progress** | **Works with bridge semantics** | `data/state/desk_run_events.jsonl` via `run_nt.py desk-event`; Lumina reads tail for stage strip |
+| **Place-ack queue (Pending)** | **Works with bridge semantics** | Open Pending from `data/bets.csv` + PLACE_THESE; operator place-ack CLI |
 | **Collect (live Oddsen)** | **Works fully** (bridge CLI) | `python run_nt.py collect --from HH:MM --to HH:MM --live yes\|no`; empty board → exit **1** fail-closed; dump + `data/odds/latest.json` |
 | Dashboard equity / liquid / open risk | **Works fully** (bridge math) | Open risk = Pending + ConfirmedPlaced; live from sync |
 | Bets explorer + filters + charts | **Works fully** | Needs settled+pending data; Refresh |

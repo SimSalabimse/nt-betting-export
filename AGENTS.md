@@ -5,7 +5,9 @@ Always follow this AGENTS.md by the letter.
 ## Daily order (mandatory)
 
 **Primary entry:** skill **`desk-run`** (`/desk-run`, “full run”, “daily desk run”).  
-**Required every full day:** `from`, `to`, `live` (no silent default window). Optional: `date`, `hold`, `odds`.
+**Required every full day:** `from`, `to`, `live` (no silent default window). Optional: `date`, `hold`, `dry`, `odds`.
+
+**Phase F:** desk-run may spawn sub-agents for research (N≤4); only the **mutator** step may `append_pending`. Progress: `data/state/desk_run_events.jsonl` via `python run_nt.py desk-event …`. Spec: `docs/superpowers/specs/2026-07-29-desk-run-subagents-phase-f-design.md`.
 
 Full path (skill orchestrates; CLI helpers only):
 
