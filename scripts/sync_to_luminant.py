@@ -27,6 +27,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Repo root must be on path so `nt_bridge.*` imports work when this file is run as
+# `python scripts/sync_to_luminant.py` (sys.path[0] is otherwise scripts/).
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 # Classic ledger taxonomy SSOT (OPEN_RESULTS / TERMINAL_RESULTS / fold)
 _TAX_DIR = ROOT / "nt-betting-tracker" / "scripts"
 if str(_TAX_DIR) not in sys.path:
@@ -131,21 +135,10 @@ def _looks_like_tennis_match(match: str) -> bool:
 
 
 def guess_sport(match: str, selection: str) -> str:
-    """Delegate to shared classifier (baseball/tennis before football)."""
-    try:
-        from nt_bridge.sport_label import guess_sport as _gs
+    """Delegate to shared classifier (baseball/snooker/tennis before football)."""
+    from nt_bridge.sport_label import guess_sport as _gs
 
-        return _gs(match, selection)
-    except Exception:
-        # Fallback if package import fails mid-bootstrap
-        text = f"{match} {selection}".lower()
-        if "innings" in text or "mlb" in text:
-            return "baseball"
-        if _looks_like_tennis_match(match):
-            return "tennis"
-        if any(k in text for k in ("hub:", "uavgjort", "m\u00e5l", "btts")):
-            return "football"
-        return ""
+    return _gs(match, selection)
 
 
 def normalize_result(raw: str) -> str:
