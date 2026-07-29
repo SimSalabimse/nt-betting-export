@@ -895,6 +895,37 @@ def _events_from_event_group(payload: dict, sport_ctx: str | None) -> list[dict]
 # Write paths + collect_all (Task 2)
 # ---------------------------------------------------------------------------
 
+# Real package root (not monkeypatched ROOT) — scripts live here.
+_PKG_ROOT = Path(__file__).resolve().parent.parent
+_converter_mod: Any | None = None
+
+
+def _inbox_odds_converter() -> Any:
+    """Load scripts/inbox_odds_to_structured.py (SSOT for structured odds shape)."""
+    global _converter_mod
+    if _converter_mod is not None:
+        return _converter_mod
+    import importlib.util
+
+    path = _PKG_ROOT / "scripts" / "inbox_odds_to_structured.py"
+    if not path.is_file():
+        raise FileNotFoundError(f"missing dump converter: {path}")
+    spec = importlib.util.spec_from_file_location(
+        "nt_bridge_inbox_odds_to_structured", path
+    )
+    if spec is None or spec.loader is None:
+        raise ImportError(f"cannot load dump converter: {path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _converter_mod = mod
+    return mod
+
+
+def structured_events_from_dump(dump_text: str) -> list[dict]:
+    """Rebuild Lumina/converter-shape events from NT dump text (SSOT parser)."""
+    mod = _inbox_odds_converter()
+    return mod.merge_unique(mod.parse_dump(dump_text or ""))
+
 
 def write_collect_outputs(
     events: list[dict],
@@ -908,14 +939,14 @@ def write_collect_outputs(
     now: datetime | None = None,
 ) -> dict[str, Any]:
     """
-    Write dump + structured JSON under ROOT (monkeypatchable for tests).
+    Write dump then rebuild structured odds via dump parser SSOT under ROOT.
 
     Paths:
       nt-betting-tracker/inbox/odds/current_odds_{day}_{HHMM}.txt
       inbox/odds/ (if present — junction)
-      data/odds/latest.json
-      artifacts/odds_structured.json
-      data/odds/collections/collection_{stamp}.json
+      data/odds/latest.json          ← converter shape (parse_dump)
+      artifacts/odds_structured.json ← converter shape
+      data/odds/collections/collection_{stamp}.json  ← rich collector audit
       data/odds/latest_meta.json
     """
     root = ROOT
@@ -956,15 +987,16 @@ def write_collect_outputs(
     art = root / "artifacts"
     art.mkdir(parents=True, exist_ok=True)
 
-    serial = events_to_serializable(events)
+    # Board SSOT: same shape as scripts/inbox_odds_to_structured.py
+    board_events = structured_events_from_dump(dump)
+    board_json = json.dumps(board_events, ensure_ascii=False, indent=2) + "\n"
     latest = odds_dir / "latest.json"
-    latest.write_text(
-        json.dumps(serial, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    structured = art / "odds_structured.json"
-    structured.write_text(
-        json.dumps(serial, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    latest.write_text(board_json, encoding="utf-8")
+    structured_path = art / "odds_structured.json"
+    structured_path.write_text(board_json, encoding="utf-8")
+
+    # Audit: keep full collector-serializable payload (+ window / audits)
+    serial = events_to_serializable(events)
     coll_path = coll_dir / f"collection_{stamp}.json"
     coll_path.write_text(
         json.dumps(
@@ -975,6 +1007,7 @@ def write_collect_outputs(
                 "live": live,
                 "day": day_str,
                 "n_events": len(events),
+                "n_events_board": len(board_events),
                 "audits": audits or [],
                 "events": serial,
             },
@@ -985,6 +1018,11 @@ def write_collect_outputs(
         encoding="utf-8",
     )
 
+    by_sport: dict[str, int] = {}
+    for e in board_events:
+        s = e.get("sport") or "Unknown"
+        by_sport[s] = by_sport.get(s, 0) + 1
+
     meta: dict[str, Any] = {
         "ok": True,
         "collected_at": utc_now(),
@@ -992,14 +1030,16 @@ def write_collect_outputs(
         "window_to": window_to,
         "live": live,
         "day": day_str,
-        "n_events": len(events),
-        "by_sport": _count_sport(events),
+        "n_events": len(board_events),
+        "n_events_collected": len(events),
+        "by_sport": by_sport,
         "dump_path": str(dump_path),
         "odds_latest": str(latest),
-        "odds_structured": str(structured),
+        "odds_structured": str(structured_path),
         "collection_path": str(coll_path),
+        "source": "dump_parser_ssot",
         "audits": audits or [],
-        "note": "Personal-use rate-limited collection. Explicit kickoff window required.",
+        "note": "Personal-use rate-limited collection. Structured odds rebuilt via inbox dump parser.",
     }
     (odds_dir / "latest_meta.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

@@ -102,6 +102,7 @@ def test_filter_inclusive_endpoints():
 
 
 def test_write_collect_outputs(tmp_path, monkeypatch):
+    import json
     from nt_bridge import collector as col
 
     monkeypatch.setattr(col, "ROOT", tmp_path)
@@ -112,10 +113,20 @@ def test_write_collect_outputs(tmp_path, monkeypatch):
         [{
             "idfoevent": "1",
             "event": "H - A",
+            "home": "H",
+            "away": "A",
             "sport": "Football",
+            "tournament": "Test League",
             "kickoff": "2026-07-29T18:00:00+02:00",
             "is_live": False,
-            "markets": [{"market": "HUB", "outcomes": [{"outcome": "H", "odds": 1.9}]}],
+            "markets": [{
+                "market": "HUB",
+                "outcomes": [
+                    {"outcome": "H", "odds": 1.9},
+                    {"outcome": "Uavgjort", "odds": 3.4},
+                    {"outcome": "A", "odds": 4.0},
+                ],
+            }],
         }],
         window_from="14:00",
         window_to="23:00",
@@ -134,3 +145,17 @@ def test_write_collect_outputs(tmp_path, monkeypatch):
     assert len(colls) == 1
     dump_text = Path(meta["dump_path"]).read_text(encoding="utf-8")
     assert "Event: H - A" in dump_text
+
+    # Structured board must match converter SSOT shape (not raw collector fields only)
+    board = json.loads((tmp_path / "data" / "odds" / "latest.json").read_text(encoding="utf-8"))
+    assert len(board) == 1
+    row = board[0]
+    assert "competition" in row
+    assert "kickoff_iso" in row
+    assert row.get("sport_source")  # e.g. inbox_txt
+    assert row.get("kickoff_iso") or row.get("kickoff")
+    art = json.loads((tmp_path / "artifacts" / "odds_structured.json").read_text(encoding="utf-8"))
+    assert art[0].get("sport_source") == row.get("sport_source")
+    # Audit collection keeps rich collector payload
+    audit = json.loads(colls[0].read_text(encoding="utf-8"))
+    assert "events" in audit and audit["events"][0].get("idfoevent") == "1"
