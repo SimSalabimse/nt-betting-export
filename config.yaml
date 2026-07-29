@@ -158,3 +158,14 @@ paths:
 
 git:
   auto_commit: false
+
+# Oddsen content API collector (personal-use, rate-limited). CLI must pass window + live.
+collector:
+  enabled: true
+  api_url: "https://www-opr1.sport2.norsk-tipping.no/services/content/get"
+  rate_limit_seconds: 0.15
+  max_workers: 8
+  max_prematch_events: 200
+  max_live_events: 80
+  region: "1355"
+  include_live_default: false  # CLI/skill still must pass live explicitly

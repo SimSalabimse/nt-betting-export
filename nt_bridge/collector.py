@@ -1,16 +1,62 @@
 """
-Pure NT dump helpers ported from nt-desk (no network, no ntdesk imports).
+NT Oddsen collector — pure dump helpers + network collect + explicit kickoff windows.
 
-Fractional odds conversion, market/selection parsing, and NT-like text dump
-formatting for inbox odds files (Sport:, Kick-off:, Event: lines).
+Self-contained port from nt-desk (no ntdesk imports). Personal-use, rate-limited.
+Manual inbox paste remains a perfect fallback.
 """
 from __future__ import annotations
 
+import json
 import re
-from datetime import datetime, timedelta, timezone
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
 
 CEST = timezone(timedelta(hours=2))
+
+ROOT = Path(__file__).resolve().parent.parent
+
+DEFAULT_API = "https://www-opr1.sport2.norsk-tipping.no/services/content/get"
+DEFAULT_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0",
+    "Accept": "application/json",
+    "Content-Type": "application/json",
+    "poseidon": "oddsen",
+    "Origin": "https://www.norsk-tipping.no",
+    "Referer": "https://www.norsk-tipping.no/sport/oddsen/sportsbook/",
+}
+
+CODE_MAP = {
+    "FBL": "Football",
+    "HBL": "Handball",
+    "IHO": "Ice Hockey",
+    "HKY": "Ice Hockey",
+    "BKB": "Basketball",
+    "TEN": "Tennis",
+    "TNS": "Tennis",
+    "BSB": "Baseball",
+    "CSG": "Counter-Strike",
+    "CST": "Counter-Strike",
+    "DOT": "Dota 2",
+    "LOL": "LoL",
+    "SNK": "Snooker",
+    "SNR": "Snooker",
+    "DAR": "Darts",
+    "DRT": "Darts",
+    "VOL": "Volleyball",
+    "AFB": "American Football",
+    "MMA": "MMA",
+    "BOX": "Boxing",
+}
+
+
+# ---------------------------------------------------------------------------
+# Pure helpers (Task 1)
+# ---------------------------------------------------------------------------
 
 
 def utc_now() -> str:
@@ -95,6 +141,9 @@ def parse_ts(ts: Any) -> datetime | None:
         )
         if m:
             s = f"{m.group(1)}{m.group(2)}:{m.group(3)}"
+        # Human form "YYYY-MM-DD HH:MM" (no T)
+        if " " in s and "T" not in s and re.match(r"\d{4}-\d{2}-\d{2} ", s):
+            s = s.replace(" ", "T", 1)
         dt = datetime.fromisoformat(s)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=CEST)
@@ -214,3 +263,823 @@ def format_nt_dump(events: list[dict]) -> str:
         lines.append("")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Explicit Europe/Oslo window (Task 2)
+# ---------------------------------------------------------------------------
+
+
+def parse_oslo_hhmm(s: str, day: date | str) -> datetime:
+    """Parse HH:MM (or H:MM) on a given calendar day as Europe/Oslo (CEST +02 ok)."""
+    s = str(s).strip()
+    if isinstance(day, str):
+        d = date.fromisoformat(day[:10])
+    else:
+        d = day
+    m = re.fullmatch(r"(\d{1,2}):(\d{2})", s)
+    if not m:
+        raise ValueError(f"expected HH:MM, got {s!r}")
+    h, mi = int(m.group(1)), int(m.group(2))
+    if not (0 <= h <= 23 and 0 <= mi <= 59):
+        raise ValueError(f"invalid time {s!r}")
+    return datetime(d.year, d.month, d.day, h, mi, tzinfo=CEST)
+
+
+def parse_oslo_window(
+    window_from: str,
+    window_to: str,
+    day: str | date | None = None,
+) -> tuple[datetime, datetime]:
+    """
+    Parse kickoff window bounds in Europe/Oslo.
+
+    Accepts HH:MM (uses day, default today Oslo) or YYYY-MM-DD HH:MM / ISO-ish.
+    """
+    if day is None:
+        day_d = datetime.now(CEST).date()
+    elif isinstance(day, date) and not isinstance(day, datetime):
+        day_d = day
+    else:
+        day_d = date.fromisoformat(str(day)[:10])
+
+    def _one(raw: str) -> datetime:
+        raw = str(raw).strip()
+        if re.fullmatch(r"\d{1,2}:\d{2}", raw):
+            return parse_oslo_hhmm(raw, day_d)
+        # Full datetime forms
+        if re.match(r"\d{4}-\d{2}-\d{2}", raw):
+            if "T" not in raw and " " in raw:
+                raw = raw.replace(" ", "T", 1)
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+                # date only → start of day
+                d = date.fromisoformat(raw)
+                return datetime(d.year, d.month, d.day, 0, 0, tzinfo=CEST)
+            # append seconds if needed
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{1,2}:\d{2}", raw):
+                raw = raw + ":00"
+            dt = parse_ts(raw)
+            if dt is None:
+                raise ValueError(f"unparseable window bound {raw!r}")
+            return dt
+        raise ValueError(f"unparseable window bound {raw!r}")
+
+    start, end = _one(window_from), _one(window_to)
+    if end < start:
+        raise ValueError(f"window_to {end.isoformat()} before window_from {start.isoformat()}")
+    return start, end
+
+
+def filter_events_by_kickoff(
+    events: list[dict],
+    start: datetime,
+    end: datetime,
+) -> list[dict]:
+    """Keep events whose kickoff is within [start, end] inclusive."""
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=CEST)
+    else:
+        start = start.astimezone(CEST)
+    if end.tzinfo is None:
+        end = end.replace(tzinfo=CEST)
+    else:
+        end = end.astimezone(CEST)
+
+    out: list[dict] = []
+    for ev in events or []:
+        ko = ev.get("kickoff_dt")
+        if not isinstance(ko, datetime):
+            ko = parse_ts(ev.get("kickoff"))
+        if ko is None:
+            continue
+        if ko.tzinfo is None:
+            ko = ko.replace(tzinfo=CEST)
+        else:
+            ko = ko.astimezone(CEST)
+        if start <= ko <= end:
+            out.append(ev)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Network client + normalize (ported from nt-desk)
+# ---------------------------------------------------------------------------
+
+
+class RateLimiter:
+    def __init__(self, min_interval: float = 0.15) -> None:
+        self.min_interval = max(0.05, float(min_interval))
+        self._last = 0.0
+
+    def wait(self) -> None:
+        now = time.monotonic()
+        gap = self._last + self.min_interval - now
+        if gap > 0:
+            time.sleep(gap)
+        self._last = time.monotonic()
+
+
+def collector_cfg(cfg: dict[str, Any]) -> dict[str, Any]:
+    return dict(cfg.get("collector") or {})
+
+
+def call_api(
+    content_type: str,
+    content_id: str,
+    *,
+    api_url: str = DEFAULT_API,
+    headers: dict[str, str] | None = None,
+    limiter: RateLimiter | None = None,
+    retries: int = 2,
+    timeout: int = 60,
+) -> dict[str, Any]:
+    if limiter:
+        limiter.wait()
+    body = json.dumps(
+        {
+            "contentId": {"type": content_type, "id": str(content_id)},
+            "clientContext": {"language": "NO", "ipAddress": "0.0.0.0"},
+        }
+    ).encode("utf-8")
+    hdrs = dict(headers or DEFAULT_HEADERS)
+    last: Exception | None = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(api_url, data=body, headers=hdrs, method="POST")
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as e:
+            last = e
+            time.sleep(0.3 * (attempt + 1))
+    return {"errorType": "REQUEST_FAILED", "data": [], "error": str(last)}
+
+
+def sport_label(raw: dict, nav: str | None = None) -> str:
+    code = str(raw.get("idfosporttype") or "").upper()
+    code = re.sub(r"RAT\d+$", "", code)
+    if code in CODE_MAP:
+        return CODE_MAP[code]
+    name = (
+        raw.get("sporttypename")
+        or raw.get("sportName")
+        or raw.get("sportname")
+        or nav
+        or code
+        or "Unknown"
+    )
+    name = re.sub(r"\s+Rating\s+\d+\s*$", "", str(name), flags=re.I).strip()
+    return name or "Unknown"
+
+
+def normalize_event(raw: dict, *, source: str, is_live: bool = False) -> dict | None:
+    markets = parse_markets(raw.get("markets") or [])
+    if not markets:
+        return None
+    home = raw.get("participantname_home") or ""
+    away = raw.get("participantname_away") or ""
+    name = raw.get("name") or raw.get("eventname")
+    if not name and home and away:
+        name = f"{home} - {away}"
+    if not name:
+        return None
+    eid = str(raw.get("idfoevent") or "")
+    ko = parse_ts(raw.get("tsstart"))
+    return {
+        "idfoevent": eid,
+        "event": str(name).strip(),
+        "home": home,
+        "away": away,
+        "sport": sport_label(raw),
+        "sport_code": str(raw.get("idfosporttype") or ""),
+        "tournament": raw.get("tournamentname") or "",
+        "kickoff": ko.isoformat() if ko else (raw.get("tsstart") or ""),
+        "kickoff_dt": ko,
+        "istradable": bool(raw.get("istradable", True)),
+        "source": source,
+        "is_live": is_live,
+        "n_markets": len(markets),
+        "markets": markets,
+    }
+
+
+def _count_sport(events: list[dict]) -> dict[str, int]:
+    c: dict[str, int] = {}
+    for e in events:
+        s = e.get("sport") or "Unknown"
+        c[s] = c.get(s, 0) + 1
+    return c
+
+
+def events_to_serializable(events: list[dict]) -> list[dict]:
+    """Drop non-JSON kickoff_dt."""
+    out = []
+    for e in events:
+        d = {k: v for k, v in e.items() if k != "kickoff_dt"}
+        out.append(d)
+    return out
+
+
+# ---- Live ----
+
+
+def collect_live(
+    cfg: dict[str, Any],
+    *,
+    sport_filter: str | None = None,
+    limiter: RateLimiter | None = None,
+) -> tuple[list[dict], dict[str, Any]]:
+    cc = collector_cfg(cfg)
+    api = cc.get("api_url") or DEFAULT_API
+    headers = dict(DEFAULT_HEADERS)
+    if cc.get("user_agent"):
+        headers["User-Agent"] = str(cc["user_agent"])
+    limiter = limiter or RateLimiter(float(cc.get("rate_limit_seconds", 0.15)))
+    max_events = int(cc.get("max_live_events", 80))
+    audit: dict[str, Any] = {
+        "mode": "live",
+        "sports": [],
+        "errors": [],
+        "n_events": 0,
+    }
+    events_out: list[dict] = []
+
+    sports_payload = call_api(
+        "inplaySportListBySportType", "", api_url=api, headers=headers, limiter=limiter
+    )
+    sports = sports_payload.get("data") or []
+    if not isinstance(sports, list):
+        sports = []
+        audit["errors"].append("inplaySportList empty/fail")
+
+    for s in sports:
+        if not isinstance(s, dict):
+            continue
+        code = str(s.get("idfosporttype") or "")
+        audit["sports"].append(
+            {
+                "code": code,
+                "name": s.get("sporttypename") or code,
+                "numEvents": s.get("numEvents"),
+            }
+        )
+        if sport_filter and code.upper() != sport_filter.upper():
+            continue
+
+        thin_payload = call_api(
+            "liveDataSummaryAdvancedListBySportType",
+            code,
+            api_url=api,
+            headers=headers,
+            limiter=limiter,
+        )
+        thin = thin_payload.get("data") or []
+        if not isinstance(thin, list):
+            continue
+        for tev in thin:
+            if not isinstance(tev, dict):
+                continue
+            if len(events_out) >= max_events:
+                break
+            eid = str(tev.get("idfoevent") or "")
+            if not eid:
+                continue
+            full_payload = call_api(
+                "eventFullMarkets",
+                eid,
+                api_url=api,
+                headers=headers,
+                limiter=limiter,
+            )
+            full = full_payload.get("data")
+            if isinstance(full, dict) and (full.get("markets") or []):
+                n = normalize_event(full, source="eventFullMarkets", is_live=True)
+            else:
+                n = normalize_event(tev, source="liveDataSummary", is_live=True)
+            if n:
+                events_out.append(n)
+        if len(events_out) >= max_events:
+            break
+
+    audit["n_events"] = len(events_out)
+    audit["by_sport"] = _count_sport(events_out)
+    return events_out, audit
+
+
+# ---- Prematch (navigation → event groups) ----
+
+
+def compute_prematch_window(
+    cfg: dict[str, Any], now: datetime | None = None
+) -> tuple[datetime, datetime, datetime]:
+    cc = collector_cfg(cfg)
+    if now is None:
+        now = datetime.now(CEST)
+    elif now.tzinfo is None:
+        now = now.replace(tzinfo=CEST)
+    else:
+        now = now.astimezone(CEST)
+    buf = int(cc.get("prematch_buffer_minutes", 40))
+    hour = int(cc.get("prematch_horizon_next_day_hour", 17))
+    min_ko = now + timedelta(minutes=buf)
+    max_ko = (now + timedelta(days=1)).replace(
+        hour=hour, minute=0, second=0, microsecond=0
+    )
+    return now, min_ko, max_ko
+
+
+def collect_prematch(
+    cfg: dict[str, Any],
+    *,
+    limiter: RateLimiter | None = None,
+    start: datetime | None = None,
+    end: datetime | None = None,
+) -> tuple[list[dict], dict[str, Any]]:
+    """Collect prematch events. Prefer explicit start/end kickoff window when given."""
+    cc = collector_cfg(cfg)
+    api = cc.get("api_url") or DEFAULT_API
+    region = str(cc.get("region") or "1355")
+    headers = dict(DEFAULT_HEADERS)
+    if cc.get("user_agent"):
+        headers["User-Agent"] = str(cc["user_agent"])
+    limiter = limiter or RateLimiter(float(cc.get("rate_limit_seconds", 0.15)))
+    workers = int(cc.get("max_workers", 8))
+    max_events = int(cc.get("max_prematch_events", 200))
+
+    if start is not None and end is not None:
+        now = datetime.now(CEST)
+        min_ko = start.astimezone(CEST) if start.tzinfo else start.replace(tzinfo=CEST)
+        max_ko = end.astimezone(CEST) if end.tzinfo else end.replace(tzinfo=CEST)
+    else:
+        now, min_ko, max_ko = compute_prematch_window(cfg)
+
+    audit: dict[str, Any] = {
+        "mode": "prematch",
+        "window": {
+            "now": now.isoformat(),
+            "min_ko": min_ko.isoformat(),
+            "max_ko": max_ko.isoformat(),
+        },
+        "errors": [],
+        "n_roots": 0,
+        "root_names": [],
+        "n_market_groups": 0,
+        "n_events": 0,
+    }
+
+    nav = call_api(
+        "boNavigationTree", region, api_url=api, headers=headers, limiter=limiter
+    )
+    nav_data = nav.get("data") or []
+    if not isinstance(nav_data, list):
+        audit["errors"].append(f"nav tree fail: {nav.get('errorType')}")
+        return [], audit
+
+    sport_names = {
+        "fotball",
+        "football",
+        "tennis",
+        "basketball",
+        "baseball",
+        "ishockey",
+        "ice hockey",
+        "håndball",
+        "handball",
+        "darts",
+        "snooker",
+        "counter-strike",
+        "dota 2",
+        "league of legends",
+        "volleyball",
+        "amerikansk fotball",
+        "mma fighting",
+        "golf",
+        "formel 1",
+        "sykkel",
+        "esports",
+    }
+    roots: list[dict] = []
+    seen_root: set[str] = set()
+    for t in nav_data:
+        if not isinstance(t, dict):
+            continue
+        name = (t.get("name") or "").strip()
+        nid = t.get("idfwbonavigation")
+        types = [str(x).upper() for x in (t.get("idfwbonavigationtypes") or [])]
+        if not nid:
+            continue
+        low = name.lower()
+        is_sport = "SPORT" in types or any(
+            low == sn or low.startswith(sn) for sn in sport_names
+        )
+        is_feat = name in (
+            "Populære",
+            "Eliteserien",
+            "Prem. League",
+            "OBOS-ligaen",
+            "Toppserien",
+            "VM 2026",
+        )
+        if is_sport or is_feat:
+            key = str(nid)
+            if key not in seen_root:
+                seen_root.add(key)
+                roots.append(
+                    {
+                        "id": key,
+                        "name": name,
+                        "featured": is_feat and not is_sport,
+                    }
+                )
+
+    roots = roots[:60]
+    audit["n_roots"] = len(roots)
+    audit["root_names"] = [r["name"] for r in roots[:30]]
+    mg_ids: dict[str, dict] = {}
+
+    def fetch_nav(nid: str) -> tuple[str, dict]:
+        return nid, call_api(
+            "boNavigationList",
+            f"{region}/{nid}",
+            api_url=api,
+            headers=headers,
+            limiter=limiter,
+        )
+
+    d0: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(fetch_nav, r["id"]) for r in roots]
+        for fut in as_completed(futs):
+            nid, payload = fut.result()
+            d0[nid] = payload
+
+    depth1: list[tuple[str, str | None]] = []
+    for root in roots:
+        payload = d0.get(root["id"]) or {}
+        sctx = root["name"] if not root.get("featured") else None
+        mgs, children = _extract_mgs(payload, sctx)
+        for mg in mgs:
+            mg_ids[mg["id"]] = mg
+        for ch in children:
+            depth1.append((ch["id"], sctx))
+
+    depth1 = depth1[:280]
+    d1: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(fetch_nav, nid) for nid, _ in depth1]
+        for fut in as_completed(futs):
+            nid, payload = fut.result()
+            d1[nid] = payload
+
+    ctx_d1 = {nid: s for nid, s in depth1}
+    depth2: list[tuple[str, str | None]] = []
+    for nid, payload in d1.items():
+        sctx = ctx_d1.get(nid)
+        mgs, children = _extract_mgs(payload, sctx)
+        for mg in mgs:
+            mg_ids[mg["id"]] = mg
+        for ch in children:
+            if ch.get("num_mg", 0) > 0 or ch.get("num_events", 0) > 0:
+                depth2.append((ch["id"], sctx))
+
+    depth2 = depth2[:400]
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(fetch_nav, nid) for nid, _ in depth2]
+        ctx2 = {nid: s for nid, s in depth2}
+        for fut in as_completed(futs):
+            nid, payload = fut.result()
+            if payload.get("errorType"):
+                continue
+            mgs, _ = _extract_mgs(payload, ctx2.get(nid))
+            for mg in mgs:
+                mg_ids[mg["id"]] = mg
+
+    audit["n_market_groups"] = len(mg_ids)
+    mg_all = list(mg_ids.values())
+    by_sport: dict[str, list[dict]] = {}
+    for mg in mg_all:
+        key = str(mg.get("sport_ctx") or "Unknown")
+        by_sport.setdefault(key, []).append(mg)
+    mg_list: list[dict] = []
+    sports = list(by_sport.keys())
+    idx = {s: 0 for s in sports}
+    while len(mg_list) < 220 and any(idx[s] < len(by_sport[s]) for s in sports):
+        for s in sports:
+            i = idx[s]
+            if i < len(by_sport[s]):
+                mg_list.append(by_sport[s][i])
+                idx[s] = i + 1
+            if len(mg_list) >= 220:
+                break
+    audit["n_mg_fetched"] = len(mg_list)
+    audit["mg_sports"] = {s: len(v) for s, v in by_sport.items()}
+    events_by_id: dict[str, dict] = {}
+
+    def fetch_eg(mg: dict) -> list[dict]:
+        payload = call_api(
+            "eventGroup",
+            mg["id"],
+            api_url=api,
+            headers=headers,
+            limiter=limiter,
+        )
+        return _events_from_event_group(payload, mg.get("sport_ctx"))
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(fetch_eg, mg) for mg in mg_list]
+        for fut in as_completed(futs):
+            try:
+                for ev in fut.result():
+                    eid = ev.get("idfoevent")
+                    if eid and eid not in events_by_id:
+                        events_by_id[eid] = ev
+            except Exception as e:  # noqa: BLE001
+                audit["errors"].append(str(e))
+
+    kept: list[dict] = []
+    for ev in events_by_id.values():
+        ko = ev.get("kickoff_dt")
+        if ko is None:
+            continue
+        if ko < min_ko or ko > max_ko:
+            continue
+        kept.append(ev)
+        if len(kept) >= max_events:
+            break
+
+    kept.sort(key=lambda e: e.get("kickoff_dt") or datetime.max.replace(tzinfo=CEST))
+    audit["n_events"] = len(kept)
+    audit["by_sport"] = _count_sport(kept)
+    return kept, audit
+
+
+def _extract_mgs(
+    payload: dict, sport_ctx: str | None
+) -> tuple[list[dict], list[dict]]:
+    data = payload.get("data") or {}
+    if not isinstance(data, dict):
+        return [], []
+    name = (data.get("name") or "").strip()
+    sctx = sport_ctx or name
+    mgs: list[dict] = []
+    for mg in data.get("marketgroups") or []:
+        mgid = str(mg.get("idfwmarketgroup") or "")
+        if mgid:
+            mgs.append({"id": mgid, "name": mg.get("name") or name, "sport_ctx": sctx})
+    for cat in data.get("marketgroupcategories") or []:
+        for mg in cat.get("marketgroups") or []:
+            mgid = str(mg.get("idfwmarketgroup") or "")
+            if mgid:
+                mgs.append(
+                    {"id": mgid, "name": mg.get("name") or name, "sport_ctx": sctx}
+                )
+    children: list[dict] = []
+    for ch in data.get("bonavigationnodes") or []:
+        cid = ch.get("idfwbonavigation")
+        if not cid:
+            continue
+        children.append(
+            {
+                "id": str(cid),
+                "name": (ch.get("name") or "").strip(),
+                "num_mg": int(ch.get("numfwmarketgroups") or 0),
+                "num_events": int(ch.get("numevents") or ch.get("numEvents") or 0),
+            }
+        )
+    return mgs, children
+
+
+def _events_from_event_group(payload: dict, sport_ctx: str | None) -> list[dict]:
+    data = payload.get("data") or {}
+    if not isinstance(data, dict):
+        return []
+    out: list[dict] = []
+    for ev in data.get("events") or []:
+        if not isinstance(ev, dict):
+            continue
+        if sport_ctx and not ev.get("sportName") and not ev.get("sportname"):
+            ev = {**ev, "sportName": sport_ctx}
+        n = normalize_event(ev, source="eventGroup", is_live=False)
+        if n:
+            out.append(n)
+    if not out and data.get("markets"):
+        by_eid: dict[str, list] = {}
+        meta: dict[str, dict] = {}
+        for m in data.get("markets") or []:
+            if not isinstance(m, dict):
+                continue
+            eid = str(m.get("idfoevent") or "")
+            if not eid:
+                continue
+            by_eid.setdefault(eid, []).append(m)
+            if eid not in meta:
+                meta[eid] = {
+                    "idfoevent": eid,
+                    "name": m.get("eventname"),
+                    "tsstart": m.get("tsstart"),
+                    "idfosporttype": m.get("idfosporttype"),
+                    "sportname": m.get("sportname") or m.get("sportName") or sport_ctx,
+                    "participantname_home": m.get("participantname_home"),
+                    "participantname_away": m.get("participantname_away"),
+                    "tournamentname": m.get("tournamentname"),
+                    "markets": [],
+                }
+        for eid, mkts in by_eid.items():
+            shell = {**meta[eid], "markets": mkts}
+            n = normalize_event(shell, source="eventGroup_markets", is_live=False)
+            if n:
+                out.append(n)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Write paths + collect_all (Task 2)
+# ---------------------------------------------------------------------------
+
+
+def write_collect_outputs(
+    events: list[dict],
+    *,
+    window_from: str,
+    window_to: str,
+    live: bool,
+    day: str | None = None,
+    stamp: str | None = None,
+    audits: list[dict] | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """
+    Write dump + structured JSON under ROOT (monkeypatchable for tests).
+
+    Paths:
+      nt-betting-tracker/inbox/odds/current_odds_{day}_{HHMM}.txt
+      inbox/odds/ (if present — junction)
+      data/odds/latest.json
+      artifacts/odds_structured.json
+      data/odds/collections/collection_{stamp}.json
+      data/odds/latest_meta.json
+    """
+    root = ROOT
+    if now is None:
+        now = datetime.now(CEST)
+    elif now.tzinfo is None:
+        now = now.replace(tzinfo=CEST)
+    else:
+        now = now.astimezone(CEST)
+
+    day_str = day or now.strftime("%Y-%m-%d")
+    if len(day_str) > 10:
+        day_str = day_str[:10]
+    hhmm = now.strftime("%H%M")
+    if stamp is None:
+        stamp = now.strftime("%Y%m%d_%H%M%S")
+
+    classic_odds = root / "nt-betting-tracker" / "inbox" / "odds"
+    classic_odds.mkdir(parents=True, exist_ok=True)
+    dump_name = f"current_odds_{day_str}_{hhmm}.txt"
+    dump_path = classic_odds / dump_name
+
+    dump = format_nt_dump(events)
+    dump_path.write_text(dump, encoding="utf-8")
+
+    # Mirror to root inbox/odds if that path exists (junction or dir)
+    junction_odds = root / "inbox" / "odds"
+    if junction_odds.is_dir() and junction_odds.resolve() != classic_odds.resolve():
+        try:
+            (junction_odds / dump_name).write_text(dump, encoding="utf-8")
+        except OSError:
+            pass
+
+    odds_dir = root / "data" / "odds"
+    odds_dir.mkdir(parents=True, exist_ok=True)
+    coll_dir = odds_dir / "collections"
+    coll_dir.mkdir(parents=True, exist_ok=True)
+    art = root / "artifacts"
+    art.mkdir(parents=True, exist_ok=True)
+
+    serial = events_to_serializable(events)
+    latest = odds_dir / "latest.json"
+    latest.write_text(
+        json.dumps(serial, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    structured = art / "odds_structured.json"
+    structured.write_text(
+        json.dumps(serial, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    coll_path = coll_dir / f"collection_{stamp}.json"
+    coll_path.write_text(
+        json.dumps(
+            {
+                "collected_at": utc_now(),
+                "window_from": window_from,
+                "window_to": window_to,
+                "live": live,
+                "day": day_str,
+                "n_events": len(events),
+                "audits": audits or [],
+                "events": serial,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    meta: dict[str, Any] = {
+        "ok": True,
+        "collected_at": utc_now(),
+        "window_from": window_from,
+        "window_to": window_to,
+        "live": live,
+        "day": day_str,
+        "n_events": len(events),
+        "by_sport": _count_sport(events),
+        "dump_path": str(dump_path),
+        "odds_latest": str(latest),
+        "odds_structured": str(structured),
+        "collection_path": str(coll_path),
+        "audits": audits or [],
+        "note": "Personal-use rate-limited collection. Explicit kickoff window required.",
+    }
+    (odds_dir / "latest_meta.json").write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return meta
+
+
+def collect_all(
+    cfg: dict[str, Any],
+    *,
+    window_from: str,
+    window_to: str,
+    live: bool,
+    day: str | None = None,
+    mode_network: bool = True,
+) -> dict[str, Any]:
+    """
+    Required window_from/window_to (HH:MM or YYYY-MM-DD HH:MM) Europe/Oslo.
+    live: include live markets.
+    mode_network: when False, skip API (offline; empty events still write paths).
+    Returns meta dict with ok, n_events, dump_path, error?.
+    """
+    cc = collector_cfg(cfg)
+    if not cc.get("enabled", True):
+        return {"ok": False, "error": "collector.disabled", "n_events": 0}
+
+    try:
+        start, end = parse_oslo_window(window_from, window_to, day=day)
+    except ValueError as e:
+        return {"ok": False, "error": f"bad_window: {e}", "n_events": 0}
+
+    limiter = RateLimiter(float(cc.get("rate_limit_seconds", 0.15)))
+    events: list[dict] = []
+    audits: list[dict] = []
+
+    if mode_network:
+        pe, pa = collect_prematch(cfg, limiter=limiter, start=start, end=end)
+        pe = filter_events_by_kickoff(pe, start, end)
+        events.extend(pe)
+        audits.append(pa)
+
+        if live:
+            le, la = collect_live(cfg, limiter=limiter)
+            # Live included only when live=True; not window-filtered (in-play KO past)
+            by_id = {e.get("idfoevent"): e for e in events if e.get("idfoevent")}
+            for e in le:
+                eid = e.get("idfoevent")
+                if eid:
+                    by_id[eid] = e
+                else:
+                    events.append(e)
+            events = list(by_id.values()) + [
+                e for e in events if not e.get("idfoevent")
+            ]
+            audits.append(la)
+        else:
+            # Ensure no accidental live flags if caller set live=False
+            events = [e for e in events if not e.get("is_live")]
+    else:
+        audits.append({"mode": "offline", "n_events": 0})
+
+    # Sort prematch by kickoff; live first-ish
+    def _sort_key(e: dict) -> tuple:
+        live_rank = 0 if e.get("is_live") else 1
+        ko = e.get("kickoff_dt") or parse_ts(e.get("kickoff"))
+        ko_s = ko.isoformat() if isinstance(ko, datetime) else "9999"
+        return (live_rank, ko_s)
+
+    events.sort(key=_sort_key)
+
+    day_str = day
+    if day_str is None:
+        day_str = start.strftime("%Y-%m-%d")
+
+    meta = write_collect_outputs(
+        events,
+        window_from=window_from,
+        window_to=window_to,
+        live=live,
+        day=day_str,
+        audits=audits,
+    )
+    return meta
