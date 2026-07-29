@@ -1,18 +1,44 @@
-﻿# RESULTS — process before new odds
+# RESULTS — process before new odds
 # One settled outcome per line. Blank lines and # comments are ignored.
 #
 # Formats (any of these):
 #   A) CSV:  date,match,selection,result,p_l_nok
 #   B) Pipe: date | match | selection | result | p_l_nok
-#   C) Short: match | selection | result | p_l_nok
-#   D) Freeform blocks (also OK):
-#        Paul Tommy
-#        Winner
-#        loss
+#   C) Short: match | selection | result | p_l_nok   (matches pending row by match+selection)
 #
-# result: Win | Loss | Void | Refunded
-# p_l_nok: optional if Win/Loss and stake/odds known in log
+# result: Win | Loss | Void | Refunded | HalfWin | HalfLoss
+# p_l_nok: profit/loss in NOK (+ for win, -stake for loss, 0 for void)
 #
-# After filling, ask Grok: "process results"
-# or: python nt-betting-tracker/scripts/settle_from_results.py
+# Example:
+# 2026-07-28 | Eala, Alexandra vs Zheng, Qinwen | Vinner: Eala, Alexandra | Win | 15.75
+# 2026-07-28 | KuPS vs Sabah Futbol Klubu | HUB: Sabah Futbol Klubu | Loss | -12
+#
+# After filling this file, run:
+#   python nt-betting-tracker/scripts/settle_from_results.py
+# or ask Grok: "process results"
 
+
+
+
+Fenerbahce
+HUB
+Win
+14.80 nok payout
+
+
+
+
+Flamengo
+HUB
+
+
+
+
+Tsitsipas
+Winner
+
+
+
+
+Rockies
++1.5

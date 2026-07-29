@@ -106,3 +106,19 @@ All updates strictly additive. Full GitHub push workflow + tree/SHA/content veri
 - No additive hard rejects. No permanent ban lists.
 - Full post-settlement-learning-reviewer + nt-learning-reviewer structured sections recorded in `rounds/2026-07-28_settlement_batch.md`.
 
+---
+
+**2026-07-29 Additive (Stage 0 midday batch — monitor only)**
+
+**Data**: Fortaleza HUB Win +9.50; Padres −1.5 Loss −10; Higgins ML Win +4.70; Brooksby ML Win +9.20; **Starodubtseva corrected Win→Loss −10** (user misread). Equity **521.45**, open 0. Sample still &lt;8–10 → no promote/pause.
+
+- **Short tennis ML caution reinforced — Monitor**: Starodubtseva @ 1.40 Loss (correction). Prefer mid-band tennis / totals over &lt;1.45 chalk.
+- **MLB −1.5 runline caution — Monitor**: Padres −1.5 Loss; prefer ML/totals with confirmed pitchers until n≥8.
+- **Process: freeform results → structured conversion still required** (parser line-only). Prefer pipe CSV in results.txt.
+
+---
+
+**2026-07-29 desk-run evening — monitor only (no hard edge)**
+
+- **UCL Q2 BTTS after 0–1 1L cagey** (Kairat BTTS Loss): when 1L was low-scoring / clean-sheet away, prefer HUB or skip BTTS unless tempo confirmed. `learn=process_miss` (n=1) → **monitor**, no mult.
+

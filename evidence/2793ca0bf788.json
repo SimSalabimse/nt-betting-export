@@ -1,0 +1,27 @@
+{
+  "bet_id": "2793ca0bf788",
+  "match": "CR Vasco da Gama RJ vs Independiente Medellin",
+  "selection": "Begge lag scorer: Ja",
+  "label": "CR Vasco da Gama RJ vs Independiente Medellin",
+  "p_model": 0.55,
+  "ev": 0.056,
+  "summary": "Round 2026-07-29_1236 — auto-logged portfolio",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.sportytrader.com/en/betting-tips/vasco-da-gama-independiente-medellin-361645/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://scores24.live/en/soccer/m-27-07-2026-vasco-da-gama-independiente-medellin-prediction",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+      "takeaway": "Round 2026-07-29_1236 — auto-logged portfolio"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+  "grade": "B"
+}

@@ -332,6 +332,9 @@ def parse_oslo_window(
         raise ValueError(f"unparseable window bound {raw!r}")
 
     start, end = _one(window_from), _one(window_to)
+    # Overnight HH:MM windows: e.g. from=19:10 to=01:00 → end rolls to next calendar day
+    if end < start and re.fullmatch(r"\d{1,2}:\d{2}", str(window_to).strip()):
+        end = end + timedelta(days=1)
     if end < start:
         raise ValueError(f"window_to {end.isoformat()} before window_from {start.isoformat()}")
     return start, end
@@ -719,17 +722,39 @@ def collect_prematch(
             nid, payload = fut.result()
             d0[nid] = payload
 
-    depth1: list[tuple[str, str | None]] = []
+    def _rr_cap(
+        items_by_key: dict[str, list[tuple[str, str | None]]], cap: int
+    ) -> list[tuple[str, str | None]]:
+        """Round-robin by sport so Fotball cannot monopolize depth caps."""
+        out: list[tuple[str, str | None]] = []
+        keys = list(items_by_key.keys())
+        idx = {k: 0 for k in keys}
+        while len(out) < cap and any(idx[k] < len(items_by_key[k]) for k in keys):
+            for k in keys:
+                i = idx[k]
+                if i < len(items_by_key[k]):
+                    out.append(items_by_key[k][i])
+                    idx[k] = i + 1
+                if len(out) >= cap:
+                    break
+        return out
+
+    depth1_by: dict[str, list[tuple[str, str | None]]] = {}
     for root in roots:
         payload = d0.get(root["id"]) or {}
         sctx = root["name"] if not root.get("featured") else None
         mgs, children = _extract_mgs(payload, sctx)
         for mg in mgs:
             mg_ids[mg["id"]] = mg
+        sport_key = str(sctx or root["name"] or "Unknown")
         for ch in children:
-            depth1.append((ch["id"], sctx))
+            depth1_by.setdefault(sport_key, []).append((ch["id"], sctx))
 
-    depth1 = depth1[:280]
+    depth1_cap = int(cc.get("nav_depth1_cap", 400))
+    depth1 = _rr_cap(depth1_by, depth1_cap)
+    audit["depth1_by_sport"] = {k: len(v) for k, v in depth1_by.items()}
+    audit["depth1_fetched"] = len(depth1)
+
     d1: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(fetch_nav, nid) for nid, _ in depth1]
@@ -738,17 +763,27 @@ def collect_prematch(
             d1[nid] = payload
 
     ctx_d1 = {nid: s for nid, s in depth1}
-    depth2: list[tuple[str, str | None]] = []
+    depth2_by: dict[str, list[tuple[str, str | None]]] = {}
     for nid, payload in d1.items():
         sctx = ctx_d1.get(nid)
         mgs, children = _extract_mgs(payload, sctx)
         for mg in mgs:
             mg_ids[mg["id"]] = mg
+        sport_key = str(sctx or "Unknown")
         for ch in children:
-            if ch.get("num_mg", 0) > 0 or ch.get("num_events", 0) > 0:
-                depth2.append((ch["id"], sctx))
+            # Tournament nodes often expose nummarkets without marketgroups yet
+            if (
+                ch.get("num_mg", 0) > 0
+                or ch.get("num_events", 0) > 0
+                or ch.get("num_markets", 0) > 0
+            ):
+                depth2_by.setdefault(sport_key, []).append((ch["id"], sctx))
 
-    depth2 = depth2[:400]
+    depth2_cap = int(cc.get("nav_depth2_cap", 500))
+    depth2 = _rr_cap(depth2_by, depth2_cap)
+    audit["depth2_by_sport"] = {k: len(v) for k, v in depth2_by.items()}
+    audit["depth2_fetched"] = len(depth2)
+
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = [ex.submit(fetch_nav, nid) for nid, _ in depth2]
         ctx2 = {nid: s for nid, s in depth2}
@@ -769,13 +804,14 @@ def collect_prematch(
     mg_list: list[dict] = []
     sports = list(by_sport.keys())
     idx = {s: 0 for s in sports}
-    while len(mg_list) < 220 and any(idx[s] < len(by_sport[s]) for s in sports):
+    mg_cap = int(cc.get("max_event_groups", 280))
+    while len(mg_list) < mg_cap and any(idx[s] < len(by_sport[s]) for s in sports):
         for s in sports:
             i = idx[s]
             if i < len(by_sport[s]):
                 mg_list.append(by_sport[s][i])
                 idx[s] = i + 1
-            if len(mg_list) >= 220:
+            if len(mg_list) >= mg_cap:
                 break
     audit["n_mg_fetched"] = len(mg_list)
     audit["mg_sports"] = {s: len(v) for s, v in by_sport.items()}
@@ -802,6 +838,7 @@ def collect_prematch(
             except Exception as e:  # noqa: BLE001
                 audit["errors"].append(str(e))
 
+    # Keep all in-window events (do not break early by football order)
     kept: list[dict] = []
     for ev in events_by_id.values():
         ko = ev.get("kickoff_dt")
@@ -810,12 +847,39 @@ def collect_prematch(
         if ko < min_ko or ko > max_ko:
             continue
         kept.append(ev)
-        if len(kept) >= max_events:
-            break
 
     kept.sort(key=lambda e: e.get("kickoff_dt") or datetime.max.replace(tzinfo=CEST))
+    if len(kept) > max_events:
+        # Round-robin sports when capping so multi-sport is preserved
+        by_sp: dict[str, list[dict]] = {}
+        for e in kept:
+            by_sp.setdefault(str(e.get("sport") or "Unknown"), []).append(e)
+        capped: list[dict] = []
+        sp_keys = list(by_sp.keys())
+        sp_i = {s: 0 for s in sp_keys}
+        while len(capped) < max_events and any(
+            sp_i[s] < len(by_sp[s]) for s in sp_keys
+        ):
+            for s in sp_keys:
+                i = sp_i[s]
+                if i < len(by_sp[s]):
+                    capped.append(by_sp[s][i])
+                    sp_i[s] = i + 1
+                if len(capped) >= max_events:
+                    break
+        kept = capped
+        kept.sort(
+            key=lambda e: e.get("kickoff_dt") or datetime.max.replace(tzinfo=CEST)
+        )
+
     audit["n_events"] = len(kept)
     audit["by_sport"] = _count_sport(kept)
+    audit["n_events_raw_in_window"] = sum(
+        1
+        for e in events_by_id.values()
+        if e.get("kickoff_dt")
+        and min_ko <= e["kickoff_dt"] <= max_ko  # type: ignore[operator]
+    )
     return kept, audit
 
 
@@ -850,6 +914,7 @@ def _extract_mgs(
                 "name": (ch.get("name") or "").strip(),
                 "num_mg": int(ch.get("numfwmarketgroups") or 0),
                 "num_events": int(ch.get("numevents") or ch.get("numEvents") or 0),
+                "num_markets": int(ch.get("nummarkets") or ch.get("numMarkets") or 0),
             }
         )
     return mgs, children
@@ -896,6 +961,99 @@ def _events_from_event_group(payload: dict, sport_ctx: str | None) -> list[dict]
             if n:
                 out.append(n)
     return out
+
+
+def enrich_events_full_markets(
+    cfg: dict[str, Any],
+    events: list[dict],
+    *,
+    limiter: RateLimiter | None = None,
+) -> tuple[list[dict], dict[str, Any]]:
+    """Replace thin eventGroup HUB shells with eventFullMarkets (totals/HC/props).
+
+    Without this, desk-run boards collapse to 1× HUB per match and selection
+    cannot diversify (sports/types). Live path already used eventFullMarkets.
+    """
+    cc = collector_cfg(cfg)
+    api = cc.get("api_url") or DEFAULT_API
+    headers = dict(DEFAULT_HEADERS)
+    if cc.get("user_agent"):
+        headers["User-Agent"] = str(cc["user_agent"])
+    limiter = limiter or RateLimiter(float(cc.get("rate_limit_seconds", 0.15)))
+    workers = int(cc.get("max_workers", 8))
+    # Cap enrich cost — full markets for every window event
+    max_enrich = int(cc.get("max_full_market_events", 80))
+
+    audit: dict[str, Any] = {
+        "mode": "eventFullMarkets_enrich",
+        "n_in": len(events),
+        "n_enriched": 0,
+        "n_failed": 0,
+        "n_kept_thin": 0,
+        "errors": [],
+    }
+    if not events:
+        return [], audit
+
+    thin_by_id: dict[str, dict] = {}
+    order: list[str] = []
+    no_id: list[dict] = []
+    for e in events:
+        eid = str(e.get("idfoevent") or "").strip()
+        if not eid:
+            no_id.append(e)
+            continue
+        if eid not in thin_by_id:
+            order.append(eid)
+            thin_by_id[eid] = e
+
+    targets = order[:max_enrich]
+    audit["n_targets"] = len(targets)
+
+    def _fetch(eid: str) -> tuple[str, dict | None]:
+        payload = call_api(
+            "eventFullMarkets",
+            eid,
+            api_url=api,
+            headers=headers,
+            limiter=limiter,
+        )
+        full = payload.get("data")
+        if isinstance(full, dict) and (full.get("markets") or []):
+            n = normalize_event(full, source="eventFullMarkets", is_live=False)
+            return eid, n
+        return eid, None
+
+    enriched: dict[str, dict] = {}
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = [ex.submit(_fetch, eid) for eid in targets]
+        for fut in as_completed(futs):
+            try:
+                eid, n = fut.result()
+            except Exception as e:  # noqa: BLE001
+                audit["errors"].append(str(e))
+                audit["n_failed"] += 1
+                continue
+            if n is not None:
+                # Preserve kickoff window metadata from thin shell if full lacks dt
+                thin = thin_by_id.get(eid) or {}
+                if not n.get("kickoff_dt") and thin.get("kickoff_dt"):
+                    n["kickoff_dt"] = thin["kickoff_dt"]
+                    n["kickoff"] = thin.get("kickoff") or n.get("kickoff")
+                enriched[eid] = n
+                audit["n_enriched"] += 1
+            else:
+                audit["n_failed"] += 1
+
+    out: list[dict] = []
+    for eid in order:
+        if eid in enriched:
+            out.append(enriched[eid])
+        else:
+            out.append(thin_by_id[eid])
+            audit["n_kept_thin"] += 1
+    out.extend(no_id)
+    return out, audit
 
 
 # ---------------------------------------------------------------------------
@@ -1110,6 +1268,10 @@ def collect_all(
     if mode_network:
         pe, pa = collect_prematch(cfg, limiter=limiter, start=start, end=end)
         pe = filter_events_by_kickoff(pe, start, end)
+        # eventGroup boards are often HUB-only — hydrate full markets for desk-run
+        # diversification (totals, HC, BTTS, props), matching live's eventFullMarkets path.
+        pe, enrich_audit = enrich_events_full_markets(cfg, pe, limiter=limiter)
+        pa = {**pa, "full_markets_enrich": enrich_audit}
         events.extend(pe)
         audits.append(pa)
 

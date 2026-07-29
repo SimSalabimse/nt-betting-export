@@ -1,0 +1,27 @@
+{
+  "bet_id": "14cdd9431f2c",
+  "match": "Fernandez, Leylah vs Eala, Alexandra",
+  "selection": "Totalt antall games 21.5: Over 21.5",
+  "label": "Fernandez, Leylah vs Eala, Alexandra",
+  "p_model": 0.58,
+  "ev": 0.056,
+  "summary": "Round 2026-07-29_1236 — auto-logged portfolio",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.wtatennis.com/news/4548733/alex-eala-overcomes-qinwen-zheng-in-washington-debut-win-down-a-set-and-break",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.sportytrader.com/us/picks/leylah-annie-fernandez-alexandra-eala-362016/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+      "takeaway": "Round 2026-07-29_1236 — auto-logged portfolio"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+  "grade": "B"
+}

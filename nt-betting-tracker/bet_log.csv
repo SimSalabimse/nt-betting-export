@@ -1,7 +1,29 @@
-Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
-2026-07-28,"Eala, Alexandra vs Zheng, Qinwen","Vinner: Eala, Alexandra",2.05,15,Pending,
-2026-07-28,KuPS vs Sabah Futbol Klubu,HUB: Sabah Futbol Klubu,2.30,12,Win,15.6
-2026-07-28,Landskrona BoIS vs Norrköping,HUB: Norrköping,2.05,10,Pending,
-2026-07-28,Lincoln Red Imps FC vs Mjallby,Totalt antall mål - Over/Under 2.5: Under 2.5,2.00,10,Win,10
-2026-07-28,"Majchrzak, Kamil vs Paul, Tommy","Vinner: Paul, Tommy",1.22,10,Loss,-10
-2026-07-28,Hearts vs Sturm Graz,Totalt antall mål - Over/Under 2.5: Over 2.5,1.48,10,Pending,
+Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK,Notes
+2026-07-28,"Eala, Alexandra vs Zheng, Qinwen","Vinner: Eala, Alexandra",2.05,15,Win,15.75,
+2026-07-28,KuPS vs Sabah Futbol Klubu,HUB: Sabah Futbol Klubu,2.30,12,Win,15.6,
+2026-07-28,Landskrona BoIS vs Norrköping,HUB: Norrköping,2.05,10,Win,10.50,
+2026-07-28,Lincoln Red Imps FC vs Mjallby,Totalt antall mål - Over/Under 2.5: Under 2.5,2.00,10,Win,10,
+2026-07-28,"Majchrzak, Kamil vs Paul, Tommy","Vinner: Paul, Tommy",1.22,10,Loss,-10,
+2026-07-28,Hearts vs Sturm Graz,Totalt antall mål - Over/Under 2.5: Over 2.5,1.48,10,Loss,-10,
+2026-07-29,AA Ponte Preta SP vs Athletic Club Sjdr MG,HUB: Athletic Club Sjdr MG,2.00,10,Loss,-10,
+2026-07-29,CA Banfield vs CA Sarmiento Junin,Totalt antall mål - Over/Under 2.5: Under 2.5,1.45,10,Loss,-10,
+2026-07-29,"Starodubtseva, Yuliia vs Stephens, Sloane","Vinner: Starodubtseva, Yuliia",1.40,10,Loss,-10,
+2026-07-29,Detroit Tigers vs Baltimore Orioles,Vinner (inkludert ekstra innings): Detroit Tigers,1.62,10,Win,6.20,
+2026-07-29,Fortaleza EC CE vs Botafogo FC SP,HUB: Fortaleza EC CE,1.95,10,Win,9.50,
+2026-07-29,San Diego Padres vs Colorado Rockies,Handikap 2-veis -1.5 (inkludert ekstra innings): San Diego Padres,1.85,10,Loss,-10,
+2026-07-29,"Higgins, John vs Lisowski, Jack","Vinner: Higgins, John",1.47,10,Win,4.70,
+2026-07-29,"Brooksby, Jenson vs Moutet, Corentin","Vinner: Brooksby, Jenson",1.92,10,Win,9.20,
+2026-07-29,KF Dukagjini vs Lugano,HUB: Lugano,1.52,10,Win,5.2,p_model=0.70; EV=+0.064; grade=B; cat=HUB; sources=https://tips.gg/article/dukagjini-vs-lugano-29-07-2026/|https://www.sportytrader.com/en/betting-tips/kf-dukagjini-fc-lugano-361656/
+2026-07-29,Kairat Almaty vs Omonia Nicosia,Begge lag scorer: Ja,1.92,10,Loss,-10,p_model=0.55; EV=+0.056; grade=B; cat=BTTS; sources=https://tips.gg/article/kairat-almaty-vs-omonia-nicosia-29-07-2026/|https://www.freetips.com/football/uefa-champions-league/kairat-almaty-vs-omonia-nicosia-preview-20260727-0041/
+2026-07-29,"Yize, Wu vs Jiahui, SI","Parti handikap -2.5: Yize, Wu -2.5",2.00,10,Win,10,p_model=0.55; EV=+0.10; grade=B; cat=FramesHC; sources=https://www.livesnooker.com/invitational-events/shanghai-masters-snooker/shanghai-masters-2026-day-three-preview-and-order-of-play/|https://snookerhq.com/2026/07/26/2026-shanghai-masters-draw-schedule-preview-watch/
+2026-07-29,"Fernandez, Leylah vs Eala, Alexandra",Totalt antall games 21.5: Over 21.5,1.82,10,Loss,-10,p_model=0.58; EV=+0.056; grade=B; cat=GamesTotal; sources=https://www.wtatennis.com/news/4548733/alex-eala-overcomes-qinwen-zheng-in-washington-debut-win-down-a-set-and-break|https://www.sportytrader.com/us/picks/leylah-annie-fernandez-alexandra-eala-362016/
+2026-07-29,Gornik Zabrze vs Fenerbahce,HUB: Fenerbahce,1.48,10,Abandoned,0,p_model=0.72; EV=+0.066; grade=B; cat=HUB; sources=https://onefootball.com/en/news/gornik-zabrze-vs-fenerbahce-prediction-champions-league-qualifier-second-leg-preview-43193813|https://footballwhispers.com/blog/gornik-zabrze-vs-fenerbahce-prediction-preview-29-07-2026/
+2026-07-30,SC Internacional RS vs CR Flamengo RJ,HUB: CR Flamengo RJ,1.92,10,Abandoned,0,p_model=0.55; EV=+0.056; grade=B; cat=HUB; sources=https://www.sportsgambler.com/betting-tips/football/internacional-vs-flamengo-prediction-lineups-odds-2026-07-29/|https://www.goal.com/en-us/news/watch-internacional-v-flamengo-live-stream-online-tv-channel/blt2f6790b1fdbf2e49
+2026-07-29,Hapoel Beer Sheva vs Vikingur Reykjavik,Totalt antall mål - Over/Under 2.5: Over 2.5,1.48,10,Abandoned,0,p_model=0.72; EV=+0.066; grade=B; cat=O2.5; sources=https://footballwhispers.com/blog/hapoel-beer-sheva-vs-vikingur-reykjavik-prediction-29-07-2026/|https://www.mightytips.com/football-predictions/hapoel-beer-sheva-vs-vikingur-reykjavik-prediction-29-07-2026/
+2026-07-30,SC Internacional RS vs CR Flamengo RJ,Begge lag scorer: Ja,1.72,10,Abandoned,0,p_model=0.62; EV=+0.066; grade=B; cat=BTTS; sources=https://www.sportsgambler.com/betting-tips/football/internacional-vs-flamengo-prediction-lineups-odds-2026-07-29/|https://scores24.live/en/soccer/m-29-07-2026-internacional-flamengo-prediction
+2026-07-29,"de Minaur, Alex vs Tsitsipas, Stefanos","Vinner: Tsitsipas, Stefanos",2.05,10,Abandoned,0,p_model=0.52; EV=+0.066; grade=B; cat=TennisML; sources=https://lastwordonsports.com/tennis/2026/07/27/atp-washington-predictions-de-minaur-tsitsipas/|https://matchstat.com/predictions-tips/tennis-prediction-pick-odds-minaur-tsitsipas-h2h-citi-open-washington-2026-day-3/
+2026-07-29,San Diego Padres vs Colorado Rockies,Handikap 2-veis -1.5 (inkludert ekstra innings): Colorado Rockies +1.5,1.59,10,Abandoned,0,p_model=0.68; EV=+0.081; grade=B; cat=Runline; sources=https://pickdawgz.com/mlb-picks/colorado-rockies-vs-san-diego-padres-prediction-7-29-2026-todays-mlb-picks/|https://www.thespread.com/mlb-articles/rockies-vs-padres-prediction-july-29-can-san-diego-win-5-in-a-row/
+2026-07-30,CR Vasco da Gama RJ vs Independiente Medellin,HUB: CR Vasco da Gama RJ,1.47,10,Pending,,p_model=0.72; EV=+0.058; grade=B; cat=HUB; sources=https://www.sportsmole.co.uk/football/vasco/preview/vasco-vs-medellin-prediction-team-news-lineups_602005.html|https://www.sportytrader.com/en/betting-tips/vasco-da-gama-independiente-medellin-361645/
+2026-07-30,CR Vasco da Gama RJ vs Independiente Medellin,Begge lag scorer: Ja,1.92,10,Pending,,p_model=0.55; EV=+0.056; grade=B; cat=BTTS; sources=https://www.sportytrader.com/en/betting-tips/vasco-da-gama-independiente-medellin-361645/|https://scores24.live/en/soccer/m-27-07-2026-vasco-da-gama-independiente-medellin-prediction
+2026-07-30,"Michelsen, Alex vs Mannarino, Adrian",Totalt antall games 21.5: Over 21.5,1.75,10,Pending,,p_model=0.60; EV=+0.050; grade=B; cat=GamesTotal; sources=https://www.sportskeeda.com/tennis/alex-michelsen-vs-adrian-mannarino-preview-head-to-head-odds-prediction-betting-tips-mubadala-dc-open-2026|https://lastwordonsports.com/tennis/2026/07/28/atp-washington-predictions-fritz-majchrzak/
+2026-07-29,San Diego Padres vs Colorado Rockies,Handikap 2-veis -1.5 (inkludert ekstra innings): Colorado Rockies +1.5,1.67,10,Pending,,p_model=0.65; EV=+0.085; grade=B; cat=Runline; sources=https://pickdawgz.com/mlb-picks/colorado-rockies-vs-san-diego-padres-prediction-7-29-2026-todays-mlb-picks/|https://www.thespread.com/mlb-articles/rockies-vs-padres-prediction-july-29-can-san-diego-win-5-in-a-row/

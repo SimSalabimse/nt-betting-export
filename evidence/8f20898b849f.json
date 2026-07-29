@@ -1,16 +1,23 @@
 {
+  "bet_id": "8f20898b849f",
   "match": "Hearts vs Sturm Graz",
   "selection": "Totalt antall mål - Over/Under 2.5: Over 2.5",
-  "bet_id": "8f20898b849f",
+  "label": "Hearts vs Sturm Graz",
   "p_model": 0.72,
   "ev": 0.066,
-  "summary": "p_model=0.7200; EV=+0.066; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
+  "summary": "Placed — Hearts vs Sturm Graz O2.5 (2026-07-28)",
   "failure_modes": "Variance; odds movement; unaccounted injuries.",
   "sources": [
     {
-      "url": "classic_skills_bridge",
-      "takeaway": "Research captured in Grok Stage 2 notes"
+      "url": "nt-betting-tracker/rounds/2026-07-28_Hearts_Sturm_O25.md",
+      "takeaway": "Placed — Hearts vs Sturm Graz O2.5 (2026-07-28)"
+    },
+    {
+      "url": "bet_notes",
+      "takeaway": "p_model=0.7200; EV=+0.066; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge"
     }
   ],
-  "schema": "classic_bridge_v1"
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-28_Hearts_Sturm_O25.md",
+  "grade": "B"
 }

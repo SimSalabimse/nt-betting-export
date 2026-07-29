@@ -33,6 +33,27 @@ def test_phase_progress_clamped_below_enter():
     assert equity_progress_pct(equity=-10.0, enter=0.0, next_enter=580.0) == 0.0
 
 
+def test_pick_phase_emits_luminant_progress_fields():
+    """Lumina Bankroll plan needs progress_inside_phase + phase_state.equity_score (0..1)."""
+    import importlib.util
+    from pathlib import Path
+
+    sync_path = Path(__file__).resolve().parents[1] / "scripts" / "sync_to_luminant.py"
+    spec = importlib.util.spec_from_file_location("sync_to_luminant", sync_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    _pid, _lab, phase = mod.pick_phase(equity=516.65, settled=18)
+    assert phase["phase_id"] == "1A"
+    assert phase["equity_progress_pct"] == round(516.65 / 580.0 * 100, 1)
+    assert phase["progress_inside_phase"] == round(phase["equity_progress_pct"] / 100.0, 4)
+    assert 0.89 <= phase["progress_inside_phase"] < 0.90
+    assert phase["phase_state"]["equity_score"] == phase["progress_inside_phase"]
+    assert phase["phase_hard_id"] == "1A"
+    assert phase["next_phase_id"] == "1B"
+
+
 def test_open_rows_case_insensitive_pending_confirmed():
     rows = [
         {"result": "Pending"},

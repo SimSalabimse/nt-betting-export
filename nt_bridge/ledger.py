@@ -21,6 +21,8 @@ CLASSIC_HEADER = [
     "Result",
     "P_L_NOK",
 ]
+# Optional 8th column for Stage 2 evidence tokens (sources= / NO_WEB=)
+CLASSIC_HEADER_WITH_NOTES = CLASSIC_HEADER + ["Notes"]
 
 # Open-risk set (PR2): Pending + ConfirmedPlaced.
 OPEN_RESULTS = frozenset({"pending", "confirmedplaced"})
@@ -69,10 +71,14 @@ def classic_header_ok(path: Path | None = None) -> tuple[bool, str]:
             header = next(reader)
         except StopIteration:
             return False, "classic log empty"
-    # Allow BOM / whitespace
+    # Allow BOM / whitespace; Notes column optional (8th)
     cleaned = [h.strip().lstrip("\ufeff") for h in header]
-    if cleaned != CLASSIC_HEADER:
-        return False, f"classic header mismatch: got {cleaned}, want {CLASSIC_HEADER}"
+    if cleaned not in (CLASSIC_HEADER, CLASSIC_HEADER_WITH_NOTES):
+        return (
+            False,
+            f"classic header mismatch: got {cleaned}, "
+            f"want {CLASSIC_HEADER} or {CLASSIC_HEADER_WITH_NOTES}",
+        )
     return True, "ok"
 
 

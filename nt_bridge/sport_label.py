@@ -366,11 +366,34 @@ def _heuristic_sport(match: str, selection: str) -> str:
     return ""
 
 
+def _odds_heuristic_conflict(from_odds: str, match: str, selection: str) -> str:
+    """Reject stale/mis-merged structured odds labels when selection is unambiguous.
+
+    Seen failure: Brasil Serie B HUB tagged Tennis after market bleed in latest.json.
+    """
+    if not from_odds:
+        return ""
+    h = _heuristic_sport(match, selection)
+    if not h or h == from_odds:
+        return from_odds
+    text = f"{match or ''} {selection or ''}".lower()
+    # Strong football market tokens always win over tennis/esports bleed
+    if h == "football" and any(
+        k in text for k in ("hub:", "uavgjort", "begge lag", "totalt antall m", "1x2")
+    ):
+        return h
+    if h == "baseball" and any(k in text for k in ("innings", "inning", "mlb")):
+        return h
+    if h == "snooker" and any(k in text for k in ("parti", "frame", "snooker")):
+        return h
+    return from_odds
+
+
 def guess_sport(match: str, selection: str = "") -> str:
     """Sport label: odds collection first, then heuristics."""
     from_odds = lookup_sport_from_odds(match, selection)
     if from_odds:
-        return from_odds
+        return _odds_heuristic_conflict(from_odds, match, selection)
     return _heuristic_sport(match, selection)
 
 
@@ -378,6 +401,9 @@ def guess_sport_with_source(match: str, selection: str = "") -> tuple[str, str]:
     """Return (sport, source) where source is odds|heuristic|unknown."""
     from_odds = lookup_sport_from_odds(match, selection)
     if from_odds:
+        resolved = _odds_heuristic_conflict(from_odds, match, selection)
+        if resolved != from_odds:
+            return resolved, "heuristic_override"
         return from_odds, "odds"
     h = _heuristic_sport(match, selection)
     return (h, "heuristic") if h else ("", "unknown")

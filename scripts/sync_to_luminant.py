@@ -285,7 +285,8 @@ def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
         notes = raw_notes
         if "p_model=" not in notes.lower():
             notes = build_notes(meta, stake, odds, raw_notes)
-        # Stable timestamps: prefer date kickoff for chart axis
+        # Chart axis = match played day (classic Date / Kick-off), NEVER sync clock.
+        # Previously settled rows got updated_at=now and Lumina plotted everything on settle day.
         day_iso = f"{date}T12:00:00Z" if date else ts
         out.append(
             {
@@ -306,7 +307,7 @@ def classic_to_luminant_rows(classic: list[dict]) -> list[dict]:
                 "notes": notes,
                 "source": "classic_skills",
                 "created_at": day_iso,
-                "updated_at": day_iso if is_open else ts,
+                "updated_at": day_iso,
             }
         )
     return out
@@ -403,8 +404,12 @@ def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
     prog = equity_progress_pct(
         equity=float(equity), enter=phase_enter, next_enter=next_enter
     )
+    # LuminaNT reads 0..1 fields (progress_inside_phase, phase_state.equity_score).
+    # equity_progress_pct stays 0..100 for classic docs / bankroll plan markdown.
+    prog_01 = round(float(prog) / 100.0, 4)
     phase = {
         "phase_id": pid,
+        "phase_hard_id": pid,
         "label": lab,
         "stake_min": float(smin),
         "stake_max": float(smax),
@@ -419,6 +424,7 @@ def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
         "phase_enter_equity_nok": phase_enter,
         "equity_progress_pct": prog,
         "progress_pct": prog,
+        "progress_inside_phase": prog_01,
         "equity_phase": pid,
         "count_phase": pid,
         "rolling_roi": None,
@@ -428,6 +434,7 @@ def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
             f"equity_phase={pid} (equity {equity:.2f})",
             f"settled_count={settled}",
             f"peak_equity={equity:.2f}",
+            f"progress_inside_phase={prog_01} ({prog}% of band to {next_pid or 'top'})",
             "synced from classic skills ledger via scripts/sync_to_luminant.py",
         ],
         "equity_nok": float(equity),
@@ -435,6 +442,15 @@ def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
         "phase_model": "classic_bridge_v1",
         "research_only": False,
         "high_odds_stress_block": False,
+        # Bankroll plan radar (phaseRadar.ts) — higher equity_score = farther along phase path
+        "phase_state": {
+            "equity_score": prog_01,
+            "dd_score": 1.0,
+            "process_error_rate_14d": 0.0,
+            "process_health_score": 1.0,
+            "calibration_score": 0.5,
+            "open_risk_concentration": 0.0,
+        },
     }
     return pid, lab, phase
 
@@ -779,10 +795,16 @@ def write_state(figs: dict, phase: dict) -> dict:
         json.dumps(phase, indent=2) + "\n", encoding="utf-8"
     )
 
+    prog_01 = phase.get("progress_inside_phase")
+    if prog_01 is None and phase.get("equity_progress_pct") is not None:
+        prog_01 = round(float(phase["equity_progress_pct"]) / 100.0, 4)
+
     risk = {
         "date": day,
         "equity_nok": equity,
         "phase_id": phase["phase_id"],
+        "phase_hard_id": phase.get("phase_hard_id") or phase["phase_id"],
+        "progress_inside_phase": prog_01,
         "daily_risk_cap_nok": cap,
         "daily_risk_pct": phase["daily_risk_pct"],
         "open_pending_risk_nok": pending,
@@ -793,6 +815,7 @@ def write_state(figs: dict, phase: dict) -> dict:
         "can_bet": remaining >= 10 and not phase.get("research_only"),
         "reasons": [
             f"classic_bridge: equity {equity:.2f}, pending {pending:.2f}, phase {phase['phase_id']}",
+            f"progress_inside_phase={prog_01}",
             "REGIME note: exploration until settled>=40 or equity>=650",
             f"secure Variant A display: band={skim.get('band')} secure={secure_nok:.2f}",
         ],

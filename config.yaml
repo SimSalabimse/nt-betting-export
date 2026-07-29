@@ -167,5 +167,11 @@ collector:
   max_workers: 8
   max_prematch_events: 200
   max_live_events: 80
+  # After eventGroup list: hydrate totals/HC/props via eventFullMarkets (desk diversify)
+  max_full_market_events: 120
+  # Multi-sport nav: round-robin caps (Fotball must not monopolize)
+  nav_depth1_cap: 400
+  nav_depth2_cap: 500
+  max_event_groups: 280
   region: "1355"
   include_live_default: false  # CLI/skill still must pass live explicitly

@@ -1,0 +1,1268 @@
+Vinner
+Bilibili Gaming
+1.10
+LGD Gaming
+5.10
+Sport: LoL
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 13:00
+Event: Bilibili Gaming - LGD Gaming
+Competition: LPL - TJ Sports
+Kart handikap 2-veis -1.5
+Bilibili Gaming -1.5
+1.52
+LGD Gaming +1.5
+2.25
+Totalt antall kart 2.5
+Over 2.5
+2.60
+Under 2.5
+1.40
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.47
+2-1
+3.05
+1-2
+10.00
+0-2
+11.50
+2. Kart - vinner
+Bilibili Gaming
+1.22
+LGD Gaming
+3.30
+1. Kart - vinner
+Bilibili Gaming
+1.20
+LGD Gaming
+3.45
+
+
+Vinner
+Xintong, Zhao
+1.30
+Junhui, Ding
+3.10
+Sport: Snooker
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 13:30
+Event: Xintong, Zhao - Junhui, Ding
+Competition: Shanghai Masters - International
+Parti handikap -2.5
+Xintong, Zhao -2.5
+1.95
+Junhui, Ding +2.5
+1.70
+1. Parti - Vinner
+Xintong, Zhao
+1.57
+Junhui, Ding
+2.15
+
+
+Vinner
+Yize, Wu
+1.30
+Jiahui, SI
+3.00
+Sport: Snooker
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 13:30
+Event: Yize, Wu - Jiahui, SI
+Competition: Shanghai Masters - International
+Parti handikap -2.5
+Yize, Wu -2.5
+2.00
+Jiahui, SI +2.5
+1.67
+1. Parti - Vinner
+Yize, Wu
+1.57
+Jiahui, SI
+2.15
+
+
+HUB
+KF Dukagjini
+5.20
+Uavgjort
+3.70
+Lugano
+1.52
+Sport: Football
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 16:30
+Event: KF Dukagjini - Lugano
+Competition: UEFA Conference League - Europe
+Handikap 3-veis 1:0
+KF Dukagjini +1
+2.35
+Uavgjort +1
+3.40
+Lugano -1
+2.50
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.20
+Under 1.5
+3.45
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.70
+Under 2.5
+1.87
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.70
+Under 3.5
+1.33
+Begge lag scorer
+Ja
+1.82
+Nei
+1.87
+1. omgang - HUB
+KF Dukagjini
+5.40
+Uavgjort
+2.20
+Lugano
+2.10
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.55
+Under 1.5
+1.37
+
+
+HUB
+Kairat Almaty
+2.00
+Uavgjort
+3.10
+Omonia Nicosia
+3.35
+Sport: Football
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 17:00
+Event: Kairat Almaty - Omonia Nicosia
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 0:1
+Kairat Almaty -1
+4.00
+Uavgjort -1
+3.45
+Omonia Nicosia +1
+1.72
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.35
+Under 1.5
+2.65
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+2.10
+Under 2.5
+1.55
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+3.65
+Under 3.5
+1.18
+Begge lag scorer
+Ja
+1.92
+Nei
+1.80
+1. omgang - HUB
+Kairat Almaty
+2.70
+Uavgjort
+1.97
+Omonia Nicosia
+4.10
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.43
+Under 0.5
+2.40
+
+
+Vinner
+G2 Nord
+1.02
+VfB eSports
+8.60
+Sport: LoL
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 17:00
+Event: G2 Nord - VfB eSports
+Competition: Prime League - Riot LoL
+Kart handikap 2-veis -1.5
+G2 Nord -1.5
+1.22
+VfB eSports +1.5
+3.60
+Totalt antall kart 2.5
+Over 2.5
+3.90
+Under 2.5
+1.18
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.18
+2-1
+3.80
+1-2
+26.00
+0-2
+27.00
+2. Kart - vinner
+G2 Nord
+1.08
+VfB eSports
+5.30
+1. Kart - vinner
+G2 Nord
+1.09
+VfB eSports
+5.00
+
+
+Vinner
+Fernandez, Leylah
+1.92
+Eala, Alexandra
+1.72
+Sport: Tennis
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 17:00
+Event: Fernandez, Leylah - Eala, Alexandra
+Competition: WTA Washington, USA Women Singles - WTA
+Fernandez, Leylah vinner minimum et sett
+Ja
+1.40
+Nei
+2.60
+Eala, Alexandra vinner minimum et sett
+Ja
+1.32
+Nei
+2.90
+2. Sett - vinner
+Fernandez, Leylah
+1.90
+Eala, Alexandra
+1.75
+1. Sett - vinner
+Fernandez, Leylah
+1.90
+Eala, Alexandra
+1.75
+1. Sett - korrekt resultat
+6-0
+50.00
+2-6
+8.40
+3-6
+6.30
+4-6
+6.10
+5-7
+13.50
+6-7
+11.50
+6-1
+15.00
+6-2
+9.40
+6-3
+6.90
+6-4
+6.40
+7-5
+14.50
+7-6
+12.00
+0-6
+40.00
+1-6
+13.00
+Korrekt resultat (best av 3)
+2-0
+3.00
+2-1
+4.80
+1-2
+4.40
+0-2
+2.65
+Eksakt antall sett (best av 3)
+2
+1.50
+3
+2.35
+Set handikap 2-veis -1.5
+Fernandez, Leylah -1.5
+3.00
+Eala, Alexandra +1.5
+1.32
+Set handikap 2-veis 1.5
+Fernandez, Leylah +1.5
+1.40
+Eala, Alexandra -1.5
+2.65
+Totalt antall games 21.5
+Over 21.5
+1.82
+Under 21.5
+1.80
+Fernandez, Leylah totalt antall games 12.5
+Over 12.5
+2.20
+Under 12.5
+1.55
+Eala, Alexandra totalt antall games 12.5
+Over 12.5
+2.10
+Under 12.5
+1.60
+Game handikap 0.5
+Fernandez, Leylah +0.5
+1.87
+Eala, Alexandra -0.5
+1.77
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.92
+Under 9.5
+1.72
+1. Sett - Game handikap -0.5
+Fernandez, Leylah -0.5
+1.72
+Eala, Alexandra +0.5
+1.62
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Fernandez, Leylah/Fernandez, Leylah
+2.35
+Eala, Alexandra/Fernandez, Leylah
+8.60
+Fernandez, Leylah/Eala, Alexandra
+8.00
+Eala, Alexandra/Eala, Alexandra
+2.10
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.90
+Nei
+1.05
+Vinner & total 21.5
+Fernandez, Leylah & Under 21.5
+3.75
+Eala, Alexandra og Under 21.5
+3.25
+Fernandez, Leylah & Over 21.5
+3.65
+Eala, Alexandra og Over 21.5
+3.40
+
+
+Vinner
+Wang, Xinyu
+2.35
+Samsonova, Liudmila
+1.47
+Sport: Tennis
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 17:00
+Event: Wang, Xinyu - Samsonova, Liudmila
+Competition: WTA Washington, USA Women Singles - WTA
+Wang, Xinyu vinner minimum et sett
+Ja
+1.57
+Nei
+2.15
+Samsonova, Liudmila vinner minimum et sett
+Ja
+1.22
+Nei
+3.65
+2. Sett - vinner
+Wang, Xinyu
+2.20
+Samsonova, Liudmila
+1.55
+1. Sett - vinner
+Wang, Xinyu
+2.20
+Samsonova, Liudmila
+1.55
+1. Sett - korrekt resultat
+6-0
+70.00
+2-6
+7.00
+3-6
+5.60
+4-6
+5.60
+5-7
+12.50
+6-7
+11.00
+6-1
+20.00
+6-2
+12.00
+6-3
+8.00
+6-4
+7.20
+7-5
+17.00
+7-6
+13.00
+0-6
+30.00
+1-6
+10.50
+Korrekt resultat (best av 3)
+2-0
+3.80
+2-1
+5.50
+1-2
+4.10
+0-2
+2.15
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.40
+Set handikap 2-veis -1.5
+Wang, Xinyu -1.5
+3.80
+Samsonova, Liudmila +1.5
+1.22
+Set handikap 2-veis 1.5
+Wang, Xinyu +1.5
+1.57
+Samsonova, Liudmila -1.5
+2.15
+Totalt antall games 21.5
+Over 21.5
+1.85
+Under 21.5
+1.80
+Wang, Xinyu totalt antall games 11.5
+Over 11.5
+1.75
+Under 11.5
+1.90
+Samsonova, Liudmila totalt antall games 12.5
+Over 12.5
+2.00
+Under 12.5
+1.67
+Game handikap 3.5
+Wang, Xinyu +3.5
+1.75
+Samsonova, Liudmila -3.5
+1.90
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.95
+Under 9.5
+1.70
+1. Sett - Game handikap 1.5
+Wang, Xinyu +1.5
+1.75
+Samsonova, Liudmila -1.5
+1.60
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Wang, Xinyu/Wang, Xinyu
+2.95
+Samsonova, Liudmila/Wang, Xinyu
+10.00
+Wang, Xinyu/Samsonova, Liudmila
+7.40
+Samsonova, Liudmila/Samsonova, Liudmila
+1.77
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.80
+Nei
+1.05
+Vinner & total 21.5
+Wang, Xinyu og Under 21.5
+5.10
+Samsonova, Liudmila og Under 21.5
+2.65
+Wang, Xinyu og Over 21.5
+4.20
+Samsonova, Liudmila og Over 21.5
+3.10
+
+
+HUB
+Mikkelin Palloilijat
+2.00
+Uavgjort
+3.35
+KaPa Kapylan Pallo
+3.10
+Sport: Football
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 17:30
+Event: Mikkelin Palloilijat - KaPa Kapylan Pallo
+Competition: Ykkosliiga - Finland
+Handikap 3-veis 0:1
+Mikkelin Palloilijat 0:1
+3.55
+Uavgjort 0:1
+4.00
+KaPa Kapylan Pallo 0:1
+1.67
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.57
+Under 2.5
+2.05
+Begge lag scorer
+Ja
+1.50
+Nei
+2.20
+1. omgang - HUB
+Mikkelin Palloilijat
+2.50
+Uavgjort
+2.30
+KaPa Kapylan Pallo
+3.55
+1. Mål
+Mikkelin Palloilijat
+1.70
+Ingen
+14.50
+KaPa Kapylan Pallo
+2.10
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.20
+Under 1.5
+1.50
+
+
+HUB
+FK Kauno Zalgiris
+1.72
+Uavgjort
+3.25
+KI Klaksvik
+4.30
+Sport: Football
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 18:00
+Event: FK Kauno Zalgiris - KI Klaksvik
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 0:1
+FK Kauno Zalgiris -1
+3.10
+Uavgjort -1
+3.40
+KI Klaksvik +1
+2.00
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.28
+Under 1.5
+2.95
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.92
+Under 2.5
+1.67
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+3.25
+Under 3.5
+1.23
+Begge lag scorer
+Ja
+1.87
+Nei
+1.82
+1. omgang - HUB
+FK Kauno Zalgiris
+2.35
+Uavgjort
+2.05
+KI Klaksvik
+4.80
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.38
+Under 0.5
+2.50
+
+
+Vinner
+Tln Pirates
+1.42
+Zyb
+2.50
+Sport: LoL
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 18:00
+Event: Tln Pirates - Zyb
+Competition: LFL - Riot LoL
+
+
+Vinner
+Shymanovich, Iryna
+3.75
+Volynets, Katie
+1.20
+Sport: Tennis
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 18:00
+Event: Shymanovich, Iryna - Volynets, Katie
+Competition: WTA Memphis, USA Women Singles - WTA
+Shymanovich, Iryna vinner minimum et sett
+Ja
+2.10
+Nei
+1.60
+Volynets, Katie vinner minimum et sett
+Ja
+1.08
+Nei
+5.70
+1. Sett - vinner
+Shymanovich, Iryna
+3.10
+Volynets, Katie
+1.30
+2. Sett - vinner
+Shymanovich, Iryna
+3.10
+Volynets, Katie
+1.27
+1. Sett - korrekt resultat
+6-0
+100.00
+2-6
+5.20
+3-6
+4.80
+4-6
+5.30
+5-7
+11.50
+6-7
+12.00
+6-1
+35.00
+6-2
+18.00
+6-3
+12.00
+6-4
+10.00
+7-5
+23.00
+7-6
+18.00
+0-6
+16.00
+1-6
+6.70
+Korrekt resultat (best av 3)
+2-0
+6.40
+2-1
+8.60
+1-2
+3.95
+0-2
+1.60
+Eksakt antall sett (best av 3)
+2
+1.35
+3
+2.80
+Set handikap 2-veis -1.5
+Shymanovich, Iryna -1.5
+6.40
+Volynets, Katie +1.5
+1.08
+Set handikap 2-veis 1.5
+Shymanovich, Iryna +1.5
+2.10
+Volynets, Katie -1.5
+1.60
+Totalt antall games 19.5
+Over 19.5
+1.75
+Under 19.5
+1.90
+Shymanovich, Iryna totalt antall games 8.5
+Over 8.5
+1.87
+Under 8.5
+1.75
+Volynets, Katie totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Game handikap 5.5
+Shymanovich, Iryna +5.5
+1.67
+Volynets, Katie -5.5
+2.00
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.15
+Under 9.5
+1.57
+1. Sett - Game handikap 2.5
+Shymanovich, Iryna +2.5
+1.57
+Volynets, Katie -2.5
+1.77
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Shymanovich, Iryna/Shymanovich, Iryna
+5.00
+Volynets, Katie/Shymanovich, Iryna
+15.00
+Shymanovich, Iryna/Volynets, Katie
+7.00
+Volynets, Katie/Volynets, Katie
+1.37
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+5.60
+Nei
+1.09
+Vinner & total 19.5
+Shymanovich, Iryna & Under 19.5
+13.00
+Volynets, Katie og Under 19.5
+2.15
+Shymanovich, Iryna & Over 19.5
+5.60
+Volynets, Katie og Over 19.5
+2.35
+
+
+Vinner (inkludert ekstra innings)
+Miami Marlins
+2.32
+Philadelphia Phillies
+1.50
+Sport: Baseball
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 18:10
+Event: Miami Marlins - Philadelphia Phillies
+Competition: MLB - USA
+Handikap 2-veis 1.5 (inkludert ekstra innings)
+Miami Marlins +1.5
+1.77
+Philadelphia Phillies -1.5
+1.87
+Totalt 7.5 (inkludert ekstra innings)
+Over 7.5
+1.77
+Under 7.5
+1.87
+Miami Marlins totalt 2.5 (inkludert ekstra innings)
+Over 2.5
+1.61
+Under 2.5
+2.09
+Philadelphia Phillies totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.89
+Under 4.5
+1.75
+1. Inning - total 0.5
+Over 0.5
+1.95
+Under 0.5
+1.70
+
+
+Vinner (inkludert ekstra innings)
+Pittsburgh Pirates
+1.68
+Arizona Diamondbacks
+1.98
+Sport: Baseball
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 18:35
+Event: Pittsburgh Pirates - Arizona Diamondbacks
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Pittsburgh Pirates -1.5
+2.34
+Arizona Diamondbacks +1.5
+1.49
+Totalt 8.5 (inkludert ekstra innings)
+Over 8.5
+1.88
+Under 8.5
+1.76
+Pittsburgh Pirates totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+2.04
+Under 4.5
+1.64
+Arizona Diamondbacks totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.74
+Under 3.5
+1.91
+1. Inning - total 0.5
+Over 0.5
+1.86
+Under 0.5
+1.78
+
+
+HUB
+FC København
+1.55
+Uavgjort
+3.80
+Polissya Zhytomyr
+4.60
+Sport: Football
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 19:00
+Event: FC København - Polissya Zhytomyr
+Competition: UEFA Conference League - Europe
+Handikap 3-veis 0:1
+FC København -1
+2.55
+Uavgjort -1
+3.55
+Polissya Zhytomyr +1
+2.25
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.15
+Under 1.5
+4.00
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.52
+Under 2.5
+2.15
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.30
+Under 3.5
+1.45
+Begge lag scorer
+Ja
+1.62
+Nei
+2.15
+1. omgang - HUB
+FC København
+2.10
+Uavgjort
+2.30
+Polissya Zhytomyr
+4.80
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.30
+Under 1.5
+1.45
+
+
+HUB
+Lech Poznan
+1.70
+Uavgjort
+3.70
+AGF Aarhus
+3.80
+Sport: Football
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 19:00
+Event: Lech Poznan - AGF Aarhus
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 0:1
+Lech Poznan -1
+2.65
+Uavgjort -1
+4.10
+AGF Aarhus +1
+2.00
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.16
+Under 1.5
+3.90
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.55
+Under 2.5
+2.10
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.35
+Under 3.5
+1.45
+Begge lag scorer
+Ja
+1.65
+Nei
+2.10
+1. omgang - HUB
+Lech Poznan
+2.30
+Uavgjort
+2.25
+AGF Aarhus
+4.10
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.25
+Under 1.5
+1.47
+
+
+Vinner
+Unicorns of Love Sexy Edition
+1.40
+TeamOrangeGaming
+2.65
+Sport: LoL
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 19:00
+Event: Unicorns of Love Sexy Edition - TeamOrangeGaming
+Competition: Prime League - Riot LoL
+Kart handikap 2-veis -1.5
+Unicorns of Love Sexy Edition -1.5
+2.25
+TeamOrangeGaming +1.5
+1.52
+Totalt antall kart 2.5
+Over 2.5
+2.00
+Under 2.5
+1.65
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.20
+2-1
+3.05
+1-2
+4.90
+0-2
+5.10
+1. Kart - vinner
+Unicorns of Love Sexy Edition
+1.47
+TeamOrangeGaming
+2.30
+2. Kart - vinner
+Unicorns of Love Sexy Edition
+1.50
+TeamOrangeGaming
+2.20
+
+
+Vinner
+Vitality Bee
+1.70
+Ici Japon Corp eSport
+1.95
+Sport: LoL
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 19:00
+Event: Vitality Bee - Ici Japon Corp eSport
+Competition: LFL - Riot LoL
+
+
+Vinner
+Vukic, Aleksandar
+2.85
+Musetti, Lorenzo
+1.32
+Sport: Tennis
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 19:00
+Event: Vukic, Aleksandar - Musetti, Lorenzo
+Competition: ATP Washington, USA Men Singles - ATP
+Vukic, Aleksandar vinner minimum et sett
+Ja
+1.70
+Nei
+1.95
+Musetti, Lorenzo vinner minst ett sett
+Ja
+1.13
+Nei
+4.60
+2. Sett - vinner
+Vukic, Aleksandar
+2.50
+Musetti, Lorenzo
+1.45
+1. Sett - vinner
+Vukic, Aleksandar
+2.50
+Musetti, Lorenzo
+1.42
+1. Sett - korrekt resultat
+6-0
+100.00
+2-6
+7.60
+3-6
+4.80
+4-6
+4.80
+5-7
+12.50
+6-7
+6.70
+6-1
+40.00
+6-2
+20.00
+6-3
+9.20
+6-4
+7.60
+7-5
+21.00
+7-6
+9.00
+0-6
+50.00
+1-6
+13.00
+Korrekt resultat (best av 3)
+2-0
+4.90
+2-1
+6.30
+1-2
+3.55
+0-2
+1.95
+Eksakt antall sett (best av 3)
+2
+1.50
+3
+2.35
+Set handikap 2-veis -1.5
+Vukic, Aleksandar -1.5
+4.90
+Musetti, Lorenzo +1.5
+1.13
+Set handikap 2-veis 1.5
+Vukic, Aleksandar +1.5
+1.70
+Musetti, Lorenzo -1.5
+1.95
+Totalt antall games 22.5
+Over 22.5
+1.92
+Under 22.5
+1.72
+Vukic, Aleksandar totalt antall games 11.5
+Over 11.5
+1.82
+Under 11.5
+1.82
+Musetti, Lorenzo totalt antall games 12.5
+Over 12.5
+1.70
+Under 12.5
+1.95
+Game handikap 3.5
+Vukic, Aleksandar +3.5
+1.82
+Musetti, Lorenzo -3.5
+1.82
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.70
+Under 9.5
+1.95
+1. Sett - Game handikap 1.5
+Vukic, Aleksandar +1.5
+1.77
+Musetti, Lorenzo -1.5
+1.57
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Vukic, Aleksandar/Vukic, Aleksandar
+3.75
+Musetti, Lorenzo/Vukic, Aleksandar
+11.50
+Vukic, Aleksandar/Musetti, Lorenzo
+6.70
+Musetti, Lorenzo/Musetti, Lorenzo
+1.57
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+8.60
+Nei
+1.02
+Vinner & total 22.5
+Vukic, Aleksandar og Under 22.5
+6.60
+Musetti, Lorenzo og Under 22.5
+2.25
+Vukic, Aleksandar og Over 22.5
+5.10
+Musetti, Lorenzo og Over 22.5
+2.90
+
+
+Vinner
+de Minaur, Alex
+1.62
+Tsitsipas, Stefanos
+2.10
+Sport: Tennis
+Sport-Source: market_keyword
+Kick-off: 2026-07-29 19:00
+Event: de Minaur, Alex - Tsitsipas, Stefanos
+Competition: ATP Washington, USA Men Singles - ATP
+de Minaur, Alex vinner minimum et sett
+Ja
+1.25
+Nei
+3.35
+Tsitsipas, Stefanos vinner minimum et sett
+Ja
+1.42
+Nei
+2.50
+1. Sett - vinner
+de Minaur, Alex
+1.67
+Tsitsipas, Stefanos
+2.00
+2. Sett - vinner
+de Minaur, Alex
+1.67
+Tsitsipas, Stefanos
+2.00
+1. Sett - korrekt resultat
+6-0
+90.00
+2-6
+17.00
+3-6
+5.70
+4-6
+7.80
+5-7
+17.00
+6-7
+7.20
+6-1
+24.00
+6-2
+9.40
+6-3
+7.40
+6-4
+4.40
+7-5
+14.50
+7-6
+6.60
+0-6
+100.00
+1-6
+23.00
+Korrekt resultat (best av 3)
+2-0
+2.55
+2-1
+3.90
+1-2
+4.70
+0-2
+3.45
+Eksakt antall sett (best av 3)
+2
+1.55
+3
+2.20
+Set handikap 2-veis -1.5
+de Minaur, Alex -1.5
+2.55
+Tsitsipas, Stefanos +1.5
+1.42
+Set handikap 2-veis 1.5
+de Minaur, Alex +1.5
+1.25
+Tsitsipas, Stefanos -1.5
+3.45
+Totalt antall games 22.5
+Over 22.5
+1.75
+Under 22.5
+1.90
+de Minaur, Alex totalt antall games 12.5
+Over 12.5
+1.75
+Under 12.5
+1.90
+Tsitsipas, Stefanos totalt antall games 12.5
+Over 12.5
+1.92
+Under 12.5
+1.72
+Game handikap -1.5
+de Minaur, Alex -1.5
+1.77
+Tsitsipas, Stefanos +1.5
+1.85
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.60
+Under 9.5
+2.10
+1. Sett - Game handikap -0.5
+de Minaur, Alex -0.5
+1.55
+Tsitsipas, Stefanos +0.5
+1.82
+Dobbelresultat (Vinner 1. sett/kampvinner)
+de Minaur, Alex/de Minaur, Alex
+1.95
+Tsitsipas, Stefanos/de Minaur, Alex
+7.20
+de Minaur, Alex/Tsitsipas, Stefanos
+8.80
+Tsitsipas, Stefanos/Tsitsipas, Stefanos
+2.60
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+9.20
+Nei
+1.01
+Vinner & total 22.5
+de Minaur, Alex og Under 22.5
+3.15
+Tsitsipas, Stefanos og Under 22.5
+4.50
+de Minaur, Alex og Over 22.5
+3.05
+Tsitsipas, Stefanos og Over 22.5
+3.70

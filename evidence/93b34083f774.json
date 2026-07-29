@@ -1,0 +1,18 @@
+{
+  "bet_id": "93b34083f774",
+  "match": "Higgins, John vs Lisowski, Jack",
+  "selection": "Vinner: Higgins, John",
+  "label": "Higgins, John vs Lisowski, Jack",
+  "p_model": null,
+  "ev": null,
+  "summary": "Settlement batch 2026-07-29 (~12:41)",
+  "failure_modes": "### Research quality flags - Freeform results again required manual structured conversion — process flag (parser gap). - Starodubtseva settled earlier as Win from misread; correction process worked but **prefer wait for clear freeform befor",
+  "sources": [
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-29_settlement_batch_1236.md",
+      "takeaway": "Settlement batch 2026-07-29 (~12:41)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-29_settlement_batch_1236.md"
+}

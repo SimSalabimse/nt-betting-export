@@ -1,0 +1,27 @@
+{
+  "bet_id": "35fa079936bc",
+  "match": "Kairat Almaty vs Omonia Nicosia",
+  "selection": "Begge lag scorer: Ja",
+  "label": "Kairat Almaty vs Omonia Nicosia",
+  "p_model": 0.55,
+  "ev": 0.056,
+  "summary": "Round 2026-07-29_1236 — auto-logged portfolio",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://tips.gg/article/kairat-almaty-vs-omonia-nicosia-29-07-2026/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.freetips.com/football/uefa-champions-league/kairat-almaty-vs-omonia-nicosia-preview-20260727-0041/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+      "takeaway": "Round 2026-07-29_1236 — auto-logged portfolio"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+  "grade": "B"
+}

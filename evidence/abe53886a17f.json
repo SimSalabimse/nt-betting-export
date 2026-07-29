@@ -1,0 +1,27 @@
+{
+  "bet_id": "abe53886a17f",
+  "match": "Yize, Wu vs Jiahui, SI",
+  "selection": "Parti handikap -2.5: Yize, Wu -2.5",
+  "label": "Yize, Wu vs Jiahui, SI",
+  "p_model": 0.55,
+  "ev": 0.1,
+  "summary": "Round 2026-07-29_1236 — auto-logged portfolio",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.livesnooker.com/invitational-events/shanghai-masters-snooker/shanghai-masters-2026-day-three-preview-and-order-of-play/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://snookerhq.com/2026/07/26/2026-shanghai-masters-draw-schedule-preview-watch/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+      "takeaway": "Round 2026-07-29_1236 — auto-logged portfolio"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+  "grade": "B"
+}

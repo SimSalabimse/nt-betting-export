@@ -1,16 +1,23 @@
 {
+  "bet_id": "5490df3d627c",
   "match": "Eala, Alexandra vs Zheng, Qinwen",
   "selection": "Vinner: Eala, Alexandra",
-  "bet_id": "5490df3d627c",
+  "label": "Eala, Alexandra vs Zheng, Qinwen",
   "p_model": 0.6,
   "ev": 0.23,
-  "summary": "p_model=0.6000; EV=+0.230; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
+  "summary": "Round 2026-07-29_1236 — auto-logged portfolio",
   "failure_modes": "Variance; odds movement; unaccounted injuries.",
   "sources": [
     {
-      "url": "classic_skills_bridge",
-      "takeaway": "Research captured in Grok Stage 2 notes"
+      "url": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+      "takeaway": "Round 2026-07-29_1236 — auto-logged portfolio"
+    },
+    {
+      "url": "bet_notes",
+      "takeaway": "p_model=0.6000; EV=+0.230; grade=B; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge"
     }
   ],
-  "schema": "classic_bridge_v1"
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+  "grade": "B"
 }

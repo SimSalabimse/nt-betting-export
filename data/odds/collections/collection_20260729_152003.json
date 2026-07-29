@@ -1,0 +1,61 @@
+{
+  "collected_at": "2026-07-29T13:20:03Z",
+  "window_from": "14:00",
+  "window_to": "15:00",
+  "live": false,
+  "day": "2026-07-29",
+  "n_events": 0,
+  "n_events_board": 0,
+  "audits": [
+    {
+      "mode": "prematch",
+      "window": {
+        "now": "2026-07-29T15:19:39.097115+02:00",
+        "min_ko": "2026-07-29T14:00:00+02:00",
+        "max_ko": "2026-07-29T15:00:00+02:00"
+      },
+      "errors": [],
+      "n_roots": 60,
+      "root_names": [
+        "Populære",
+        "Prem. League",
+        "Eliteserien",
+        "VM 2026",
+        "Fotball",
+        "Ishockey",
+        "Håndball",
+        "Tennis",
+        "Sykkel",
+        "Golf",
+        "Basketball",
+        "Australsk fotball",
+        "Formel 1",
+        "Formel 1",
+        "Amerikansk fotball",
+        "Badminton",
+        "Bandy",
+        "Baseball",
+        "Bowls",
+        "Bordtennis",
+        "Boksing",
+        "Darts",
+        "Snooker",
+        "Cricket",
+        "Curling",
+        "Rugby Union",
+        "Sandvolleyball",
+        "Landhockey",
+        "Vannpolo",
+        "eSports - Overwatch"
+      ],
+      "n_market_groups": 36,
+      "n_events": 0,
+      "n_mg_fetched": 36,
+      "mg_sports": {
+        "Fotball": 36
+      },
+      "by_sport": {}
+    }
+  ],
+  "events": []
+}

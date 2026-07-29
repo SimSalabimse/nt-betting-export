@@ -1,18 +1,47 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-07-28T18:03:00Z",
-  "source": "classic_bridge",
-  "day": "2026-07-28",
-  "preferred_share": 0.0,
-  "short_main_share": 0.0,
+  "source": "classic_skills",
+  "updated_at": "2026-07-29T20:08:48Z",
+  "day": "2026-07-29",
+  "deep_queue": [
+    {
+      "bet_id": "e53fa3e2cf6f",
+      "match": "CR Vasco da Gama RJ vs Independiente Medellin",
+      "selection": "HUB: CR Vasco da Gama RJ",
+      "grade": "B",
+      "has_web_sources": true
+    },
+    {
+      "bet_id": "2793ca0bf788",
+      "match": "CR Vasco da Gama RJ vs Independiente Medellin",
+      "selection": "Begge lag scorer: Ja",
+      "grade": "B",
+      "has_web_sources": true
+    },
+    {
+      "bet_id": "aa5eddf96671",
+      "match": "Michelsen, Alex vs Mannarino, Adrian",
+      "selection": "Totalt antall games 21.5: Over 21.5",
+      "grade": "B",
+      "has_web_sources": true
+    },
+    {
+      "bet_id": "499843d02317",
+      "match": "San Diego Padres vs Colorado Rockies",
+      "selection": "Handikap 2-veis -1.5 (inkludert ekstra innings): Colorado Rockies +1.5",
+      "grade": "B",
+      "has_web_sources": true
+    }
+  ],
   "deep_queue_composition": {
-    "n": 0,
-    "preferred_n": 0,
+    "n": 4,
+    "preferred_n": 4,
     "short_main_n": 0,
-    "preferred_share": 0.0,
+    "preferred_share": 1.0,
     "short_main_share": 0.0,
     "meets_preferred_floor": true,
     "meets_short_main_cap": true
   },
-  "deep_queue": []
+  "preferred_share": 1.0,
+  "short_main_share": 0.0
 }

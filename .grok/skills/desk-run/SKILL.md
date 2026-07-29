@@ -122,6 +122,8 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 - Parse every market in the dump (`nt-betting-workflow` Stage 1).
 - Flag rough positive EV (prob × odds > 1.05+) or misprices.
 - Shortlist **8–15** candidates with rough EV + why. Never skip a major market category.
+- **Board quality gate:** if the dump is essentially HUB-only (no totals/HC/props/other sports), **do not** silently ship a 2× HUB football slip. Re-collect / fix collect enrichment, or widen shortlist across available market families and sports. Diversify rule is max 2/category and ≥2 sports **or** types — selection philosophy stays classic (mixed HUB + totals + individual sports), **not** “HUB-only because collect was thin.”
+- Web sources are **evidence**, not a reason to shrink the portfolio to fewer market types.
 
 ### 3 — Stage 2 deep research + live web
 

@@ -1,0 +1,18 @@
+{
+  "bet_id": "d7383a2d5106",
+  "match": "AA Ponte Preta SP vs Athletic Club Sjdr MG",
+  "selection": "HUB: Athletic Club Sjdr MG",
+  "label": "AA Ponte Preta SP vs Athletic Club Sjdr MG",
+  "p_model": null,
+  "ev": null,
+  "summary": "Round 2026-07-28_2251 — Confirm A logged",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-07-28_2251_portfolio.md",
+      "takeaway": "Round 2026-07-28_2251 — Confirm A logged"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-28_2251_portfolio.md"
+}

@@ -39,7 +39,19 @@ ARCHIVES = BASE_DIR / "bet_log_archives"
 BANKROLL = BASE_DIR / "current_bankroll.md"
 BASELINE_EQUITY = 500.0
 ERA_LABEL = "2026-07-28 PC reset"
-EXPECTED_COLS = 7  # Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
+# Core columns always present. Optional 8th: Notes (sources=/NO_WEB= tokens).
+CORE_COLS = 7  # Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
+HEADER_7 = [
+    "Date",
+    "Match",
+    "Selection",
+    "Decimal_Odds",
+    "Stake_NOK",
+    "Result",
+    "P_L_NOK",
+]
+HEADER_8 = HEADER_7 + ["Notes"]
+EXPECTED_COLS = 7  # legacy name — validate accepts 7 or 8
 
 
 def backup_log() -> Path:
@@ -66,15 +78,59 @@ def validate_csv_integrity():
     with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
         header = next(reader)
-        if len(header) != EXPECTED_COLS:
+        n = len(header)
+        if n not in (7, 8):
             raise ValueError(
-                f"Header column count mismatch: {len(header)} != {EXPECTED_COLS}"
+                f"Header column count mismatch: {n} not in (7, 8)"
             )
         for i, row in enumerate(reader, 1):
-            if len(row) != EXPECTED_COLS:
+            if len(row) not in (7, 8):
                 raise ValueError(f"Row {i} column count mismatch: {len(row)}")
+            # pad short rows for uniform handling
+            while len(row) < n:
+                row.append("")
             rows.append(row)
     return len(rows), rows
+
+
+def _ensure_notes_header() -> list[str]:
+    """Return header list; migrate 7-col log to 8-col Notes on first write needing notes."""
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        rows = list(reader)
+    if len(header) >= 8 and (header[7] or "").lower() == "notes":
+        return header
+    # migrate in place to Notes column
+    backup_log()
+    new_header = HEADER_8
+    with open(BET_LOG, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
+        w.writerow(new_header)
+        for row in rows:
+            padded = list(row) + [""] * max(0, 8 - len(row))
+            w.writerow(padded[:8])
+    print("Migrated bet_log.csv to 8 columns (added Notes).")
+    return new_header
+
+
+def _resolve_append_date(date: str, match: str) -> str:
+    """Date = match Kick-off day from odds when possible (not log-session day)."""
+    d = (date or "").strip()
+    try:
+        from match_date import resolve_match_date  # type: ignore
+
+        resolved = resolve_match_date(match, fallback=d)
+        if resolved:
+            if d and resolved != d:
+                print(
+                    f"match_date: using Kick-off {resolved} for {match!r} "
+                    f"(was {d})"
+                )
+            return resolved
+    except Exception as exc:  # noqa: BLE001
+        print(f"match_date warning: {exc}")
+    return d
 
 
 def compute_bankroll_figures():
@@ -187,21 +243,37 @@ def _sync_luminant() -> None:
 
 
 def append_pending(date, match, selection, decimal_odds, stake_nok, short_note=""):
-    if short_note and len(short_note) > 300:
+    """Append Pending. Date should be match Kick-off day (auto-resolved from odds).
+
+    short_note: keep Short Notes Rule; prefer sources=… or NO_WEB=… tokens.
+    """
+    note = (short_note or "").strip()
+    if note and len(note) > 400:
         print(
             "Warning: short_note long; put details in rounds/*.md. "
-            "Proceeding with core bet columns only."
+            "Truncating Notes cell to 400 chars."
+        )
+        note = note[:400]
+
+    date = _resolve_append_date(date, match)
+    if not date:
+        raise ValueError(
+            "append_pending requires a date (or resolvable Kick-off in odds dumps)"
         )
 
     pre_count = get_row_count()
     print(f"Pre-append row count (data): {pre_count}")
+    header = _ensure_notes_header()
     backup_log()
+
+    row = [date, match, selection, decimal_odds, stake_nok, "Pending", "", note]
+    # if still 7-col for some reason, drop notes cell
+    if len(header) == 7:
+        row = row[:7]
 
     with open(BET_LOG, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, quoting=csv.QUOTE_MINIMAL)
-        writer.writerow(
-            [date, match, selection, decimal_odds, stake_nok, "Pending", ""]
-        )
+        writer.writerow(row)
 
     post_count = get_row_count()
     print(f"Post-append row count (data): {post_count}")
@@ -212,7 +284,7 @@ def append_pending(date, match, selection, decimal_odds, stake_nok, short_note="
     if "Pending" not in last:
         raise RuntimeError("Full content verification FAILED - last row not Pending")
 
-    print("Append successful. Record short note in rounds/*.md.")
+    print(f"Append successful. Date={date} (match day). Notes in CSV + rounds/*.md.")
     recalc_bankroll()
     return True
 

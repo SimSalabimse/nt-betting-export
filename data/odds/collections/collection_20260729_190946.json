@@ -1,0 +1,4841 @@
+{
+  "collected_at": "2026-07-29T17:09:46Z",
+  "window_from": "19:10",
+  "window_to": "01:00",
+  "live": false,
+  "day": "2026-07-29",
+  "n_events": 17,
+  "n_events_board": 17,
+  "board_overwritten": true,
+  "audits": [
+    {
+      "mode": "prematch",
+      "window": {
+        "now": "2026-07-29T19:09:19.095011+02:00",
+        "min_ko": "2026-07-29T19:10:00+02:00",
+        "max_ko": "2026-07-30T01:00:00+02:00"
+      },
+      "errors": [],
+      "n_roots": 60,
+      "root_names": [
+        "Populære",
+        "Prem. League",
+        "Eliteserien",
+        "VM 2026",
+        "Fotball",
+        "Ishockey",
+        "Håndball",
+        "Tennis",
+        "Sykkel",
+        "Golf",
+        "Basketball",
+        "Australsk fotball",
+        "Formel 1",
+        "Formel 1",
+        "Amerikansk fotball",
+        "Badminton",
+        "Bandy",
+        "Baseball",
+        "Bowls",
+        "Bordtennis",
+        "Boksing",
+        "Darts",
+        "Snooker",
+        "Cricket",
+        "Curling",
+        "Rugby Union",
+        "Sandvolleyball",
+        "Landhockey",
+        "Vannpolo",
+        "eSports - Overwatch"
+      ],
+      "n_market_groups": 40,
+      "n_events": 17,
+      "n_mg_fetched": 40,
+      "mg_sports": {
+        "Fotball": 40
+      },
+      "by_sport": {
+        "Football": 17
+      },
+      "full_markets_enrich": {
+        "mode": "eventFullMarkets_enrich",
+        "n_in": 17,
+        "n_enriched": 17,
+        "n_failed": 0,
+        "n_kept_thin": 0,
+        "errors": [],
+        "n_targets": 17
+      }
+    }
+  ],
+  "events": [
+    {
+      "idfoevent": "8562099.1",
+      "event": "CS Universitatea Craiova - Levski Sofia",
+      "home": "CS Universitatea Craiova",
+      "away": "Levski Sofia",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T19:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "CS Universitatea Craiova",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.0
+            },
+            {
+              "outcome": "Levski Sofia",
+              "odds": 3.5
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "CS Universitatea Craiova -1",
+              "odds": 3.95
+            },
+            {
+              "outcome": "Uavgjort -1",
+              "odds": 3.5
+            },
+            {
+              "outcome": "Levski Sofia +1",
+              "odds": 1.72
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.35
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 2.65
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.55
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 3.7
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.18
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.95
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "CS Universitatea Craiova",
+              "odds": 2.75
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.95
+            },
+            {
+              "outcome": "Levski Sofia",
+              "odds": 4.1
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.45
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562100.1",
+      "event": "Hapoel Beer Sheva - Vikingur Reykjavik",
+      "home": "Hapoel Beer Sheva",
+      "away": "Vikingur Reykjavik",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T19:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Hapoel Beer Sheva",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Vikingur Reykjavik",
+              "odds": 3.65
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "Hapoel Beer Sheva -1",
+              "odds": 3.0
+            },
+            {
+              "outcome": "Uavgjort -1",
+              "odds": 3.7
+            },
+            {
+              "outcome": "Vikingur Reykjavik +1",
+              "odds": 1.95
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.48
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 2.25
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 2.2
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.5
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 4.5",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 3.65
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.18
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.4
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Hapoel Beer Sheva",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Vikingur Reykjavik",
+              "odds": 4.0
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.52
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8492270.1",
+      "event": "CA Barracas Central - CA Aldosivi",
+      "home": "CA Barracas Central",
+      "away": "CA Aldosivi",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Primera LPF - Argentina",
+      "kickoff": "2026-07-29T19:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 22,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.55
+            },
+            {
+              "outcome": "CA Aldosivi",
+              "odds": 3.45
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:2",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central 0:2",
+              "odds": 14.0
+            },
+            {
+              "outcome": "Uavgjort 0:2",
+              "odds": 6.1
+            },
+            {
+              "outcome": "CA Aldosivi 0:2",
+              "odds": 1.12
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central 0:1",
+              "odds": 5.3
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 3.5
+            },
+            {
+              "outcome": "CA Aldosivi 0:1",
+              "odds": 1.52
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central 1:0",
+              "odds": 1.25
+            },
+            {
+              "outcome": "Uavgjort 1:0",
+              "odds": 4.4
+            },
+            {
+              "outcome": "CA Aldosivi 1:0",
+              "odds": 9.8
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.15
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 4.3
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 3.1
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.25
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.45
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "Uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central",
+              "odds": 1.5
+            },
+            {
+              "outcome": "CA Aldosivi",
+              "odds": 2.2
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central",
+              "odds": 3.2
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.7
+            },
+            {
+              "outcome": "CA Aldosivi",
+              "odds": 4.6
+            }
+          ]
+        },
+        {
+          "market": "1. Mål",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central",
+              "odds": 1.92
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 4.3
+            },
+            {
+              "outcome": "CA Aldosivi",
+              "odds": 2.55
+            }
+          ]
+        },
+        {
+          "market": "CA Barracas Central Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.45
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.3
+            }
+          ]
+        },
+        {
+          "market": "CA Aldosivi totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "CA Barracas Central holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.87
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.7
+            }
+          ]
+        },
+        {
+          "market": "CA Aldosivi holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.45
+            }
+          ]
+        },
+        {
+          "market": "CA Barracas Central til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.4
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.11
+            }
+          ]
+        },
+        {
+          "market": "CA Aldosivi scorer i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.7
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.05
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 4.0
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.15
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 7.4
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.01
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - CA Barracas Central totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.4
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.42
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - CA Aldosivi totalt antall over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.95
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.27
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562101.1",
+      "event": "Røde Stjerne - Larne",
+      "home": "Røde Stjerne",
+      "away": "Larne",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T20:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Røde Stjerne",
+              "odds": 1.07
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 7.65
+            },
+            {
+              "outcome": "Larne",
+              "odds": 18.0
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:3",
+          "outcomes": [
+            {
+              "outcome": "Røde Stjerne -3",
+              "odds": 2.35
+            },
+            {
+              "outcome": "Uavgjort -3",
+              "odds": 4.4
+            },
+            {
+              "outcome": "Larne +3",
+              "odds": 2.15
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.25
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 3.15
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 2.0
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 4.5",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.45
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.5
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Røde Stjerne",
+              "odds": 1.35
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.4
+            },
+            {
+              "outcome": "Larne",
+              "odds": 13.0
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.67
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.92
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562103.1",
+      "event": "Gornik Zabrze - Fenerbahce",
+      "home": "Gornik Zabrze",
+      "away": "Fenerbahce",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T20:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Gornik Zabrze",
+              "odds": 5.5
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.8
+            },
+            {
+              "outcome": "Fenerbahce",
+              "odds": 1.48
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "Gornik Zabrze +1",
+              "odds": 2.5
+            },
+            {
+              "outcome": "Uavgjort +1",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Fenerbahce -1",
+              "odds": 2.3
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.17
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 3.8
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.58
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 2.4
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.42
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.97
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Gornik Zabrze",
+              "odds": 5.4
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Fenerbahce",
+              "odds": 2.0
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484195.1",
+      "event": "Fylkir Reykjavik - Volsungur",
+      "home": "Fylkir Reykjavik",
+      "away": "Volsungur",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "1. deild - Iceland",
+      "kickoff": "2026-07-29T20:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Fylkir Reykjavik",
+              "odds": 1.2
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 5.6
+            },
+            {
+              "outcome": "Volsungur",
+              "odds": 7.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562102.1",
+      "event": "Slovan Bratislava - FC Iberia 1999",
+      "home": "SK Slovan Bratislava",
+      "away": "FC Iberia 1999",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T20:15:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Slovan Bratislava",
+              "odds": 1.32
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 4.3
+            },
+            {
+              "outcome": "FC Iberia 1999",
+              "odds": 7.65
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "Slovan Bratislava -1",
+              "odds": 1.92
+            },
+            {
+              "outcome": "Uavgjort -1",
+              "odds": 3.6
+            },
+            {
+              "outcome": "FC Iberia 1999 +1",
+              "odds": 3.1
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.2
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 3.5
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.97
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 2.55
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.37
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.65
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Slovan Bratislava",
+              "odds": 1.82
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.35
+            },
+            {
+              "outcome": "FC Iberia 1999",
+              "odds": 7.0
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.45
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8566851.1",
+      "event": "Rapid Wien - FC Santa Coloma",
+      "home": "Rapid Wien",
+      "away": "FC Santa Coloma",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "UEFA Conference League - Europe",
+      "kickoff": "2026-07-29T20:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Rapid Wien",
+              "odds": 1.11
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 6.9
+            },
+            {
+              "outcome": "FC Santa Coloma",
+              "odds": 13.5
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:3",
+          "outcomes": [
+            {
+              "outcome": "Rapid Wien -3",
+              "odds": 2.8
+            },
+            {
+              "outcome": "Uavgjort -3",
+              "odds": 4.5
+            },
+            {
+              "outcome": "FC Santa Coloma +3",
+              "odds": 1.85
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.25
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 3.15
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 1.65
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.95
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 4.5",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 2.4
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.42
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.7
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Rapid Wien",
+              "odds": 1.43
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.2
+            },
+            {
+              "outcome": "FC Santa Coloma",
+              "odds": 9.65
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8570391.1",
+      "event": "Bristol City - Newcastle United",
+      "home": "Bristol City",
+      "away": "Newcastle United",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal - Privatkamp",
+      "kickoff": "2026-07-29T20:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Bristol City",
+              "odds": 3.4
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.45
+            },
+            {
+              "outcome": "Newcastle United",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "Bristol City +1",
+              "odds": 1.82
+            },
+            {
+              "outcome": "Uavgjort +1",
+              "odds": 3.75
+            },
+            {
+              "outcome": "Newcastle United -1",
+              "odds": 3.3
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.14
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 4.1
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 2.2
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.48
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.4
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Bristol City",
+              "odds": 3.8
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Newcastle United",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.2
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8570395.1",
+      "event": "Ipswich Town - Osasuna",
+      "home": "Ipswich Town",
+      "away": "Osasuna",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal - Privatkamp",
+      "kickoff": "2026-07-29T20:45:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Ipswich Town",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.25
+            },
+            {
+              "outcome": "Osasuna",
+              "odds": 2.7
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "Ipswich Town -1",
+              "odds": 4.4
+            },
+            {
+              "outcome": "Uavgjort -1",
+              "odds": 3.95
+            },
+            {
+              "outcome": "Osasuna +1",
+              "odds": 1.55
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.2
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 3.5
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.67
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.92
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - Over/Under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 2.65
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.35
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.6
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.2
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Ipswich Town",
+              "odds": 2.85
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Osasuna",
+              "odds": 3.3
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.45
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484234.1",
+      "event": "UMF Grindavik - Leiknir Reykjavik",
+      "home": "UMF Grindavik",
+      "away": "Leiknir Reykjavik",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "1. deild - Iceland",
+      "kickoff": "2026-07-29T21:15:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "UMF Grindavik",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.3
+            },
+            {
+              "outcome": "Leiknir Reykjavik",
+              "odds": 2.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484203.1",
+      "event": "Throttur Reykjavik - Afturelding",
+      "home": "Throttur Reykjavik",
+      "away": "Afturelding",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "1. deild - Iceland",
+      "kickoff": "2026-07-29T21:45:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Throttur Reykjavik",
+              "odds": 2.2
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Afturelding",
+              "odds": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8492268.1",
+      "event": "Defensa y Justicia - Deportivo Riestra AFBC",
+      "home": "Defensa y Justicia",
+      "away": "Deportivo Riestra AFBC",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Primera LPF - Argentina",
+      "kickoff": "2026-07-29T22:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 22,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.65
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC",
+              "odds": 3.25
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:2",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia 0:2",
+              "odds": 13.0
+            },
+            {
+              "outcome": "Uavgjort 0:2",
+              "odds": 6.1
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC 0:2",
+              "odds": 1.12
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia 0:1",
+              "odds": 5.2
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 3.65
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC 0:1",
+              "odds": 1.52
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia 1:0",
+              "odds": 1.27
+            },
+            {
+              "outcome": "Uavgjort 1:0",
+              "odds": 4.4
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC 1:0",
+              "odds": 8.6
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.12
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 4.9
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.57
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 2.75
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.32
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.5
+            }
+          ]
+        },
+        {
+          "market": "Uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia",
+              "odds": 1.55
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC",
+              "odds": 2.15
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia",
+              "odds": 3.15
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC",
+              "odds": 4.2
+            }
+          ]
+        },
+        {
+          "market": "1. Mål",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia",
+              "odds": 1.92
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 4.9
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC",
+              "odds": 2.4
+            }
+          ]
+        },
+        {
+          "market": "Defensa y Justicia Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.4
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "Deportivo Riestra AFBC Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.6
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Defensa y Justicia holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.57
+            }
+          ]
+        },
+        {
+          "market": "Deportivo Riestra AFBC holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.45
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "Defensa y Justicia til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.12
+            }
+          ]
+        },
+        {
+          "market": "Deportivo Riestra AFBC til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.07
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.6
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.0
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 3.65
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.18
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 7.0
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.02
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - Defensa y Justicia totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - Deportivo Riestra AFBC totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.7
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484242.1",
+      "event": "CR Vasco da Gama RJ - Independiente Medellin",
+      "home": "CR Vasco da Gama RJ",
+      "away": "Independiente Medellin",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "CONMEBOL Sudamericana - International Clubs",
+      "kickoff": "2026-07-30T00:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 46,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.9
+            },
+            {
+              "outcome": "Independiente Medellin",
+              "odds": 5.6
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:2",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ 0:2",
+              "odds": 4.7
+            },
+            {
+              "outcome": "Uavgjort 0:2",
+              "odds": 4.3
+            },
+            {
+              "outcome": "Independiente Medellin 0:2",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ 0:1",
+              "odds": 2.4
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 3.45
+            },
+            {
+              "outcome": "Independiente Medellin 0:1",
+              "odds": 2.4
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ 1:0",
+              "odds": 1.12
+            },
+            {
+              "outcome": "Uavgjort 1:0",
+              "odds": 6.4
+            },
+            {
+              "outcome": "Independiente Medellin 1:0",
+              "odds": 15.0
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.27
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 3.15
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.82
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 3.0
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.3
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.92
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "0-0",
+              "odds": 11.0
+            },
+            {
+              "outcome": "4-1",
+              "odds": 27.0
+            },
+            {
+              "outcome": "0-2",
+              "odds": 35.0
+            },
+            {
+              "outcome": "1-2",
+              "odds": 19.0
+            },
+            {
+              "outcome": "2-2",
+              "odds": 20.0
+            },
+            {
+              "outcome": "3-2",
+              "odds": 30.0
+            },
+            {
+              "outcome": "4-2",
+              "odds": 70.0
+            },
+            {
+              "outcome": "0-3",
+              "odds": 130.0
+            },
+            {
+              "outcome": "1-3",
+              "odds": 70.0
+            },
+            {
+              "outcome": "2-3",
+              "odds": 80.0
+            },
+            {
+              "outcome": "3-3",
+              "odds": 120.0
+            },
+            {
+              "outcome": "1-0",
+              "odds": 6.0
+            },
+            {
+              "outcome": "4-3",
+              "odds": 250.0
+            },
+            {
+              "outcome": "0-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "1-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "2-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "3-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "4-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Annet resultat",
+              "odds": 18.0
+            },
+            {
+              "outcome": "2-0",
+              "odds": 6.4
+            },
+            {
+              "outcome": "3-0",
+              "odds": 10.0
+            },
+            {
+              "outcome": "4-0",
+              "odds": 21.0
+            },
+            {
+              "outcome": "0-1",
+              "odds": 14.0
+            },
+            {
+              "outcome": "1-1",
+              "odds": 7.4
+            },
+            {
+              "outcome": "2-1",
+              "odds": 8.0
+            },
+            {
+              "outcome": "3-1",
+              "odds": 13.0
+            }
+          ]
+        },
+        {
+          "market": "Uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ",
+              "odds": 1.17
+            },
+            {
+              "outcome": "Independiente Medellin",
+              "odds": 3.9
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Independiente Medellin",
+              "odds": 5.9
+            }
+          ]
+        },
+        {
+          "market": "Halvtid/Fulltid",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ/CR Vasco da Gama RJ",
+              "odds": 2.0
+            },
+            {
+              "outcome": "CR Vasco da Gama RJ/Uavgjort",
+              "odds": 15.0
+            },
+            {
+              "outcome": "CR Vasco da Gama RJ/Independiente Medellin",
+              "odds": 60.0
+            },
+            {
+              "outcome": "Uavgjort/CR Vasco da Gama RJ",
+              "odds": 3.75
+            },
+            {
+              "outcome": "Uavgjort/Uavgjort",
+              "odds": 5.1
+            },
+            {
+              "outcome": "Uavgjort/Independiente Medellin",
+              "odds": 10.5
+            },
+            {
+              "outcome": "Independiente Medellin/CR Vasco da Gama RJ",
+              "odds": 22.0
+            },
+            {
+              "outcome": "Independiente Medellin/Uavgjort",
+              "odds": 17.0
+            },
+            {
+              "outcome": "Independiente Medellin/Independiente Medellin",
+              "odds": 9.2
+            }
+          ]
+        },
+        {
+          "market": "HUB og totalt antall mål 2.5",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ og Under 2.5",
+              "odds": 3.55
+            },
+            {
+              "outcome": "CR Vasco da Gama RJ og Over 2.5",
+              "odds": 2.45
+            },
+            {
+              "outcome": "Uavgjort og Under 2.5",
+              "odds": 5.0
+            },
+            {
+              "outcome": "Uavgjort og Over 2.5",
+              "odds": 19.0
+            },
+            {
+              "outcome": "Independiente Medellin & Under 2.5",
+              "odds": 11.5
+            },
+            {
+              "outcome": "Independiente Medellin & Over 2.5",
+              "odds": 11.5
+            }
+          ]
+        },
+        {
+          "market": "HUB & begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ og Ja",
+              "odds": 3.65
+            },
+            {
+              "outcome": "CR Vasco da Gama RJ og Nei",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Uavgjort og Ja",
+              "odds": 5.9
+            },
+            {
+              "outcome": "Uavgjort og Nei",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Independiente Medellin & Yes",
+              "odds": 13.0
+            },
+            {
+              "outcome": "Independiente Medellin & No",
+              "odds": 8.8
+            }
+          ]
+        },
+        {
+          "market": "1. Mål",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ",
+              "odds": 1.42
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Independiente Medellin",
+              "odds": 3.05
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.12
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 4.4
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ Totalt 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 2.0
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ Totalt 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 2.85
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.3
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.65
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.95
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin Totalt 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 3.95
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.15
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin Totalt 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 7.4
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.02
+            }
+          ]
+        },
+        {
+          "market": "Hvilke(t) lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ingen",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Bare CR Vasco da Gama RJ",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Only Independiente Medellin",
+              "odds": 8.8
+            },
+            {
+              "outcome": "Begge lag",
+              "odds": 1.92
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.95
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.65
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.4
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.12
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ vinner og holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin vinner og holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 8.8
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.04
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ vinner begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.5
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.2
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin vinner begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 8.0
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.01
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ vinner minimum en omgang",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.27
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.95
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin vinner minimum en omgang",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.85
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.3
+            }
+          ]
+        },
+        {
+          "market": "Omgang med flest mål",
+          "outcomes": [
+            {
+              "outcome": "1. omgang",
+              "odds": 2.9
+            },
+            {
+              "outcome": "2. omgang",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Minst to med like mange",
+              "odds": 3.35
+            }
+          ]
+        },
+        {
+          "market": "CR Vasco da Gama RJ til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.35
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.42
+            }
+          ]
+        },
+        {
+          "market": "Independiente Medellin til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.6
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.06
+            }
+          ]
+        },
+        {
+          "market": "Begge omganger over 1.5 mål",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.7
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.1
+            }
+          ]
+        },
+        {
+          "market": "Begge omganger under 1.5 mål",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "Når scores 1. mål (10 minutters intervall)",
+          "outcomes": [
+            {
+              "outcome": "Fra og med 1. til og med 10. minutt",
+              "odds": 4.3
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Fra og med 11. til og med 20. minutt",
+              "odds": 4.7
+            },
+            {
+              "outcome": "Fra og med 21. til og med 30. minutt",
+              "odds": 5.9
+            },
+            {
+              "outcome": "Fra og med 31. til og med 40. minutt",
+              "odds": 7.4
+            },
+            {
+              "outcome": "Fra og med 41. til og med 50. minutt",
+              "odds": 8.0
+            },
+            {
+              "outcome": "Fra og med 51. til og med 60. minutt",
+              "odds": 12.0
+            },
+            {
+              "outcome": "Fra og med 61. til og med 70. minutt",
+              "odds": 16.0
+            },
+            {
+              "outcome": "Fra og med 71. til og med 80. minutt",
+              "odds": 22.0
+            },
+            {
+              "outcome": "Fra og med 81. minutt og ut ordinær tid",
+              "odds": 20.0
+            }
+          ]
+        },
+        {
+          "market": "10 min - HUB fra og med 1. til og med 10. minutt",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ",
+              "odds": 5.4
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.17
+            },
+            {
+              "outcome": "Independiente Medellin",
+              "odds": 13.5
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ",
+              "odds": 1.22
+            },
+            {
+              "outcome": "Independiente Medellin",
+              "odds": 3.3
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ 0:1",
+              "odds": 5.3
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 2.95
+            },
+            {
+              "outcome": "Independiente Medellin 0:1",
+              "odds": 1.7
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.32
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.75
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.5
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.37
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 5.2
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.08
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - CR Vasco da Gama RJ totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.6
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - Independiente Medellin totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.8
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.32
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.13
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "0-0",
+              "odds": 2.75
+            },
+            {
+              "outcome": "Øvrige",
+              "odds": 13.0
+            },
+            {
+              "outcome": "1-1",
+              "odds": 8.6
+            },
+            {
+              "outcome": "2-2",
+              "odds": 120.0
+            },
+            {
+              "outcome": "1-0",
+              "odds": 3.2
+            },
+            {
+              "outcome": "2-0",
+              "odds": 7.2
+            },
+            {
+              "outcome": "2-1",
+              "odds": 20.0
+            },
+            {
+              "outcome": "0-1",
+              "odds": 7.4
+            },
+            {
+              "outcome": "0-2",
+              "odds": 40.0
+            },
+            {
+              "outcome": "1-2",
+              "odds": 50.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8492269.1",
+      "event": "Gimnasia y Esgrima La Plata - CA River Plate (ARG)",
+      "home": "Gimnasia y Esgrima La Plata",
+      "away": "CA River Plate (ARG)",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Primera LPF - Argentina",
+      "kickoff": "2026-07-30T00:15:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 22,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata",
+              "odds": 4.3
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.9
+            },
+            {
+              "outcome": "CA River Plate (ARG)",
+              "odds": 1.85
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata 0:1",
+              "odds": 11.5
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 5.3
+            },
+            {
+              "outcome": "CA River Plate (ARG) 0:1",
+              "odds": 1.17
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata 1:0",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Uavgjort 1:0",
+              "odds": 3.5
+            },
+            {
+              "outcome": "CA River Plate (ARG) 1:0",
+              "odds": 3.45
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 2:0",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata 2:0",
+              "odds": 1.25
+            },
+            {
+              "outcome": "Uavgjort 2:0",
+              "odds": 5.1
+            },
+            {
+              "outcome": "CA River Plate (ARG) 2:0",
+              "odds": 7.6
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.4
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 2.5
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 3.85
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.17
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.6
+            }
+          ]
+        },
+        {
+          "market": "Uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata",
+              "odds": 2.85
+            },
+            {
+              "outcome": "CA River Plate (ARG)",
+              "odds": 1.3
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata",
+              "odds": 5.0
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.95
+            },
+            {
+              "outcome": "CA River Plate (ARG)",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "1. Mål",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata",
+              "odds": 2.7
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 7.0
+            },
+            {
+              "outcome": "CA River Plate (ARG)",
+              "odds": 1.62
+            }
+          ]
+        },
+        {
+          "market": "Gimnasia y Esgrima La Plata Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.0
+            }
+          ]
+        },
+        {
+          "market": "CA River Plate (ARG) Totalt 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.55
+            }
+          ]
+        },
+        {
+          "market": "Gimnasia y Esgrima La Plata holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.22
+            }
+          ]
+        },
+        {
+          "market": "CA River Plate (ARG) holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.6
+            }
+          ]
+        },
+        {
+          "market": "Gimnasia y Esgrima La Plata til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.3
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.06
+            }
+          ]
+        },
+        {
+          "market": "CA River Plate (ARG) til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.1
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.25
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.45
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.3
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 3.05
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.27
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 6.2
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.04
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - Gimnasia y Esgrima La Plata totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.75
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.32
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - CA River Plate (ARG) totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.87
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484179.1",
+      "event": "Mirassol FC SP - Clube do Remo PA",
+      "home": "Mirassol FC SP",
+      "away": "Clube do Remo PA",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Brasil - Serie A",
+      "kickoff": "2026-07-30T00:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 46,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Clube do Remo PA",
+              "odds": 4.8
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:2",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP 0:2",
+              "odds": 5.4
+            },
+            {
+              "outcome": "Uavgjort 0:2",
+              "odds": 4.7
+            },
+            {
+              "outcome": "Clube do Remo PA 0:2",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP 0:1",
+              "odds": 2.7
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 3.6
+            },
+            {
+              "outcome": "Clube do Remo PA 0:1",
+              "odds": 2.1
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP 1:0",
+              "odds": 1.15
+            },
+            {
+              "outcome": "Uavgjort 1:0",
+              "odds": 6.0
+            },
+            {
+              "outcome": "Clube do Remo PA 1:0",
+              "odds": 12.0
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.25
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 3.25
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.8
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 2.9
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.3
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.8
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "0-0",
+              "odds": 11.0
+            },
+            {
+              "outcome": "4-1",
+              "odds": 29.0
+            },
+            {
+              "outcome": "0-2",
+              "odds": 29.0
+            },
+            {
+              "outcome": "1-2",
+              "odds": 16.0
+            },
+            {
+              "outcome": "2-2",
+              "odds": 16.0
+            },
+            {
+              "outcome": "3-2",
+              "odds": 29.0
+            },
+            {
+              "outcome": "4-2",
+              "odds": 60.0
+            },
+            {
+              "outcome": "0-3",
+              "odds": 90.0
+            },
+            {
+              "outcome": "1-3",
+              "odds": 50.0
+            },
+            {
+              "outcome": "2-3",
+              "odds": 60.0
+            },
+            {
+              "outcome": "3-3",
+              "odds": 90.0
+            },
+            {
+              "outcome": "1-0",
+              "odds": 6.7
+            },
+            {
+              "outcome": "4-3",
+              "odds": 200.0
+            },
+            {
+              "outcome": "0-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "1-4",
+              "odds": 225.0
+            },
+            {
+              "outcome": "2-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "3-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "4-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Annet resultat",
+              "odds": 20.0
+            },
+            {
+              "outcome": "2-0",
+              "odds": 7.4
+            },
+            {
+              "outcome": "3-0",
+              "odds": 12.0
+            },
+            {
+              "outcome": "4-0",
+              "odds": 26.0
+            },
+            {
+              "outcome": "0-1",
+              "odds": 13.0
+            },
+            {
+              "outcome": "1-1",
+              "odds": 6.7
+            },
+            {
+              "outcome": "2-1",
+              "odds": 8.2
+            },
+            {
+              "outcome": "3-1",
+              "odds": 13.5
+            }
+          ]
+        },
+        {
+          "market": "Uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP",
+              "odds": 1.22
+            },
+            {
+              "outcome": "Clube do Remo PA",
+              "odds": 3.35
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.2
+            },
+            {
+              "outcome": "Clube do Remo PA",
+              "odds": 5.1
+            }
+          ]
+        },
+        {
+          "market": "Halvtid/Fulltid",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP/Mirassol FC SP",
+              "odds": 2.2
+            },
+            {
+              "outcome": "Mirassol FC SP/Uavgjort",
+              "odds": 13.5
+            },
+            {
+              "outcome": "Mirassol FC SP/Clube do Remo PA",
+              "odds": 45.0
+            },
+            {
+              "outcome": "Uavgjort/Mirassol FC SP",
+              "odds": 4.1
+            },
+            {
+              "outcome": "Uavgjort/Uavgjort",
+              "odds": 4.8
+            },
+            {
+              "outcome": "Uavgjort/Clube do Remo PA",
+              "odds": 9.4
+            },
+            {
+              "outcome": "Clube do Remo PA/Mirassol FC SP",
+              "odds": 22.0
+            },
+            {
+              "outcome": "Clube do Remo PA/Uavgjort",
+              "odds": 15.0
+            },
+            {
+              "outcome": "Clube do Remo PA/Clube do Remo PA",
+              "odds": 7.8
+            }
+          ]
+        },
+        {
+          "market": "HUB og totalt antall mål 2.5",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP og Under 2.5",
+              "odds": 4.0
+            },
+            {
+              "outcome": "Mirassol FC SP og Over 2.5",
+              "odds": 2.6
+            },
+            {
+              "outcome": "Uavgjort og Under 2.5",
+              "odds": 4.7
+            },
+            {
+              "outcome": "Uavgjort og Over 2.5",
+              "odds": 15.0
+            },
+            {
+              "outcome": "Clube do Remo PA og Under 2.5",
+              "odds": 10.5
+            },
+            {
+              "outcome": "Clube do Remo PA og Over 2.5",
+              "odds": 9.2
+            }
+          ]
+        },
+        {
+          "market": "HUB & begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP og Ja",
+              "odds": 3.7
+            },
+            {
+              "outcome": "Mirassol FC SP og Nei",
+              "odds": 2.65
+            },
+            {
+              "outcome": "Uavgjort og Ja",
+              "odds": 5.1
+            },
+            {
+              "outcome": "Uavgjort og Nei",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Clube do Remo PA og Ja",
+              "odds": 10.0
+            },
+            {
+              "outcome": "Clube do Remo PA og Nei",
+              "odds": 7.8
+            }
+          ]
+        },
+        {
+          "market": "1. Mål",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Clube do Remo PA",
+              "odds": 2.75
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.13
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 4.2
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP Totalt 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.9
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP Totalt 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 3.05
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.27
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.52
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.15
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA Totalt 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 3.4
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.22
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA Totalt 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 6.9
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.03
+            }
+          ]
+        },
+        {
+          "market": "Hvilke(t) lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ingen",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Bare Mirassol FC SP",
+              "odds": 2.65
+            },
+            {
+              "outcome": "Bare Clube do Remo PA",
+              "odds": 7.8
+            },
+            {
+              "outcome": "Begge lag",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.52
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.13
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP vinner og holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.65
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.37
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA vinner og holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 7.8
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.05
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP vinner begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.85
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.17
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA vinner begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 8.0
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.01
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP vinner minimum en omgang",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.35
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.7
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA vinner minimum en omgang",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.55
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.37
+            }
+          ]
+        },
+        {
+          "market": "Omgang med flest mål",
+          "outcomes": [
+            {
+              "outcome": "1. omgang",
+              "odds": 2.95
+            },
+            {
+              "outcome": "2. omgang",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Minst to med like mange",
+              "odds": 3.3
+            }
+          ]
+        },
+        {
+          "market": "Mirassol FC SP til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.5
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "Clube do Remo PA til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.0
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.09
+            }
+          ]
+        },
+        {
+          "market": "Begge omganger over 1.5 mål",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.5
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.11
+            }
+          ]
+        },
+        {
+          "market": "Begge omganger under 1.5 mål",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.45
+            }
+          ]
+        },
+        {
+          "market": "Når scores 1. mål (10 minutters intervall)",
+          "outcomes": [
+            {
+              "outcome": "Fra og med 1. til og med 10. minutt",
+              "odds": 4.3
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 11.0
+            },
+            {
+              "outcome": "Fra og med 11. til og med 20. minutt",
+              "odds": 4.7
+            },
+            {
+              "outcome": "Fra og med 21. til og med 30. minutt",
+              "odds": 5.9
+            },
+            {
+              "outcome": "Fra og med 31. til og med 40. minutt",
+              "odds": 7.4
+            },
+            {
+              "outcome": "Fra og med 41. til og med 50. minutt",
+              "odds": 8.2
+            },
+            {
+              "outcome": "Fra og med 51. til og med 60. minutt",
+              "odds": 12.0
+            },
+            {
+              "outcome": "Fra og med 61. til og med 70. minutt",
+              "odds": 16.0
+            },
+            {
+              "outcome": "Fra og med 71. til og med 80. minutt",
+              "odds": 22.0
+            },
+            {
+              "outcome": "Fra og med 81. minutt og ut ordinær tid",
+              "odds": 21.0
+            }
+          ]
+        },
+        {
+          "market": "10 min - HUB fra og med 1. til og med 10. minutt",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP",
+              "odds": 5.7
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.17
+            },
+            {
+              "outcome": "Clube do Remo PA",
+              "odds": 11.5
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP",
+              "odds": 1.3
+            },
+            {
+              "outcome": "Clube do Remo PA",
+              "odds": 2.9
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP 0:1",
+              "odds": 5.8
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 3.05
+            },
+            {
+              "outcome": "Clube do Remo PA 0:1",
+              "odds": 1.6
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.32
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.75
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.45
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 5.1
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.08
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - Mirassol FC SP totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.0
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - Clube do Remo PA totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.55
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.37
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.0
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.15
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "0-0",
+              "odds": 2.75
+            },
+            {
+              "outcome": "Øvrige",
+              "odds": 13.5
+            },
+            {
+              "outcome": "1-1",
+              "odds": 8.0
+            },
+            {
+              "outcome": "2-2",
+              "odds": 100.0
+            },
+            {
+              "outcome": "1-0",
+              "odds": 3.4
+            },
+            {
+              "outcome": "2-0",
+              "odds": 8.0
+            },
+            {
+              "outcome": "2-1",
+              "odds": 19.0
+            },
+            {
+              "outcome": "0-1",
+              "odds": 6.6
+            },
+            {
+              "outcome": "0-2",
+              "odds": 30.0
+            },
+            {
+              "outcome": "1-2",
+              "odds": 40.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484188.1",
+      "event": "SC Internacional RS - CR Flamengo RJ",
+      "home": "SC Internacional RS",
+      "away": "CR Flamengo RJ",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Brasil - Serie A",
+      "kickoff": "2026-07-30T00:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 46,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.25
+            },
+            {
+              "outcome": "CR Flamengo RJ",
+              "odds": 1.92
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 0:1",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS 0:1",
+              "odds": 8.2
+            },
+            {
+              "outcome": "Uavgjort 0:1",
+              "odds": 5.1
+            },
+            {
+              "outcome": "CR Flamengo RJ 0:1",
+              "odds": 1.25
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS 1:0",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Uavgjort 1:0",
+              "odds": 3.75
+            },
+            {
+              "outcome": "CR Flamengo RJ 1:0",
+              "odds": 3.5
+            }
+          ]
+        },
+        {
+          "market": "Handikap 3-veis 2:0",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS 2:0",
+              "odds": 1.25
+            },
+            {
+              "outcome": "Uavgjort 2:0",
+              "odds": 5.4
+            },
+            {
+              "outcome": "CR Flamengo RJ 2:0",
+              "odds": 7.6
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.27
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 3.1
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.85
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.75
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall mål - over/under 3.5",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 3.0
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.27
+            }
+          ]
+        },
+        {
+          "market": "Begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.72
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "0-0",
+              "odds": 10.5
+            },
+            {
+              "outcome": "4-1",
+              "odds": 130.0
+            },
+            {
+              "outcome": "0-2",
+              "odds": 9.0
+            },
+            {
+              "outcome": "1-2",
+              "odds": 8.4
+            },
+            {
+              "outcome": "2-2",
+              "odds": 14.0
+            },
+            {
+              "outcome": "3-2",
+              "odds": 45.0
+            },
+            {
+              "outcome": "4-2",
+              "odds": 175.0
+            },
+            {
+              "outcome": "0-3",
+              "odds": 17.0
+            },
+            {
+              "outcome": "1-3",
+              "odds": 16.0
+            },
+            {
+              "outcome": "2-3",
+              "odds": 30.0
+            },
+            {
+              "outcome": "3-3",
+              "odds": 70.0
+            },
+            {
+              "outcome": "1-0",
+              "odds": 11.0
+            },
+            {
+              "outcome": "4-3",
+              "odds": 250.0
+            },
+            {
+              "outcome": "0-4",
+              "odds": 40.0
+            },
+            {
+              "outcome": "1-4",
+              "odds": 40.0
+            },
+            {
+              "outcome": "2-4",
+              "odds": 70.0
+            },
+            {
+              "outcome": "3-4",
+              "odds": 200.0
+            },
+            {
+              "outcome": "4-4",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Annet resultat",
+              "odds": 29.0
+            },
+            {
+              "outcome": "2-0",
+              "odds": 20.0
+            },
+            {
+              "outcome": "3-0",
+              "odds": 50.0
+            },
+            {
+              "outcome": "4-0",
+              "odds": 200.0
+            },
+            {
+              "outcome": "0-1",
+              "odds": 7.6
+            },
+            {
+              "outcome": "1-1",
+              "odds": 6.1
+            },
+            {
+              "outcome": "2-1",
+              "odds": 12.5
+            },
+            {
+              "outcome": "3-1",
+              "odds": 35.0
+            }
+          ]
+        },
+        {
+          "market": "Uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS",
+              "odds": 2.5
+            },
+            {
+              "outcome": "CR Flamengo RJ",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - HUB",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS",
+              "odds": 4.1
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.1
+            },
+            {
+              "outcome": "CR Flamengo RJ",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "Halvtid/Fulltid",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS/SC Internacional RS",
+              "odds": 5.6
+            },
+            {
+              "outcome": "SC Internacional RS/Uavgjort",
+              "odds": 13.5
+            },
+            {
+              "outcome": "SC Internacional RS/CR Flamengo RJ",
+              "odds": 24.0
+            },
+            {
+              "outcome": "Uavgjort/SC Internacional RS",
+              "odds": 7.2
+            },
+            {
+              "outcome": "Uavgjort/Uavgjort",
+              "odds": 4.5
+            },
+            {
+              "outcome": "Uavgjort/CR Flamengo RJ",
+              "odds": 4.5
+            },
+            {
+              "outcome": "CR Flamengo RJ/SC Internacional RS",
+              "odds": 35.0
+            },
+            {
+              "outcome": "CR Flamengo RJ/Uavgjort",
+              "odds": 12.5
+            },
+            {
+              "outcome": "CR Flamengo RJ/CR Flamengo RJ",
+              "odds": 2.7
+            }
+          ]
+        },
+        {
+          "market": "HUB og totalt antall mål 1.5",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS og Under 1.5",
+              "odds": 11.0
+            },
+            {
+              "outcome": "SC Internacional RS og Over 1.5",
+              "odds": 5.1
+            },
+            {
+              "outcome": "Uavgjort og Under 1.5",
+              "odds": 10.5
+            },
+            {
+              "outcome": "Uavgjort og Over 1.5",
+              "odds": 4.6
+            },
+            {
+              "outcome": "CR Flamengo RJ og Under 1.5",
+              "odds": 7.6
+            },
+            {
+              "outcome": "CR Flamengo RJ og Over 1.5",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "HUB & begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS og Ja",
+              "odds": 7.6
+            },
+            {
+              "outcome": "SC Internacional RS og Nei",
+              "odds": 6.0
+            },
+            {
+              "outcome": "Uavgjort og Ja",
+              "odds": 4.6
+            },
+            {
+              "outcome": "Uavgjort og Nei",
+              "odds": 10.5
+            },
+            {
+              "outcome": "CR Flamengo RJ og Ja",
+              "odds": 4.2
+            },
+            {
+              "outcome": "CR Flamengo RJ og Nei",
+              "odds": 3.2
+            }
+          ]
+        },
+        {
+          "market": "1. Mål",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS",
+              "odds": 2.35
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 10.5
+            },
+            {
+              "outcome": "CR Flamengo RJ",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.4
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS Totalt 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.85
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.3
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS Totalt 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 6.0
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.05
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ Totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.18
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 3.6
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ Totalt 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 1.92
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ Totalt 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 3.65
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.18
+            }
+          ]
+        },
+        {
+          "market": "Hvilke(t) lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ingen",
+              "odds": 10.5
+            },
+            {
+              "outcome": "Bare SC Internacional RS",
+              "odds": 6.0
+            },
+            {
+              "outcome": "Bare CR Flamengo RJ",
+              "odds": 3.2
+            },
+            {
+              "outcome": "Begge lag",
+              "odds": 1.72
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.6
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.18
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.45
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS vinner og holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 6.0
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.09
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ vinner og holder nullen",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.27
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS vinner begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 7.4
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.02
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ vinner begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.8
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.1
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS vinner minimum en omgang",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.52
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ vinner minimum en omgang",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.47
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.25
+            }
+          ]
+        },
+        {
+          "market": "Omgang med flest mål",
+          "outcomes": [
+            {
+              "outcome": "1. omgang",
+              "odds": 3.0
+            },
+            {
+              "outcome": "2. omgang",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Minst to med like mange",
+              "odds": 3.25
+            }
+          ]
+        },
+        {
+          "market": "SC Internacional RS til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.3
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.12
+            }
+          ]
+        },
+        {
+          "market": "CR Flamengo RJ til å score i begge omganger",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.85
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.3
+            }
+          ]
+        },
+        {
+          "market": "Begge omganger over 1.5 mål",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 4.7
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.1
+            }
+          ]
+        },
+        {
+          "market": "Begge omganger under 1.5 mål",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.5
+            }
+          ]
+        },
+        {
+          "market": "Når scores 1. mål (10 minutters intervall)",
+          "outcomes": [
+            {
+              "outcome": "Fra og med 1. til og med 10. minutt",
+              "odds": 4.4
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 10.5
+            },
+            {
+              "outcome": "Fra og med 11. til og med 20. minutt",
+              "odds": 4.8
+            },
+            {
+              "outcome": "Fra og med 21. til og med 30. minutt",
+              "odds": 6.0
+            },
+            {
+              "outcome": "Fra og med 31. til og med 40. minutt",
+              "odds": 7.4
+            },
+            {
+              "outcome": "Fra og med 41. til og med 50. minutt",
+              "odds": 8.0
+            },
+            {
+              "outcome": "Fra og med 51. til og med 60. minutt",
+              "odds": 12.0
+            },
+            {
+              "outcome": "Fra og med 61. til og med 70. minutt",
+              "odds": 16.0
+            },
+            {
+              "outcome": "Fra og med 71. til og med 80. minutt",
+              "odds": 21.0
+            },
+            {
+              "outcome": "Fra og med 81. minutt og ut ordinær tid",
+              "odds": 20.0
+            }
+          ]
+        },
+        {
+          "market": "10 min - HUB fra og med 1. til og med 10. minutt",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS",
+              "odds": 9.8
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.15
+            },
+            {
+              "outcome": "CR Flamengo RJ",
+              "odds": 6.5
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - uavgjort tilbakebetales",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS",
+              "odds": 2.3
+            },
+            {
+              "outcome": "CR Flamengo RJ",
+              "odds": 1.45
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - handikap 3-veis 1:0",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS 1:0",
+              "odds": 1.45
+            },
+            {
+              "outcome": "Uavgjort 1:0",
+              "odds": 3.35
+            },
+            {
+              "outcome": "CR Flamengo RJ 1:0",
+              "odds": 7.6
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.35
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 2.65
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 1.5",
+          "outcomes": [
+            {
+              "outcome": "Over 1.5",
+              "odds": 2.55
+            },
+            {
+              "outcome": "Under 1.5",
+              "odds": 1.37
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall mål - over/under 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 5.3
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.07
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - SC Internacional RS totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.45
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - CR Flamengo RJ totalt 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.8
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - begge lag scorer",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.9
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.15
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "0-0",
+              "odds": 2.65
+            },
+            {
+              "outcome": "Øvrige",
+              "odds": 16.0
+            },
+            {
+              "outcome": "1-1",
+              "odds": 7.8
+            },
+            {
+              "outcome": "2-2",
+              "odds": 90.0
+            },
+            {
+              "outcome": "1-0",
+              "odds": 5.5
+            },
+            {
+              "outcome": "2-0",
+              "odds": 23.0
+            },
+            {
+              "outcome": "2-1",
+              "odds": 30.0
+            },
+            {
+              "outcome": "0-1",
+              "odds": 3.75
+            },
+            {
+              "outcome": "0-2",
+              "odds": 10.0
+            },
+            {
+              "outcome": "1-2",
+              "odds": 21.0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

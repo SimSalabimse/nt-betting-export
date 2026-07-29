@@ -1,0 +1,626 @@
+{
+  "collected_at": "2026-07-29T17:03:15Z",
+  "window_from": "19:10",
+  "window_to": "01:00",
+  "live": false,
+  "day": "2026-07-29",
+  "n_events": 17,
+  "n_events_board": 17,
+  "board_overwritten": true,
+  "audits": [
+    {
+      "mode": "prematch",
+      "window": {
+        "now": "2026-07-29T19:02:47.989908+02:00",
+        "min_ko": "2026-07-29T19:10:00+02:00",
+        "max_ko": "2026-07-30T01:00:00+02:00"
+      },
+      "errors": [],
+      "n_roots": 60,
+      "root_names": [
+        "Populære",
+        "Prem. League",
+        "Eliteserien",
+        "VM 2026",
+        "Fotball",
+        "Ishockey",
+        "Håndball",
+        "Tennis",
+        "Sykkel",
+        "Golf",
+        "Basketball",
+        "Australsk fotball",
+        "Formel 1",
+        "Formel 1",
+        "Amerikansk fotball",
+        "Badminton",
+        "Bandy",
+        "Baseball",
+        "Bowls",
+        "Bordtennis",
+        "Boksing",
+        "Darts",
+        "Snooker",
+        "Cricket",
+        "Curling",
+        "Rugby Union",
+        "Sandvolleyball",
+        "Landhockey",
+        "Vannpolo",
+        "eSports - Overwatch"
+      ],
+      "n_market_groups": 40,
+      "n_events": 17,
+      "n_mg_fetched": 40,
+      "mg_sports": {
+        "Fotball": 40
+      },
+      "by_sport": {
+        "Football": 17
+      }
+    }
+  ],
+  "events": [
+    {
+      "idfoevent": "8562099.1",
+      "event": "CS Universitatea Craiova - Levski Sofia",
+      "home": "CS Universitatea Craiova",
+      "away": "Levski Sofia",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T19:30:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "CS Universitatea Craiova",
+              "odds": 1.97
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.0
+            },
+            {
+              "outcome": "Levski Sofia",
+              "odds": 3.55
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562100.1",
+      "event": "Hapoel Beer Sheva - Vikingur Reykjavik",
+      "home": "Hapoel Beer Sheva",
+      "away": "Vikingur Reykjavik",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T19:30:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Hapoel Beer Sheva",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.5
+            },
+            {
+              "outcome": "Vikingur Reykjavik",
+              "odds": 3.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8492270.1",
+      "event": "CA Barracas Central - CA Aldosivi",
+      "home": "CA Barracas Central",
+      "away": "CA Aldosivi",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Primera LPF - Argentina",
+      "kickoff": "2026-07-29T19:30:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "CA Barracas Central",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.65
+            },
+            {
+              "outcome": "CA Aldosivi",
+              "odds": 3.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562101.1",
+      "event": "Røde Stjerne - Larne",
+      "home": "Røde Stjerne",
+      "away": "Larne",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T20:00:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Røde Stjerne",
+              "odds": 1.07
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 8.0
+            },
+            {
+              "outcome": "Larne",
+              "odds": 17.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562103.1",
+      "event": "Gornik Zabrze - Fenerbahce",
+      "home": "Gornik Zabrze",
+      "away": "Fenerbahce",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T20:00:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Gornik Zabrze",
+              "odds": 5.5
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.8
+            },
+            {
+              "outcome": "Fenerbahce",
+              "odds": 1.48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484195.1",
+      "event": "Fylkir Reykjavik - Volsungur",
+      "home": "Fylkir Reykjavik",
+      "away": "Volsungur",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "1. deild - Iceland",
+      "kickoff": "2026-07-29T20:00:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Fylkir Reykjavik",
+              "odds": 1.2
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 5.6
+            },
+            {
+              "outcome": "Volsungur",
+              "odds": 7.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8562102.1",
+      "event": "Slovan Bratislava - FC Iberia 1999",
+      "home": "SK Slovan Bratislava",
+      "away": "FC Iberia 1999",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal klubb - UEFA Champions League",
+      "kickoff": "2026-07-29T20:15:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Slovan Bratislava",
+              "odds": 1.32
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 4.3
+            },
+            {
+              "outcome": "FC Iberia 1999",
+              "odds": 7.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8566851.1",
+      "event": "Rapid Wien - FC Santa Coloma",
+      "home": "Rapid Wien",
+      "away": "FC Santa Coloma",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "UEFA Conference League - Europe",
+      "kickoff": "2026-07-29T20:30:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Rapid Wien",
+              "odds": 1.11
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 6.9
+            },
+            {
+              "outcome": "FC Santa Coloma",
+              "odds": 13.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8570391.1",
+      "event": "Bristol City - Newcastle United",
+      "home": "Bristol City",
+      "away": "Newcastle United",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal - Privatkamp",
+      "kickoff": "2026-07-29T20:30:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Bristol City",
+              "odds": 3.4
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.45
+            },
+            {
+              "outcome": "Newcastle United",
+              "odds": 1.87
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8570395.1",
+      "event": "Ipswich Town - Osasuna",
+      "home": "Ipswich Town",
+      "away": "Osasuna",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Internasjonal - Privatkamp",
+      "kickoff": "2026-07-29T20:45:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Ipswich Town",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.25
+            },
+            {
+              "outcome": "Osasuna",
+              "odds": 2.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484234.1",
+      "event": "UMF Grindavik - Leiknir Reykjavik",
+      "home": "UMF Grindavik",
+      "away": "Leiknir Reykjavik",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "1. deild - Iceland",
+      "kickoff": "2026-07-29T21:15:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "UMF Grindavik",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.3
+            },
+            {
+              "outcome": "Leiknir Reykjavik",
+              "odds": 2.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484203.1",
+      "event": "Throttur Reykjavik - Afturelding",
+      "home": "Throttur Reykjavik",
+      "away": "Afturelding",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "1. deild - Iceland",
+      "kickoff": "2026-07-29T21:45:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Throttur Reykjavik",
+              "odds": 2.2
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Afturelding",
+              "odds": 2.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8492268.1",
+      "event": "Defensa y Justicia - Deportivo Riestra AFBC",
+      "home": "Defensa y Justicia",
+      "away": "Deportivo Riestra AFBC",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Primera LPF - Argentina",
+      "kickoff": "2026-07-29T22:00:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Defensa y Justicia",
+              "odds": 2.3
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.65
+            },
+            {
+              "outcome": "Deportivo Riestra AFBC",
+              "odds": 3.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484242.1",
+      "event": "CR Vasco da Gama RJ - Independiente Medellin",
+      "home": "CR Vasco da Gama RJ",
+      "away": "Independiente Medellin",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "CONMEBOL Sudamericana - International Clubs",
+      "kickoff": "2026-07-30T00:00:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "CR Vasco da Gama RJ",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.9
+            },
+            {
+              "outcome": "Independiente Medellin",
+              "odds": 5.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8492269.1",
+      "event": "Gimnasia y Esgrima La Plata - CA River Plate (ARG)",
+      "home": "Gimnasia y Esgrima La Plata",
+      "away": "CA River Plate (ARG)",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Primera LPF - Argentina",
+      "kickoff": "2026-07-30T00:15:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Gimnasia y Esgrima La Plata",
+              "odds": 4.4
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 2.95
+            },
+            {
+              "outcome": "CA River Plate (ARG)",
+              "odds": 1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484179.1",
+      "event": "Mirassol FC SP - Clube do Remo PA",
+      "home": "Mirassol FC SP",
+      "away": "Clube do Remo PA",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Brasil - Serie A",
+      "kickoff": "2026-07-30T00:30:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Mirassol FC SP",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Clube do Remo PA",
+              "odds": 4.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8484188.1",
+      "event": "SC Internacional RS - CR Flamengo RJ",
+      "home": "SC Internacional RS",
+      "away": "CR Flamengo RJ",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Brasil - Serie A",
+      "kickoff": "2026-07-30T00:30:00+02:00",
+      "istradable": true,
+      "source": "eventGroup",
+      "is_live": false,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "SC Internacional RS",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 3.25
+            },
+            {
+              "outcome": "CR Flamengo RJ",
+              "odds": 1.92
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

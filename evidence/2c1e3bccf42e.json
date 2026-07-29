@@ -1,0 +1,18 @@
+{
+  "bet_id": "2c1e3bccf42e",
+  "match": "Starodubtseva, Yuliia vs Stephens, Sloane",
+  "selection": "Vinner: Starodubtseva, Yuliia",
+  "label": "Starodubtseva, Yuliia vs Stephens, Sloane",
+  "p_model": null,
+  "ev": null,
+  "summary": "Round 2026-07-28_2251 — Confirm A logged",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-07-28_2251_portfolio.md",
+      "takeaway": "Round 2026-07-28_2251 — Confirm A logged"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-28_2251_portfolio.md"
+}

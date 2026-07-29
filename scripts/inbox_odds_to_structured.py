@@ -58,9 +58,13 @@ def parse_dump(text: str) -> list[dict]:
 
     for ei, idx in enumerate(event_idxs):
         end = event_idxs[ei + 1] if ei + 1 < len(event_idxs) else len(lines)
-        lookback = max(0, idx - 80)
+        # Markets for this event sit AFTER the previous Event block and BEFORE this
+        # Event: line. Never use a fixed 80-line lookback — that bleeds prior events
+        # (e.g. Fortaleza Serie B HUB + tennis Vinner markets → sport Tennis).
         if ei > 0:
-            lookback = max(lookback, event_idxs[ei - 1] + 3)
+            lookback = event_idxs[ei - 1] + 1
+        else:
+            lookback = 0
         window = [ln.strip() for ln in lines[lookback:end] if ln.strip()]
 
         meta = {

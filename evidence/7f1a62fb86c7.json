@@ -1,0 +1,27 @@
+{
+  "bet_id": "7f1a62fb86c7",
+  "match": "KF Dukagjini vs Lugano",
+  "selection": "HUB: Lugano",
+  "label": "KF Dukagjini vs Lugano",
+  "p_model": 0.7,
+  "ev": 0.064,
+  "summary": "Settlement batch 2026-07-29 ~19:02 (desk-run Stage 0)",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://tips.gg/article/dukagjini-vs-lugano-29-07-2026/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.sportytrader.com/en/betting-tips/kf-dukagjini-fc-lugano-361656/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-29_settlement_deskrun_1910.md",
+      "takeaway": "Settlement batch 2026-07-29 ~19:02 (desk-run Stage 0)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-29_settlement_deskrun_1910.md",
+  "grade": "B"
+}

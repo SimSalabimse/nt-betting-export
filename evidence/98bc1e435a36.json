@@ -1,16 +1,23 @@
 {
+  "bet_id": "98bc1e435a36",
   "match": "Majchrzak, Kamil vs Paul, Tommy",
   "selection": "Vinner: Paul, Tommy",
-  "bet_id": "98bc1e435a36",
+  "label": "Majchrzak, Kamil vs Paul, Tommy",
   "p_model": 0.86,
   "ev": 0.049,
-  "summary": "p_model=0.8600; EV=+0.049; grade=C; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge",
-  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "summary": "Settlement batch — 2026-07-28",
+  "failure_modes": "### Research quality flags (this round / process) 1. **Process gap (desk):** Initial \"process results\" run settled ledger + bankroll only; **post-settlement-learning-reviewer / nt-learning-reviewer were not executed until user call-out**. F",
   "sources": [
     {
-      "url": "classic_skills_bridge",
-      "takeaway": "Research captured in Grok Stage 2 notes"
+      "url": "nt-betting-tracker/rounds/2026-07-28_settlement_batch.md",
+      "takeaway": "Settlement batch — 2026-07-28"
+    },
+    {
+      "url": "bet_notes",
+      "takeaway": "p_model=0.8600; EV=+0.049; grade=C; rules=br_v2.0.0;size_mode=NORMAL;unit=10.0; source=classic_skills_bridge"
     }
   ],
-  "schema": "classic_bridge_v1"
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-28_settlement_batch.md",
+  "grade": "C"
 }

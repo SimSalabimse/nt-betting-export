@@ -1,0 +1,1974 @@
+HUB
+CS Universitatea Craiova
+2.0
+Uavgjort
+3.0
+Levski Sofia
+3.5
+Sport: Football
+Event: CS Universitatea Craiova - Levski Sofia
+Kick-off: 2026-07-29 19:30
+idfoevent: 8562099.1
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 0:1
+CS Universitatea Craiova -1
+3.95
+Uavgjort -1
+3.5
+Levski Sofia +1
+1.72
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.35
+Under 1.5
+2.65
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+2.1
+Under 2.5
+1.55
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+3.7
+Under 3.5
+1.18
+Begge lag scorer
+Ja
+1.95
+Nei
+1.77
+1. omgang - HUB
+CS Universitatea Craiova
+2.75
+Uavgjort
+1.95
+Levski Sofia
+4.1
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.45
+Under 0.5
+2.3
+
+
+
+HUB
+Hapoel Beer Sheva
+1.77
+Uavgjort
+3.55
+Vikingur Reykjavik
+3.65
+Sport: Football
+Event: Hapoel Beer Sheva - Vikingur Reykjavik
+Kick-off: 2026-07-29 19:30
+idfoevent: 8562100.1
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 0:1
+Hapoel Beer Sheva -1
+3.0
+Uavgjort -1
+3.7
+Vikingur Reykjavik +1
+1.95
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.48
+Under 2.5
+2.25
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.2
+Under 3.5
+1.5
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.65
+Under 4.5
+1.18
+Begge lag scorer
+Ja
+1.5
+Nei
+2.4
+1. omgang - HUB
+Hapoel Beer Sheva
+2.3
+Uavgjort
+2.3
+Vikingur Reykjavik
+4.0
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.15
+Under 1.5
+1.52
+
+
+
+HUB
+CA Barracas Central
+2.25
+Uavgjort
+2.55
+CA Aldosivi
+3.45
+Sport: Football
+Event: CA Barracas Central - CA Aldosivi
+Kick-off: 2026-07-29 19:30
+idfoevent: 8492270.1
+Competition: Primera LPF - Argentina
+Handikap 3-veis 0:2
+CA Barracas Central 0:2
+14.0
+Uavgjort 0:2
+6.1
+CA Aldosivi 0:2
+1.12
+Handikap 3-veis 0:1
+CA Barracas Central 0:1
+5.3
+Uavgjort 0:1
+3.5
+CA Aldosivi 0:1
+1.52
+Handikap 3-veis 1:0
+CA Barracas Central 1:0
+1.25
+Uavgjort 1:0
+4.4
+CA Aldosivi 1:0
+9.8
+Totalt antall mål - over/under 0.5
+Over 0.5
+1.15
+Under 0.5
+4.3
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.7
+Under 1.5
+1.87
+Totalt antall mål - over/under 2.5
+Over 2.5
+3.1
+Under 2.5
+1.25
+Begge lag scorer
+Ja
+2.45
+Nei
+1.4
+Uavgjort tilbakebetales
+CA Barracas Central
+1.5
+CA Aldosivi
+2.2
+1. omgang - HUB
+CA Barracas Central
+3.2
+Uavgjort
+1.7
+CA Aldosivi
+4.6
+1. Mål
+CA Barracas Central
+1.92
+Ingen
+4.3
+CA Aldosivi
+2.55
+CA Barracas Central Totalt 0.5
+Over 0.5
+1.45
+Under 0.5
+2.3
+CA Aldosivi totalt 0.5
+Over 0.5
+1.7
+Under 0.5
+1.87
+CA Barracas Central holder nullen
+Ja
+1.87
+Nei
+1.7
+CA Aldosivi holder nullen
+Ja
+2.3
+Nei
+1.45
+CA Barracas Central til å score i begge omganger
+Ja
+4.4
+Nei
+1.11
+CA Aldosivi scorer i begge omganger
+Ja
+5.7
+Nei
+1.05
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.7
+Under 0.5
+1.87
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+4.0
+Under 1.5
+1.15
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+7.4
+Under 2.5
+1.01
+1. omgang - CA Barracas Central totalt 0.5
+Over 0.5
+2.4
+Under 0.5
+1.42
+1. omgang - CA Aldosivi totalt antall over/under 0.5
+Over 0.5
+2.95
+Under 0.5
+1.27
+
+
+
+HUB
+Røde Stjerne
+1.07
+Uavgjort
+7.65
+Larne
+18.0
+Sport: Football
+Event: Røde Stjerne - Larne
+Kick-off: 2026-07-29 20:00
+idfoevent: 8562101.1
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 0:3
+Røde Stjerne -3
+2.35
+Uavgjort -3
+4.4
+Larne +3
+2.15
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.25
+Under 2.5
+3.15
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.62
+Under 3.5
+2.0
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.3
+Under 4.5
+1.45
+Begge lag scorer
+Ja
+2.5
+Nei
+1.47
+1. omgang - HUB
+Røde Stjerne
+1.35
+Uavgjort
+3.4
+Larne
+13.0
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.67
+Under 1.5
+1.92
+
+
+
+HUB
+Gornik Zabrze
+5.5
+Uavgjort
+3.8
+Fenerbahce
+1.48
+Sport: Football
+Event: Gornik Zabrze - Fenerbahce
+Kick-off: 2026-07-29 20:00
+idfoevent: 8562103.1
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 1:0
+Gornik Zabrze +1
+2.5
+Uavgjort +1
+3.55
+Fenerbahce -1
+2.3
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.17
+Under 1.5
+3.8
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.58
+Under 2.5
+2.05
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.4
+Under 3.5
+1.42
+Begge lag scorer
+Ja
+1.75
+Nei
+1.97
+1. omgang - HUB
+Gornik Zabrze
+5.4
+Uavgjort
+2.3
+Fenerbahce
+2.0
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.3
+Under 1.5
+1.45
+
+
+
+HUB
+Fylkir Reykjavik
+1.2
+Uavgjort
+5.6
+Volsungur
+7.6
+Sport: Football
+Event: Fylkir Reykjavik - Volsungur
+Kick-off: 2026-07-29 20:00
+idfoevent: 8484195.1
+Competition: 1. deild - Iceland
+
+
+
+HUB
+Slovan Bratislava
+1.32
+Uavgjort
+4.3
+FC Iberia 1999
+7.65
+Sport: Football
+Event: Slovan Bratislava - FC Iberia 1999
+Kick-off: 2026-07-29 20:15
+idfoevent: 8562102.1
+Competition: Internasjonal klubb - UEFA Champions League
+Handikap 3-veis 0:1
+Slovan Bratislava -1
+1.92
+Uavgjort -1
+3.6
+FC Iberia 1999 +1
+3.1
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.2
+Under 1.5
+3.5
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.62
+Under 2.5
+1.97
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.55
+Under 3.5
+1.37
+Begge lag scorer
+Ja
+2.1
+Nei
+1.65
+1. omgang - HUB
+Slovan Bratislava
+1.82
+Uavgjort
+2.35
+FC Iberia 1999
+7.0
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.45
+Under 1.5
+1.4
+
+
+
+HUB
+Rapid Wien
+1.11
+Uavgjort
+6.9
+FC Santa Coloma
+13.5
+Sport: Football
+Event: Rapid Wien - FC Santa Coloma
+Kick-off: 2026-07-29 20:30
+idfoevent: 8566851.1
+Competition: UEFA Conference League - Europe
+Handikap 3-veis 0:3
+Rapid Wien -3
+2.8
+Uavgjort -3
+4.5
+FC Santa Coloma +3
+1.85
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.25
+Under 2.5
+3.15
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.65
+Under 3.5
+1.95
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.4
+Under 4.5
+1.42
+Begge lag scorer
+Ja
+2.05
+Nei
+1.7
+1. omgang - HUB
+Rapid Wien
+1.43
+Uavgjort
+3.2
+FC Santa Coloma
+9.65
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.75
+Under 1.5
+1.82
+
+
+
+HUB
+Bristol City
+3.4
+Uavgjort
+3.45
+Newcastle United
+1.87
+Sport: Football
+Event: Bristol City - Newcastle United
+Kick-off: 2026-07-29 20:30
+idfoevent: 8570391.1
+Competition: Internasjonal - Privatkamp
+Handikap 3-veis 1:0
+Bristol City +1
+1.82
+Uavgjort +1
+3.75
+Newcastle United -1
+3.3
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.14
+Under 1.5
+4.1
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.5
+Under 2.5
+2.2
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.25
+Under 3.5
+1.48
+Begge lag scorer
+Ja
+1.5
+Nei
+2.4
+1. omgang - HUB
+Bristol City
+3.8
+Uavgjort
+2.25
+Newcastle United
+2.45
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.2
+Under 1.5
+1.5
+
+
+
+HUB
+Ipswich Town
+2.25
+Uavgjort
+3.25
+Osasuna
+2.7
+Sport: Football
+Event: Ipswich Town - Osasuna
+Kick-off: 2026-07-29 20:45
+idfoevent: 8570395.1
+Competition: Internasjonal - Privatkamp
+Handikap 3-veis 0:1
+Ipswich Town -1
+4.4
+Uavgjort -1
+3.95
+Osasuna +1
+1.55
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.2
+Under 1.5
+3.5
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.67
+Under 2.5
+1.92
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.65
+Under 3.5
+1.35
+Begge lag scorer
+Ja
+1.6
+Nei
+2.2
+1. omgang - HUB
+Ipswich Town
+2.85
+Uavgjort
+2.15
+Osasuna
+3.3
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.45
+Under 1.5
+1.4
+
+
+
+HUB
+UMF Grindavik
+2.15
+Uavgjort
+3.3
+Leiknir Reykjavik
+2.7
+Sport: Football
+Event: UMF Grindavik - Leiknir Reykjavik
+Kick-off: 2026-07-29 21:15
+idfoevent: 8484234.1
+Competition: 1. deild - Iceland
+
+
+
+HUB
+Throttur Reykjavik
+2.2
+Uavgjort
+3.55
+Afturelding
+2.5
+Sport: Football
+Event: Throttur Reykjavik - Afturelding
+Kick-off: 2026-07-29 21:45
+idfoevent: 8484203.1
+Competition: 1. deild - Iceland
+
+
+
+HUB
+Defensa y Justicia
+2.3
+Uavgjort
+2.65
+Deportivo Riestra AFBC
+3.25
+Sport: Football
+Event: Defensa y Justicia - Deportivo Riestra AFBC
+Kick-off: 2026-07-29 22:00
+idfoevent: 8492268.1
+Competition: Primera LPF - Argentina
+Handikap 3-veis 0:2
+Defensa y Justicia 0:2
+13.0
+Uavgjort 0:2
+6.1
+Deportivo Riestra AFBC 0:2
+1.12
+Handikap 3-veis 0:1
+Defensa y Justicia 0:1
+5.2
+Uavgjort 0:1
+3.65
+Deportivo Riestra AFBC 0:1
+1.52
+Handikap 3-veis 1:0
+Defensa y Justicia 1:0
+1.27
+Uavgjort 1:0
+4.4
+Deportivo Riestra AFBC 1:0
+8.6
+Totalt antall mål - over/under 0.5
+Over 0.5
+1.12
+Under 0.5
+4.9
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.57
+Under 1.5
+2.05
+Totalt antall mål - over/under 2.5
+Over 2.5
+2.75
+Under 2.5
+1.32
+Begge lag scorer
+Ja
+2.25
+Nei
+1.5
+Uavgjort tilbakebetales
+Defensa y Justicia
+1.55
+Deportivo Riestra AFBC
+2.15
+1. omgang - HUB
+Defensa y Justicia
+3.15
+Uavgjort
+1.77
+Deportivo Riestra AFBC
+4.2
+1. Mål
+Defensa y Justicia
+1.92
+Ingen
+4.9
+Deportivo Riestra AFBC
+2.4
+Defensa y Justicia Totalt 0.5
+Over 0.5
+1.4
+Under 0.5
+2.45
+Deportivo Riestra AFBC Totalt 0.5
+Over 0.5
+1.6
+Under 0.5
+2.05
+Defensa y Justicia holder nullen
+Ja
+2.05
+Nei
+1.57
+Deportivo Riestra AFBC holder nullen
+Ja
+2.45
+Nei
+1.4
+Defensa y Justicia til å score i begge omganger
+Ja
+4.2
+Nei
+1.12
+Deportivo Riestra AFBC til å score i begge omganger
+Ja
+5.2
+Nei
+1.07
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.6
+Under 0.5
+2.0
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+3.65
+Under 1.5
+1.18
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+7.0
+Under 2.5
+1.02
+1. omgang - Defensa y Justicia totalt 0.5
+Over 0.5
+2.3
+Under 0.5
+1.47
+1. omgang - Deportivo Riestra AFBC totalt 0.5
+Over 0.5
+2.7
+Under 0.5
+1.32
+
+
+
+HUB
+CR Vasco da Gama RJ
+1.5
+Uavgjort
+3.9
+Independiente Medellin
+5.6
+Sport: Football
+Event: CR Vasco da Gama RJ - Independiente Medellin
+Kick-off: 2026-07-30 00:00
+idfoevent: 8484242.1
+Competition: CONMEBOL Sudamericana - International Clubs
+Handikap 3-veis 0:2
+CR Vasco da Gama RJ 0:2
+4.7
+Uavgjort 0:2
+4.3
+Independiente Medellin 0:2
+1.47
+Handikap 3-veis 0:1
+CR Vasco da Gama RJ 0:1
+2.4
+Uavgjort 0:1
+3.45
+Independiente Medellin 0:1
+2.4
+Handikap 3-veis 1:0
+CR Vasco da Gama RJ 1:0
+1.12
+Uavgjort 1:0
+6.4
+Independiente Medellin 1:0
+15.0
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.27
+Under 1.5
+3.15
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.82
+Under 2.5
+1.77
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.0
+Under 3.5
+1.3
+Begge lag scorer
+Ja
+1.92
+Nei
+1.67
+Korrekt resultat
+0-0
+11.0
+4-1
+27.0
+0-2
+35.0
+1-2
+19.0
+2-2
+20.0
+3-2
+30.0
+4-2
+70.0
+0-3
+130.0
+1-3
+70.0
+2-3
+80.0
+3-3
+120.0
+1-0
+6.0
+4-3
+250.0
+0-4
+250.0
+1-4
+250.0
+2-4
+250.0
+3-4
+250.0
+4-4
+250.0
+Annet resultat
+18.0
+2-0
+6.4
+3-0
+10.0
+4-0
+21.0
+0-1
+14.0
+1-1
+7.4
+2-1
+8.0
+3-1
+13.0
+Uavgjort tilbakebetales
+CR Vasco da Gama RJ
+1.17
+Independiente Medellin
+3.9
+1. omgang - HUB
+CR Vasco da Gama RJ
+2.0
+Uavgjort
+2.25
+Independiente Medellin
+5.9
+Halvtid/Fulltid
+CR Vasco da Gama RJ/CR Vasco da Gama RJ
+2.0
+CR Vasco da Gama RJ/Uavgjort
+15.0
+CR Vasco da Gama RJ/Independiente Medellin
+60.0
+Uavgjort/CR Vasco da Gama RJ
+3.75
+Uavgjort/Uavgjort
+5.1
+Uavgjort/Independiente Medellin
+10.5
+Independiente Medellin/CR Vasco da Gama RJ
+22.0
+Independiente Medellin/Uavgjort
+17.0
+Independiente Medellin/Independiente Medellin
+9.2
+HUB og totalt antall mål 2.5
+CR Vasco da Gama RJ og Under 2.5
+3.55
+CR Vasco da Gama RJ og Over 2.5
+2.45
+Uavgjort og Under 2.5
+5.0
+Uavgjort og Over 2.5
+19.0
+Independiente Medellin & Under 2.5
+11.5
+Independiente Medellin & Over 2.5
+11.5
+HUB & begge lag scorer
+CR Vasco da Gama RJ og Ja
+3.65
+CR Vasco da Gama RJ og Nei
+2.3
+Uavgjort og Ja
+5.9
+Uavgjort og Nei
+11.0
+Independiente Medellin & Yes
+13.0
+Independiente Medellin & No
+8.8
+1. Mål
+CR Vasco da Gama RJ
+1.42
+Ingen
+11.0
+Independiente Medellin
+3.05
+CR Vasco da Gama RJ Totalt 0.5
+Over 0.5
+1.12
+Under 0.5
+4.4
+CR Vasco da Gama RJ Totalt 1.5
+Over 1.5
+1.62
+Under 1.5
+2.0
+CR Vasco da Gama RJ Totalt 2.5
+Over 2.5
+2.85
+Under 2.5
+1.3
+Independiente Medellin Totalt 0.5
+Over 0.5
+1.65
+Under 0.5
+1.95
+Independiente Medellin Totalt 1.5
+Over 1.5
+3.95
+Under 1.5
+1.15
+Independiente Medellin Totalt 2.5
+Over 2.5
+7.4
+Under 2.5
+1.02
+Hvilke(t) lag scorer
+Ingen
+11.0
+Bare CR Vasco da Gama RJ
+2.3
+Only Independiente Medellin
+8.8
+Begge lag
+1.92
+CR Vasco da Gama RJ holder nullen
+Ja
+1.95
+Nei
+1.65
+Independiente Medellin holder nullen
+Ja
+4.4
+Nei
+1.12
+CR Vasco da Gama RJ vinner og holder nullen
+Ja
+2.3
+Nei
+1.47
+Independiente Medellin vinner og holder nullen
+Ja
+8.8
+Nei
+1.04
+CR Vasco da Gama RJ vinner begge omganger
+Ja
+3.5
+Nei
+1.2
+Independiente Medellin vinner begge omganger
+Ja
+8.0
+Nei
+1.01
+CR Vasco da Gama RJ vinner minimum en omgang
+Ja
+1.27
+Nei
+2.95
+Independiente Medellin vinner minimum en omgang
+Ja
+2.85
+Nei
+1.3
+Omgang med flest mål
+1. omgang
+2.9
+2. omgang
+2.1
+Minst to med like mange
+3.35
+CR Vasco da Gama RJ til å score i begge omganger
+Ja
+2.35
+Nei
+1.42
+Independiente Medellin til å score i begge omganger
+Ja
+5.6
+Nei
+1.06
+Begge omganger over 1.5 mål
+Ja
+4.7
+Nei
+1.1
+Begge omganger under 1.5 mål
+Ja
+2.25
+Nei
+1.47
+Når scores 1. mål (10 minutters intervall)
+Fra og med 1. til og med 10. minutt
+4.3
+Ingen
+11.0
+Fra og med 11. til og med 20. minutt
+4.7
+Fra og med 21. til og med 30. minutt
+5.9
+Fra og med 31. til og med 40. minutt
+7.4
+Fra og med 41. til og med 50. minutt
+8.0
+Fra og med 51. til og med 60. minutt
+12.0
+Fra og med 61. til og med 70. minutt
+16.0
+Fra og med 71. til og med 80. minutt
+22.0
+Fra og med 81. minutt og ut ordinær tid
+20.0
+10 min - HUB fra og med 1. til og med 10. minutt
+CR Vasco da Gama RJ
+5.4
+Uavgjort
+1.17
+Independiente Medellin
+13.5
+1. omgang - uavgjort tilbakebetales
+CR Vasco da Gama RJ
+1.22
+Independiente Medellin
+3.3
+1. omgang - handikap 3-veis 0:1
+CR Vasco da Gama RJ 0:1
+5.3
+Uavgjort 0:1
+2.95
+Independiente Medellin 0:1
+1.7
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.32
+Under 0.5
+2.75
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.5
+Under 1.5
+1.37
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+5.2
+Under 2.5
+1.08
+1. omgang - CR Vasco da Gama RJ totalt 0.5
+Over 0.5
+1.6
+Under 0.5
+2.05
+1. omgang - Independiente Medellin totalt 0.5
+Over 0.5
+2.8
+Under 0.5
+1.32
+1. omgang - begge lag scorer
+Ja
+4.2
+Nei
+1.13
+1. omgang - korrekt resultat
+0-0
+2.75
+Øvrige
+13.0
+1-1
+8.6
+2-2
+120.0
+1-0
+3.2
+2-0
+7.2
+2-1
+20.0
+0-1
+7.4
+0-2
+40.0
+1-2
+50.0
+
+
+
+HUB
+Gimnasia y Esgrima La Plata
+4.3
+Uavgjort
+2.9
+CA River Plate (ARG)
+1.85
+Sport: Football
+Event: Gimnasia y Esgrima La Plata - CA River Plate (ARG)
+Kick-off: 2026-07-30 00:15
+idfoevent: 8492269.1
+Competition: Primera LPF - Argentina
+Handikap 3-veis 0:1
+Gimnasia y Esgrima La Plata 0:1
+11.5
+Uavgjort 0:1
+5.3
+CA River Plate (ARG) 0:1
+1.17
+Handikap 3-veis 1:0
+Gimnasia y Esgrima La Plata 1:0
+1.8
+Uavgjort 1:0
+3.5
+CA River Plate (ARG) 1:0
+3.45
+Handikap 3-veis 2:0
+Gimnasia y Esgrima La Plata 2:0
+1.25
+Uavgjort 2:0
+5.1
+CA River Plate (ARG) 2:0
+7.6
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.4
+Under 1.5
+2.5
+Totalt antall mål - over/under 2.5
+Over 2.5
+2.25
+Under 2.5
+1.47
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.85
+Under 3.5
+1.17
+Begge lag scorer
+Ja
+2.0
+Nei
+1.6
+Uavgjort tilbakebetales
+Gimnasia y Esgrima La Plata
+2.85
+CA River Plate (ARG)
+1.3
+1. omgang - HUB
+Gimnasia y Esgrima La Plata
+5.0
+Uavgjort
+1.95
+CA River Plate (ARG)
+2.45
+1. Mål
+Gimnasia y Esgrima La Plata
+2.7
+Ingen
+7.0
+CA River Plate (ARG)
+1.62
+Gimnasia y Esgrima La Plata Totalt 0.5
+Over 0.5
+1.62
+Under 0.5
+2.0
+CA River Plate (ARG) Totalt 1.5
+Over 1.5
+2.1
+Under 1.5
+1.55
+Gimnasia y Esgrima La Plata holder nullen
+Ja
+3.2
+Nei
+1.22
+CA River Plate (ARG) holder nullen
+Ja
+2.0
+Nei
+1.6
+Gimnasia y Esgrima La Plata til å score i begge omganger
+Ja
+5.3
+Nei
+1.06
+CA River Plate (ARG) til å score i begge omganger
+Ja
+3.1
+Nei
+1.25
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.45
+Under 0.5
+2.3
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+3.05
+Under 1.5
+1.27
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+6.2
+Under 2.5
+1.04
+1. omgang - Gimnasia y Esgrima La Plata totalt 0.5
+Over 0.5
+2.75
+Under 0.5
+1.32
+1. omgang - CA River Plate (ARG) totalt 0.5
+Over 0.5
+1.87
+Under 0.5
+1.7
+
+
+
+HUB
+Mirassol FC SP
+1.62
+Uavgjort
+3.55
+Clube do Remo PA
+4.8
+Sport: Football
+Event: Mirassol FC SP - Clube do Remo PA
+Kick-off: 2026-07-30 00:30
+idfoevent: 8484179.1
+Competition: Brasil - Serie A
+Handikap 3-veis 0:2
+Mirassol FC SP 0:2
+5.4
+Uavgjort 0:2
+4.7
+Clube do Remo PA 0:2
+1.4
+Handikap 3-veis 0:1
+Mirassol FC SP 0:1
+2.7
+Uavgjort 0:1
+3.6
+Clube do Remo PA 0:1
+2.1
+Handikap 3-veis 1:0
+Mirassol FC SP 1:0
+1.15
+Uavgjort 1:0
+6.0
+Clube do Remo PA 1:0
+12.0
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.25
+Under 1.5
+3.25
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.8
+Under 2.5
+1.8
+Totalt antall mål - over/under 3.5
+Over 3.5
+2.9
+Under 3.5
+1.3
+Begge lag scorer
+Ja
+1.77
+Nei
+1.8
+Korrekt resultat
+0-0
+11.0
+4-1
+29.0
+0-2
+29.0
+1-2
+16.0
+2-2
+16.0
+3-2
+29.0
+4-2
+60.0
+0-3
+90.0
+1-3
+50.0
+2-3
+60.0
+3-3
+90.0
+1-0
+6.7
+4-3
+200.0
+0-4
+250.0
+1-4
+225.0
+2-4
+250.0
+3-4
+250.0
+4-4
+250.0
+Annet resultat
+20.0
+2-0
+7.4
+3-0
+12.0
+4-0
+26.0
+0-1
+13.0
+1-1
+6.7
+2-1
+8.2
+3-1
+13.5
+Uavgjort tilbakebetales
+Mirassol FC SP
+1.22
+Clube do Remo PA
+3.35
+1. omgang - HUB
+Mirassol FC SP
+2.1
+Uavgjort
+2.2
+Clube do Remo PA
+5.1
+Halvtid/Fulltid
+Mirassol FC SP/Mirassol FC SP
+2.2
+Mirassol FC SP/Uavgjort
+13.5
+Mirassol FC SP/Clube do Remo PA
+45.0
+Uavgjort/Mirassol FC SP
+4.1
+Uavgjort/Uavgjort
+4.8
+Uavgjort/Clube do Remo PA
+9.4
+Clube do Remo PA/Mirassol FC SP
+22.0
+Clube do Remo PA/Uavgjort
+15.0
+Clube do Remo PA/Clube do Remo PA
+7.8
+HUB og totalt antall mål 2.5
+Mirassol FC SP og Under 2.5
+4.0
+Mirassol FC SP og Over 2.5
+2.6
+Uavgjort og Under 2.5
+4.7
+Uavgjort og Over 2.5
+15.0
+Clube do Remo PA og Under 2.5
+10.5
+Clube do Remo PA og Over 2.5
+9.2
+HUB & begge lag scorer
+Mirassol FC SP og Ja
+3.7
+Mirassol FC SP og Nei
+2.65
+Uavgjort og Ja
+5.1
+Uavgjort og Nei
+11.0
+Clube do Remo PA og Ja
+10.0
+Clube do Remo PA og Nei
+7.8
+1. Mål
+Mirassol FC SP
+1.5
+Ingen
+11.0
+Clube do Remo PA
+2.75
+Mirassol FC SP Totalt 0.5
+Over 0.5
+1.13
+Under 0.5
+4.2
+Mirassol FC SP Totalt 1.5
+Over 1.5
+1.7
+Under 1.5
+1.9
+Mirassol FC SP Totalt 2.5
+Over 2.5
+3.05
+Under 2.5
+1.27
+Clube do Remo PA Totalt 0.5
+Over 0.5
+1.52
+Under 0.5
+2.15
+Clube do Remo PA Totalt 1.5
+Over 1.5
+3.4
+Under 1.5
+1.22
+Clube do Remo PA Totalt 2.5
+Over 2.5
+6.9
+Under 2.5
+1.03
+Hvilke(t) lag scorer
+Ingen
+11.0
+Bare Mirassol FC SP
+2.65
+Bare Clube do Remo PA
+7.8
+Begge lag
+1.77
+Mirassol FC SP holder nullen
+Ja
+2.15
+Nei
+1.52
+Clube do Remo PA holder nullen
+Ja
+4.2
+Nei
+1.13
+Mirassol FC SP vinner og holder nullen
+Ja
+2.65
+Nei
+1.37
+Clube do Remo PA vinner og holder nullen
+Ja
+7.8
+Nei
+1.05
+Mirassol FC SP vinner begge omganger
+Ja
+3.85
+Nei
+1.17
+Clube do Remo PA vinner begge omganger
+Ja
+8.0
+Nei
+1.01
+Mirassol FC SP vinner minimum en omgang
+Ja
+1.35
+Nei
+2.7
+Clube do Remo PA vinner minimum en omgang
+Ja
+2.55
+Nei
+1.37
+Omgang med flest mål
+1. omgang
+2.95
+2. omgang
+2.1
+Minst to med like mange
+3.3
+Mirassol FC SP til å score i begge omganger
+Ja
+2.5
+Nei
+1.4
+Clube do Remo PA til å score i begge omganger
+Ja
+5.0
+Nei
+1.09
+Begge omganger over 1.5 mål
+Ja
+4.5
+Nei
+1.11
+Begge omganger under 1.5 mål
+Ja
+2.3
+Nei
+1.45
+Når scores 1. mål (10 minutters intervall)
+Fra og med 1. til og med 10. minutt
+4.3
+Ingen
+11.0
+Fra og med 11. til og med 20. minutt
+4.7
+Fra og med 21. til og med 30. minutt
+5.9
+Fra og med 31. til og med 40. minutt
+7.4
+Fra og med 41. til og med 50. minutt
+8.2
+Fra og med 51. til og med 60. minutt
+12.0
+Fra og med 61. til og med 70. minutt
+16.0
+Fra og med 71. til og med 80. minutt
+22.0
+Fra og med 81. minutt og ut ordinær tid
+21.0
+10 min - HUB fra og med 1. til og med 10. minutt
+Mirassol FC SP
+5.7
+Uavgjort
+1.17
+Clube do Remo PA
+11.5
+1. omgang - uavgjort tilbakebetales
+Mirassol FC SP
+1.3
+Clube do Remo PA
+2.9
+1. omgang - handikap 3-veis 0:1
+Mirassol FC SP 0:1
+5.8
+Uavgjort 0:1
+3.05
+Clube do Remo PA 0:1
+1.6
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.32
+Under 0.5
+2.75
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.45
+Under 1.5
+1.4
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+5.1
+Under 2.5
+1.08
+1. omgang - Mirassol FC SP totalt 0.5
+Over 0.5
+1.62
+Under 0.5
+2.0
+1. omgang - Clube do Remo PA totalt 0.5
+Over 0.5
+2.55
+Under 0.5
+1.37
+1. omgang - begge lag scorer
+Ja
+4.0
+Nei
+1.15
+1. omgang - korrekt resultat
+0-0
+2.75
+Øvrige
+13.5
+1-1
+8.0
+2-2
+100.0
+1-0
+3.4
+2-0
+8.0
+2-1
+19.0
+0-1
+6.6
+0-2
+30.0
+1-2
+40.0
+
+
+
+HUB
+SC Internacional RS
+3.55
+Uavgjort
+3.25
+CR Flamengo RJ
+1.92
+Sport: Football
+Event: SC Internacional RS - CR Flamengo RJ
+Kick-off: 2026-07-30 00:30
+idfoevent: 8484188.1
+Competition: Brasil - Serie A
+Handikap 3-veis 0:1
+SC Internacional RS 0:1
+8.2
+Uavgjort 0:1
+5.1
+CR Flamengo RJ 0:1
+1.25
+Handikap 3-veis 1:0
+SC Internacional RS 1:0
+1.75
+Uavgjort 1:0
+3.75
+CR Flamengo RJ 1:0
+3.5
+Handikap 3-veis 2:0
+SC Internacional RS 2:0
+1.25
+Uavgjort 2:0
+5.4
+CR Flamengo RJ 2:0
+7.6
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.27
+Under 1.5
+3.1
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.85
+Under 2.5
+1.75
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.0
+Under 3.5
+1.27
+Begge lag scorer
+Ja
+1.72
+Nei
+1.87
+Korrekt resultat
+0-0
+10.5
+4-1
+130.0
+0-2
+9.0
+1-2
+8.4
+2-2
+14.0
+3-2
+45.0
+4-2
+175.0
+0-3
+17.0
+1-3
+16.0
+2-3
+30.0
+3-3
+70.0
+1-0
+11.0
+4-3
+250.0
+0-4
+40.0
+1-4
+40.0
+2-4
+70.0
+3-4
+200.0
+4-4
+250.0
+Annet resultat
+29.0
+2-0
+20.0
+3-0
+50.0
+4-0
+200.0
+0-1
+7.6
+1-1
+6.1
+2-1
+12.5
+3-1
+35.0
+Uavgjort tilbakebetales
+SC Internacional RS
+2.5
+CR Flamengo RJ
+1.4
+1. omgang - HUB
+SC Internacional RS
+4.1
+Uavgjort
+2.1
+CR Flamengo RJ
+2.45
+Halvtid/Fulltid
+SC Internacional RS/SC Internacional RS
+5.6
+SC Internacional RS/Uavgjort
+13.5
+SC Internacional RS/CR Flamengo RJ
+24.0
+Uavgjort/SC Internacional RS
+7.2
+Uavgjort/Uavgjort
+4.5
+Uavgjort/CR Flamengo RJ
+4.5
+CR Flamengo RJ/SC Internacional RS
+35.0
+CR Flamengo RJ/Uavgjort
+12.5
+CR Flamengo RJ/CR Flamengo RJ
+2.7
+HUB og totalt antall mål 1.5
+SC Internacional RS og Under 1.5
+11.0
+SC Internacional RS og Over 1.5
+5.1
+Uavgjort og Under 1.5
+10.5
+Uavgjort og Over 1.5
+4.6
+CR Flamengo RJ og Under 1.5
+7.6
+CR Flamengo RJ og Over 1.5
+2.45
+HUB & begge lag scorer
+SC Internacional RS og Ja
+7.6
+SC Internacional RS og Nei
+6.0
+Uavgjort og Ja
+4.6
+Uavgjort og Nei
+10.5
+CR Flamengo RJ og Ja
+4.2
+CR Flamengo RJ og Nei
+3.2
+1. Mål
+SC Internacional RS
+2.35
+Ingen
+10.5
+CR Flamengo RJ
+1.67
+SC Internacional RS Totalt 0.5
+Over 0.5
+1.4
+Under 0.5
+2.45
+SC Internacional RS Totalt 1.5
+Over 1.5
+2.85
+Under 1.5
+1.3
+SC Internacional RS Totalt 2.5
+Over 2.5
+6.0
+Under 2.5
+1.05
+CR Flamengo RJ Totalt 0.5
+Over 0.5
+1.18
+Under 0.5
+3.6
+CR Flamengo RJ Totalt 1.5
+Over 1.5
+1.92
+Under 1.5
+1.67
+CR Flamengo RJ Totalt 2.5
+Over 2.5
+3.65
+Under 2.5
+1.18
+Hvilke(t) lag scorer
+Ingen
+10.5
+Bare SC Internacional RS
+6.0
+Bare CR Flamengo RJ
+3.2
+Begge lag
+1.72
+SC Internacional RS holder nullen
+Ja
+3.6
+Nei
+1.18
+CR Flamengo RJ holder nullen
+Ja
+2.45
+Nei
+1.4
+SC Internacional RS vinner og holder nullen
+Ja
+6.0
+Nei
+1.09
+CR Flamengo RJ vinner og holder nullen
+Ja
+3.2
+Nei
+1.27
+SC Internacional RS vinner begge omganger
+Ja
+7.4
+Nei
+1.02
+CR Flamengo RJ vinner begge omganger
+Ja
+4.8
+Nei
+1.1
+SC Internacional RS vinner minimum en omgang
+Ja
+2.15
+Nei
+1.52
+CR Flamengo RJ vinner minimum en omgang
+Ja
+1.47
+Nei
+2.25
+Omgang med flest mål
+1. omgang
+3.0
+2. omgang
+2.05
+Minst to med like mange
+3.25
+SC Internacional RS til å score i begge omganger
+Ja
+4.3
+Nei
+1.12
+CR Flamengo RJ til å score i begge omganger
+Ja
+2.85
+Nei
+1.3
+Begge omganger over 1.5 mål
+Ja
+4.7
+Nei
+1.1
+Begge omganger under 1.5 mål
+Ja
+2.25
+Nei
+1.5
+Når scores 1. mål (10 minutters intervall)
+Fra og med 1. til og med 10. minutt
+4.4
+Ingen
+10.5
+Fra og med 11. til og med 20. minutt
+4.8
+Fra og med 21. til og med 30. minutt
+6.0
+Fra og med 31. til og med 40. minutt
+7.4
+Fra og med 41. til og med 50. minutt
+8.0
+Fra og med 51. til og med 60. minutt
+12.0
+Fra og med 61. til og med 70. minutt
+16.0
+Fra og med 71. til og med 80. minutt
+21.0
+Fra og med 81. minutt og ut ordinær tid
+20.0
+10 min - HUB fra og med 1. til og med 10. minutt
+SC Internacional RS
+9.8
+Uavgjort
+1.15
+CR Flamengo RJ
+6.5
+1. omgang - uavgjort tilbakebetales
+SC Internacional RS
+2.3
+CR Flamengo RJ
+1.45
+1. omgang - handikap 3-veis 1:0
+SC Internacional RS 1:0
+1.45
+Uavgjort 1:0
+3.35
+CR Flamengo RJ 1:0
+7.6
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.35
+Under 0.5
+2.65
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.55
+Under 1.5
+1.37
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+5.3
+Under 2.5
+1.07
+1. omgang - SC Internacional RS totalt 0.5
+Over 0.5
+2.3
+Under 0.5
+1.45
+1. omgang - CR Flamengo RJ totalt 0.5
+Over 0.5
+1.77
+Under 0.5
+1.8
+1. omgang - begge lag scorer
+Ja
+3.9
+Nei
+1.15
+1. omgang - korrekt resultat
+0-0
+2.65
+Øvrige
+16.0
+1-1
+7.8
+2-2
+90.0
+1-0
+5.5
+2-0
+23.0
+2-1
+30.0
+0-1
+3.75
+0-2
+10.0
+1-2
+21.0

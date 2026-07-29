@@ -1,0 +1,27 @@
+{
+  "bet_id": "cee95110e01e",
+  "match": "San Diego Padres vs Colorado Rockies",
+  "selection": "Handikap 2-veis -1.5 (inkludert ekstra innings): Colorado Rockies +1.5",
+  "label": "San Diego Padres vs Colorado Rockies",
+  "p_model": 0.68,
+  "ev": 0.081,
+  "summary": "Settlement batch 2026-07-29 (~12:41)",
+  "failure_modes": "### Research quality flags - Freeform results again required manual structured conversion — process flag (parser gap). - Starodubtseva settled earlier as Win from misread; correction process worked but **prefer wait for clear freeform befor",
+  "sources": [
+    {
+      "url": "https://pickdawgz.com/mlb-picks/colorado-rockies-vs-san-diego-padres-prediction-7-29-2026-todays-mlb-picks/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.thespread.com/mlb-articles/rockies-vs-padres-prediction-july-29-can-san-diego-win-5-in-a-row/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-29_settlement_batch_1236.md",
+      "takeaway": "Settlement batch 2026-07-29 (~12:41)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-29_settlement_batch_1236.md",
+  "grade": "B"
+}
