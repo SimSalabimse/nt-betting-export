@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "updated_at": "2026-07-30T01:26:36Z",
+  "updated_at": "2026-07-30T22:17:10Z",
   "version": 2,
   "config_snapshot": {
     "min_sample": 10,
@@ -12,7 +12,7 @@
     "ev_boost_min": 0.0,
     "ev_boost_max": 0.03,
     "block_min_sample": 20,
-    "note": "classic_bridge: mults unlock at n>=min_sample; thin stays stake×1.0 / EV+0; desk-run may apply via learning_mults.suggest_stake_nok"
+    "note": "classic_bridge v2: markets nested under sports; leaf mult unlock at n>=min_sample only (no sport→market fallback); bands global; desk-run resolve_mults / suggest_stake_nok"
   },
   "sports": {
     "tennis": {
@@ -42,26 +42,86 @@
           "n": 0,
           "roi": 0.0
         }
+      },
+      "markets": {
+        "Match result": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.4,
+          "n": 4,
+          "roi": 0.11,
+          "roi_blended": 0.11,
+          "roi_recent": 0.11,
+          "n_recent": 4,
+          "pl": 4.95,
+          "winrate": 0.5,
+          "stake": 45.0,
+          "layers": {
+            "short": {
+              "n": 4,
+              "roi": 0.11
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "Game totals Over 21.5": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.2,
+          "n": 2,
+          "roi": -0.125,
+          "roi_blended": -0.125,
+          "roi_recent": -0.125,
+          "n_recent": 2,
+          "pl": -2.5,
+          "winrate": 0.5,
+          "stake": 20.0,
+          "layers": {
+            "short": {
+              "n": 2,
+              "roi": -0.125
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        }
       }
     },
     "football": {
-      "stake_mult": 1.05,
-      "ev_boost": 0.01,
+      "stake_mult": 1.1,
+      "ev_boost": 0.02,
       "blocked": false,
       "status": "stable",
       "confidence": 1.0,
-      "n": 11,
-      "roi": 0.0491,
-      "roi_blended": 0.0491,
-      "roi_recent": 0.0491,
-      "n_recent": 11,
-      "pl": 5.5,
-      "winrate": 0.5455,
-      "stake": 112.0,
+      "n": 17,
+      "roi": 0.2039,
+      "roi_blended": 0.2039,
+      "roi_recent": 0.2039,
+      "n_recent": 17,
+      "pl": 35.48,
+      "winrate": 0.6471,
+      "stake": 174.0,
       "layers": {
         "short": {
-          "n": 11,
-          "roi": 0.0491
+          "n": 17,
+          "roi": 0.2039
         },
         "medium": {
           "n": 0,
@@ -70,6 +130,182 @@
         "long": {
           "n": 0,
           "roi": 0.0
+        }
+      },
+      "markets": {
+        "Match result (HUB)": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.8,
+          "n": 8,
+          "roi": 0.6012,
+          "roi_blended": 0.6012,
+          "roi_recent": 0.6012,
+          "n_recent": 8,
+          "pl": 49.9,
+          "winrate": 0.875,
+          "stake": 83.0,
+          "layers": {
+            "short": {
+              "n": 8,
+              "roi": 0.6012
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "Totals Under 2.5": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.3,
+          "n": 3,
+          "roi": 0.2067,
+          "roi_blended": 0.2067,
+          "roi_recent": 0.2067,
+          "n_recent": 3,
+          "pl": 6.2,
+          "winrate": 0.6667,
+          "stake": 30.0,
+          "layers": {
+            "short": {
+              "n": 3,
+              "roi": 0.2067
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "Totals Over 2.5": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.2,
+          "n": 2,
+          "roi": -1.0,
+          "roi_blended": -1.0,
+          "roi_recent": -1.0,
+          "n_recent": 2,
+          "pl": -21.0,
+          "winrate": 0.0,
+          "stake": 21.0,
+          "layers": {
+            "short": {
+              "n": 2,
+              "roi": -1.0
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "BTTS Yes": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.2,
+          "n": 2,
+          "roi": -1.0,
+          "roi_blended": -1.0,
+          "roi_recent": -1.0,
+          "n_recent": 2,
+          "pl": -20.0,
+          "winrate": 0.0,
+          "stake": 20.0,
+          "layers": {
+            "short": {
+              "n": 2,
+              "roi": -1.0
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "BTTS No": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.1,
+          "n": 1,
+          "roi": 0.738,
+          "roi_blended": 0.738,
+          "roi_recent": 0.738,
+          "n_recent": 1,
+          "pl": 7.38,
+          "winrate": 1.0,
+          "stake": 10.0,
+          "layers": {
+            "short": {
+              "n": 1,
+              "roi": 0.738
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "DNB": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.1,
+          "n": 1,
+          "roi": 1.3,
+          "roi_blended": 1.3,
+          "roi_recent": 1.3,
+          "n_recent": 1,
+          "pl": 13.0,
+          "winrate": 1.0,
+          "stake": 10.0,
+          "layers": {
+            "short": {
+              "n": 1,
+              "roi": 1.3
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
         }
       }
     },
@@ -78,19 +314,19 @@
       "ev_boost": 0.0,
       "blocked": false,
       "status": "thin",
-      "confidence": 0.3,
-      "n": 3,
-      "roi": 0.2067,
-      "roi_blended": 0.2067,
-      "roi_recent": 0.2067,
-      "n_recent": 3,
-      "pl": 6.2,
-      "winrate": 0.6667,
-      "stake": 30.0,
+      "confidence": 0.4,
+      "n": 4,
+      "roi": 0.275,
+      "roi_blended": 0.275,
+      "roi_recent": 0.275,
+      "n_recent": 4,
+      "pl": 11.0,
+      "winrate": 0.75,
+      "stake": 40.0,
       "layers": {
         "short": {
-          "n": 3,
-          "roi": 0.2067
+          "n": 4,
+          "roi": 0.275
         },
         "medium": {
           "n": 0,
@@ -99,6 +335,95 @@
         "long": {
           "n": 0,
           "roi": 0.0
+        }
+      },
+      "markets": {
+        "Match result": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.2,
+          "n": 2,
+          "roi": 0.55,
+          "roi_blended": 0.55,
+          "roi_recent": 0.55,
+          "n_recent": 2,
+          "pl": 11.0,
+          "winrate": 1.0,
+          "stake": 20.0,
+          "layers": {
+            "short": {
+              "n": 2,
+              "roi": 0.55
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "Handicap -": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.1,
+          "n": 1,
+          "roi": -1.0,
+          "roi_blended": -1.0,
+          "roi_recent": -1.0,
+          "n_recent": 1,
+          "pl": -10.0,
+          "winrate": 0.0,
+          "stake": 10.0,
+          "layers": {
+            "short": {
+              "n": 1,
+              "roi": -1.0
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "Handicap +": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.1,
+          "n": 1,
+          "roi": 1.0,
+          "roi_blended": 1.0,
+          "roi_recent": 1.0,
+          "n_recent": 1,
+          "pl": 10.0,
+          "winrate": 1.0,
+          "stake": 10.0,
+          "layers": {
+            "short": {
+              "n": 1,
+              "roi": 1.0
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
         }
       }
     },
@@ -107,166 +432,19 @@
       "ev_boost": 0.0,
       "blocked": false,
       "status": "thin",
-      "confidence": 0.2,
-      "n": 2,
-      "roi": 0.735,
-      "roi_blended": 0.735,
-      "roi_recent": 0.735,
-      "n_recent": 2,
-      "pl": 14.7,
-      "winrate": 1.0,
-      "stake": 20.0,
-      "layers": {
-        "short": {
-          "n": 2,
-          "roi": 0.735
-        },
-        "medium": {
-          "n": 0,
-          "roi": 0.0
-        },
-        "long": {
-          "n": 0,
-          "roi": 0.0
-        }
-      }
-    }
-  },
-  "markets": {
-    "Vinner": {
-      "stake_mult": 1.0,
-      "ev_boost": 0.0,
-      "blocked": false,
-      "status": "thin",
-      "confidence": 0.7,
-      "n": 7,
-      "roi": 0.078,
-      "roi_blended": 0.078,
-      "roi_recent": 0.078,
-      "n_recent": 7,
-      "pl": 5.85,
-      "winrate": 0.5714,
-      "stake": 75.0,
-      "layers": {
-        "short": {
-          "n": 7,
-          "roi": 0.078
-        },
-        "medium": {
-          "n": 0,
-          "roi": 0.0
-        },
-        "long": {
-          "n": 0,
-          "roi": 0.0
-        }
-      }
-    },
-    "HUB": {
-      "stake_mult": 1.0,
-      "ev_boost": 0.0,
-      "blocked": false,
-      "status": "thin",
-      "confidence": 0.6,
-      "n": 6,
-      "roi": 0.5726,
-      "roi_blended": 0.5726,
-      "roi_recent": 0.5726,
-      "n_recent": 6,
-      "pl": 35.5,
-      "winrate": 0.8333,
-      "stake": 62.0,
-      "layers": {
-        "short": {
-          "n": 6,
-          "roi": 0.5726
-        },
-        "medium": {
-          "n": 0,
-          "roi": 0.0
-        },
-        "long": {
-          "n": 0,
-          "roi": 0.0
-        }
-      }
-    },
-    "Totalt antall mål - Over/Under 2.5": {
-      "stake_mult": 1.0,
-      "ev_boost": 0.0,
-      "blocked": false,
-      "status": "thin",
-      "confidence": 0.2,
-      "n": 2,
-      "roi": 0.0,
-      "roi_blended": 0.0,
-      "roi_recent": 0.0,
-      "n_recent": 2,
-      "pl": 0.0,
-      "winrate": 0.5,
-      "stake": 20.0,
-      "layers": {
-        "short": {
-          "n": 2,
-          "roi": 0.0
-        },
-        "medium": {
-          "n": 0,
-          "roi": 0.0
-        },
-        "long": {
-          "n": 0,
-          "roi": 0.0
-        }
-      }
-    },
-    "Totalt antall mål - Over/Under": {
-      "stake_mult": 1.0,
-      "ev_boost": 0.0,
-      "blocked": false,
-      "status": "thin",
-      "confidence": 0.2,
-      "n": 2,
-      "roi": -0.125,
-      "roi_blended": -0.125,
-      "roi_recent": -0.125,
-      "n_recent": 2,
-      "pl": -2.5,
-      "winrate": 0.5,
-      "stake": 20.0,
-      "layers": {
-        "short": {
-          "n": 2,
-          "roi": -0.125
-        },
-        "medium": {
-          "n": 0,
-          "roi": 0.0
-        },
-        "long": {
-          "n": 0,
-          "roi": 0.0
-        }
-      }
-    },
-    "Handikap": {
-      "stake_mult": 1.0,
-      "ev_boost": 0.0,
-      "blocked": false,
-      "status": "thin",
       "confidence": 0.3,
       "n": 3,
-      "roi": 0.3333,
-      "roi_blended": 0.3333,
-      "roi_recent": 0.3333,
+      "roi": 0.7067,
+      "roi_blended": 0.7067,
+      "roi_recent": 0.7067,
       "n_recent": 3,
-      "pl": 10.0,
-      "winrate": 0.6667,
+      "pl": 21.2,
+      "winrate": 1.0,
       "stake": 30.0,
       "layers": {
         "short": {
           "n": 3,
-          "roi": 0.3333
+          "roi": 0.7067
         },
         "medium": {
           "n": 0,
@@ -276,25 +454,85 @@
           "n": 0,
           "roi": 0.0
         }
+      },
+      "markets": {
+        "Match result": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.2,
+          "n": 2,
+          "roi": 0.56,
+          "roi_blended": 0.56,
+          "roi_recent": 0.56,
+          "n_recent": 2,
+          "pl": 11.2,
+          "winrate": 1.0,
+          "stake": 20.0,
+          "layers": {
+            "short": {
+              "n": 2,
+              "roi": 0.56
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        },
+        "Handicap -": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.1,
+          "n": 1,
+          "roi": 1.0,
+          "roi_blended": 1.0,
+          "roi_recent": 1.0,
+          "n_recent": 1,
+          "pl": 10.0,
+          "winrate": 1.0,
+          "stake": 10.0,
+          "layers": {
+            "short": {
+              "n": 1,
+              "roi": 1.0
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        }
       }
     },
-    "(empty)": {
+    "esports": {
       "stake_mult": 1.0,
       "ev_boost": 0.0,
       "blocked": false,
       "status": "thin",
-      "confidence": 0.2,
-      "n": 2,
+      "confidence": 0.1,
+      "n": 1,
       "roi": -1.0,
       "roi_blended": -1.0,
       "roi_recent": -1.0,
-      "n_recent": 2,
-      "pl": -20.0,
+      "n_recent": 1,
+      "pl": -10.0,
       "winrate": 0.0,
-      "stake": 20.0,
+      "stake": 10.0,
       "layers": {
         "short": {
-          "n": 2,
+          "n": 1,
           "roi": -1.0
         },
         "medium": {
@@ -305,28 +543,59 @@
           "n": 0,
           "roi": 0.0
         }
+      },
+      "markets": {
+        "Match result": {
+          "stake_mult": 1.0,
+          "ev_boost": 0.0,
+          "blocked": false,
+          "status": "thin",
+          "confidence": 0.1,
+          "n": 1,
+          "roi": -1.0,
+          "roi_blended": -1.0,
+          "roi_recent": -1.0,
+          "n_recent": 1,
+          "pl": -10.0,
+          "winrate": 0.0,
+          "stake": 10.0,
+          "layers": {
+            "short": {
+              "n": 1,
+              "roi": -1.0
+            },
+            "medium": {
+              "n": 0,
+              "roi": 0.0
+            },
+            "long": {
+              "n": 0,
+              "roi": 0.0
+            }
+          }
+        }
       }
     }
   },
   "bands": {
     "1.8-2.2": {
-      "stake_mult": 1.05,
-      "ev_boost": 0.01,
+      "stake_mult": 1.1,
+      "ev_boost": 0.02,
       "blocked": false,
       "status": "stable",
       "confidence": 1.0,
-      "n": 11,
-      "roi": 0.13,
-      "roi_blended": 0.13,
-      "roi_recent": 0.13,
-      "n_recent": 11,
-      "pl": 14.95,
-      "winrate": 0.5455,
-      "stake": 115.0,
+      "n": 12,
+      "roi": 0.1786,
+      "roi_blended": 0.1786,
+      "roi_recent": 0.1786,
+      "n_recent": 12,
+      "pl": 22.33,
+      "winrate": 0.5833,
+      "stake": 125.0,
       "layers": {
         "short": {
-          "n": 11,
-          "roi": 0.13
+          "n": 12,
+          "roi": 0.1786
         },
         "medium": {
           "n": 0,
@@ -343,18 +612,18 @@
       "ev_boost": 0.0,
       "blocked": false,
       "status": "thin",
-      "confidence": 0.1,
-      "n": 1,
+      "confidence": 0.2,
+      "n": 2,
       "roi": 1.3,
       "roi_blended": 1.3,
       "roi_recent": 1.3,
-      "n_recent": 1,
-      "pl": 15.6,
+      "n_recent": 2,
+      "pl": 28.6,
       "winrate": 1.0,
-      "stake": 12.0,
+      "stake": 22.0,
       "layers": {
         "short": {
-          "n": 1,
+          "n": 2,
           "roi": 1.3
         },
         "medium": {
@@ -372,19 +641,19 @@
       "ev_boost": 0.0,
       "blocked": false,
       "status": "thin",
-      "confidence": 0.6,
-      "n": 6,
-      "roi": -0.51,
-      "roi_blended": -0.51,
-      "roi_recent": -0.51,
-      "n_recent": 6,
-      "pl": -30.6,
-      "winrate": 0.3333,
-      "stake": 60.0,
+      "confidence": 0.7,
+      "n": 7,
+      "roi": -0.3686,
+      "roi_blended": -0.3686,
+      "roi_recent": -0.3686,
+      "n_recent": 7,
+      "pl": -25.8,
+      "winrate": 0.4286,
+      "stake": 70.0,
       "layers": {
         "short": {
-          "n": 6,
-          "roi": -0.51
+          "n": 7,
+          "roi": -0.3686
         },
         "medium": {
           "n": 0,
@@ -397,23 +666,23 @@
       }
     },
     "1.5-1.8": {
-      "stake_mult": 1.0,
-      "ev_boost": 0.0,
+      "stake_mult": 1.1,
+      "ev_boost": 0.02,
       "blocked": false,
-      "status": "thin",
-      "confidence": 0.4,
-      "n": 4,
-      "roi": 0.7225,
-      "roi_blended": 0.7225,
-      "roi_recent": 0.7225,
-      "n_recent": 4,
-      "pl": 28.9,
-      "winrate": 1.0,
-      "stake": 40.0,
+      "status": "stable",
+      "confidence": 1.0,
+      "n": 10,
+      "roi": 0.3431,
+      "roi_blended": 0.3431,
+      "roi_recent": 0.3431,
+      "n_recent": 10,
+      "pl": 35.0,
+      "winrate": 0.8,
+      "stake": 102.0,
       "layers": {
         "short": {
-          "n": 4,
-          "roi": 0.7225
+          "n": 10,
+          "roi": 0.3431
         },
         "medium": {
           "n": 0,
@@ -430,7 +699,12 @@
     {
       "level": "info",
       "title": "Learning floor",
-      "detail": "Stake× and EV boost unlock when a sport/market/band has n>=10 settled (thin stays ×1.0). Current settled n=22; active mult moves=2."
+      "detail": "Stake× and EV boost unlock when a sport, sport×market leaf, or band has n>=10 settled (thin stays ×1.0). Current settled n=31; active mult moves=3."
+    },
+    {
+      "level": "info",
+      "title": "Sport × market tree",
+      "detail": "Market multipliers are per sport (e.g. football|Match result (HUB) ≠ tennis|Match result). Global market mash retired."
     },
     {
       "level": "info",
@@ -439,79 +713,84 @@
     },
     {
       "level": "info",
+      "title": "Outcome-level markets",
+      "detail": "Within each sport, buckets are fine-grained (Totals Over/Under + line, BTTS Yes/No, Handicap +/−, Match result, …)."
+    },
+    {
+      "level": "info",
       "title": "Desk-run apply",
-      "detail": "Optional: mutator uses suggest_stake_nok(sport/market/band mults) within phase 10–12 NOK; tags learn_stake= and learn_mult_* in Notes."
+      "detail": "Mutator uses resolve_mults / suggest_stake_nok(sport, sport×market, band) within phase 10–12 NOK; tags learn_stake= and learn_mult_* in Notes."
     }
   ],
   "recent_settlements": [
     {
-      "sport": "snooker",
-      "market": "Vinner",
-      "band": "<1.5",
-      "pl": 4.7,
-      "stake": 10.0
-    },
-    {
-      "sport": "tennis",
-      "market": "Vinner",
-      "band": "1.8-2.2",
-      "pl": 9.2,
-      "stake": 10.0
-    },
-    {
-      "sport": "football",
-      "market": "HUB",
+      "sport": "baseball",
+      "market": "Handicap +",
       "band": "1.5-1.8",
-      "pl": 5.2,
-      "stake": 10.0
-    },
-    {
-      "sport": "football",
-      "market": "(empty)",
-      "band": "1.8-2.2",
-      "pl": -10.0,
-      "stake": 10.0
-    },
-    {
-      "sport": "snooker",
-      "market": "Handikap",
-      "band": "1.8-2.2",
       "pl": 10.0,
       "stake": 10.0
     },
     {
-      "sport": "tennis",
-      "market": "Vinner",
-      "band": "1.8-2.2",
-      "pl": -10.0,
-      "stake": 10.0
-    },
-    {
-      "sport": "football",
-      "market": "HUB",
-      "band": "<1.5",
-      "pl": 4.7,
-      "stake": 10.0
-    },
-    {
-      "sport": "football",
-      "market": "(empty)",
-      "band": "1.8-2.2",
-      "pl": -10.0,
-      "stake": 10.0
-    },
-    {
-      "sport": "tennis",
-      "market": "Totalt antall mål - Over/Under",
+      "sport": "snooker",
+      "market": "Match result",
       "band": "1.5-1.8",
-      "pl": 7.5,
+      "pl": 6.5,
+      "stake": 10.0
+    },
+    {
+      "sport": "esports",
+      "market": "Match result",
+      "band": "1.5-1.8",
+      "pl": -10.0,
+      "stake": 10.0
+    },
+    {
+      "sport": "football",
+      "market": "Match result (HUB)",
+      "band": "1.5-1.8",
+      "pl": 7.7,
+      "stake": 11.0
+    },
+    {
+      "sport": "football",
+      "market": "BTTS No",
+      "band": "1.8-2.2",
+      "pl": 7.38,
+      "stake": 10.0
+    },
+    {
+      "sport": "football",
+      "market": "Totals Over 2.5",
+      "band": "1.5-1.8",
+      "pl": -11.0,
+      "stake": 11.0
+    },
+    {
+      "sport": "football",
+      "market": "Match result (HUB)",
+      "band": "1.5-1.8",
+      "pl": 6.7,
+      "stake": 10.0
+    },
+    {
+      "sport": "football",
+      "market": "Totals Under 2.5",
+      "band": "1.5-1.8",
+      "pl": 6.2,
       "stake": 10.0
     },
     {
       "sport": "baseball",
-      "market": "Handikap",
-      "band": "1.5-1.8",
-      "pl": 10.0,
+      "market": "Match result",
+      "band": "<1.5",
+      "pl": 4.8,
+      "stake": 10.0
+    },
+    {
+      "sport": "football",
+      "market": "DNB",
+      "band": "2.2-2.5",
+      "pl": 13.0,
       "stake": 10.0
     }
   ],
@@ -519,19 +798,34 @@
     {
       "dim": "sport",
       "key": "football",
-      "n": 11,
-      "roi": 0.0491,
-      "stake_mult": 1.05,
-      "ev_boost": 0.01,
+      "kind": "sport",
+      "name": "football",
+      "n": 17,
+      "roi": 0.2039,
+      "stake_mult": 1.1,
+      "ev_boost": 0.02,
       "status": "stable"
     },
     {
       "dim": "band",
       "key": "1.8-2.2",
-      "n": 11,
-      "roi": 0.13,
-      "stake_mult": 1.05,
-      "ev_boost": 0.01,
+      "kind": "band",
+      "name": "1.8-2.2",
+      "n": 12,
+      "roi": 0.1786,
+      "stake_mult": 1.1,
+      "ev_boost": 0.02,
+      "status": "stable"
+    },
+    {
+      "dim": "band",
+      "key": "1.5-1.8",
+      "kind": "band",
+      "name": "1.5-1.8",
+      "n": 10,
+      "roi": 0.3431,
+      "stake_mult": 1.1,
+      "ev_boost": 0.02,
       "status": "stable"
     }
   ],
@@ -539,51 +833,76 @@
     {
       "id": "sport:football",
       "dim": "sport",
+      "kind": "sport",
       "key": "football",
+      "name": "football",
       "status": "applied_bridge",
-      "n": 11,
-      "roi": 0.0491,
+      "n": 17,
+      "roi": 0.2039,
       "current": {
         "stake_mult": 1.0,
         "ev_boost": 0.0
       },
       "proposed": {
-        "stake_mult": 1.05,
-        "ev_boost": 0.01
+        "stake_mult": 1.1,
+        "ev_boost": 0.02
       },
-      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Desk-run may scale stake via learning_mults.suggest_stake_nok."
+      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Market mults are per sport (sports[s].markets). Desk-run may scale stake via learning_mults.suggest_stake_nok / resolve_mults."
     },
     {
       "id": "band:1.8-2.2",
       "dim": "band",
+      "kind": "band",
       "key": "1.8-2.2",
+      "name": "1.8-2.2",
       "status": "applied_bridge",
-      "n": 11,
-      "roi": 0.13,
+      "n": 12,
+      "roi": 0.1786,
       "current": {
         "stake_mult": 1.0,
         "ev_boost": 0.0
       },
       "proposed": {
-        "stake_mult": 1.05,
-        "ev_boost": 0.01
+        "stake_mult": 1.1,
+        "ev_boost": 0.02
       },
-      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Desk-run may scale stake via learning_mults.suggest_stake_nok."
+      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Market mults are per sport (sports[s].markets). Desk-run may scale stake via learning_mults.suggest_stake_nok / resolve_mults."
+    },
+    {
+      "id": "band:1.5-1.8",
+      "dim": "band",
+      "kind": "band",
+      "key": "1.5-1.8",
+      "name": "1.5-1.8",
+      "status": "applied_bridge",
+      "n": 10,
+      "roi": 0.3431,
+      "current": {
+        "stake_mult": 1.0,
+        "ev_boost": 0.0
+      },
+      "proposed": {
+        "stake_mult": 1.1,
+        "ev_boost": 0.02
+      },
+      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Market mults are per sport (sports[s].markets). Desk-run may scale stake via learning_mults.suggest_stake_nok / resolve_mults."
     }
   ],
   "summary": {
-    "n_settled": 22,
-    "era_roi": 0.1271,
-    "era_pl": 28.85,
-    "n_sports_active": 4,
+    "n_settled": 31,
+    "era_roi": 0.1885,
+    "era_pl": 60.13,
+    "n_sports_active": 5,
+    "n_sport_market_buckets": 14,
     "n_blocked_sports": 0,
-    "n_moves": 2,
+    "n_moves": 3,
     "best_sports": [
       "football"
     ],
     "worst_sports": [
       "football"
     ],
-    "min_sample": 10
+    "min_sample": 10,
+    "schema": "sport_market_tree_v2"
   }
 }

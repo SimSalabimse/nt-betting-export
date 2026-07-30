@@ -204,16 +204,14 @@ def lookup_research(match: str, selection: str) -> dict:
 
 
 def guess_market_type(selection: str, meta_market: str = "") -> str:
-    if meta_market:
-        return meta_market
-    s = (selection or "").lower()
-    if "hub" in s or s.startswith("vinner"):
-        return "HUB" if "hub" in s else "Vinner"
-    if "over/under" in s or "over " in s or "under " in s:
-        return "Totalt antall mål - Over/Under"
-    if "handikap" in s:
-        return "Handikap"
-    return ""
+    """Fine-grained learning key: Totals Over 2.5, BTTS Yes, Handicap +, …
+
+    Always derive from selection (meta_market is only a hint). Never return a
+    single coarse "Over/Under" bag that merges Over and Under.
+    """
+    from nt_bridge.learning_markets import learning_outcome_key
+
+    return learning_outcome_key(selection, meta_market or "")
 
 
 def build_notes(meta: dict, stake: float, odds: float, extra: str = "") -> str:
@@ -509,7 +507,14 @@ def _bucket_from_rows(label_rows: list[dict], min_sample: int = MIN_LEARNING_SAM
 
 
 def build_learning_state(rows: list[dict]) -> dict:
-    """LuminaNT Learnings view SSOT — mults unlock at n>=min_sample per bucket."""
+    """LuminaNT Learnings SSOT — sport tree with nested markets + global bands.
+
+    Version 2: markets live under sports[s].markets[outcome_key] so football
+    HUB and tennis ML never share one mult. Thin leaf stays ×1.0 until n>=min_sample
+    on that exact leaf (no hierarchical fallback).
+    """
+    from collections import defaultdict
+
     from nt_bridge.learning_mults import (
         EV_BOOST_MAX,
         EV_BOOST_MIN,
@@ -517,6 +522,7 @@ def build_learning_state(rows: list[dict]) -> dict:
         STAKE_MULT_MIN,
         build_multiplier_moves,
         build_proposals,
+        flatten_sport_markets,
     )
 
     settled = []
@@ -533,22 +539,58 @@ def build_learning_state(rows: list[dict]) -> dict:
         except ValueError:
             pl = 0.0
         win = res == "win"
+        from nt_bridge.learning_markets import learning_outcome_key
+
+        # Always re-key markets from selection so Over/Under, BTTS Yes/No, etc.
+        # stay separate even when older rows have coarse market_type.
+        mkey = learning_outcome_key(
+            r.get("selection") or "",
+            r.get("market_type") or "",
+        )
+        sport = (r.get("sport") or "").strip().lower() or "unknown"
+        if sport in ("(empty)", ""):
+            sport = "unknown"
         settled.append({
-            "sport": r.get("sport") or "(empty)",
-            "market": r.get("market_type") or "(empty)",
+            "sport": sport,
+            "market": mkey or "(empty)",
             "band": r.get("odds_band") or "(empty)",
             "stake": stake,
             "pl": pl,
             "win": win,
         })
+
+    # Sport-level aggregates
     sport_rows = [{"key": s["sport"], **s} for s in settled]
-    market_rows = [{"key": s["market"], **s} for s in settled]
     band_rows = [{"key": s["band"], **s} for s in settled]
     sports = _bucket_from_rows(sport_rows)
-    markets = _bucket_from_rows(market_rows)
     bands = _bucket_from_rows(band_rows)
-    moves = build_multiplier_moves(sports, markets, bands)
-    proposals = build_proposals(sports, markets, bands)
+
+    # Nested markets per sport
+    by_sport_market: dict[str, list] = defaultdict(list)
+    for s in settled:
+        by_sport_market[s["sport"]].append(
+            {"key": s["market"], "stake": s["stake"], "pl": s["pl"], "win": s["win"]}
+        )
+    for sport, items in by_sport_market.items():
+        if sport not in sports:
+            # Should not happen; create thin shell
+            sports[sport] = _bucket_from_rows(
+                [{"key": sport, "stake": 0, "pl": 0, "win": False}]
+            ).get(sport) or {
+                "n": 0,
+                "stake_mult": 1.0,
+                "ev_boost": 0.0,
+                "status": "thin",
+                "blocked": False,
+            }
+        sports[sport]["markets"] = _bucket_from_rows(items)
+
+    # Ensure every sport node has markets dict
+    for sport, sb in sports.items():
+        sb.setdefault("markets", {})
+
+    moves = build_multiplier_moves(sports, None, bands)
+    proposals = build_proposals(sports, None, bands)
     n = len(settled)
     total_stake = sum(s["stake"] for s in settled) or 1.0
     era_pl = sum(s["pl"] for s in settled)
@@ -559,6 +601,7 @@ def build_learning_state(rows: list[dict]) -> dict:
     stable_sports.sort(key=lambda kv: float(kv[1].get("roi") or 0), reverse=True)
     best = [k for k, _ in stable_sports[:3]]
     worst = [k for k, _ in reversed(stable_sports[-3:])] if stable_sports else []
+    sport_markets_flat = flatten_sport_markets(sports)
     return {
         "enabled": True,
         "updated_at": _now_iso(),
@@ -574,21 +617,30 @@ def build_learning_state(rows: list[dict]) -> dict:
             "ev_boost_max": EV_BOOST_MAX,
             "block_min_sample": 20,
             "note": (
-                "classic_bridge: mults unlock at n>=min_sample; "
-                "thin stays stake×1.0 / EV+0; desk-run may apply via learning_mults.suggest_stake_nok"
+                "classic_bridge v2: markets nested under sports; "
+                "leaf mult unlock at n>=min_sample only (no sport→market fallback); "
+                "bands global; desk-run resolve_mults / suggest_stake_nok"
             ),
         },
         "sports": sports,
-        "markets": markets,
+        # Intentionally omitted global markets mash — use sports[s].markets
         "bands": bands,
         "lessons": [
             {
                 "level": "info",
                 "title": "Learning floor",
                 "detail": (
-                    f"Stake× and EV boost unlock when a sport/market/band has "
+                    f"Stake× and EV boost unlock when a sport, sport×market leaf, or band has "
                     f"n>={MIN_LEARNING_SAMPLE} settled (thin stays ×1.0). "
                     f"Current settled n={n}; active mult moves={len(moves)}."
+                ),
+            },
+            {
+                "level": "info",
+                "title": "Sport × market tree",
+                "detail": (
+                    "Market multipliers are per sport (e.g. football|Match result (HUB) "
+                    "≠ tennis|Match result). Global market mash retired."
                 ),
             },
             {
@@ -601,9 +653,17 @@ def build_learning_state(rows: list[dict]) -> dict:
             },
             {
                 "level": "info",
+                "title": "Outcome-level markets",
+                "detail": (
+                    "Within each sport, buckets are fine-grained (Totals Over/Under + line, "
+                    "BTTS Yes/No, Handicap +/−, Match result, …)."
+                ),
+            },
+            {
+                "level": "info",
                 "title": "Desk-run apply",
                 "detail": (
-                    "Optional: mutator uses suggest_stake_nok(sport/market/band mults) "
+                    "Mutator uses resolve_mults / suggest_stake_nok(sport, sport×market, band) "
                     "within phase 10–12 NOK; tags learn_stake= and learn_mult_* in Notes."
                 ),
             },
@@ -625,11 +685,13 @@ def build_learning_state(rows: list[dict]) -> dict:
             "era_roi": round(era_pl / total_stake, 4),
             "era_pl": round(era_pl, 2),
             "n_sports_active": len(sports),
+            "n_sport_market_buckets": len(sport_markets_flat),
             "n_blocked_sports": 0,
             "n_moves": len(moves),
             "best_sports": best,
             "worst_sports": worst,
             "min_sample": MIN_LEARNING_SAMPLE,
+            "schema": "sport_market_tree_v2",
         },
     }
 
@@ -1074,7 +1136,12 @@ def sync() -> dict:
     write_bankroll_plan_doc(figs, phase, risk)
 
     # Learning (mults unlock at n>=min_sample) + shortlist + evidence
-    from nt_bridge.learning_mults import history_bucket_snapshot, history_signature
+    from nt_bridge.learning_mults import (
+        flatten_sport_markets,
+        history_bucket_snapshot,
+        history_signature,
+        history_sports_snapshot,
+    )
 
     learning = build_learning_state(rows)
     STATE.mkdir(parents=True, exist_ok=True)
@@ -1082,13 +1149,15 @@ def sync() -> dict:
         json.dumps(learning, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     hist_path = STATE / "learning_history.jsonl"
+    sports_tree = learning.get("sports") or {}
     hist_obj = {
         "ts": _now_iso(),
         "n_settled": learning["summary"]["n_settled"],
         "era_roi": learning["summary"]["era_roi"],
         "n_moves": learning["summary"].get("n_moves", 0),
-        "sports": history_bucket_snapshot(learning.get("sports") or {}),
-        "markets": history_bucket_snapshot(learning.get("markets") or {}),
+        "sports": history_sports_snapshot(sports_tree),
+        # Path-flat for charts: football|Match result (HUB)
+        "sport_markets": history_bucket_snapshot(flatten_sport_markets(sports_tree)),
         "bands": history_bucket_snapshot(learning.get("bands") or {}),
     }
     hist_line = json.dumps(hist_obj, ensure_ascii=False)

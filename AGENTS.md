@@ -9,9 +9,11 @@ Always follow this AGENTS.md by the letter.
 
 **Phase F:** desk-run may spawn sub-agents for research (N≤4); only the **mutator** step may `append_pending`. Progress: `data/state/desk_run_events.jsonl` via `python run_nt.py desk-event …`. Spec: `docs/superpowers/specs/2026-07-29-desk-run-subagents-phase-f-design.md`.
 
-**Learning mults:** `data/state/learning.json` stake× / EV boost unlock at **n≥10** per sport/market/band (`nt_bridge.learning_mults`). History chart moves when mults change. Mutator may apply mults to stake (phase 10–12 NOK) with `learn_stake=` tags.
+**Learning mults (v2 tree):** `data/state/learning.json` nests **markets under each sport** (`sports.football.markets["Match result (HUB)"]`). Stake× / EV unlock at **n≥10 per leaf** (thin leaf stays ×1.0 — no sport→market fallback). **Odds bands stay global.** No global market mash. Resolve via `nt_bridge.learning_mults.resolve_mults`. Spec: `docs/superpowers/specs/2026-07-31-sport-market-learning-tree-design.md`.
 
 **Phase F enforcement:** `append_pending` refuses open duplicates (`DUPLICATE_OPEN_REFUSED`). Collect prints window honesty banner. Desk-run must spawn research seats + `assess_board` + settlement `result_sources=`/`NO_WEB_RESULT=` before auto-log (see desk-run SKILL hard checklist).
+
+**Exploration mandate (early sample):** every full desk-run prints a **gap table** (n by market family/sport), prefers **≥1 zero/thin** placeable seat (n&lt;3) when EV ≥ explore bar (~0.02+) with sources, and must not fill 2× familiar family while another thin placeable sits unused. On empty novel set → `explore_status: fail` with reason (see desk-run SKILL).
 
 Full path (skill orchestrates; CLI helpers only):
 

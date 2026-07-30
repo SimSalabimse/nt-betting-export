@@ -7,6 +7,15 @@ Only this step (main orchestrator acting as mutator) may append Pending seats af
 - Final portfolio list from portfolio step (match, selection, odds, stake, Notes)
 - `hold` / `dry` flags from desk-run args
 
+## Exploration check (before append)
+
+Confirm portfolio obeys desk-run **Exploration mandate**:
+
+- If research returned a placeable zero/thin seat (EV ≥ explore bar + sources) and daily risk allows ≥1 min stake → **that seat must be in the append list** ahead of filling with only familiar HUB/ML/BTTS/O2.5/GamesTotal.
+- Refuse to append a slip that is **2× same familiar `cat`** while another thin placeable was available (orchestrator error — fix portfolio first).
+- Notes for explore seats must include `explore=zero|thin` and `cat=`.
+- PLACE_THESE must state `explore_status: ok|fail|n/a`.
+
 ## Steps
 
 1. **If hold or dry:** write `outbox/PLACE_THESE.md` as **proposed** only (no bet_ids or note “not logged”); emit:
@@ -19,18 +28,19 @@ Only this step (main orchestrator acting as mutator) may append Pending seats af
 
 2. For each seat: require `sources=` **or** `NO_WEB=` in Notes; else **drop** seat.
 
-3. **Learning mult apply (optional but default when stable):** read `data/state/learning.json` after a quick refresh if needed. For each seat, look up sport / market_type / odds_band mults (`stake_mult`, default 1.0 if thin). Compute stake:
+3. **Learning mult apply (optional but default when stable):** read `data/state/learning.json` after a quick refresh if needed. Use **sport × market tree** (not global markets):
 
    ```python
-   from nt_bridge.learning_mults import suggest_stake_nok
-   stake = suggest_stake_nok(
-       unit=10,
-       sport_mult=..., market_mult=..., band_mult=...,
-       phase_min=10, phase_max=12,  # 1A
-   )
+   import json
+   from pathlib import Path
+   from nt_bridge.learning_mults import resolve_mults
+
+   learning = json.loads(Path("data/state/learning.json").read_text(encoding="utf-8"))
+   r = resolve_mults(learning, sport, selection, odds)  # market leaf under sport
+   stake = r["stake_nok"]  # geo-mean sport × sport_market × global band; thin leaf = 1.0
    ```
 
-   Append to Notes: `learn_stake=<stake>; learn_mult_sport=…; learn_mult_market=…; learn_mult_band=…`  
+   Append to Notes: `learn_stake=<stake>; learn_mult_sport=…; learn_mult_market=…; learn_mult_band=…; learn_market_key=…`  
    If all mults are 1.0, stake stays **10**.
 
 4. For each remaining seat:
