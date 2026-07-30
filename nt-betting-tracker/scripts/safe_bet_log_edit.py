@@ -18,6 +18,7 @@ Local-first (no GitHub). Rules:
 from __future__ import annotations
 
 import csv
+import json
 import shutil
 import sys
 from datetime import datetime
@@ -34,11 +35,20 @@ from result_taxonomy import (  # noqa: E402
 )
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Repo root (nt-betting-export) — learning.json lives under data/state/
+REPO_ROOT = BASE_DIR.parent
+LEARNING_JSON = REPO_ROOT / "data" / "state" / "learning.json"
+# Import nt_bridge from repo root
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 BET_LOG = BASE_DIR / "bet_log.csv"
 ARCHIVES = BASE_DIR / "bet_log_archives"
 BANKROLL = BASE_DIR / "current_bankroll.md"
 BASELINE_EQUITY = 500.0
 ERA_LABEL = "2026-07-28 PC reset"
+PHASE_STAKE_MIN = 10.0
+PHASE_STAKE_MAX = 12.0
 # Core columns always present. Optional 8th: Notes (sources=/NO_WEB= tokens).
 CORE_COLS = 7  # Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
 HEADER_7 = [
@@ -246,6 +256,139 @@ def _norm_key_part(s: str) -> str:
     return " ".join((s or "").strip().lower().split())
 
 
+def load_learning_state(path: Path | None = None) -> dict | None:
+    """Load data/state/learning.json; None if missing/invalid."""
+    p = path or LEARNING_JSON
+    try:
+        if not p.is_file():
+            return None
+        data = json.loads(p.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except (OSError, json.JSONDecodeError, TypeError):
+        return None
+
+
+def _strip_learn_stake_tags(note: str) -> str:
+    """Remove prior learn_stake / learn_mult_* / learn_market_key tokens for refresh."""
+    if not note:
+        return ""
+    parts = [p.strip() for p in note.split(";") if p.strip()]
+    keep = []
+    drop_prefix = (
+        "learn_stake=",
+        "learn_mult_sport=",
+        "learn_mult_market=",
+        "learn_mult_band=",
+        "learn_market_key=",
+        "learn_path=",
+        "learn_sport=",
+    )
+    for p in parts:
+        low = p.lower()
+        if any(low.startswith(d) for d in drop_prefix):
+            continue
+        keep.append(p)
+    return "; ".join(keep)
+
+
+def apply_learning_mults(
+    match: str,
+    selection: str,
+    decimal_odds: str | float,
+    stake_nok: str | float | None = None,
+    short_note: str = "",
+    *,
+    learning: dict | None = None,
+    sport: str | None = None,
+    unit: float = PHASE_STAKE_MIN,
+    phase_min: float = PHASE_STAKE_MIN,
+    phase_max: float = PHASE_STAKE_MAX,
+) -> tuple[str, str, dict]:
+    """Resolve stake + Notes tags from learning.json (sport×market tree).
+
+    Always preferred path for auto-log. Thin leaves stay ×1.0; stake clamped
+    to phase band. Returns (stake_str, notes, resolve_dict).
+    """
+    from nt_bridge.learning_mults import resolve_mults
+
+    try:
+        from nt_bridge.sport_label import guess_sport
+    except ImportError:
+        def guess_sport(m: str, s: str = "") -> str:  # type: ignore
+            return "unknown"
+
+    state = learning if learning is not None else load_learning_state()
+    sport_key = (sport or "").strip().lower()
+    if not sport_key or sport_key in ("(empty)", "unknown"):
+        sport_key = (guess_sport(match or "", selection or "") or "unknown").lower()
+
+    try:
+        odds_f = float(str(decimal_odds).replace(",", "."))
+    except (TypeError, ValueError):
+        odds_f = 0.0
+
+    # unit: if caller passed a phase-valid stake, treat as unit base when mults
+    # are neutral; resolve_mults uses unit=10 by default then geo-mean mults.
+    try:
+        caller_stake = float(str(stake_nok).replace(",", ".")) if stake_nok not in (None, "") else unit
+    except (TypeError, ValueError):
+        caller_stake = unit
+    base_unit = unit
+    if phase_min <= caller_stake <= phase_max:
+        # Use configured unit (10) so mults scale from phase unit, not already-scaled stake
+        base_unit = unit
+
+    if state is None:
+        # No learning file — keep phase-min stake, no mult tags required
+        stake_final = max(phase_min, min(phase_max, round(caller_stake or unit)))
+        note = (short_note or "").strip()
+        if "learn_stake=" not in note.lower():
+            tag = f"learn_stake={stake_final:g}; learn_mult_sport=1.0; learn_mult_market=1.0; learn_mult_band=1.0; learn_sport={sport_key}"
+            note = f"{note}; {tag}".strip("; ").strip() if note else tag
+        meta = {
+            "sport": sport_key,
+            "sport_mult": 1.0,
+            "market_mult": 1.0,
+            "band_mult": 1.0,
+            "stake_nok": float(stake_final),
+            "source": "no_learning_json",
+        }
+        return str(int(stake_final) if float(stake_final).is_integer() else stake_final), note, meta
+
+    r = resolve_mults(
+        state,
+        sport_key,
+        selection or "",
+        odds_f,
+        unit=base_unit,
+        phase_min=phase_min,
+        phase_max=phase_max,
+    )
+    stake_final = float(r.get("stake_nok") or unit)
+    stake_final = max(phase_min, min(phase_max, stake_final))
+    # Integer NOK for NT
+    if abs(stake_final - round(stake_final)) < 1e-9:
+        stake_s = str(int(round(stake_final)))
+    else:
+        stake_s = f"{stake_final:g}"
+
+    note_core = _strip_learn_stake_tags(short_note or "")
+    tags = (
+        f"learn_stake={stake_s}; "
+        f"learn_mult_sport={float(r.get('sport_mult') or 1):g}; "
+        f"learn_mult_market={float(r.get('market_mult') or 1):g}; "
+        f"learn_mult_band={float(r.get('band_mult') or 1):g}; "
+        f"learn_market_key={r.get('market_key') or ''}; "
+        f"learn_path={r.get('path') or ''}; "
+        f"learn_sport={r.get('sport') or sport_key}"
+    )
+    note = f"{note_core}; {tags}".strip("; ").strip() if note_core else tags
+    r = dict(r)
+    r["source"] = "learning_json"
+    r["stake_nok"] = float(stake_final)
+    return stake_s, note, r
+
+
 def find_open_duplicate(
     match: str,
     selection: str,
@@ -281,13 +424,52 @@ def find_open_duplicate(
     return None
 
 
-def append_pending(date, match, selection, decimal_odds, stake_nok, short_note=""):
+def append_pending(
+    date,
+    match,
+    selection,
+    decimal_odds,
+    stake_nok,
+    short_note="",
+    *,
+    apply_learning_mults_flag: bool = True,
+    sport: str | None = None,
+    learning: dict | None = None,
+):
     """Append Pending. Date should be match Kick-off day (auto-resolved from odds).
 
     short_note: keep Short Notes Rule; prefer sources=… or NO_WEB=… tokens.
     Refuses duplicate open seats (same match+selection+odds Pending/ConfirmedPlaced).
+
+    Auto-log learning (default on): stake and learn_* tags come from
+    data/state/learning.json via resolve_mults (sport×market leaf + global band).
+    Pass apply_learning_mults_flag=False only for tests that need raw stake.
     """
     note = (short_note or "").strip()
+    stake_out = stake_nok
+    mult_meta: dict = {}
+
+    if apply_learning_mults_flag:
+        stake_out, note, mult_meta = apply_learning_mults(
+            match,
+            selection,
+            decimal_odds,
+            stake_nok,
+            note,
+            learning=learning,
+            sport=sport,
+        )
+        print(
+            "Learning mults: "
+            f"sport={mult_meta.get('sport')} "
+            f"path={mult_meta.get('path') or mult_meta.get('market_key')} "
+            f"stake={stake_out} "
+            f"×sport={mult_meta.get('sport_mult')} "
+            f"×market={mult_meta.get('market_mult')} "
+            f"×band={mult_meta.get('band_mult')} "
+            f"src={mult_meta.get('source')}"
+        )
+
     if note and len(note) > 400:
         print(
             "Warning: short_note long; put details in rounds/*.md. "
@@ -317,7 +499,7 @@ def append_pending(date, match, selection, decimal_odds, stake_nok, short_note="
     header = _ensure_notes_header()
     backup_log()
 
-    row = [date, match, selection, decimal_odds, stake_nok, "Pending", "", note]
+    row = [date, match, selection, decimal_odds, stake_out, "Pending", "", note]
     # if still 7-col for some reason, drop notes cell
     if len(header) == 7:
         row = row[:7]

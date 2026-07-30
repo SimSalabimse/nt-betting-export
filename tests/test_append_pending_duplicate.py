@@ -54,6 +54,7 @@ def test_second_append_same_open_refused(tmp_log):
         "1.50",
         "10",
         "sources=https://example.com",
+        apply_learning_mults_flag=False,
     )
     with pytest.raises(ValueError, match="DUPLICATE_OPEN_REFUSED"):
         edit.append_pending(
@@ -63,6 +64,7 @@ def test_second_append_same_open_refused(tmp_log):
             "1.50",
             "10",
             "sources=https://example.com",
+            apply_learning_mults_flag=False,
         )
     # only one data row
     rows = list(csv.reader(log.open(encoding="utf-8")))
@@ -72,7 +74,13 @@ def test_second_append_same_open_refused(tmp_log):
 def test_abandoned_does_not_block_relog(tmp_log):
     edit, log = tmp_log
     edit.append_pending(
-        "2026-07-30", "A vs B", "HUB: A", "1.60", "10", "sources=https://a.example"
+        "2026-07-30",
+        "A vs B",
+        "HUB: A",
+        "1.60",
+        "10",
+        "sources=https://a.example",
+        apply_learning_mults_flag=False,
     )
     # mark abandoned manually
     rows = list(csv.reader(log.open(encoding="utf-8")))
@@ -82,8 +90,62 @@ def test_abandoned_does_not_block_relog(tmp_log):
         csv.writer(f).writerows(rows)
     # re-log allowed
     edit.append_pending(
-        "2026-07-30", "A vs B", "HUB: A", "1.60", "10", "sources=https://a.example"
+        "2026-07-30",
+        "A vs B",
+        "HUB: A",
+        "1.60",
+        "10",
+        "sources=https://a.example",
+        apply_learning_mults_flag=False,
     )
     data = [r for r in csv.reader(log.open(encoding="utf-8"))][1:]
     assert len(data) == 2
     assert data[-1][5] == "Pending"
+
+
+def test_append_pending_applies_resolve_mults_from_learning(tmp_log):
+    """Auto-log always resolves stake from learning.json sport×market tree."""
+    edit, log = tmp_log
+    learning = {
+        "version": 2,
+        "sports": {
+            "football": {
+                "n": 14,
+                "stake_mult": 1.10,
+                "ev_boost": 0.02,
+                "markets": {
+                    "Match result (HUB)": {
+                        "n": 11,
+                        "stake_mult": 1.05,
+                        "ev_boost": 0.01,
+                        "status": "stable",
+                    }
+                },
+            }
+        },
+        "bands": {
+            "1.5-1.8": {"n": 12, "stake_mult": 1.05, "ev_boost": 0.01},
+        },
+    }
+    edit.append_pending(
+        "2026-07-30",
+        "Home vs Away",
+        "HUB: Home",
+        "1.60",
+        "10",
+        "sources=https://example.com/a",
+        learning=learning,
+        sport="football",
+    )
+    rows = list(csv.reader(log.open(encoding="utf-8")))
+    assert len(rows) == 2
+    stake = rows[1][4]
+    notes = rows[1][7] if len(rows[1]) > 7 else ""
+    assert "learn_stake=" in notes
+    assert "learn_mult_sport=" in notes
+    assert "learn_market_key=" in notes
+    assert "sources=https://example.com/a" in notes
+    # Mults > 1 → stake in 10–12 band, typically 11
+    assert float(stake) >= 10
+    assert float(stake) <= 12
+    assert float(stake) > 10  # football unlocked should scale above unit

@@ -28,25 +28,17 @@ Confirm portfolio obeys desk-run **Exploration mandate**:
 
 2. For each seat: require `sources=` **or** `NO_WEB=` in Notes; else **drop** seat.
 
-3. **Learning mult apply (optional but default when stable):** read `data/state/learning.json` after a quick refresh if needed. Use **sport × market tree** (not global markets):
+3. **Learning mults (always on in append_pending):**  
+   `safe_bet_log_edit.append_pending` loads `data/state/learning.json`, calls  
+   `resolve_mults` (sport×market leaf + global band), overwrites stake (phase 10–12),  
+   and injects Notes: `learn_stake=` · `learn_mult_sport=` · `learn_mult_market=` ·  
+   `learn_mult_band=` · `learn_market_key=` · `learn_path=` · `learn_sport=`.  
+   Thin leaves stay ×1.0. Prefer `python run_nt.py refresh` before a large auto-log.
 
-   ```python
-   import json
-   from pathlib import Path
-   from nt_bridge.learning_mults import resolve_mults
-
-   learning = json.loads(Path("data/state/learning.json").read_text(encoding="utf-8"))
-   r = resolve_mults(learning, sport, selection, odds)  # market leaf under sport
-   stake = r["stake_nok"]  # geo-mean sport × sport_market × global band; thin leaf = 1.0
-   ```
-
-   Append to Notes: `learn_stake=<stake>; learn_mult_sport=…; learn_mult_market=…; learn_mult_band=…; learn_market_key=…`  
-   If all mults are 1.0, stake stays **10**.
-
-4. For each remaining seat:
+4. For each remaining seat (pass unit **10**; mults rewrite stake):
 
    ```powershell
-   python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <kickoff_date> <match> <selection> <odds> <stake> "<notes>"
+   python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <kickoff_date> <match> <selection> <odds> 10 "p_model=…; EV=…; sources=https://…|…"
    ```
 
 5. `python run_nt.py refresh`
