@@ -66,6 +66,18 @@ def test_collect_run_success_exit_0(capsys):
         "window_from": "14:00",
         "window_to": "23:00",
         "live": False,
+        "by_sport": {"Football": 2, "Tennis": 1},
+        "audits": [
+            {
+                "mode": "prematch",
+                "n_events": 3,
+                "n_events_raw_in_window": 3,
+                "by_sport": {"Football": 2, "Tennis": 1},
+                "depth1_by_sport": {"Fotball": 100, "Tennis": 20, "Snooker": 4},
+                "depth2_by_sport": {"Fotball": 10, "Tennis": 4},
+            },
+            {"mode": "live", "n_events": 0, "by_sport": {}},
+        ],
     }
     with patch("nt_bridge.commands.collect.collect_all", return_value=fake_meta):
         code = collect_cmd.run(
@@ -75,3 +87,6 @@ def test_collect_run_success_exit_0(capsys):
     out = capsys.readouterr().out
     assert "n_events" in out.lower() or "3" in out
     assert "dump" in out.lower() or dump in out or "current_odds" in out
+    assert "collect honesty" in out
+    assert "n_events_raw_in_window_prematch=3" in out
+    assert "WINDOW-FILTERED" in out

@@ -116,6 +116,66 @@ def run(argv: Sequence[str] | None = None) -> int:
     if meta.get("by_sport"):
         print(f"by_sport={meta['by_sport']}")
 
+    # Honesty banner: window filter vs broken collector (Phase F enforcement)
+    _print_collect_honesty(meta, window_from=args.window_from, window_to=args.window_to)
+
     if not ok or n_events == 0:
         return 1
     return 0
+
+
+def _print_collect_honesty(
+    meta: dict,
+    *,
+    window_from: str,
+    window_to: str,
+) -> None:
+    """Print explicit window-limited vs board-size lines for operators."""
+    audits = meta.get("audits") or []
+    pre = next((a for a in audits if a.get("mode") == "prematch"), None) or {}
+    live_a = next(
+        (a for a in audits if a.get("mode") in ("live", "live_window")), None
+    ) or {}
+
+    raw_in = pre.get("n_events_raw_in_window")
+    if raw_in is None:
+        raw_in = pre.get("n_events")
+    pre_by = pre.get("by_sport") or {}
+    live_by = live_a.get("by_sport") or {}
+    live_n = int(live_a.get("n_events") or 0)
+    depth1 = pre.get("depth1_by_sport") or {}
+    depth2 = pre.get("depth2_by_sport") or {}
+    # Sports seen at nav depth but not in final window board
+    board_sports = set((meta.get("by_sport") or {}).keys()) | set(pre_by.keys()) | set(
+        live_by.keys()
+    )
+    depth_sports = set(depth2.keys()) | {
+        k for k, n in depth1.items() if isinstance(n, int) and n > 0
+    }
+    # Map common Norwegian names lightly for message
+    outside_hint = sorted(
+        s for s in depth_sports if s not in board_sports and s not in ("Populære", "Popul�re")
+    )[:12]
+
+    print("--- collect honesty ---")
+    print(f"window={window_from}→{window_to} live={meta.get('live')}")
+    if raw_in is not None:
+        print(f"n_events_raw_in_window_prematch={raw_in}")
+    print(f"n_events_prematch_board={pre.get('n_events', pre_by and sum(pre_by.values()) or 0)}")
+    print(f"n_events_live={live_n}")
+    print(f"n_events_board_total={meta.get('n_events')}")
+    if pre_by:
+        print(f"by_sport_prematch={pre_by}")
+    if live_by:
+        print(f"by_sport_live={live_by}")
+    if outside_hint:
+        print(
+            "sports_seen_on_site_not_in_window_board="
+            f"{outside_hint} "
+            "(kick-offs outside window or not enriched — not necessarily a collect bug)"
+        )
+    print(
+        "note=Board is WINDOW-FILTERED. Thin board means few kick-offs in range "
+        "and/or live set; re-run with wider from/to if you expected more sports."
+    )
+    print("--- end collect honesty ---")

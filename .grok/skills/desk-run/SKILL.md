@@ -26,6 +26,16 @@ description: Primary daily desk orchestrator. Activate on /desk-run, “full run
 
 **Board quality gate:** after stage1 shortlist, evaluate with `nt_bridge.board_quality.assess_board(events, shortlist)`. If `action=rebuild_shortlist`, rebuild across market families (not 2× HUB-only when diversifying markets exist). Optional re-collect once if board thin.
 
+### Phase F hard checklist (do not skip — fail closed)
+
+Before **mutator** / auto-log, the orchestrator **must** have done all of:
+
+1. **Collect honesty** — read CLI banner `--- collect honesty ---` (`n_events_raw_in_window_prematch`, live count, sports outside window). State in Stage 8 reply whether board is window-thin vs collect failure.  
+2. **`assess_board`** — run Python `from nt_bridge.board_quality import assess_board` on structured events + shortlist `cat` tags; if `rebuild_shortlist`, rebuild once; do not mutator on HUB-only slip when diversify markets exist.  
+3. **Research seats** — spawn **≥1 and ≤4** parallel research-seat subagents (or sequential seats with the same contract in `research-seat.md`) for the shortlist; each seat returns `sources=` or `NO_WEB=`. **If zero research seats ran → do not auto-log** (halt or `--hold` only).  
+4. **Settlement sources (Stage 0c)** — for each settled bet this turn, best-effort `result_sources=https://…|…` **or** `NO_WEB_RESULT=…` in the learn= table / round file (not optional silent skip when tools work).  
+5. **Duplicate open** — `append_pending` refuses `DUPLICATE_OPEN_REFUSED`; never force double-log.
+
 **Events:** emit progress via:
 
 ```powershell
@@ -122,7 +132,7 @@ process_miss            → may propose additive edges
 mixed                   → may propose only process_miss clause
 ```
 
-Best-effort post-match verification when tools allow → `result_sources=https://…|…` or `NO_WEB_RESULT=timeout|no_results|offline|user_skip`.
+**Hard (when tools work):** post-match verification → every settled row in the learn= table must include `result_sources=https://…|…` **or** `NO_WEB_RESULT=timeout|no_results|offline|user_skip`. Freeform `results.txt` alone is not enough without one of these tokens in the round table.
 
 **Notes path (optional):** prefer the round settlement file for `learn=` audit. If the classic log has an 8th Notes column, you may also append a short `learn=…` token via `settle_bet` additional_note or a Notes helper — **only when clean** (do not bloat Notes; Short Notes Rule). Round file remains the required SSOT for the classification table.
 

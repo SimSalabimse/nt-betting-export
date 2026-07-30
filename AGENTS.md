@@ -11,6 +11,8 @@ Always follow this AGENTS.md by the letter.
 
 **Learning mults:** `data/state/learning.json` stake× / EV boost unlock at **n≥10** per sport/market/band (`nt_bridge.learning_mults`). History chart moves when mults change. Mutator may apply mults to stake (phase 10–12 NOK) with `learn_stake=` tags.
 
+**Phase F enforcement:** `append_pending` refuses open duplicates (`DUPLICATE_OPEN_REFUSED`). Collect prints window honesty banner. Desk-run must spawn research seats + `assess_board` + settlement `result_sources=`/`NO_WEB_RESULT=` before auto-log (see desk-run SKILL hard checklist).
+
 Full path (skill orchestrates; CLI helpers only):
 
 1. **Stage 0** — results first → settle → same-turn learning D → `assert-can-bet` (halt after learning if exit 1)

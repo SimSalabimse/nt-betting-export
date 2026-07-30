@@ -242,10 +242,50 @@ def _sync_luminant() -> None:
         print(f"LuminaNT sync warning: {exc}")
 
 
+def _norm_key_part(s: str) -> str:
+    return " ".join((s or "").strip().lower().split())
+
+
+def find_open_duplicate(
+    match: str,
+    selection: str,
+    decimal_odds: str,
+    date: str | None = None,
+) -> list[str] | None:
+    """Return open row (as list) if Pending/ConfirmedPlaced already has same seat.
+
+    Match key: match + selection + odds (and date when provided).
+    Abandoned / settled rows do not block re-log.
+    """
+    want_m = _norm_key_part(match)
+    want_s = _norm_key_part(selection)
+    want_o = _norm_key_part(str(decimal_odds))
+    want_d = _norm_key_part(date) if date else None
+    with open(BET_LOG, "r", newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        next(reader, None)
+        for row in reader:
+            if len(row) < 6:
+                continue
+            res = norm_result_token(row[5])
+            if res not in OPEN_RESULTS:
+                continue
+            if want_d is not None and _norm_key_part(row[0]) != want_d:
+                continue
+            if (
+                _norm_key_part(row[1]) == want_m
+                and _norm_key_part(row[2]) == want_s
+                and _norm_key_part(row[3]) == want_o
+            ):
+                return row
+    return None
+
+
 def append_pending(date, match, selection, decimal_odds, stake_nok, short_note=""):
     """Append Pending. Date should be match Kick-off day (auto-resolved from odds).
 
     short_note: keep Short Notes Rule; prefer sources=… or NO_WEB=… tokens.
+    Refuses duplicate open seats (same match+selection+odds Pending/ConfirmedPlaced).
     """
     note = (short_note or "").strip()
     if note and len(note) > 400:
@@ -260,6 +300,17 @@ def append_pending(date, match, selection, decimal_odds, stake_nok, short_note="
         raise ValueError(
             "append_pending requires a date (or resolvable Kick-off in odds dumps)"
         )
+
+    dup = find_open_duplicate(match, selection, decimal_odds, date=date)
+    if dup is not None:
+        msg = (
+            "DUPLICATE_OPEN_REFUSED: already open "
+            f"(Result={dup[5]!r}) for match={match!r} selection={selection!r} "
+            f"odds={decimal_odds!r} date={date!r}. "
+            "Abandon or settle first; do not double-log."
+        )
+        print(msg, file=sys.stderr)
+        raise ValueError(msg)
 
     pre_count = get_row_count()
     print(f"Pre-append row count (data): {pre_count}")
@@ -539,7 +590,11 @@ def main():
             print("Missing params for append_pending")
             sys.exit(1)
         date, match, selection, odds, stake, notes = sys.argv[2:8]
-        append_pending(date, match, selection, odds, stake, notes)
+        try:
+            append_pending(date, match, selection, odds, stake, notes)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            sys.exit(1)
     elif action == "settle_bet":
         if len(sys.argv) < 7:
             print("Missing params for settle_bet")
