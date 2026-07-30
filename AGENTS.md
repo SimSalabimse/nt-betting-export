@@ -9,6 +9,8 @@ Always follow this AGENTS.md by the letter.
 
 **Phase F:** desk-run may spawn sub-agents for research (N≤4); only the **mutator** step may `append_pending`. Progress: `data/state/desk_run_events.jsonl` via `python run_nt.py desk-event …`. Spec: `docs/superpowers/specs/2026-07-29-desk-run-subagents-phase-f-design.md`.
 
+**Learning mults:** `data/state/learning.json` stake× / EV boost unlock at **n≥10** per sport/market/band (`nt_bridge.learning_mults`). History chart moves when mults change. Mutator may apply mults to stake (phase 10–12 NOK) with `learn_stake=` tags.
+
 Full path (skill orchestrates; CLI helpers only):
 
 1. **Stage 0** — results first → settle → same-turn learning D → `assert-can-bet` (halt after learning if exit 1)

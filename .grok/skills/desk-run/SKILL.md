@@ -185,6 +185,8 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 
 **Do not wait for “Confirm A”.** After Stage 2 portfolio is ready, mutator appends immediately unless `hold` / `dry` / user said do not log. See `mutator.md`.
 
+**Learning mults (when n≥10 stable in `data/state/learning.json`):** mutator applies `nt_bridge.learning_mults.suggest_stake_nok` using sport/market/band `stake_mult` (clamp phase 10–12 NOK). Tag Notes with `learn_stake=` / `learn_mult_*`. Thin buckets stay ×1.0 → stake 10.
+
 ```powershell
 python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <match_kickoff_date> <match> <selection> <odds> <stake> "p_model=…; EV=…; sources=https://…|…"
 ```

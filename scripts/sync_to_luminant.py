@@ -191,7 +191,7 @@ RESEARCH_META = {
     ("sturm", "over 2.5"): {"p_model": 0.72, "ev": 0.066, "grade": "B", "market": "Totalt antall mål - Over/Under 2.5"},
 }
 
-MIN_LEARNING_SAMPLE = 10  # user rule: no mult changes until n >= 10 per bucket
+MIN_LEARNING_SAMPLE = 10  # mults unlock at n >= 10 per bucket (learning_mults)
 
 
 def lookup_research(match: str, selection: str) -> dict:
@@ -465,8 +465,11 @@ def daily_cap(equity: float, phase: dict) -> float:
 
 
 def _bucket_from_rows(label_rows: list[dict], min_sample: int = MIN_LEARNING_SAMPLE) -> dict:
-    """Build thin learning buckets; mults stay 1.0 until n >= min_sample."""
+    """Build learning buckets; mults unlock at n >= min_sample via learning_mults."""
     from collections import defaultdict
+
+    from nt_bridge.learning_mults import enrich_bucket
+
     groups: dict[str, list] = defaultdict(list)
     for r in label_rows:
         key = r["key"] or "(empty)"
@@ -480,8 +483,8 @@ def _bucket_from_rows(label_rows: list[dict], min_sample: int = MIN_LEARNING_SAM
         roi = (pl / stake) if stake else 0.0
         wr = (wins / n) if n else 0.0
         thin = n < min_sample
-        out[key] = {
-            "stake_mult": 1.0,  # frozen until min_sample
+        bucket = {
+            "stake_mult": 1.0,
             "ev_boost": 0.0,
             "blocked": False,
             "status": "thin" if thin else "stable",
@@ -500,11 +503,22 @@ def _bucket_from_rows(label_rows: list[dict], min_sample: int = MIN_LEARNING_SAM
                 "long": {"n": 0, "roi": 0.0},
             },
         }
+        enrich_bucket(bucket, min_sample=min_sample)
+        out[key] = bucket
     return out
 
 
 def build_learning_state(rows: list[dict]) -> dict:
-    """LuminaNT Learnings view SSOT — no mult changes before n>=10 per type."""
+    """LuminaNT Learnings view SSOT — mults unlock at n>=min_sample per bucket."""
+    from nt_bridge.learning_mults import (
+        EV_BOOST_MAX,
+        EV_BOOST_MIN,
+        STAKE_MULT_MAX,
+        STAKE_MULT_MIN,
+        build_multiplier_moves,
+        build_proposals,
+    )
+
     settled = []
     for r in rows:
         res = (r.get("result") or "").lower()
@@ -533,24 +547,36 @@ def build_learning_state(rows: list[dict]) -> dict:
     sports = _bucket_from_rows(sport_rows)
     markets = _bucket_from_rows(market_rows)
     bands = _bucket_from_rows(band_rows)
+    moves = build_multiplier_moves(sports, markets, bands)
+    proposals = build_proposals(sports, markets, bands)
     n = len(settled)
     total_stake = sum(s["stake"] for s in settled) or 1.0
     era_pl = sum(s["pl"] for s in settled)
+    # best/worst sports by ROI among stable
+    stable_sports = [
+        (k, v) for k, v in sports.items() if int(v.get("n") or 0) >= MIN_LEARNING_SAMPLE
+    ]
+    stable_sports.sort(key=lambda kv: float(kv[1].get("roi") or 0), reverse=True)
+    best = [k for k, _ in stable_sports[:3]]
+    worst = [k for k, _ in reversed(stable_sports[-3:])] if stable_sports else []
     return {
         "enabled": True,
         "updated_at": _now_iso(),
-        "version": 1,
+        "version": 2,
         "config_snapshot": {
             "min_sample": MIN_LEARNING_SAMPLE,
             "recent_window": 30,
             "recent_weight": 0.4,
             "weight_mode": "weighted",
-            "stake_mult_min": 1.0,
-            "stake_mult_max": 1.0,
-            "ev_boost_min": 0.0,
-            "ev_boost_max": 0.0,
+            "stake_mult_min": STAKE_MULT_MIN,
+            "stake_mult_max": STAKE_MULT_MAX,
+            "ev_boost_min": EV_BOOST_MIN,
+            "ev_boost_max": EV_BOOST_MAX,
             "block_min_sample": 20,
-            "note": "classic_bridge: mults locked at 1.0 until n>=min_sample per bucket",
+            "note": (
+                "classic_bridge: mults unlock at n>=min_sample; "
+                "thin stays stake×1.0 / EV+0; desk-run may apply via learning_mults.suggest_stake_nok"
+            ),
         },
         "sports": sports,
         "markets": markets,
@@ -559,12 +585,27 @@ def build_learning_state(rows: list[dict]) -> dict:
             {
                 "level": "info",
                 "title": "Learning floor",
-                "detail": f"No stake× or EV boost until each sport/market/band has n>={MIN_LEARNING_SAMPLE} settled. Current settled n={n}.",
+                "detail": (
+                    f"Stake× and EV boost unlock when a sport/market/band has "
+                    f"n>={MIN_LEARNING_SAMPLE} settled (thin stays ×1.0). "
+                    f"Current settled n={n}; active mult moves={len(moves)}."
+                ),
             },
             {
                 "level": "info",
                 "title": "Bridge mode",
-                "detail": "Learnings built by scripts/sync_to_luminant.py — not python -m nt learn.",
+                "detail": (
+                    "Learnings built by scripts/sync_to_luminant.py + nt_bridge.learning_mults. "
+                    "Not python -m nt learn."
+                ),
+            },
+            {
+                "level": "info",
+                "title": "Desk-run apply",
+                "detail": (
+                    "Optional: mutator uses suggest_stake_nok(sport/market/band mults) "
+                    "within phase 10–12 NOK; tags learn_stake= and learn_mult_* in Notes."
+                ),
             },
         ],
         "recent_settlements": [
@@ -577,16 +618,17 @@ def build_learning_state(rows: list[dict]) -> dict:
             }
             for s in settled[-10:]
         ],
-        "multiplier_moves": [],
+        "multiplier_moves": moves,
+        "proposals_inline": proposals,
         "summary": {
             "n_settled": n,
             "era_roi": round(era_pl / total_stake, 4),
             "era_pl": round(era_pl, 2),
             "n_sports_active": len(sports),
             "n_blocked_sports": 0,
-            "n_moves": 0,
-            "best_sports": [],
-            "worst_sports": [],
+            "n_moves": len(moves),
+            "best_sports": best,
+            "worst_sports": worst,
             "min_sample": MIN_LEARNING_SAMPLE,
         },
     }
@@ -1031,62 +1073,66 @@ def sync() -> dict:
     risk = write_state(figs, phase)
     write_bankroll_plan_doc(figs, phase, risk)
 
-    # Learning (min_sample=10 lock) + shortlist + evidence
+    # Learning (mults unlock at n>=min_sample) + shortlist + evidence
+    from nt_bridge.learning_mults import history_bucket_snapshot, history_signature
+
     learning = build_learning_state(rows)
     STATE.mkdir(parents=True, exist_ok=True)
     (STATE / "learning.json").write_text(
         json.dumps(learning, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     hist_path = STATE / "learning_history.jsonl"
-    hist_line = json.dumps(
-        {
-            "ts": _now_iso(),
-            "n_settled": learning["summary"]["n_settled"],
-            "era_roi": learning["summary"]["era_roi"],
-            "n_moves": 0,
-            "sports": {
-                k: {"stake_mult": 1.0, "n": v.get("n"), "status": v.get("status")}
-                for k, v in learning.get("sports", {}).items()
-            },
-            "markets": {
-                k: {"stake_mult": 1.0, "n": v.get("n"), "status": v.get("status")}
-                for k, v in learning.get("markets", {}).items()
-            },
-            "bands": {
-                k: {"stake_mult": 1.0, "n": v.get("n"), "status": v.get("status")}
-                for k, v in learning.get("bands", {}).items()
-            },
-        },
-        ensure_ascii=False,
-    )
-    # Keep last history line only if empty, else append if day changed
+    hist_obj = {
+        "ts": _now_iso(),
+        "n_settled": learning["summary"]["n_settled"],
+        "era_roi": learning["summary"]["era_roi"],
+        "n_moves": learning["summary"].get("n_moves", 0),
+        "sports": history_bucket_snapshot(learning.get("sports") or {}),
+        "markets": history_bucket_snapshot(learning.get("markets") or {}),
+        "bands": history_bucket_snapshot(learning.get("bands") or {}),
+    }
+    hist_line = json.dumps(hist_obj, ensure_ascii=False)
     prev = hist_path.read_text(encoding="utf-8").strip() if hist_path.exists() else ""
     if not prev:
         hist_path.write_text(hist_line + "\n", encoding="utf-8")
     else:
-        # replace last line with latest snapshot (bridge not full history engine)
         lines = prev.splitlines()
-        lines[-1] = hist_line
-        hist_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        try:
+            last_obj = json.loads(lines[-1])
+        except json.JSONDecodeError:
+            last_obj = {}
+        # Append when mult signature changes; else refresh last snapshot
+        if history_signature(last_obj) != history_signature(hist_obj):
+            lines.append(hist_line)
+            lines = lines[-90:]
+            hist_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        else:
+            lines[-1] = hist_line
+            hist_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
+    proposals = learning.get("proposals_inline") or []
+    n_moves = learning["summary"].get("n_moves", 0)
     (STATE / "learning_proposals.json").write_text(
         json.dumps(
             {
                 "updated_at": _now_iso(),
-                "proposals": [],
+                "proposals": proposals,
                 "last_batch_summary": (
                     f"n_settled={learning['summary']['n_settled']}; "
-                    f"min_sample={MIN_LEARNING_SAMPLE}; mults locked at 1.0"
+                    f"min_sample={MIN_LEARNING_SAMPLE}; n_moves={n_moves}; "
+                    f"mults unlock at n>={MIN_LEARNING_SAMPLE}"
                 ),
                 "last_narrative": [
-                    "Skills learning updates sport_edges_and_filters.md (additive).",
+                    "Skills learning still updates sport_edges_and_filters.md (additive, learn= gate).",
                     (
-                        f"Lumina mult proposals stay empty until min_sample="
-                        f"{MIN_LEARNING_SAMPLE} per bucket; mults locked at 1.0."
+                        f"Bridge mults unlock at n>={MIN_LEARNING_SAMPLE}: "
+                        f"{n_moves} active move(s); proposals status=applied_bridge."
                     ),
+                    "Desk-run may scale stake via nt_bridge.learning_mults.suggest_stake_nok (phase 10–12 NOK).",
                 ],
             },
             indent=2,
+            ensure_ascii=False,
         )
         + "\n",
         encoding="utf-8",

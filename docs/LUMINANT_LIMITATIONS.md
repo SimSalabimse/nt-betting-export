@@ -55,7 +55,7 @@ Full engine: `nt-betting-tracker` with `python -m nt …` (reference only; not r
 | Shortlist cards (PLACE_THESE) | Yes — **skills-authored** `outbox/PLACE_THESE.md` | Yes |
 | Coverage Health / Deep queue | Skills shortlist semantics (`classic_skills`) from open pending | FEH engine deep research |
 | EV / p_model on tickets | Yes in **notes** when researched (`p_model=` / `EV=`) | Written by recommend |
-| Learnings view | Mults **locked 1.0 until min_sample=10**; proposals empty; skills edges → `sport_edges_and_filters.md` | `nt learn` mult proposals |
+| Learnings view | Mults **unlock at n≥10** (`nt_bridge.learning_mults`); thin stays ×1.0; history appends on mult change; proposals `applied_bridge`; desk-run may scale stake 10–12 | `nt learn` mult proposals |
 | Evidence packs | Match **label** + `sources=` / `NO_WEB=` from notes + rounds | Deep research packs |
 | Bankroll plan / phase progress | Live `BANKROLL_PLAN.md` + `equity_progress_pct` on sync | Engine capital/phase |
 | Ops Board / Ready | Soft honesty: structured `n_events` + open sources inventory (not engine shortlist) | Full shortlist pipeline |

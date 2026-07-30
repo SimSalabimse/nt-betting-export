@@ -1,9 +1,45 @@
 {
-  "updated_at": "2026-07-29T20:08:48Z",
-  "proposals": [],
-  "last_batch_summary": "n_settled=18; min_sample=10; mults locked at 1.0",
+  "updated_at": "2026-07-30T01:26:36Z",
+  "proposals": [
+    {
+      "id": "sport:football",
+      "dim": "sport",
+      "key": "football",
+      "status": "applied_bridge",
+      "n": 11,
+      "roi": 0.0491,
+      "current": {
+        "stake_mult": 1.0,
+        "ev_boost": 0.0
+      },
+      "proposed": {
+        "stake_mult": 1.05,
+        "ev_boost": 0.01
+      },
+      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Desk-run may scale stake via learning_mults.suggest_stake_nok."
+    },
+    {
+      "id": "band:1.8-2.2",
+      "dim": "band",
+      "key": "1.8-2.2",
+      "status": "applied_bridge",
+      "n": 11,
+      "roi": 0.13,
+      "current": {
+        "stake_mult": 1.0,
+        "ev_boost": 0.0
+      },
+      "proposed": {
+        "stake_mult": 1.05,
+        "ev_boost": 0.01
+      },
+      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Desk-run may scale stake via learning_mults.suggest_stake_nok."
+    }
+  ],
+  "last_batch_summary": "n_settled=22; min_sample=10; n_moves=2; mults unlock at n>=10",
   "last_narrative": [
-    "Skills learning updates sport_edges_and_filters.md (additive).",
-    "Lumina mult proposals stay empty until min_sample=10 per bucket; mults locked at 1.0."
+    "Skills learning still updates sport_edges_and_filters.md (additive, learn= gate).",
+    "Bridge mults unlock at n>=10: 2 active move(s); proposals status=applied_bridge.",
+    "Desk-run may scale stake via nt_bridge.learning_mults.suggest_stake_nok (phase 10–12 NOK)."
   ]
 }

@@ -19,19 +19,33 @@ Only this step (main orchestrator acting as mutator) may append Pending seats af
 
 2. For each seat: require `sources=` **or** `NO_WEB=` in Notes; else **drop** seat.
 
-3. For each remaining seat:
+3. **Learning mult apply (optional but default when stable):** read `data/state/learning.json` after a quick refresh if needed. For each seat, look up sport / market_type / odds_band mults (`stake_mult`, default 1.0 if thin). Compute stake:
+
+   ```python
+   from nt_bridge.learning_mults import suggest_stake_nok
+   stake = suggest_stake_nok(
+       unit=10,
+       sport_mult=..., market_mult=..., band_mult=...,
+       phase_min=10, phase_max=12,  # 1A
+   )
+   ```
+
+   Append to Notes: `learn_stake=<stake>; learn_mult_sport=…; learn_mult_market=…; learn_mult_band=…`  
+   If all mults are 1.0, stake stays **10**.
+
+4. For each remaining seat:
 
    ```powershell
    python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <kickoff_date> <match> <selection> <odds> <stake> "<notes>"
    ```
 
-4. `python run_nt.py refresh`
+5. `python run_nt.py refresh`
 
-5. Write `outbox/PLACE_THESE.md` with bet_ids from `data/bets.csv` (Pending rows just logged).
+6. Write `outbox/PLACE_THESE.md` with bet_ids from `data/bets.csv` (Pending rows just logged).
 
-6. Write `outbox/DESK_RUN_YYYY-MM-DD.md`.
+7. Write `outbox/DESK_RUN_YYYY-MM-DD.md`.
 
-7. Events:
+8. Events:
 
    ```powershell
    python run_nt.py desk-event --stage auto_log --status ok --detail "{\"n\":N}"
@@ -39,7 +53,7 @@ Only this step (main orchestrator acting as mutator) may append Pending seats af
    python run_nt.py desk-event --stage done --status ok
    ```
 
-8. Print place-ack checklist:
+9. Print place-ack checklist:
 
    ```text
    python run_nt.py place-ack --ids <id>[,<id>…]
