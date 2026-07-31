@@ -27,10 +27,17 @@ Parent should assign **≥1** of N seats to explore candidates when any exist on
 
 ## Forbidden selection anti-patterns (how we became too strict)
 
-- Hard-reject because “NT juice vs US open” / “not soft vs sharp”
-- Hard-reject EV = +1.5% to +3% as “under explore bar” when research supports the seat
+These patterns appeared in `outbox/research_seat_*.md` (2026-07-30/31) and emptied slips:
+
+- Header lines like **`prefer ≥0.04 · max 1 placeable`** used as a hard kill for honest +EV
+- Hard-reject because “NT juice vs US open” / “not soft vs sharp” / “NT worse than Pinnacle/DK”
+- Hard-reject EV = +1.5% to +3% as “under prefer 0.04” or “misses prefer bar”
 - Using research-seat as a **no-bet machine** (default DROP culture)
 - Requiring 8–12 live URLs as a hard gate (best-effort `sources=` or `NO_WEB=`)
+- **Cap placeable at 1** per seat when risk allows more honest +EV seats on that board
+
+**Correct seat header example:**  
+`Rules: place if honest EV > 0 (explore ≥0.02 OK) · web = sources only · may return multiple placeables if risk allows`
 
 ## Inputs
 

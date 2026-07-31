@@ -67,12 +67,14 @@
 
 | Rule | Value |
 |------|--------|
-| Positive EV required | Yes (after calculator) |
-| Standard min EV | **~3%** (`standard_min_ev: 0.03`) |
-| Probability haircut | **5%** before EV |
-| High odds (&gt; 2.5) | Allowed only with grade **A**, min EV **8%**, stake × **0.6**, max **2** per round |
-| Min research sources | ~6 default; 10 grade A; 12 high odds |
-| Empty slip | Allowed (`empty_slip_ok: true`) — no force-bet |
+| Positive EV required | Yes after calculator (`p_model × odds − 1 &gt; 0`) — **this is the place bar** |
+| Standard min EV | **0.0 hard** (`standard_min_ev: 0.0`); soft ranking prefer ~3% is optional, **not** a hard reject |
+| Web / other books | Evidence for `sources=` only — **not** a sharp-book veto on NT prices |
+| Probability haircut | **5%** before EV when modeling uncertainty (do not use to invent a +4% floor) |
+| High odds (&gt; 2.5) | Prefer grade **A**, higher EV target **8%**, stake × **0.6**, max **2** per round |
+| Research sources | Best-effort `sources=` or `NO_WEB=` — **not** a hard 6–12 URL gate |
+| Volume | Aim **2–6** quality seats when risk allows; empty slip only when no honest +EV |
+| Empty slip | Allowed (`empty_slip_ok: true`) — no force-bet when nothing is +EV |
 
 ---
 

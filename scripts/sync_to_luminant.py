@@ -955,14 +955,16 @@ def write_state(figs: dict, phase: dict) -> dict:
         "bankroll_regime": "exploration" if settled < 40 and equity < 650 else "survival",
         "bankroll_regime_label": "Exploration" if settled < 40 and equity < 650 else "Survival",
         "regime_open_risk_cap_nok": 50.0 if settled < 40 else 80.0,
-        "regime_min_ev": 0.04,
+        # Place bar = honest EV > 0 (playbook). Do NOT use 0.04 as a hard reject —
+        # that emptied research seats ("prefer ≥0.04"). Soft prefer only in UI notes.
+        "regime_min_ev": 0.0,
         "regime_prefer_mid_odds": True,
         "regime_settled_count": settled,
         "regime_week_id": week,
         "regime_weekly_explore_used": 0,
         "regime_weekly_explore_max": 2,
         "regime_explore_min_ev": 0.02,
-        "regime_explore_max_ev": 0.04,
+        "regime_explore_prefer_ev": 0.04,  # soft prefer label only, not a hard max/min reject
         "totalgrense_enabled": True,
         "totalgrense_active": False,
         "totalgrense_buffer_nok": 5000.0,

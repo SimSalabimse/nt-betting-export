@@ -111,8 +111,11 @@ risk:
   loss_streak_grade_a_only: 3
 
 selection:
+  # Playbook place bar = honest EV > 0 after Stage 2 (not a hard +3%/+4% kill).
+  # standard_min_ev is a soft ranking prefer only — never empty a slip solely because
+  # EV is +1–3% when research supports the seat. Web/other books = sources, not veto.
   probability_haircut: 0.05
-  standard_min_ev: 0.03
+  standard_min_ev: 0.0
   high_odds_threshold: 2.5
   high_odds_min_grade: A
   high_odds_min_ev: 0.08
