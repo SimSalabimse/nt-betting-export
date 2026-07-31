@@ -2,10 +2,41 @@
 
 Spawn up to **N ≤ 4** concurrent seats. Parent orchestrator assigns candidates.
 
+## Selection law (restored from original web playbook — binding)
+
+**Internet = evidence sources only.** Web is for form / H2H / injuries / motivation and `sources=` URLs.  
+It is **not** a second bookmaker used to **kill** every NT line that is not “soft vs sharp.”
+
+| Rule | Law |
+|------|-----|
+| **Place bar** | Honest **EV > 0** after Stage 2 (`p_model × odds − 1 > 0`), stake ≥ 10 NOK. Playbook Stage 1 flag was rough **≥ ~5–8%**; calculator place needs **positive EV**, not +4% only. |
+| **Explore / thin** (n &lt; 3) | Same bar: **EV ≥ +0.02** OK with sources; may place at EV ≥ +0.01 if narrative strong and tagged `explore=`. |
+| **p_model** | Honest research estimate. **No invent.** Uncertainty → wider range; still may place if base EV &gt; 0. |
+| **Other books / US lines** | Optional **context** only. “NT shorter than DK/Pinnacle” is a **note**, not hard reject. NT is the book we bet. |
+| **Short chalk** | Caution, not ban. Skip only if **no** structural support (form/rank/H2H) **and** EV ≤ 0. |
+| **Volume** | Protocol: empty / single-bet slips when several honest +EV seats exist = **process miss**. Aim **2–6** quality seats when risk cap allows. |
+| **Web fail** | `NO_WEB=` is allowed; do **not** reject solely for thin web if board + form story supports +EV. |
+
+When the parent tags candidates as **explore/thin** (family or sport **n &lt; 3** in `bet_log.csv`):
+
+- Research them honestly — do **not** auto-reject only because the market is unfamiliar.
+- Tag `explore=zero|thin` when placing.
+- Always emit exact `cat=` family (DNB, HC, BB_TOTALS, GamesTotal, MAP_HC, PLAYER_PROP, …).
+
+Parent should assign **≥1** of N seats to explore candidates when any exist on the board.
+
+## Forbidden selection anti-patterns (how we became too strict)
+
+- Hard-reject because “NT juice vs US open” / “not soft vs sharp”
+- Hard-reject EV = +1.5% to +3% as “under explore bar” when research supports the seat
+- Using research-seat as a **no-bet machine** (default DROP culture)
+- Requiring 8–12 live URLs as a hard gate (best-effort `sources=` or `NO_WEB=`)
+
 ## Inputs
 
 - 1–3 candidates: match, selection options, odds lines, sport, competition, kick-off
 - Optional: `sport_edges_and_filters.md` excerpts for that sport
+- Optional: `explore=zero|thin` + historical n for family
 
 ## Outputs (per seat)
 
@@ -18,14 +49,15 @@ Spawn up to **N ≤ 4** concurrent seats. Parent orchestrator assigns candidates
 | p_model | yes |
 | EV | yes |
 | grade | A/B/C |
-| cat | HUB / BTTS / TOTALS / ML / HC / GamesTotal / Runline / … |
+| cat | HUB / BTTS / TOTALS / ML / HC / GamesTotal / DNB / BB_TOTALS / Runline / … |
+| explore | `zero` \| `thin` \| omit if familiar |
 | sources= or NO_WEB= | **yes** (one of them) |
 | reject | true + reason if dropped |
 
 Example Notes token:
 
 ```text
-p_model=0.60; EV=+0.050; grade=B; cat=GamesTotal; sources=https://example.com/a|https://example.com/b
+p_model=0.60; EV=+0.050; grade=B; cat=GamesTotal; explore=thin; sources=https://example.com/a|https://example.com/b
 ```
 
 or:

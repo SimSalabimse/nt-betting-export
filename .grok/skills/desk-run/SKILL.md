@@ -26,6 +26,69 @@ description: Primary daily desk orchestrator. Activate on /desk-run, “full run
 
 **Board quality gate:** after stage1 shortlist, evaluate with `nt_bridge.board_quality.assess_board(events, shortlist)`. If `action=rebuild_shortlist`, rebuild across market families (not 2× HUB-only when diversifying markets exist). Optional re-collect once if board thin.
 
+## Exploration mandate (learning-first while sample is early)
+
+**Standing rule** until operator turns it off or desk leaves pure exploration (e.g. settled ≫ 40 and operator says “core only”). Goal: build samples on **zero / thin** market families and sports — not only re-run HUB / ML / BTTS / O2.5.
+
+### Definitions
+
+| Bucket | Criterion (count = classic `bet_log.csv` rows, any Result) |
+|--------|-----------------------------------------------------------|
+| **zero-history** | family or sport **n = 0** |
+| **thin** | **n &lt; 3** |
+| **familiar** | **n ≥ 3** on that family (HUB, ML, BTTS, TOTALS/O2.5, GamesTotal once n≥3, etc.) |
+
+**Family labels (examples):** HUB · ML · BTTS · TOTALS/O2.5 · DNB · HC · GamesTotal · BB_ML · BB_TOTALS · Runline · PLAYER_PROP · CORNERS · CARDS · MAP_HC · MAP_TOTALS · CS · SnookerML · LoLML · set markets · win-to-nil · other named exotic.
+
+### Selection law (restored — overrides accidental “no-bet” culture)
+
+**Sources are law for evidence; selection law is the original playbook + protocol.**
+
+| Law | Binding rule |
+|-----|----------------|
+| **Web role** | Internet = **form / H2H / injuries / motivation / sources=**. **Not** a veto that rules out NT prices just because DK/Pinnacle/US books are longer. |
+| **Place bar (core)** | After honest Stage 2: **EV &gt; 0** (`p_model × odds − 1 &gt; 0`) and stake ≥ **10 NOK**. Stage 1 rough flag ≈ **prob×odds &gt; 1.05** (~+5%+); do not invent a **+4% hard floor** that empties the slip. |
+| **Explore / thin (n&lt;3)** | May place at **EV ≥ +0.02** with sources (or strong narrative + `NO_WEB=`). Prefer learning volume over empty “perfect” seats. |
+| **Volume (protocol)** | Mixed board + risk room: aim **2–6 quality bets**. **Overly conservative** (0–1 seats when several +EV candidates exist) is a **process miss**, not success. |
+| **Empty slip** | OK only when **no** honest +EV after full shortlist research — not when seats were killed by sharp-price comparison. |
+| **p_model** | Honest estimate from research. **No invent.** Other-book prices may inform range; they do not hard-kill. |
+
+Reference: `nt-betting-tracker/playbook.md` Stage 1/2; `docs/robust_betting_protocol_v2.md` volume (3–6 quality); export zip skills: rough EV `> 1.05`.
+
+### Stage 1 — mandatory gap table
+
+After collect, **before** shortlist finalization:
+
+1. Count n by **market family** and by **sport** from `nt-betting-tracker/bet_log.csv` (use Notes `cat=` when present).  
+2. Print a **gap table** in chat (and note in `DESK_RUN_*.md`): family/sport | n | on board this run?  
+3. Build shortlist so **≥ half** of seats (or ≥ 4 when shortlist ≥ 8) are **zero/thin** families when those markets exist on the dump.  
+4. Never skip scanning: DNB, HC, Games/sets, BB totals, map HC/totals, player props, corners/cards, thin sports (snooker, darts, CS, golf outright only if mid-odds).
+
+### Stage 2 — research seats
+
+- Assign **≥1 research seat** explicitly to **explore/thin** candidates when any exist on board.  
+- Tag Notes with `explore=zero|thin` when placing a learning seat.  
+- Familiar-only research is allowed as fill — not as the whole layer when thin options exist.
+
+### Stage 4 — portfolio construction (hard)
+
+When building the final place set (subject to daily risk / min stake 10):
+
+1. **Prefer explore:** if any research seat returned placeable with `explore` family (n&lt;3) and EV ≥ explore bar + sources → **include ≥1 such seat** before filling remaining risk with familiar HUB/ML/BTTS/O2.5/GamesTotal.  
+2. **Do not** fill the slip with **2× same familiar family** (e.g. 2× GamesTotal) while a different zero/thin placeable seat was available at EV ≥ explore bar.  
+3. Cap: max **2** per category still applies; for familiar families prefer **≤1** while exploration mandate is on, unless no other placeable exists.  
+4. **Explore fail:** no **honest +EV** zero/thin seat after research → still place **familiar** +EV seats; write `explore_status: fail` only for the novel half, **not** as an excuse for empty slip when familiar +EV exists.  
+5. **Never** invent a novel market not on the odds dump.  
+6. **Never** reject a seat **only** because NT is shorter than another book (note it; place if research EV &gt; 0).
+
+### Stage 8 — reply extras
+
+Add after Portfolio:
+
+- **Gap table** (or “unchanged from Stage 1”)  
+- **explore_status:** `ok` (logged ≥1 zero/thin) | `fail` (none cleared) | `n/a` (can_bet halt / empty collect)  
+- Which logged seats are `explore=zero|thin` vs familiar
+
 ### Phase F hard checklist (do not skip — fail closed)
 
 Before **mutator** / auto-log, the orchestrator **must** have done all of:
@@ -34,7 +97,8 @@ Before **mutator** / auto-log, the orchestrator **must** have done all of:
 2. **`assess_board`** — run Python `from nt_bridge.board_quality import assess_board` on structured events + shortlist `cat` tags; if `rebuild_shortlist`, rebuild once; do not mutator on HUB-only slip when diversify markets exist.  
 3. **Research seats** — spawn **≥1 and ≤4** parallel research-seat subagents (or sequential seats with the same contract in `research-seat.md`) for the shortlist; each seat returns `sources=` or `NO_WEB=`. **If zero research seats ran → do not auto-log** (halt or `--hold` only).  
 4. **Settlement sources (Stage 0c)** — for each settled bet this turn, best-effort `result_sources=https://…|…` **or** `NO_WEB_RESULT=…` in the learn= table / round file (not optional silent skip when tools work).  
-5. **Duplicate open** — `append_pending` refuses `DUPLICATE_OPEN_REFUSED`; never force double-log.
+5. **Duplicate open** — `append_pending` refuses `DUPLICATE_OPEN_REFUSED`; never force double-log.  
+6. **Exploration mandate** — Stage 1 gap table printed; portfolio prefers ≥1 zero/thin seat when research cleared one; no 2× familiar family while another thin placeable sat unused; `explore_status` in PLACE_THESE / Stage 8.
 
 **Events:** emit progress via:
 
@@ -164,8 +228,9 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 ### 2 — Stage 1 rough EV scan
 
 - Parse every market in the dump (`nt-betting-workflow` Stage 1).
+- **Exploration:** print **gap table** (family/sport n from `bet_log.csv`); bias shortlist toward **zero/thin** families on this board (see **Exploration mandate**).
 - Flag rough positive EV (prob × odds > 1.05+) or misprices.
-- Shortlist **8–15** candidates with rough EV + why. Never skip a major market category.
+- Shortlist **8–15** candidates with rough EV + why. Never skip a major market category **or** zero/thin families present on the dump.
 - **Board quality gate (Phase F):** run `assess_board` on structured events + shortlist (`cat` tags). If `rebuild_shortlist`, force diversify across TOTALS/BTTS/ML/HC/GAMES when those markets exist. If the dump is essentially HUB-only with no diversify markets, re-collect once or accept thin board honestly — **do not** invent non-board markets. Never silently ship 2× HUB football when other sports/markets are on the board.
 - Web sources are **evidence**, not a reason to shrink the portfolio to fewer market types.
 - Emit: `desk-event --stage stage1 --status ok|warn`.
@@ -173,20 +238,24 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 ### 3 — Stage 2 deep research + live web (**research-seat** × N≤4)
 
 - Spawn parallel **research-seat** agents (see `research-seat.md`); cap **N ≤ 4**.
+- **≥1 seat** must cover **explore/thin** candidates when any exist on the board.
 - Invoke **betting-value-calculator** for EV/stakes (orchestrator or seat).
 - Best-effort live web per shortlisted seat.
 - Before mutator, every candidate Notes string **must** append either:
   - `sources=https://…|https://…` — pipe-separated absolute https URLs, **or**
   - `NO_WEB=timeout|no_results|offline|user_skip`
+- Explore seats: also tag `explore=zero|thin` and `cat=` family name.
 - If both tokens appear, prefer `sources=`.
-- Prefer **drop seat** over log without a sources token.
-- Hard filters: max **2** per category; ≥ **2** sports/types; stake **≥ 10 NOK**; phase band + daily/portfolio caps; no doubles in 1A.
+- Prefer **drop seat** over log without a sources token **or** `NO_WEB=` (web is evidence, not a hard block).
+- Hard filters: max **2** per category; ≥ **2** sports/types when slip size ≥2 **and** risk allows ≥2; stake **≥ 10 NOK**; phase band + daily/portfolio caps; no doubles in 1A.
+- **Do not** use sharp-book comparison as hard reject.
 - **Research seats never append Pending.**
 - Emit: `desk-event --stage research --status ok`.
 
 ### 4 — Portfolio
 
 - Final place set only: min stake 10 NOK, diversification, daily/phase caps from `config.yaml` + `current_bankroll.md` / `risk.json`.
+- **Exploration portfolio law:** ≥1 zero/thin seat when research cleared one at explore EV bar; do not 2× familiar family while another thin placeable is unused; on empty novel set → `explore_status: fail` (still may place familiar edges).
 - Skills sole author — never invent Pending rows outside this research path.
 - Portfolio agent: **proposal only** (no append).
 - Emit: `desk-event --stage portfolio --status ok`.
@@ -259,9 +328,10 @@ End every desk-run turn with:
 3. **Learning D** — required `learn=` table (chat + round file) per settled bet; edge proposals only if `may_update_edges` else “none”  
 4. **can_bet** — true/false + remaining risk; halt reason if stopped  
 5. **Collect meta** — n_events, dump path (or `--odds` path); or “skipped (halt)”  
-6. **Portfolio** — table + bet_ids (or hold / empty)  
-7. **Sources** — confirm each logged seat has `sources=` or `NO_WEB=`  
-8. **Next** — place-ack command line with ids  
+6. **Portfolio** — table + bet_ids (or hold / empty); mark `explore=zero|thin` seats  
+7. **Exploration** — gap table + `explore_status: ok|fail|n/a`  
+8. **Sources** — confirm each logged seat has `sources=` or `NO_WEB=`  
+9. **Next** — place-ack command line with ids  
 
 If halted early (MISS / can_bet / empty collect): still print learning + halt reason; skip collect/research/log.
 
@@ -285,6 +355,9 @@ Auto-log does **not** skip Stage 2 web or sources tokens.
 - Update edges from `unforeseeable` / `monitor` alone  
 - Hand-edit `data/bets.csv` as primary (refresh from classic)  
 - Ops Recommend inventing Pending rows  
+- **Skip Stage 1 gap table** while exploration mandate is on  
+- **Fill slip with 2× familiar family** (e.g. 2× GamesTotal / HUB) while a different zero/thin placeable seat cleared EV bar  
+- **Silent familiar-only portfolio** when novel markets existed — must set `explore_status: fail` with reason if none cleared  
 
 ## Related skills
 

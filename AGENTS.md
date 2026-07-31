@@ -13,7 +13,9 @@ Always follow this AGENTS.md by the letter.
 
 **Phase F enforcement:** `append_pending` refuses open duplicates (`DUPLICATE_OPEN_REFUSED`). Collect prints window honesty banner. Desk-run must spawn research seats + `assess_board` + settlement `result_sources=`/`NO_WEB_RESULT=` before auto-log (see desk-run SKILL hard checklist).
 
-**Exploration mandate (early sample):** every full desk-run prints a **gap table** (n by market family/sport), prefers **≥1 zero/thin** placeable seat (n&lt;3) when EV ≥ explore bar (~0.02+) with sources, and must not fill 2× familiar family while another thin placeable sits unused. On empty novel set → `explore_status: fail` with reason (see desk-run SKILL).
+**Exploration mandate (early sample):** every full desk-run prints a **gap table** (n by market family/sport), prefers **≥1 zero/thin** placeable seat (n&lt;3) when EV ≥ ~0.02+ with sources, and must not fill 2× familiar family while another thin placeable sits unused.
+
+**Selection law (playbook restored):** Web = **sources/evidence only**, not a veto vs sharp books. Place when honest **EV &gt; 0** after research (stake ≥10); aim **2–6** quality seats when risk allows. Empty/1-bet on a full board when several +EV seats exist = process miss. See desk-run SKILL “Selection law”.
 
 Full path (skill orchestrates; CLI helpers only):
 

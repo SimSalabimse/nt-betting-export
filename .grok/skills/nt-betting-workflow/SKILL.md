@@ -35,7 +35,7 @@ When the operator wants a **full day run** with an explicit kick-off window (`fr
 Odds path: **`nt-betting-tracker/inbox/odds/current_odds_*.txt`**  
 (not the inbox root; results live at inbox root).
 
-Parse every market. Flag rough positive EV (prob × odds > 1.05+) or misprices.
+Parse every market. Flag rough positive EV (**prob × odds &gt; 1.05+**, ~+5%+) or misprices.
 
 Shortlist **8–15** candidates with rough EV + why. Never skip a major market category.
 
@@ -43,7 +43,10 @@ Shortlist **8–15** candidates with rough EV + why. Never skip a major market c
 
 H2H, injuries, motivation, script, variance. Invoke **betting-value-calculator**.
 
-**Mandatory live web attempt per shortlisted pick** (best-effort: web_search / browse / Firecrawl as available). Before portfolio log, every candidate Notes string must append either:
+**Mandatory live web attempt per shortlisted pick** (best-effort: web_search / browse / Firecrawl as available).  
+**Web is for evidence (`sources=`) — not a hard veto.** Do **not** reject solely because NT is shorter than US/Pinnacle/open books; that is a risk note only.
+
+Before portfolio log, every candidate Notes string must append either:
 
 - `sources=https://…|https://…` — pipe-separated absolute https URLs used as evidence, **or**
 - `NO_WEB=timeout|no_results|offline|user_skip` — when web failed or was skipped
@@ -53,9 +56,10 @@ If both tokens appear, prefer `sources=` and ignore `NO_WEB` for evidence. Auto-
 Hard filters:
 
 - Max **2** bets per category
-- ≥ **2** sports or bet types
-- Positive EV + stake **≥ 10 NOK**
+- ≥ **2** sports or bet types (when risk allows ≥2 seats)
+- **Positive EV** after calculator + stake **≥ 10 NOK** (playbook: borderline ~+5% post-adjust; do **not** invent a +4% hard floor that empties the slip)
 - Respect phase stake band and daily / portfolio risk caps (`config.yaml` + `current_bankroll.md`)
+- **Volume:** aim **2–6** quality singles on a mixed board when risk allows (protocol). 0–1 seats when several honest +EV candidates remain = process miss.
 
 ### Bet placement (**auto-log permanent**)
 
