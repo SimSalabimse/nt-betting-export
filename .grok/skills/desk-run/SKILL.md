@@ -52,6 +52,9 @@ description: Primary daily desk orchestrator. Activate on /desk-run, “full run
 | **Volume (protocol)** | Mixed board + risk room: aim **2–6 quality bets**. **Overly conservative** (0–1 seats when several +EV candidates exist) is a **process miss**, not success. |
 | **Empty slip** | OK only when **no** honest +EV after full shortlist research — not when seats were killed by sharp-price comparison. |
 | **p_model** | Honest estimate from research. **No invent.** Other-book prices may inform range; they do not hard-kill. |
+| **Structure balance** | **No dog+HC autopilot.** Favourites, mid-odds ML/HUB, totals, BTTS are first-class. Underdog handicaps only when research supports cover — not as the default shape of every seat. |
+| **Research seats hard** | Orchestrator **must spawn** research-seat subagents (N=2–4 when shortlist ≥4). **Orchestrator-only “I researched myself” without seats = process miss → do not auto-log.** |
+| **Sources quality** | Match-specific URLs only (or honest `NO_WEB=`). Homepage roots are invalid as sole evidence. |
 
 Reference: `nt-betting-tracker/playbook.md` Stage 1/2; `docs/robust_betting_protocol_v2.md` volume (3–6 quality); export zip skills: rough EV `> 1.05`.
 
@@ -95,10 +98,11 @@ Before **mutator** / auto-log, the orchestrator **must** have done all of:
 
 1. **Collect honesty** — read CLI banner `--- collect honesty ---` (`n_events_raw_in_window_prematch`, live count, sports outside window). State in Stage 8 reply whether board is window-thin vs collect failure.  
 2. **`assess_board`** — run Python `from nt_bridge.board_quality import assess_board` on structured events + shortlist `cat` tags; if `rebuild_shortlist`, rebuild once; do not mutator on HUB-only slip when diversify markets exist.  
-3. **Research seats** — spawn **≥1 and ≤4** parallel research-seat subagents (or sequential seats with the same contract in `research-seat.md`) for the shortlist; each seat returns `sources=` or `NO_WEB=`. **If zero research seats ran → do not auto-log** (halt or `--hold` only).  
+3. **Research seats** — spawn **≥2 and ≤4** parallel research-seat subagents (task tool; contract in `research-seat.md`) for the shortlist; each seat returns match-specific `sources=` or honest `NO_WEB=`. **If zero research seats ran → do not auto-log** (halt or `--hold` only). State `n_seats_spawned` in Stage 8.  
 4. **Settlement sources (Stage 0c)** — for each settled bet this turn, best-effort `result_sources=https://…|…` **or** `NO_WEB_RESULT=…` in the learn= table / round file (not optional silent skip when tools work).  
 5. **Duplicate open** — `append_pending` refuses `DUPLICATE_OPEN_REFUSED`; never force double-log.  
-6. **Exploration mandate** — Stage 1 gap table printed; portfolio prefers ≥1 zero/thin seat when research cleared one; no 2× familiar family while another thin placeable sat unused; `explore_status` in PLACE_THESE / Stage 8.
+6. **Exploration mandate** — Stage 1 gap table printed; portfolio prefers ≥1 zero/thin seat when research cleared one; no 2× familiar family while another thin placeable sat unused; `explore_status` in PLACE_THESE / Stage 8.  
+7. **Structure balance** — no all-dog+HC multi-seat slip when fav/mid/total placeables exist; Stage 8 lists structure tags (fav / dog / total / HC).
 
 **Events:** emit progress via:
 
@@ -237,25 +241,29 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 
 ### 3 — Stage 2 deep research + live web (**research-seat** × N≤4)
 
-- Spawn parallel **research-seat** agents (see `research-seat.md`); cap **N ≤ 4**.
+- **Hard:** Spawn parallel **research-seat** subagents via the task/spawn tool (see `research-seat.md`); **N = min(4, max(2, ceil(shortlist/4)))** when shortlist ≥ 4. Cap **N ≤ 4**.
+- **Fail closed:** If **zero** research-seat agents were actually spawned this turn → **do not auto-log** (halt or hold only). Orchestrator solo skim is **not** Stage 2.
 - **≥1 seat** must cover **explore/thin** candidates when any exist on the board.
+- **≥1 seat** must explicitly evaluate **fav / mid ML-HUB / totals / BTTS** candidates (not only dog+HC).
 - Invoke **betting-value-calculator** for EV/stakes (orchestrator or seat).
-- Best-effort live web per shortlisted seat.
+- Best-effort live web per shortlisted seat — **match-specific** pages.
 - Before mutator, every candidate Notes string **must** append either:
-  - `sources=https://…|https://…` — pipe-separated absolute https URLs, **or**
+  - `sources=https://…|https://…` — pipe-separated absolute **match-level** https URLs, **or**
   - `NO_WEB=timeout|no_results|offline|user_skip`
+- **Invalid sources:** bare domain homes (`https://www.hltv.org/`, `https://lol.fandom.com/`, `https://www.mlb.com/`) as the only evidence.
 - Explore seats: also tag `explore=zero|thin` and `cat=` family name.
 - If both tokens appear, prefer `sources=`.
 - Prefer **drop seat** over log without a sources token **or** `NO_WEB=` (web is evidence, not a hard block).
 - Hard filters: max **2** per category; ≥ **2** sports/types when slip size ≥2 **and** risk allows ≥2; stake **≥ 10 NOK**; phase band + daily/portfolio caps; no doubles in 1A.
 - **Do not** use sharp-book comparison as hard reject.
 - **Research seats never append Pending.**
-- Emit: `desk-event --stage research --status ok`.
+- Emit: `desk-event --stage research --status ok` with detail including `n_seats_spawned`.
 
 ### 4 — Portfolio
 
 - Final place set only: min stake 10 NOK, diversification, daily/phase caps from `config.yaml` + `current_bankroll.md` / `risk.json`.
 - **Exploration portfolio law:** ≥1 zero/thin seat when research cleared one at explore EV bar; do not 2× familiar family while another thin placeable is unused; on empty novel set → `explore_status: fail` (still may place familiar edges).
+- **Anti dog+HC slip:** if slip size ≥ 3 and **every** placeable is underdog+handicap (map/frame/runline dog), **rebuild** — require at least one non-dog-HC seat when such a placeable exists on the research outputs (fav ML/HUB, total, BTTS, even money).
 - Skills sole author — never invent Pending rows outside this research path.
 - Portfolio agent: **proposal only** (no append).
 - Emit: `desk-event --stage portfolio --status ok`.
@@ -358,6 +366,9 @@ Auto-log does **not** skip Stage 2 web or sources tokens.
 - **Skip Stage 1 gap table** while exploration mandate is on  
 - **Fill slip with 2× familiar family** (e.g. 2× GamesTotal / HUB) while a different zero/thin placeable seat cleared EV bar  
 - **Silent familiar-only portfolio** when novel markets existed — must set `explore_status: fail` with reason if none cleared  
+- **Skip research-seat spawn** and auto-log from orchestrator-only skim  
+- **Dog+HC autopilot** — multi-seat slip of only underdog handicaps when other structures cleared research  
+- **Fake sources** — homepage-only URLs dressed up as Stage 2 evidence
 
 ## Related skills
 

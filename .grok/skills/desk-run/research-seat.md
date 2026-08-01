@@ -13,9 +13,11 @@ It is **not** a second bookmaker used to **kill** every NT line that is not “s
 | **Explore / thin** (n &lt; 3) | Same bar: **EV ≥ +0.02** OK with sources; may place at EV ≥ +0.01 if narrative strong and tagged `explore=`. |
 | **p_model** | Honest research estimate. **No invent.** Uncertainty → wider range; still may place if base EV &gt; 0. |
 | **Other books / US lines** | Optional **context** only. “NT shorter than DK/Pinnacle” is a **note**, not hard reject. NT is the book we bet. |
-| **Short chalk** | Caution, not ban. Skip only if **no** structural support (form/rank/H2H) **and** EV ≤ 0. |
+| **Short chalk** | Caution, not ban. Skip only if **no** structural support (form/rank/H2H) **and** EV ≤ 0. **Favourites and mid-odds are valid** when research supports them. |
+| **Structure balance** | Do **not** default to underdog + handicap. Scan ML/HUB/totals/BTTS/fav sides first when they are the honest edge. Dog+HC only when form/H2H actually supports cover. |
 | **Volume** | Protocol: empty / single-bet slips when several honest +EV seats exist = **process miss**. Aim **2–6** quality seats when risk cap allows. |
 | **Web fail** | `NO_WEB=` is allowed; do **not** reject solely for thin web if board + form story supports +EV. |
+| **Sources quality** | `sources=` must be **match/event-specific** pages (preview, H2H, form, standings for *this* fixture). **Forbidden:** homepage-only tokens (`https://hltv.org/`, `https://lol.fandom.com/`, `https://www.mlb.com/` with no path). If you cannot find real pages → `NO_WEB=no_results` and only place if board+form still supports +EV. |
 
 When the parent tags candidates as **explore/thin** (family or sport **n &lt; 3** in `bet_log.csv`):
 
@@ -25,10 +27,9 @@ When the parent tags candidates as **explore/thin** (family or sport **n &lt; 3*
 
 Parent should assign **≥1** of N seats to explore candidates when any exist on the board.
 
-## Forbidden selection anti-patterns (how we became too strict)
+## Forbidden selection anti-patterns
 
-These patterns appeared in `outbox/research_seat_*.md` (2026-07-30/31) and emptied slips:
-
+### Too strict (emptied slips 2026-07-30/31)
 - Header lines like **`prefer ≥0.04 · max 1 placeable`** used as a hard kill for honest +EV
 - Hard-reject because “NT juice vs US open” / “not soft vs sharp” / “NT worse than Pinnacle/DK”
 - Hard-reject EV = +1.5% to +3% as “under prefer 0.04” or “misses prefer bar”
@@ -36,8 +37,13 @@ These patterns appeared in `outbox/research_seat_*.md` (2026-07-30/31) and empti
 - Requiring 8–12 live URLs as a hard gate (best-effort `sources=` or `NO_WEB=`)
 - **Cap placeable at 1** per seat when risk allows more honest +EV seats on that board
 
+### Dog+HC autopilot (operator pushback 2026-08-01 — process miss)
+- Defaulting every seat to **underdog + handicap / map HC / frames HC** without comparing fav ML, HUB, totals, BTTS
+- Filling a multi-seat slip with **≥3 dog+HC** when fav/mid/total edges existed on the same board
+- Tagging generic homepage URLs as `sources=` to look researched
+
 **Correct seat header example:**  
-`Rules: place if honest EV > 0 (explore ≥0.02 OK) · web = sources only · may return multiple placeables if risk allows`
+`Rules: place if honest EV > 0 · balanced structure (not dog+HC only) · match-specific sources or NO_WEB= · may return multiple placeables`
 
 ## Inputs
 
