@@ -11,11 +11,15 @@ Always follow this AGENTS.md by the letter.
 
 **Learning mults (v2 tree):** `data/state/learning.json` nests **markets under each sport** (`sports.football.markets["Match result (HUB)"]`). Stake× / EV unlock at **n≥10 per leaf** (thin leaf stays ×1.0 — no sport→market fallback). **Odds bands stay global.** No global market mash. **Auto-log:** `append_pending` always calls `resolve_mults` from `learning.json` (stake + `learn_*` Notes tags). Spec: `docs/superpowers/specs/2026-07-31-sport-market-learning-tree-design.md`.
 
-**Phase F enforcement:** `append_pending` refuses open duplicates (`DUPLICATE_OPEN_REFUSED`). Collect prints window honesty banner. Desk-run must **spawn research-seat subagents (N=2–4)** + `assess_board` + settlement `result_sources=`/`NO_WEB_RESULT=` before auto-log. **Zero seats spawned → no auto-log.** See desk-run SKILL hard checklist.
+**Phase F enforcement:** `append_pending` refuses open duplicates (`DUPLICATE_OPEN_REFUSED`). Collect prints window honesty banner. Desk-run must **spawn research-seat subagents (N=2–4)** + `assess_board` + settlement `result_sources=`/`NO_WEB_RESULT=` before auto-log. **Zero seats spawned → no auto-log.** After settles: **spawn settle-learn seats** (one per settled bet) before collect. See desk-run SKILL hard checklist + `settle-learn-seat.md`.
+
+**Odds SSOT:** every desk-run **must** collect (or explicit `--odds`) **this turn**; mutator re-locks prices from that collection only. No stale boards.
+
+**Learnings in research:** shortlist/research seats **must** open `data/state/learning.json` + `sport_edges_and_filters.md`. Mults auto-apply at append via `resolve_mults` (n≥10 leaves).
 
 **Exploration mandate (early sample):** every full desk-run prints a **gap table** (n by market family/sport), prefers **≥1 zero/thin** placeable seat (n&lt;3) when EV ≥ ~0.02+ with sources, and must not fill 2× familiar family while another thin placeable sits unused.
 
-**Selection law (playbook restored):** Web = **sources/evidence only**, not a veto vs sharp books. Place when honest **EV &gt; 0** after research (stake ≥10); aim **2–6** quality seats when risk allows. Empty/1-bet on a full board when several +EV seats exist = process miss. **No dog+HC autopilot** — balance fav/mid/totals with underdogs. **Match-specific sources only** (no homepage fakes). See desk-run SKILL “Selection law”.
+**Selection law (playbook restored):** Web = **sources/evidence only**, not a veto vs sharp books. Place when honest **EV &gt; 0** after research (stake ≥10); aim **2–6** quality seats when risk allows. Empty/1-bet on a full board when several +EV seats exist = process miss. **No dog+HC autopilot** — balance fav/mid/totals with underdogs. **Match-specific sources only** (no homepage fakes). **DNB ≠ Dobbelsjanse ≠ HUB.** See desk-run SKILL “Selection law”.
 
 Full path (skill orchestrates; CLI helpers only):
 

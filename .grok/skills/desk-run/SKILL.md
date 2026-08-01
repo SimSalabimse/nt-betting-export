@@ -99,10 +99,12 @@ Before **mutator** / auto-log, the orchestrator **must** have done all of:
 1. **Collect honesty** — read CLI banner `--- collect honesty ---` (`n_events_raw_in_window_prematch`, live count, sports outside window). State in Stage 8 reply whether board is window-thin vs collect failure.  
 2. **`assess_board`** — run Python `from nt_bridge.board_quality import assess_board` on structured events + shortlist `cat` tags; if `rebuild_shortlist`, rebuild once; do not mutator on HUB-only slip when diversify markets exist.  
 3. **Research seats** — spawn **≥2 and ≤4** parallel research-seat subagents (task tool; contract in `research-seat.md`) for the shortlist; each seat returns match-specific `sources=` or honest `NO_WEB=`. **If zero research seats ran → do not auto-log** (halt or `--hold` only). State `n_seats_spawned` in Stage 8.  
-4. **Settlement sources (Stage 0c)** — for each settled bet this turn, best-effort `result_sources=https://…|…` **or** `NO_WEB_RESULT=…` in the learn= table / round file (not optional silent skip when tools work).  
-5. **Duplicate open** — `append_pending` refuses `DUPLICATE_OPEN_REFUSED`; never force double-log.  
-6. **Exploration mandate** — Stage 1 gap table printed; portfolio prefers ≥1 zero/thin seat when research cleared one; no 2× familiar family while another thin placeable sat unused; `explore_status` in PLACE_THESE / Stage 8.  
-7. **Structure balance** — no all-dog+HC multi-seat slip when fav/mid/total placeables exist; Stage 8 lists structure tags (fav / dog / total / HC).
+4. **Settle-learn seats (Stage 0c)** — if ≥1 newly settled bet: spawn settle-learn seats (`settle-learn-seat.md`), one per bet; **if zero seats when settles>0 → do not collect**. State `n_settle_learn_seats_spawned`.  
+5. **Settlement sources** — every settled row: `result_sources=` or `NO_WEB_RESULT=` from seats.  
+6. **Duplicate open** — `append_pending` refuses `DUPLICATE_OPEN_REFUSED`; never force double-log.  
+7. **Exploration mandate** — Stage 1 gap table; ≥1 zero/thin when available; no 2× familiar while thin unused; `explore_status`.  
+8. **Structure balance** — no all-dog+HC multi-seat slip when other structures clear; Stage 8 structure tags.  
+9. **Fresh odds + learnings** — this-run `collection_path`; learning.json + edges opened; price re-lock at mutator.
 
 **Events:** emit progress via:
 
@@ -167,6 +169,15 @@ python run_nt.py refresh
 
 **Always** run **post-settlement-learning-reviewer** in the same turn as any settle batch (not optional, not deferred). Then **nt-learning-reviewer** if edges/tracker change.
 
+#### Hard: settle-learn subagents (operator mandate 2026-08-01)
+
+After any settle batch with **≥1** newly settled bet, **before** Stage 0d:
+
+1. Spawn **settle-learn seats** (see `settle-learn-seat.md`) — **one seat per settled bet** (parallel, N≤6).  
+2. Each seat **must** web-research post-match score/key events vs pre-bet thesis and return `learn=` + `result_sources=` / `NO_WEB_RESULT=`.  
+3. **Fail closed:** if ≥1 settle and **zero** settle-learn seats spawned → do **not** proceed to collect (complete learning first or halt).  
+4. Orchestrator-only `learn=monitor` without seat work is a **process miss**.
+
 #### Required: `learn=` classification table (hard)
 
 After every settle batch (including zero-MISS clean settles), **before** Stage 0d `assert-can-bet`:
@@ -215,7 +226,7 @@ python run_nt.py assert-can-bet
 
 Print remaining risk / daily cap from the command output (and `data/state/risk.json` if needed).
 
-### 1 — Collect (unless `--odds`)
+### 1 — Collect (unless `--odds`) — **fresh SSOT every run**
 
 If `odds` path supplied: use that dump; skip network collect; rebuild structured odds if needed (`scripts/inbox_odds_to_structured.py` / refresh path).
 
@@ -229,12 +240,21 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 - Expect dump under `nt-betting-tracker/inbox/odds/current_odds_*.txt` with `Sport:`, `Kick-off:`, `Event:`.
 - Structured: `data/odds/latest.json`, `artifacts/odds_structured.json`.
 
+**Odds SSOT hard law (operator mandate 2026-08-01):**
+
+1. **This-run collect** (or explicit `--odds` path printed in Stage 8) is the **only** price SSOT for Stage 1–5.  
+2. **Forbidden:** reusing a previous session’s collection / shortlist / PLACE_THESE prices.  
+3. **Pre-mutator price lock:** immediately before each `append_pending`, re-read the **current** collection JSON (or dump) and use **exact market string + odds** still on that board. If line moved or missing → re-research or drop.  
+4. Stage 8 must print `collection_path=` / dump path used.
+
 ### 2 — Stage 1 rough EV scan
 
 - Parse every market in the dump (`nt-betting-workflow` Stage 1).
-- **Exploration:** print **gap table** (family/sport n from `bet_log.csv`); bias shortlist toward **zero/thin** families on this board (see **Exploration mandate**).
+- **Learning input (hard):** load `data/state/learning.json` gap/mults + `nt-betting-tracker/sport_edges_and_filters.md` (or docs twin) and print a **1-line “learnings applied”** note (which edges/mults informed shortlist). Thin n → note “mults locked ×1.0”.  
+- **Exploration:** print **gap table** (family/sport n from `bet_log.csv`); bias shortlist toward **zero/thin** families on this board (see **Exploration mandate**).  
 - Flag rough positive EV (prob × odds > 1.05+) or misprices.
 - Shortlist **8–15** candidates with rough EV + why. Never skip a major market category **or** zero/thin families present on the dump.
+- **Market identity hard:** distinguish **DNB** (`Uavgjort tilbakebetales`) vs **Dobbelsjanse** vs **HUB** vs **HC** — never log one market with another’s odds (e.g. DNB Start @3.90 ≠ Dobbelsjanse HU @2.55).
 - **Board quality gate (Phase F):** run `assess_board` on structured events + shortlist (`cat` tags). If `rebuild_shortlist`, force diversify across TOTALS/BTTS/ML/HC/GAMES when those markets exist. If the dump is essentially HUB-only with no diversify markets, re-collect once or accept thin board honestly — **do not** invent non-board markets. Never silently ship 2× HUB football when other sports/markets are on the board.
 - Web sources are **evidence**, not a reason to shrink the portfolio to fewer market types.
 - Emit: `desk-event --stage stage1 --status ok|warn`.
@@ -243,8 +263,9 @@ python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM
 
 - **Hard:** Spawn parallel **research-seat** subagents via the task/spawn tool (see `research-seat.md`); **N = min(4, max(2, ceil(shortlist/4)))** when shortlist ≥ 4. Cap **N ≤ 4**.
 - **Fail closed:** If **zero** research-seat agents were actually spawned this turn → **do not auto-log** (halt or hold only). Orchestrator solo skim is **not** Stage 2.
+- **Pass into every seat:** path to **this-run** collection JSON; excerpts from `learning.json` (sport/market mults + n) and `sport_edges_and_filters.md` for assigned sports; forbid homepage sources.
 - **≥1 seat** must cover **explore/thin** candidates when any exist on the board.
-- **≥1 seat** must explicitly evaluate **fav / mid ML-HUB / totals / BTTS** candidates (not only dog+HC).
+- **≥1 seat** must explicitly evaluate **fav / mid ML-HUB / totals / BTTS / DNB** candidates (not only dog+HC).
 - Invoke **betting-value-calculator** for EV/stakes (orchestrator or seat).
 - Best-effort live web per shortlisted seat — **match-specific** pages.
 - Before mutator, every candidate Notes string **must** append either:
@@ -280,8 +301,9 @@ python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <match_kic
 
 - **Date** = Kick-off calendar day from odds (script resolves when possible), **not** session “today”.
 - One `append_pending` per seat; Result=`Pending`.
+- **Price lock:** odds and selection strings **must** match this-run collection; re-verify immediately before each append.
 - Round notes → `nt-betting-tracker/rounds/YYYY-MM-DD_*.md`.
-- If `--hold`: write PLACE_THESE / DESK_RUN with proposed portfolio only; **no** append.
+- If `--hold` / `dry`: write PLACE_THESE / DESK_RUN with proposed portfolio only; **no** append.
 
 ### 6 — Refresh Lumina projection
 
@@ -331,15 +353,16 @@ python run_nt.py abandon --ids <id> --reason not_placed
 
 End every desk-run turn with:
 
-1. **Args** — from / to / live / date / hold / odds  
+1. **Args** — from / to / live / date / hold / dry / odds  
 2. **Stage 0** — settled count (or none); MISS if any  
-3. **Learning D** — required `learn=` table (chat + round file) per settled bet; edge proposals only if `may_update_edges` else “none”  
+3. **Learning D** — `learn=` table + **n_settle_learn_seats_spawned**; edge proposals only if `may_update_edges` else “none”  
 4. **can_bet** — true/false + remaining risk; halt reason if stopped  
-5. **Collect meta** — n_events, dump path (or `--odds` path); or “skipped (halt)”  
-6. **Portfolio** — table + bet_ids (or hold / empty); mark `explore=zero|thin` seats  
-7. **Exploration** — gap table + `explore_status: ok|fail|n/a`  
-8. **Sources** — confirm each logged seat has `sources=` or `NO_WEB=`  
-9. **Next** — place-ack command line with ids  
+5. **Collect meta** — n_events, **collection_path / dump path (this-run SSOT)**; or “skipped (halt)”  
+6. **Learnings applied** — one line: learning.json mults + edges consulted  
+7. **Portfolio** — table + bet_ids (or hold / empty); structure tags; mark `explore=` seats  
+8. **Exploration** — gap table + `explore_status` + **n_seats_spawned**  
+9. **Sources** — confirm each logged seat has match-level `sources=` or `NO_WEB=`  
+10. **Next** — place-ack command line with ids  
 
 If halted early (MISS / can_bet / empty collect): still print learning + halt reason; skip collect/research/log.
 
@@ -367,8 +390,12 @@ Auto-log does **not** skip Stage 2 web or sources tokens.
 - **Fill slip with 2× familiar family** (e.g. 2× GamesTotal / HUB) while a different zero/thin placeable seat cleared EV bar  
 - **Silent familiar-only portfolio** when novel markets existed — must set `explore_status: fail` with reason if none cleared  
 - **Skip research-seat spawn** and auto-log from orchestrator-only skim  
+- **Skip settle-learn seats** after settles and invent `learn=` without post-match research  
 - **Dog+HC autopilot** — multi-seat slip of only underdog handicaps when other structures cleared research  
-- **Fake sources** — homepage-only URLs dressed up as Stage 2 evidence
+- **Fake sources** — homepage-only URLs dressed up as Stage 2 evidence  
+- **Stale odds** — prices from a prior collect/session not re-locked this run  
+- **Market confusion** — DNB vs Dobbelsjanse vs HUB vs HC mixed up (wrong odds on wrong market)  
+- **Ignore learnings** — never open `learning.json` / `sport_edges_and_filters.md` on shortlist
 
 ## Related skills
 

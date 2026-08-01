@@ -45,11 +45,23 @@ Parent should assign **≥1** of N seats to explore candidates when any exist on
 **Correct seat header example:**  
 `Rules: place if honest EV > 0 · balanced structure (not dog+HC only) · match-specific sources or NO_WEB= · may return multiple placeables`
 
-## Inputs
+## Inputs (parent must pass)
 
-- 1–3 candidates: match, selection options, odds lines, sport, competition, kick-off
-- Optional: `sport_edges_and_filters.md` excerpts for that sport
+- Path to **this-run** collection JSON (odds SSOT — do not invent prices)
+- 1–3 candidates: match, **exact NT market strings + odds from that JSON**, sport, competition, kick-off
+- **Required learning pack:** relevant rows from `data/state/learning.json` (n, mults, ROI for sport/market) + excerpts from `sport_edges_and_filters.md`
 - Optional: `explore=zero|thin` + historical n for family
+
+**Market labels (do not confuse):**
+
+| NT label | Meaning |
+|----------|---------|
+| `HUB:` | 1X2 |
+| `Uavgjort tilbakebetales:` | **DNB** (draw = stake back) |
+| `Dobbelsjanse 2-veis HU/UB/HB` | Double chance 1X / X2 / 12 |
+| Handikap / Kart handikap | Asian/3-way HC |
+
+Quote **exact** outcome@odds from the collection.
 
 ## Outputs (per seat)
 
