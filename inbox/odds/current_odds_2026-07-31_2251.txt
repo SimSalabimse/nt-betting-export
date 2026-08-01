@@ -1,0 +1,966 @@
+Vinner
+Riley, Davis
+180.0
+Young, Cameron
+4.0
+Sport: Golf
+LIVE
+Event: Rocket Classic
+Kick-off: 2026-07-30 02:00
+idfoevent: 8565141.1
+Competition: PGA Tour 2026 - Men
+
+
+
+Vinner
+Kalieva, Elvina
+2.4
+Stearns, Peyton
+1.47
+Sport: Tennis
+LIVE
+Event: Kalieva, Elvina - Stearns, Peyton
+Kick-off: 2026-07-31 19:50
+idfoevent: 8576093.1
+Competition: WTA Memphis, USA Women Singles - WTA
+
+
+
+Vinner
+Bodø/Glimt
+22.0
+Lillestrøm
+1.02
+Sport: Football
+LIVE
+Event: Bodø/Glimt - Lillestrøm
+Kick-off: 2026-07-31 21:00
+idfoevent: 8555095.1
+Competition: Norge - Eliteserien
+Lag til å score 5. mål
+Bodø/Glimt
+22.0
+Ingen
+1.02
+Lillestrøm
+70.0
+
+
+
+HUB
+Drogheda United
+15.0
+Uavgjort
+1.16
+Shamrock Rovers
+5.3
+Sport: Football
+LIVE
+Event: Drogheda United - Shamrock Rovers
+Kick-off: 2026-07-31 21:00
+idfoevent: 8483676.1
+Competition: Irland - Premier Division
+
+
+
+HUB
+Dundee United
+11.5
+Uavgjort
+1.15
+Glasgow Rangers
+7.0
+Sport: Football
+LIVE
+Event: Dundee United - Glasgow Rangers
+Kick-off: 2026-07-31 21:00
+idfoevent: 8545432.1
+Competition: Premiership - Scotland
+
+
+
+Vinner
+Fritz, Taylor
+1.05
+Michelsen, Alex
+6.75
+Sport: Tennis
+LIVE
+Event: Fritz, Taylor - Michelsen, Alex
+Kick-off: 2026-07-31 22:20
+idfoevent: 8572829.1
+Competition: ATP Washington, USA Men Singles - ATP
+2. Sett - vinner
+Fritz, Taylor
+1.22
+Michelsen, Alex
+3.25
+2. Sett - totalt antall Games 9.5
+Over 9.5
+1.5
+Under 9.5
+2.25
+2. Sett - totalt antall Games 10.5
+Over 10.5
+2.8
+Under 10.5
+1.32
+2. Sett - totalt antall Games 12.5
+Over 12.5
+3.55
+Under 12.5
+1.2
+Fritz, Taylor totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.57
+Michelsen, Alex totalt antall games 5.5
+Over 5.5
+2.0
+Under 5.5
+1.6
+
+
+
+Vinner
+Shnaider, Diana
+1.65
+Samsonova, Liudmila
+2.05
+Sport: Tennis
+LIVE
+Event: Shnaider, Diana - Samsonova, Liudmila
+Kick-off: 2026-07-31 22:40
+idfoevent: 8576097.1
+Competition: WTA Washington, USA Women Singles - WTA
+1. Sett - vinner
+Shnaider, Diana
+1.52
+Samsonova, Liudmila
+2.15
+2. Sett - vinner
+Shnaider, Diana
+1.7
+Samsonova, Liudmila
+1.9
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.57
+Under 9.5
+2.1
+1. Sett - totalt antall Games 10.5
+Over 10.5
+2.75
+Under 10.5
+1.32
+1. Sett - totalt antall Games 12.5
+Over 12.5
+4.2
+Under 12.5
+1.14
+Shnaider, Diana totalt antall games 12.5
+Over 12.5
+1.85
+Under 12.5
+1.75
+Samsonova, Liudmila totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.6
+
+
+
+Vinner
+Maryville University
+2.25
+Cupid eSports
+1.52
+Sport: LoL
+Event: Maryville University - Cupid eSports
+Kick-off: 2026-07-31 23:00
+idfoevent: 8525239.1
+Competition: NACL - Riot LoL
+Kart handikap 2-veis 1.5
+Maryville University +1.5
+1.42
+Cupid eSports -1.5
+2.55
+Totalt antall kart 2.5
+Over 2.5
+1.95
+Under 2.5
+1.7
+Korrekt resultat (Kart) (Best av 3)
+2-0
+4.2
+2-1
+4.2
+1-2
+3.2
+0-2
+2.5
+1. Kart - vinner
+Maryville University
+2.05
+Cupid eSports
+1.57
+2. Kart - vinner
+Maryville University
+2.0
+Cupid eSports
+1.6
+
+
+
+Vinner
+Jodar, Rafael
+1.47
+Musetti, Lorenzo
+2.4
+Sport: Tennis
+Event: Jodar, Rafael - Musetti, Lorenzo
+Kick-off: 2026-08-01 00:00
+idfoevent: 8573023.1
+Competition: ATP Washington, USA Men Singles - ATP
+Jodar, Rafael vinner minimum et sett
+Ja
+1.2
+Nei
+3.85
+Musetti, Lorenzo vinner minst ett sett
+Ja
+1.55
+Nei
+2.2
+1. Sett - vinner
+Jodar, Rafael
+1.55
+Musetti, Lorenzo
+2.2
+2. Sett - vinner
+Jodar, Rafael
+1.55
+Musetti, Lorenzo
+2.2
+1. Sett - korrekt resultat
+6-0
+60.0
+2-6
+16.0
+3-6
+8.0
+4-6
+6.9
+5-7
+19.0
+6-7
+8.6
+6-1
+14.5
+6-2
+8.6
+6-3
+5.3
+6-4
+5.1
+7-5
+13.5
+7-6
+7.0
+0-6
+100.0
+1-6
+30.0
+Korrekt resultat (best av 3)
+2-0
+2.25
+2-1
+3.7
+1-2
+5.4
+0-2
+4.0
+Eksakt antall sett (best av 3)
+2
+1.52
+3
+2.25
+Set handikap 2-veis -1.5
+Jodar, Rafael -1.5
+2.25
+Musetti, Lorenzo +1.5
+1.55
+Set handikap 2-veis 1.5
+Jodar, Rafael +1.5
+1.2
+Musetti, Lorenzo -1.5
+4.0
+Totalt antall games 22.5
+Over 22.5
+1.87
+Under 22.5
+1.77
+Jodar, Rafael totalt antall games 12.5
+Over 12.5
+1.75
+Under 12.5
+1.9
+Musetti, Lorenzo totalt antall games 11.5
+Over 11.5
+1.62
+Under 11.5
+2.05
+Game handikap -2.5
+Jodar, Rafael -2.5
+1.75
+Musetti, Lorenzo +2.5
+1.9
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.7
+Under 9.5
+1.95
+1. Sett - Game handikap -1.5
+Jodar, Rafael -1.5
+1.7
+Musetti, Lorenzo +1.5
+1.65
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Jodar, Rafael/Jodar, Rafael
+1.75
+Musetti, Lorenzo/Jodar, Rafael
+7.0
+Jodar, Rafael/Musetti, Lorenzo
+10.0
+Musetti, Lorenzo/Musetti, Lorenzo
+3.05
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+8.6
+Nei
+1.02
+Vinner & total 22.5
+Jodar, Rafael & Under 22.5
+2.6
+Musetti, Lorenzo og Under 22.5
+5.1
+Jodar, Rafael & Over 22.5
+3.05
+Musetti, Lorenzo og Over 22.5
+4.4
+
+
+
+Vinner
+Cincinnati Reds
+1.97
+Pittsburgh Pirates
+1.69
+Sport: Baseball
+Event: Cincinnati Reds - Pittsburgh Pirates
+Kick-off: 2026-08-01 00:10
+idfoevent: 8489531.1
+Competition: MLB - USA
+Handikap 2-veis 1.5 (inkludert ekstra innings)
+Cincinnati Reds +1.5
+1.56
+Pittsburgh Pirates -1.5
+2.18
+Totalt 7.5 (inkludert ekstra innings)
+Over 7.5
+1.78
+Under 7.5
+1.85
+Cincinnati Reds totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.91
+Under 3.5
+1.74
+Pittsburgh Pirates totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.66
+Under 3.5
+2.01
+1. Inning - total 0.5
+Over 0.5
+2.05
+Under 0.5
+1.63
+
+
+
+Vinner
+Eala, Alexandra
+2.15
+Svitolina, Elina
+1.57
+Sport: Tennis
+Event: Eala, Alexandra - Svitolina, Elina
+Kick-off: 2026-08-01 00:30
+idfoevent: 8576299.1
+Competition: WTA Washington, USA Women Singles - WTA
+Eala, Alexandra vinner minimum et sett
+Ja
+1.5
+Nei
+2.3
+Svitolina, Elina vinner minimum et sett
+Ja
+1.25
+Nei
+3.35
+2. Sett - vinner
+Eala, Alexandra
+2.1
+Svitolina, Elina
+1.62
+1. Sett - vinner
+Eala, Alexandra
+2.1
+Svitolina, Elina
+1.62
+1. Sett - korrekt resultat
+6-0
+60.0
+2-6
+7.6
+3-6
+5.8
+4-6
+5.7
+5-7
+13.0
+6-7
+11.0
+6-1
+18.0
+6-2
+11.0
+6-3
+7.6
+6-4
+6.9
+7-5
+16.0
+7-6
+12.5
+0-6
+35.0
+1-6
+11.5
+Korrekt resultat (best av 3)
+2-0
+3.45
+2-1
+5.2
+1-2
+4.2
+0-2
+2.3
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.35
+Set handikap 2-veis -1.5
+Eala, Alexandra -1.5
+3.45
+Svitolina, Elina +1.5
+1.25
+Set handikap 2-veis 1.5
+Eala, Alexandra +1.5
+1.5
+Svitolina, Elina -1.5
+2.3
+Totalt antall games 21.5
+Over 21.5
+1.8
+Under 21.5
+1.85
+Eala, Alexandra totalt antall games 11.5
+Over 11.5
+1.65
+Under 11.5
+2.05
+Svitolina, Elina totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.65
+Game handikap 2.5
+Eala, Alexandra +2.5
+1.85
+Svitolina, Elina -2.5
+1.8
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.92
+Under 9.5
+1.72
+1. Sett - Game handikap 1.5
+Eala, Alexandra +1.5
+1.67
+Svitolina, Elina -1.5
+1.67
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Eala, Alexandra/Eala, Alexandra
+2.7
+Svitolina, Elina/Eala, Alexandra
+9.4
+Eala, Alexandra/Svitolina, Elina
+7.6
+Svitolina, Elina/Svitolina, Elina
+1.87
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.8
+Nei
+1.05
+Vinner & total 21.5
+Eala, Alexandra og Under 21.5
+4.6
+Svitolina, Elina og Under 21.5
+2.9
+Eala, Alexandra og Over 21.5
+3.9
+Svitolina, Elina og Over 21.5
+3.1
+
+
+
+Vinner
+Vidmanova, Darja
+2.55
+Volynets, Katie
+1.4
+Sport: Tennis
+Event: Vidmanova, Darja - Volynets, Katie
+Kick-off: 2026-08-01 01:00
+idfoevent: 8576300.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Vidmanova, Darja vinner minimum et sett
+Ja
+1.65
+Nei
+2.05
+Volynets, Katie vinner minimum et sett
+Ja
+1.2
+Nei
+3.85
+1. Sett - vinner
+Vidmanova, Darja
+2.25
+Volynets, Katie
+1.52
+2. Sett - vinner
+Vidmanova, Darja
+2.35
+Volynets, Katie
+1.47
+1. Sett - korrekt resultat
+6-0
+50.0
+2-6
+6.6
+3-6
+5.7
+4-6
+5.8
+5-7
+12.0
+6-7
+12.5
+6-1
+19.0
+6-2
+11.5
+6-3
+8.6
+6-4
+7.6
+7-5
+17.0
+7-6
+15.0
+0-6
+23.0
+1-6
+9.2
+Korrekt resultat (best av 3)
+2-0
+4.0
+2-1
+6.0
+1-2
+4.0
+0-2
+2.05
+Eksakt antall sett (best av 3)
+2
+1.45
+3
+2.45
+Set handikap 2-veis -1.5
+Vidmanova, Darja -1.5
+4.0
+Volynets, Katie +1.5
+1.2
+Set handikap 2-veis 1.5
+Vidmanova, Darja +1.5
+1.65
+Volynets, Katie -1.5
+2.05
+Totalt antall games 20.5
+Over 20.5
+1.77
+Under 20.5
+1.87
+Vidmanova, Darja totalt antall games 11.5
+Over 11.5
+1.85
+Under 11.5
+1.8
+Volynets, Katie totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Game handikap 3.5
+Vidmanova, Darja +3.5
+1.87
+Volynets, Katie -3.5
+1.77
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.05
+Under 9.5
+1.65
+1. Sett - Game handikap 1.5
+Vidmanova, Darja +1.5
+1.8
+Volynets, Katie -1.5
+1.55
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Vidmanova, Darja/Vidmanova, Darja
+3.1
+Volynets, Katie/Vidmanova, Darja
+11.5
+Vidmanova, Darja/Volynets, Katie
+7.0
+Volynets, Katie/Volynets, Katie
+1.7
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+5.9
+Nei
+1.07
+Vinner & total 20.5
+Vidmanova, Darja & Under 20.5
+6.2
+Volynets, Katie & Under 20.5
+2.55
+Vidmanova, Darja & Over 20.5
+4.3
+Volynets, Katie & Over 20.5
+2.8
+
+
+
+Vinner
+Baltimore Orioles
+1.78
+Philadelphia Phillies
+1.85
+Sport: Baseball
+Event: Baltimore Orioles - Philadelphia Phillies
+Kick-off: 2026-08-01 01:05
+idfoevent: 8489529.1
+Competition: MLB - USA
+Handikap 2-veis 1.5 (inkludert ekstra innings)
+Baltimore Orioles +1.5
+1.48
+Philadelphia Phillies -1.5
+2.35
+Totalt 8.5 (inkludert ekstra innings)
+Over 8.5
+1.73
+Under 8.5
+1.92
+Baltimore Orioles totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+2.02
+Under 4.5
+1.65
+Philadelphia Phillies totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.96
+Under 4.5
+1.69
+1. Inning - total 0.5
+Over 0.5
+1.81
+Under 0.5
+1.83
+
+
+
+Vinner
+Toronto Blue Jays
+1.46
+St. Louis Cardinals
+2.41
+Sport: Baseball
+Event: Toronto Blue Jays - St. Louis Cardinals
+Kick-off: 2026-08-01 01:07
+idfoevent: 8489532.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Toronto Blue Jays -1.5
+1.96
+St. Louis Cardinals +1.5
+1.7
+Totalt 7.5 (inkludert ekstra innings)
+Over 7.5
+1.85
+Under 7.5
+1.79
+Toronto Blue Jays totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.99
+Under 4.5
+1.68
+St. Louis Cardinals totalt 2.5 (inkludert ekstra innings)
+Over 2.5
+1.66
+Under 2.5
+2.01
+1. Inning - total 0.5
+Over 0.5
+1.97
+Under 0.5
+1.68
+
+
+
+Vinner
+New York Mets
+1.74
+Miami Marlins
+1.9
+Sport: Baseball
+Event: New York Mets - Miami Marlins
+Kick-off: 2026-08-01 01:10
+idfoevent: 8489533.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+New York Mets -1.5
+2.41
+Miami Marlins +1.5
+1.46
+Totalt 8.5 (inkludert ekstra innings)
+Over 8.5
+1.77
+Under 8.5
+1.87
+New York Mets totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.99
+Under 4.5
+1.67
+Miami Marlins totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.64
+Under 3.5
+2.04
+1. Inning - total 0.5
+Over 0.5
+1.81
+Under 0.5
+1.83
+
+
+
+Vinner
+Cleveland Guardians
+1.62
+Arizona Diamondbacks
+2.07
+Sport: Baseball
+Event: Cleveland Guardians - Arizona Diamondbacks
+Kick-off: 2026-08-01 01:10
+idfoevent: 8489535.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Cleveland Guardians -1.5
+2.19
+Arizona Diamondbacks +1.5
+1.55
+Totalt 8.5 (inkludert ekstra innings)
+Over 8.5
+1.78
+Under 8.5
+1.86
+Cleveland Guardians totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.88
+Under 4.5
+1.76
+Arizona Diamondbacks totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.72
+Under 3.5
+1.93
+1. Inning - total 0.5
+Over 0.5
+1.81
+Under 0.5
+1.83
+
+
+
+Vinner
+Tampa Bay Rays
+1.66
+Chicago White Sox
+2.01
+Sport: Baseball
+Event: Tampa Bay Rays - Chicago White Sox
+Kick-off: 2026-08-01 01:10
+idfoevent: 8489534.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Tampa Bay Rays -1.5
+2.33
+Chicago White Sox +1.5
+1.49
+Totalt 8.5 (inkludert ekstra innings)
+Over 8.5
+1.88
+Under 8.5
+1.76
+Tampa Bay Rays totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+2.04
+Under 4.5
+1.64
+Chicago White Sox totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.73
+Under 3.5
+1.91
+1. Inning - total 0.5
+Over 0.5
+1.82
+Under 0.5
+1.81
+
+
+
+Vinner
+Atlanta Braves
+1.73
+Washington Nationals
+1.91
+Sport: Baseball
+Event: Atlanta Braves - Washington Nationals
+Kick-off: 2026-08-01 01:15
+idfoevent: 8489536.1
+Competition: MLB - USA
+Handikap 2-veis 1.5 (inkludert ekstra innings)
+Atlanta Braves +1.5
+1.47
+Washington Nationals -1.5
+2.39
+Totalt 9.5 (inkludert ekstra innings)
+Over 9.5
+1.99
+Under 9.5
+1.67
+Atlanta Braves totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.9
+Under 4.5
+1.74
+Washington Nationals totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.91
+Under 4.5
+1.74
+1. Inning - total 0.5
+Over 0.5
+1.78
+Under 0.5
+1.86
+
+
+
+HUB
+Atlanta Dream
+1.14
+Uavgjort
+20.0
+Seattle Storm
+5.0
+Sport: Basketball
+Event: Atlanta Dream - Seattle Storm
+Kick-off: 2026-08-01 01:30
+idfoevent: 8489921.1
+Competition: WNBA - USA
+Vinner (inkludert overtid/straffer)
+Atlanta Dream
+1.11
+Seattle Storm
+4.5
+Handikap -12.5 (inkludert overtid)
+Atlanta Dream -12.5
+1.8
+Seattle Storm +12.5
+1.77
+1. omgang - totalt antall over/under 91.5
+Over 91.5
+1.77
+Under 91.5
+1.8
+Totalt 178.5 (inkludert overtid)
+Over 178.5
+1.75
+Under 178.5
+1.82
+
+
+
+HUB
+Washington Mystics
+2.25
+Uavgjort
+12.5
+Dallas Wings
+1.67
+Sport: Basketball
+Event: Washington Mystics - Dallas Wings
+Kick-off: 2026-08-01 01:30
+idfoevent: 8489857.1
+Competition: WNBA - USA
+Vinner (inkludert overtid/straffer)
+Washington Mystics
+2.05
+Dallas Wings
+1.57
+Handikap 2.5 (inkludert overtid)
+Washington Mystics +2.5
+1.82
+Dallas Wings -2.5
+1.75
+1. omgang - totalt antall over/under 82.5
+Over 82.5
+1.8
+Under 82.5
+1.77
+Totalt 167.5 (inkludert overtid)
+Over 167.5
+1.8
+Under 167.5
+1.77

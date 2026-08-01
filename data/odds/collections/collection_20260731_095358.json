@@ -1,0 +1,1204 @@
+{
+  "collected_at": "2026-07-31T07:53:58Z",
+  "window_from": "10:00",
+  "window_to": "16:00",
+  "live": true,
+  "day": "2026-07-31",
+  "n_events": 7,
+  "n_events_board": 7,
+  "board_overwritten": true,
+  "audits": [
+    {
+      "mode": "prematch",
+      "window": {
+        "now": "2026-07-31T09:53:18.387758+02:00",
+        "min_ko": "2026-07-31T10:00:00+02:00",
+        "max_ko": "2026-07-31T16:00:00+02:00"
+      },
+      "errors": [],
+      "n_roots": 60,
+      "root_names": [
+        "Populære",
+        "Prem. League",
+        "Eliteserien",
+        "VM 2026",
+        "Fotball",
+        "Ishockey",
+        "Håndball",
+        "Tennis",
+        "Sykkel",
+        "Golf",
+        "Basketball",
+        "Australsk fotball",
+        "Formel 1",
+        "Formel 1",
+        "Amerikansk fotball",
+        "Badminton",
+        "Bandy",
+        "Baseball",
+        "Bowls",
+        "Bordtennis",
+        "Boksing",
+        "Darts",
+        "Snooker",
+        "Cricket",
+        "Curling",
+        "Rugby Union",
+        "Sandvolleyball",
+        "Landhockey",
+        "Vannpolo",
+        "eSports - Overwatch"
+      ],
+      "n_market_groups": 26,
+      "n_events": 4,
+      "depth1_by_sport": {
+        "Populære": 26,
+        "Prem. League": 1,
+        "Eliteserien": 2,
+        "VM 2026": 1,
+        "Fotball": 188,
+        "Ishockey": 43,
+        "Håndball": 86,
+        "Tennis": 27,
+        "Sykkel": 24,
+        "Golf": 186,
+        "Basketball": 150,
+        "Australsk fotball": 2,
+        "Formel 1": 29,
+        "Amerikansk fotball": 5,
+        "Badminton": 2,
+        "Bandy": 5,
+        "Baseball": 19,
+        "Bowls": 1,
+        "Bordtennis": 6,
+        "Boksing": 6,
+        "Darts": 8,
+        "Snooker": 4,
+        "Cricket": 73,
+        "Curling": 1,
+        "Rugby Union": 5,
+        "Sandvolleyball": 15,
+        "Landhockey": 4,
+        "Vannpolo": 6,
+        "eSports - Overwatch": 4,
+        "eSports - Starcraft 2": 17,
+        "Volleyball": 114,
+        "Innebandy": 10,
+        "Counter-Strike": 180,
+        "Rugby League": 1,
+        "LoL": 39,
+        "Sandfotball": 2,
+        "Dota 2": 67,
+        "MMA Fighting": 53,
+        "Pesapallo": 1,
+        "SQU": 1,
+        "SNG": 1,
+        "Motorsport": 3,
+        "Futsal": 81,
+        "COD": 2,
+        "SMT": 1,
+        "EQU": 3,
+        "DIV": 1,
+        "BK3": 12,
+        "TRI": 1,
+        "SWM": 1,
+        "Toppserien": 1,
+        "ROW": 1,
+        "OBOS-ligaen": 1,
+        "ARC": 1,
+        "ATL": 1,
+        "WAS": 15,
+        "WBI": 14
+      },
+      "depth1_fetched": 400,
+      "depth2_by_sport": {
+        "Golf": 1,
+        "Baseball": 3,
+        "Fotball": 23,
+        "Snooker": 1,
+        "LoL": 6,
+        "Tennis": 4,
+        "Counter-Strike": 1
+      },
+      "depth2_fetched": 39,
+      "n_mg_fetched": 26,
+      "mg_sports": {
+        "Fotball": 13,
+        "Golf": 1,
+        "Snooker": 1,
+        "Counter-Strike": 1,
+        "LoL": 5,
+        "Baseball": 1,
+        "Tennis": 4
+      },
+      "by_sport": {
+        "LoL": 3,
+        "Counter-Strike": 1
+      },
+      "n_events_raw_in_window": 4,
+      "full_markets_enrich": {
+        "mode": "eventFullMarkets_enrich",
+        "n_in": 4,
+        "n_enriched": 4,
+        "n_failed": 0,
+        "n_kept_thin": 0,
+        "errors": [],
+        "n_targets": 4
+      }
+    },
+    {
+      "mode": "live",
+      "sports": [
+        {
+          "code": "SNK",
+          "name": "Snooker",
+          "numEvents": 1
+        },
+        {
+          "code": "LOL",
+          "name": "League of Legends",
+          "numEvents": 1
+        },
+        {
+          "code": "GLF",
+          "name": "Golf",
+          "numEvents": 1
+        }
+      ],
+      "errors": [],
+      "n_events": 3,
+      "by_sport": {
+        "Snooker": 1,
+        "LoL": 1,
+        "Golf": 1
+      }
+    }
+  ],
+  "events": [
+    {
+      "idfoevent": "8565141.1",
+      "event": "Rocket Classic",
+      "home": "",
+      "away": "",
+      "sport": "Golf",
+      "sport_code": "GLF",
+      "tournament": "PGA Tour 2026 - Men",
+      "kickoff": "2026-07-30T02:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Cantlay, Patrick",
+              "odds": 7.75
+            },
+            {
+              "outcome": "Gerard, Ryan",
+              "odds": 8.0
+            },
+            {
+              "outcome": "Fowler, Rickie",
+              "odds": 8.25
+            },
+            {
+              "outcome": "Schauffele, Xander",
+              "odds": 14.5
+            },
+            {
+              "outcome": "Brennan, Michael",
+              "odds": 18.0
+            },
+            {
+              "outcome": "Bradley, Keegan",
+              "odds": 21.0
+            },
+            {
+              "outcome": "Ghim, Doug",
+              "odds": 28.0
+            },
+            {
+              "outcome": "Malnati, Peter",
+              "odds": 28.0
+            },
+            {
+              "outcome": "Hojgaard, Nicolai",
+              "odds": 28.0
+            },
+            {
+              "outcome": "Young, Cameron",
+              "odds": 30.0
+            },
+            {
+              "outcome": "Spaun, J. J.",
+              "odds": 30.0
+            },
+            {
+              "outcome": "Gotterup, Chris",
+              "odds": 30.0
+            },
+            {
+              "outcome": "Kim, Michael",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Knapp, Jake",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Matsuyama, Hideki",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Suber, Jackson",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Henley, Russell",
+              "odds": 40.0
+            },
+            {
+              "outcome": "Kirk, Chris",
+              "odds": 45.0
+            },
+            {
+              "outcome": "Hisatsune, Ryo",
+              "odds": 45.0
+            },
+            {
+              "outcome": "Thompson, Davis",
+              "odds": 50.0
+            },
+            {
+              "outcome": "English, Harris",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Fishburn, Patrick",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Im, Sung-jae",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Jager, Stephan",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Keefer, Johnny",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Koivun, Jackson",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Smith, Jordan",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Cole, Eric",
+              "odds": 55.0
+            },
+            {
+              "outcome": "Yu, Chun-an",
+              "odds": 60.0
+            },
+            {
+              "outcome": "Bhatia, Akshay",
+              "odds": 60.0
+            },
+            {
+              "outcome": "Kim, Si-woo",
+              "odds": 65.0
+            },
+            {
+              "outcome": "Griffin, Benjamin",
+              "odds": 65.0
+            },
+            {
+              "outcome": "Grillo, Emiliano",
+              "odds": 75.0
+            },
+            {
+              "outcome": "Spieth, Jordan",
+              "odds": 80.0
+            },
+            {
+              "outcome": "Greyserman, Max",
+              "odds": 80.0
+            },
+            {
+              "outcome": "Conners, Corey",
+              "odds": 80.0
+            },
+            {
+              "outcome": "Castillo, Ricky",
+              "odds": 85.0
+            },
+            {
+              "outcome": "James, Benjamin",
+              "odds": 95.0
+            },
+            {
+              "outcome": "Hoey, Rico",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Hubbard, Mark",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Clanton, Luke",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Eckroat, Austin",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Wallace, Matt",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Bezuidenhout, Christiaan",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Springer, Hayden",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Jennings, William",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Thorbjornsen, Michael",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Neergaard-Petersen, Rasmus",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Dou, Zecheng",
+              "odds": 130.0
+            },
+            {
+              "outcome": "Pavon, Matthieu",
+              "odds": 150.0
+            },
+            {
+              "outcome": "Horschel, Billy",
+              "odds": 150.0
+            },
+            {
+              "outcome": "Shipley, Neal",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Sargent, Gordon",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Clark, Wyndham",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Bauchou, Zachary",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Bridgeman, Jacob",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Finau, Tony",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Yellamaraju, Sudarshan",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Stevens, Samuel",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Ventura, Kristoffer",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Hojgaard, Rasmus",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Saddier, Adrien",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Olesen, Thorbjorn",
+              "odds": 200.0
+            },
+            {
+              "outcome": "McGreevy, Max",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Snedeker, Brandt",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Kohles, Ben",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Schmid, Matthias",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Taylor, Nick",
+              "odds": 250.0
+            },
+            {
+              "outcome": "McCarty, Matt",
+              "odds": 250.0
+            },
+            {
+              "outcome": "McCarthy, Denny",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Fisk, Steven",
+              "odds": 300.0
+            },
+            {
+              "outcome": "Davis, Cameron",
+              "odds": 300.0
+            },
+            {
+              "outcome": "Penge, Marco",
+              "odds": 400.0
+            },
+            {
+              "outcome": "Coody, Pierceson",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Meissner, Mac",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Lipsky, David",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Roy, Kevin",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Riley, Davis",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Blair, Zac",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Schenk, Adam",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Nakajima, Keita",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Hughes, Mackenzie",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Hodges, Lee",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Wise, Aaron",
+              "odds": 750.0
+            },
+            {
+              "outcome": "Lower, Justin",
+              "odds": 750.0
+            },
+            {
+              "outcome": "Kuchar, Matt",
+              "odds": 800.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8574995.1",
+      "event": "Trump, Judd - Yize, Wu",
+      "home": "Trump, Judd",
+      "away": "Yize, Wu",
+      "sport": "Snooker",
+      "sport_code": "SNK",
+      "tournament": "Shanghai Masters - International",
+      "kickoff": "2026-07-31T08:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 9,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Trump, Judd",
+              "odds": 1.22
+            },
+            {
+              "outcome": "Yize, Wu",
+              "odds": 3.65
+            }
+          ]
+        },
+        {
+          "market": "Antall partier 16.5",
+          "outcomes": [
+            {
+              "outcome": "Over 16.5",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Under 16.5",
+              "odds": 1.85
+            }
+          ]
+        },
+        {
+          "market": "7. Parti - Vinner",
+          "outcomes": [
+            {
+              "outcome": "Trump, Judd",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Yize, Wu",
+              "odds": 1.9
+            }
+          ]
+        },
+        {
+          "market": "7. Parti - Først til 30 poeng",
+          "outcomes": [
+            {
+              "outcome": "Trump, Judd",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Yize, Wu",
+              "odds": 1.9
+            }
+          ]
+        },
+        {
+          "market": "7. Parti - Antall poeng 99.5",
+          "outcomes": [
+            {
+              "outcome": "Over 99.5",
+              "odds": 1.57
+            },
+            {
+              "outcome": "Under 99.5",
+              "odds": 2.15
+            }
+          ]
+        },
+        {
+          "market": "7. Parti - Over 100 poeng på en serie",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 3.6
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.2
+            }
+          ]
+        },
+        {
+          "market": "7th frame: Breaker Trump, Judd 100+",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.7
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.07
+            }
+          ]
+        },
+        {
+          "market": "7th frame: Breaker Yize, Wu 100+",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.7
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.07
+            }
+          ]
+        },
+        {
+          "market": "7. Parti - Høyeste poengserie",
+          "outcomes": [
+            {
+              "outcome": "0-49",
+              "odds": 3.6
+            },
+            {
+              "outcome": "50-99",
+              "odds": 1.6
+            },
+            {
+              "outcome": "100-119",
+              "odds": 5.9
+            },
+            {
+              "outcome": "120-146",
+              "odds": 10.0
+            },
+            {
+              "outcome": "147 (høyest oppnåelige)",
+              "odds": 100.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8578393.1",
+      "event": "Anyones Legend - Edward Gaming",
+      "home": "Anyones Legend",
+      "away": "Edward Gaming",
+      "sport": "LoL",
+      "sport_code": "LOL",
+      "tournament": "LPL - TJ Sports",
+      "kickoff": "2026-07-31T09:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 3,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Anyones Legend",
+              "odds": 1.02
+            },
+            {
+              "outcome": "Edward Gaming",
+              "odds": 8.75
+            }
+          ]
+        },
+        {
+          "market": "Kart handikap 2-veis -1.5",
+          "outcomes": [
+            {
+              "outcome": "Anyones Legend -1.5",
+              "odds": 1.16
+            },
+            {
+              "outcome": "Edward Gaming +1.5",
+              "odds": 4.1
+            }
+          ]
+        },
+        {
+          "market": "2. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Anyones Legend",
+              "odds": 1.16
+            },
+            {
+              "outcome": "Edward Gaming",
+              "odds": 4.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8494431.1",
+      "event": "Gen.g Esports - T1",
+      "home": "Gen.g Esports",
+      "away": "T1",
+      "sport": "LoL",
+      "sport_code": "LOL",
+      "tournament": "LCK - Riot LoL",
+      "kickoff": "2026-07-31T10:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Gen.g Esports",
+              "odds": 1.45
+            },
+            {
+              "outcome": "T1",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "Kart handikap 2-veis -1.5",
+          "outcomes": [
+            {
+              "outcome": "Gen.g Esports -1.5",
+              "odds": 2.35
+            },
+            {
+              "outcome": "T1 +1.5",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall kart 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (Kart) (Best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 2.3
+            },
+            {
+              "outcome": "2-1",
+              "odds": 3.1
+            },
+            {
+              "outcome": "1-2",
+              "odds": 4.6
+            },
+            {
+              "outcome": "0-2",
+              "odds": 4.7
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Gen.g Esports",
+              "odds": 1.5
+            },
+            {
+              "outcome": "T1",
+              "odds": 2.2
+            }
+          ]
+        },
+        {
+          "market": "2. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Gen.g Esports",
+              "odds": 1.55
+            },
+            {
+              "outcome": "T1",
+              "odds": 2.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8525238.1",
+      "event": "Bilibili Gaming - Team WE",
+      "home": "Bilibili Gaming",
+      "away": "Team WE",
+      "sport": "LoL",
+      "sport_code": "LOL",
+      "tournament": "LPL - TJ Sports",
+      "kickoff": "2026-07-31T11:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Bilibili Gaming",
+              "odds": 1.3
+            },
+            {
+              "outcome": "Team WE",
+              "odds": 3.05
+            }
+          ]
+        },
+        {
+          "market": "Kart handikap 2-veis -1.5",
+          "outcomes": [
+            {
+              "outcome": "Bilibili Gaming -1.5",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Team WE +1.5",
+              "odds": 1.65
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall kart 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.6
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (Kart) (Best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 1.95
+            },
+            {
+              "outcome": "2-1",
+              "odds": 2.95
+            },
+            {
+              "outcome": "1-2",
+              "odds": 5.6
+            },
+            {
+              "outcome": "0-2",
+              "odds": 6.1
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Bilibili Gaming",
+              "odds": 1.37
+            },
+            {
+              "outcome": "Team WE",
+              "odds": 2.55
+            }
+          ]
+        },
+        {
+          "market": "2. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Bilibili Gaming",
+              "odds": 1.42
+            },
+            {
+              "outcome": "Team WE",
+              "odds": 2.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8494432.1",
+      "event": "Brion - DRX",
+      "home": "Brion",
+      "away": "DRX",
+      "sport": "LoL",
+      "sport_code": "LOL",
+      "tournament": "LCK - Riot LoL",
+      "kickoff": "2026-07-31T12:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Brion",
+              "odds": 1.57
+            },
+            {
+              "outcome": "DRX",
+              "odds": 2.15
+            }
+          ]
+        },
+        {
+          "market": "Kart handikap 2-veis -1.5",
+          "outcomes": [
+            {
+              "outcome": "Brion -1.5",
+              "odds": 2.65
+            },
+            {
+              "outcome": "DRX +1.5",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall kart 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.95
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.7
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (Kart) (Best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 2.6
+            },
+            {
+              "outcome": "2-1",
+              "odds": 3.25
+            },
+            {
+              "outcome": "1-2",
+              "odds": 4.1
+            },
+            {
+              "outcome": "0-2",
+              "odds": 3.95
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Brion",
+              "odds": 1.6
+            },
+            {
+              "outcome": "DRX",
+              "odds": 2.0
+            }
+          ]
+        },
+        {
+          "market": "2. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Brion",
+              "odds": 1.62
+            },
+            {
+              "outcome": "DRX",
+              "odds": 1.95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8574122.1",
+      "event": "The Mongolz - Faze Clan",
+      "home": "The Mongolz",
+      "away": "Faze Clan",
+      "sport": "Counter-Strike",
+      "sport_code": "CST",
+      "tournament": "Blast Premier Series - BLAST",
+      "kickoff": "2026-07-31T14:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 10,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "The Mongolz",
+              "odds": 2.4
+            },
+            {
+              "outcome": "Faze Clan",
+              "odds": 1.5
+            }
+          ]
+        },
+        {
+          "market": "Kart handikap 2-veis 1.5",
+          "outcomes": [
+            {
+              "outcome": "The Mongolz +1.5",
+              "odds": 1.42
+            },
+            {
+              "outcome": "Faze Clan -1.5",
+              "odds": 2.55
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall kart 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.87
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (Kart) (Best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 4.8
+            },
+            {
+              "outcome": "2-1",
+              "odds": 4.2
+            },
+            {
+              "outcome": "1-2",
+              "odds": 3.05
+            },
+            {
+              "outcome": "0-2",
+              "odds": 2.55
+            }
+          ]
+        },
+        {
+          "market": "2. Kart - vinner (inkl. overtid)",
+          "outcomes": [
+            {
+              "outcome": "The Mongolz",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Faze Clan",
+              "odds": 1.57
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - vinner (inkl. overtid)",
+          "outcomes": [
+            {
+              "outcome": "The Mongolz",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Faze Clan",
+              "odds": 1.57
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - handikap runde 2.5 (inkl. overtid)",
+          "outcomes": [
+            {
+              "outcome": "The Mongolz +2.5",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Faze Clan -2.5",
+              "odds": 1.85
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - totalt antall runder (inkl. overtid)",
+          "outcomes": [
+            {
+              "outcome": "Over 21.5",
+              "odds": 1.87
+            },
+            {
+              "outcome": "Under 21.5",
+              "odds": 1.72
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - 1. Kill",
+          "outcomes": [
+            {
+              "outcome": "The Mongolz",
+              "odds": 1.85
+            },
+            {
+              "outcome": "Faze Clan",
+              "odds": 1.75
+            }
+          ]
+        },
+        {
+          "market": "1. Kart runde 1 - vinner",
+          "outcomes": [
+            {
+              "outcome": "The Mongolz",
+              "odds": 1.87
+            },
+            {
+              "outcome": "Faze Clan",
+              "odds": 1.75
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

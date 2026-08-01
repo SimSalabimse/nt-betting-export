@@ -1,0 +1,140 @@
+{
+  "shortlist": [
+    {
+      "match": "Hradec Kralove vs Troms\u00f8",
+      "selection": "HUB: Troms\u00f8",
+      "odds": 2.0,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "Away fav @2.0 in UECL; Eliteserien side vs Czech mid \u2014 mid-band value scan"
+    },
+    {
+      "match": "HB Torshavn vs Motherwell",
+      "selection": "HUB: Motherwell",
+      "odds": 1.52,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "Strong Scottish side away at Faroes; short fav with travel risk to research"
+    },
+    {
+      "match": "Derry City vs HNK Rijeka",
+      "selection": "HUB: HNK Rijeka",
+      "odds": 1.67,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "Croatian top side away in Ireland \u2014 quality gap thesis"
+    },
+    {
+      "match": "FC Midtjylland vs Besiktas",
+      "selection": "HUB: FC Midtjylland",
+      "odds": 1.92,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "Home Danish top club vs Besiktas; competitive price"
+    },
+    {
+      "match": "Valletta vs KS Rakow Czestochowa",
+      "selection": "HUB: KS Rakow Czestochowa",
+      "odds": 1.52,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "Polish side heavy away fav in Malta \u2014 level gap"
+    },
+    {
+      "match": "Gent vs LNZ Cherkasy",
+      "selection": "Totalt antall m\u00e5l - Over/Under 2.5: Under 2.5",
+      "odds": 1.62,
+      "cat": "TOTALS",
+      "sport": "Football",
+      "why": "Gent control vs thin Ukrainian visitor; U2.5 if low tempo"
+    },
+    {
+      "match": "Pafos FC vs Hajduk Split",
+      "selection": "Totalt antall m\u00e5l - Over/Under 2.5: Under 2.5",
+      "odds": 1.82,
+      "cat": "TOTALS",
+      "sport": "Football",
+      "why": "Even-ish U/O; research cagey European night"
+    },
+    {
+      "match": "PAOK vs Dinamo Kyiv",
+      "selection": "HUB: PAOK",
+      "odds": 1.82,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "Home Greek big club vs Dinamo Kyiv travel/context"
+    },
+    {
+      "match": "Liutova, Kristina vs Joint, Maya",
+      "selection": "Vinner: Joint, Maya",
+      "odds": 1.55,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "WTA fav mid-short; form/rank check"
+    },
+    {
+      "match": "Prozorova, Tatiana vs Stearns, Peyton",
+      "selection": "Vinner: Stearns, Peyton",
+      "odds": 1.52,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "US WTA fav; surface/form research"
+    },
+    {
+      "match": "Atmane, Terence vs Tabilo, Alejandro",
+      "selection": "Vinner: Atmane, Terence",
+      "odds": 1.75,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "Near even ATP; slight market lean Atmane"
+    },
+    {
+      "match": "Tampa Bay Rays vs Texas Rangers",
+      "selection": "Vinner (inkludert ekstra innings): Tampa Bay Rays",
+      "odds": 1.49,
+      "cat": "ML",
+      "sport": "Baseball",
+      "why": "MLB home fav; pitching matchup research"
+    },
+    {
+      "match": "Minnesota Twins vs Kansas City Royals",
+      "selection": "Vinner (inkludert ekstra innings): Minnesota Twins",
+      "odds": 1.65,
+      "cat": "ML",
+      "sport": "Baseball",
+      "why": "Home Twins mid-price"
+    },
+    {
+      "match": "Chicago White Sox vs New York Yankees",
+      "selection": "Handikap 2-veis 1.5 (inkludert ekstra innings): Chicago White Sox +1.5",
+      "odds": 1.45,
+      "cat": "HC",
+      "sport": "Baseball",
+      "why": "Runline +1.5 home dog vs Yanks \u2014 only if pitching supports"
+    },
+    {
+      "match": "Joblife vs Skillcamp",
+      "selection": "Vinner: Joblife",
+      "odds": 1.42,
+      "cat": "ML",
+      "sport": "LoL",
+      "why": "Esports fav ML; form/H2H check"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "reasons": [],
+    "n_events": 71,
+    "sports": [
+      "Baseball",
+      "Counter-Strike",
+      "Football",
+      "Golf",
+      "LoL",
+      "Tennis"
+    ],
+    "non_hub_market_count": 621,
+    "shortlist_hub_fraction": 0.4,
+    "action": "pass"
+  }
+}

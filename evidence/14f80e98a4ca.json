@@ -1,0 +1,31 @@
+{
+  "bet_id": "14f80e98a4ca",
+  "match": "Los Angeles Dodgers vs Boston Red Sox",
+  "selection": "Vinner (inkludert ekstra innings): Los Angeles Dodgers",
+  "label": "Los Angeles Dodgers vs Boston Red Sox",
+  "p_model": 0.62,
+  "ev": 0.029,
+  "summary": "Dry portfolio 04:00–14:00 — 2026-08-01 (NT closed)",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.espn.com/mlb/game/_/gameId/401816342/red-sox-dodgers",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.si.com/mlb/dodgers/onsi/dodgers-announce-starting-pitchers-final-series-trade-deadline-red-sox",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.baseball-reference.com/previews/2026/LAN202607310.shtml",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-08-01_0400_dry_portfolio.md",
+      "takeaway": "Dry portfolio 04:00–14:00 — 2026-08-01 (NT closed)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-08-01_0400_dry_portfolio.md",
+  "grade": "B"
+}

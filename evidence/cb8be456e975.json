@@ -1,0 +1,31 @@
+{
+  "bet_id": "cb8be456e975",
+  "match": "Gent vs LNZ Cherkasy",
+  "selection": "Totalt antall mål - Over/Under 2.5: Under 2.5",
+  "label": "Gent vs LNZ Cherkasy",
+  "p_model": 0.65,
+  "ev": 0.053,
+  "summary": "Settlement batch — desk-run 2026-07-30 ~21:50",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.sportytrader.com/en/betting-tips/gent-lnz-lebedyn-362025/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.espn.com/soccer/match/_/gameId/401879335/lnz-cherkasy-kaa-gent",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.skysports.com/football/aa-gent-vs-lnz-cherkasy/558309",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 ~21:50"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+  "grade": "C"
+}

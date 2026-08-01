@@ -1,0 +1,31 @@
+{
+  "bet_id": "93e806f1116b",
+  "match": "Portland Fire vs Indiana Fever",
+  "selection": "Totalt 186.5 (inkludert overtid): Over 186.5",
+  "label": "Portland Fire vs Indiana Fever",
+  "p_model": 0.59,
+  "ev": 0.033,
+  "summary": "Dry portfolio 04:00–14:00 — 2026-08-01 (NT closed)",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.espn.com/wnba/game/_/gameId/401857104/fever-fire",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.covers.com/wnba/fever-vs-fire-prediction-picks-best-bets-parlay-friday-7-31-2026",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://fever.wnba.com/news/game-preview-fever-fire-260731",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-08-01_0400_dry_portfolio.md",
+      "takeaway": "Dry portfolio 04:00–14:00 — 2026-08-01 (NT closed)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-08-01_0400_dry_portfolio.md",
+  "grade": "B"
+}

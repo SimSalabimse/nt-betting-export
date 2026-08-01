@@ -1,1 +1,79 @@
 {"ts": "2026-07-29T21:03:27Z", "run_id": "2026-07-29T21-03-desk", "stage": "start", "status": "ok", "detail": {"from": "22:10"}, "halt": false}
+{"ts": "2026-07-30T01:14:56Z", "run_id": "2026-07-30T01-14-desk", "stage": "start", "status": "ok", "detail": {"from": "07:00", "to": "13:00", "live": "no", "date": "2026-07-30"}, "halt": false}
+{"ts": "2026-07-30T01:15:27Z", "run_id": "2026-07-30T01-15-desk", "stage": "settle", "status": "ok", "detail": {"settled": 4, "missed": 0}, "halt": false}
+{"ts": "2026-07-30T01:15:27Z", "run_id": "2026-07-30T01-15-desk", "stage": "learn", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T01:15:27Z", "run_id": "2026-07-30T01-15-desk", "stage": "can_bet", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T01:16:10Z", "run_id": "2026-07-30T01-16-desk", "stage": "collect", "status": "ok", "detail": {"n_events": 10}, "halt": false}
+{"ts": "2026-07-30T01:16:42Z", "run_id": "2026-07-30T01-16-desk", "stage": "stage1", "status": "ok", "detail": {"shortlist": 8}, "halt": false}
+{"ts": "2026-07-30T01:16:42Z", "run_id": "2026-07-30T01-16-desk", "stage": "research", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T01:16:42Z", "run_id": "2026-07-30T01-16-desk", "stage": "portfolio", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T01:16:56Z", "run_id": "2026-07-30T01-16-desk", "stage": "auto_log", "status": "ok", "detail": {"n": 4}, "halt": false}
+{"ts": "2026-07-30T01:16:56Z", "run_id": "2026-07-30T01-16-desk", "stage": "place_these", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T01:16:57Z", "run_id": "2026-07-30T01-16-desk", "stage": "done", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T10:32:02Z", "run_id": "2026-07-30T10-32-desk", "stage": "start", "status": "ok", "detail": {"from": "13:40", "to": "16:00", "live": "yes", "date": "2026-07-30"}, "halt": false}
+{"ts": "2026-07-30T10:32:21Z", "run_id": "2026-07-30T10-32-desk", "stage": "settle", "status": "ok", "detail": {"settled": 2}, "halt": false}
+{"ts": "2026-07-30T10:32:21Z", "run_id": "2026-07-30T10-32-desk", "stage": "learn", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T10:32:21Z", "run_id": "2026-07-30T10-32-desk", "stage": "can_bet", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T10:33:57Z", "run_id": "2026-07-30T10-33-desk", "stage": "collect", "status": "ok", "detail": {"n_events": 4}, "halt": false}
+{"ts": "2026-07-30T10:33:58Z", "run_id": "2026-07-30T10-33-desk", "stage": "stage1", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T10:33:58Z", "run_id": "2026-07-30T10-33-desk", "stage": "research", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T10:33:58Z", "run_id": "2026-07-30T10-33-desk", "stage": "portfolio", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T10:34:38Z", "run_id": "2026-07-30T10-34-desk", "stage": "auto_log", "status": "ok", "detail": {"n": 3}, "halt": false}
+{"ts": "2026-07-30T10:34:38Z", "run_id": "2026-07-30T10-34-desk", "stage": "place_these", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T10:34:38Z", "run_id": "2026-07-30T10-34-desk", "stage": "done", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T15:52:00Z", "run_id": "2026-07-30T15-52-desk", "stage": "start", "status": "ok", "detail": {"from": "18:00", "to": "00:00", "live": "yes", "date": "2026-07-30"}, "halt": false}
+{"ts": "2026-07-30T15:52:26Z", "run_id": "2026-07-30T15-52-desk", "stage": "settle", "status": "ok", "detail": {"settled": 3, "missed": 0}, "halt": false}
+{"ts": "2026-07-30T15:52:47Z", "run_id": "2026-07-30T15-52-desk", "stage": "learn", "status": "ok", "detail": {"settled": 3}, "halt": false}
+{"ts": "2026-07-30T15:52:47Z", "run_id": "2026-07-30T15-52-desk", "stage": "can_bet", "status": "ok", "detail": {"can_bet": true, "remaining_risk_nok": 42}, "halt": false}
+{"ts": "2026-07-30T15:54:10Z", "run_id": "2026-07-30T15-54-desk", "stage": "collect", "status": "ok", "detail": {"n_events": 71, "prematch": 66, "live": 5}, "halt": false}
+{"ts": "2026-07-30T15:55:47Z", "run_id": "2026-07-30T15-55-desk", "stage": "stage1", "status": "ok", "detail": {"shortlist_n": 15, "gate": "pass", "hub_frac": 0.4}, "halt": false}
+{"ts": "2026-07-30T16:02:09Z", "run_id": "2026-07-30T16-02-desk", "stage": "research", "status": "ok", "detail": {"seats": 4, "placeable": 3}, "halt": false}
+{"ts": "2026-07-30T16:02:09Z", "run_id": "2026-07-30T16-02-desk", "stage": "portfolio", "status": "ok", "detail": {"n": 3, "risk": 30}, "halt": false}
+{"ts": "2026-07-30T16:02:48Z", "run_id": "2026-07-30T16-02-desk", "stage": "auto_log", "status": "ok", "detail": {"n": 3, "ids": ["c4fc2d684034", "cb8be456e975", "c3896d0f7570"]}, "halt": false}
+{"ts": "2026-07-30T16:02:48Z", "run_id": "2026-07-30T16-02-desk", "stage": "place_these", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T16:02:48Z", "run_id": "2026-07-30T16-02-desk", "stage": "done", "status": "ok", "detail": {"portfolio_n": 3, "risk": 30}, "halt": false}
+{"ts": "2026-07-30T16:06:42Z", "run_id": "2026-07-30T16-06-desk", "stage": "start", "status": "ok", "detail": {"from": "18:20", "to": "00:00", "live": "yes", "date": "2026-07-30", "explore_thin_markets": true}, "halt": false}
+{"ts": "2026-07-30T16:07:03Z", "run_id": "2026-07-30T16-07-desk", "stage": "settle", "status": "skipped", "detail": {"dirty": false}, "halt": false}
+{"ts": "2026-07-30T16:07:03Z", "run_id": "2026-07-30T16-07-desk", "stage": "learn", "status": "skipped", "detail": {"n": 0}, "halt": false}
+{"ts": "2026-07-30T16:07:03Z", "run_id": "2026-07-30T16-07-desk", "stage": "can_bet", "status": "ok", "detail": {"can_bet": true, "remaining_risk_nok": 12}, "halt": false}
+{"ts": "2026-07-30T16:09:02Z", "run_id": "2026-07-30T16-09-desk", "stage": "collect", "status": "ok", "detail": {"n_events": 68}, "halt": false}
+{"ts": "2026-07-30T16:09:02Z", "run_id": "2026-07-30T16-09-desk", "stage": "stage1", "status": "ok", "detail": {"explore": true, "gate": "pass", "shortlist_n": 14}, "halt": false}
+{"ts": "2026-07-30T16:13:51Z", "run_id": "2026-07-30T16-13-desk", "stage": "research", "status": "ok", "detail": {"explore": true, "placeable_candidates": 4, "pick": 1}, "halt": false}
+{"ts": "2026-07-30T16:13:51Z", "run_id": "2026-07-30T16-13-desk", "stage": "portfolio", "status": "ok", "detail": {"n": 1, "cat": "DNB", "risk": 10, "remaining_was": 12}, "halt": false}
+{"ts": "2026-07-30T16:14:54Z", "run_id": "2026-07-30T16-14-desk", "stage": "auto_log", "status": "ok", "detail": {"n": 1, "bet_id": "c1de9724e86b", "cat": "DNB"}, "halt": false}
+{"ts": "2026-07-30T16:14:54Z", "run_id": "2026-07-30T16-14-desk", "stage": "place_these", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T16:14:54Z", "run_id": "2026-07-30T16-14-desk", "stage": "done", "status": "ok", "detail": {"portfolio_n": 1, "explore": true, "remaining_risk_nok": 2}, "halt": false}
+{"ts": "2026-07-30T19:24:09Z", "run_id": "2026-07-30T19-24-desk", "stage": "start", "status": "ok", "detail": {"from": "21:50", "to": "01:00", "live": "yes", "date": "2026-07-30"}, "halt": false}
+{"ts": "2026-07-30T19:24:33Z", "run_id": "2026-07-30T19-24-desk", "stage": "settle", "status": "ok", "detail": {"settled": 4, "missed": 0, "net_pl": 30.7}, "halt": false}
+{"ts": "2026-07-30T19:24:33Z", "run_id": "2026-07-30T19-24-desk", "stage": "learn", "status": "ok", "detail": {"learn": "all_monitor", "n": 4}, "halt": false}
+{"ts": "2026-07-30T19:24:38Z", "run_id": "2026-07-30T19-24-desk", "stage": "can_bet", "status": "ok", "detail": {"can_bet": true, "remaining_risk_nok": 42}, "halt": false}
+{"ts": "2026-07-30T19:26:45Z", "run_id": "2026-07-30T19-26-desk", "stage": "collect", "status": "ok", "detail": {"n_events": 35, "prematch": 8, "live": 27, "window_thin_prematch": true}, "halt": false}
+{"ts": "2026-07-30T19:26:45Z", "run_id": "2026-07-30T19-26-desk", "stage": "stage1", "status": "ok", "detail": {"shortlist_n": 16, "gate": "pass"}, "halt": false}
+{"ts": "2026-07-30T19:29:52Z", "run_id": "2026-07-30T19-29-desk", "stage": "research", "status": "ok", "detail": {"placeable": 3, "live_placeable": 0}, "halt": false}
+{"ts": "2026-07-30T19:29:52Z", "run_id": "2026-07-30T19-29-desk", "stage": "portfolio", "status": "ok", "detail": {"n": 3, "risk": 30}, "halt": false}
+{"ts": "2026-07-30T19:30:19Z", "run_id": "2026-07-30T19-30-desk", "stage": "auto_log", "status": "ok", "detail": {"n": 3, "ids": ["05bb91cf17cf", "6c322011052a", "218fdfa6daab"]}, "halt": false}
+{"ts": "2026-07-30T19:30:19Z", "run_id": "2026-07-30T19-30-desk", "stage": "place_these", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-30T19:30:19Z", "run_id": "2026-07-30T19-30-desk", "stage": "done", "status": "ok", "detail": {"portfolio_n": 3, "risk": 30, "equity": 560.13}, "halt": false}
+{"ts": "2026-07-30T23:44:04Z", "run_id": "2026-07-30T23-44-desk", "stage": "start", "status": "ok", "detail": {"from": "02:00", "to": "08:00", "live": "no", "date": "2026-07-31"}, "halt": false}
+{"ts": "2026-07-30T23:44:17Z", "run_id": "2026-07-30T23-44-desk", "stage": "settle", "status": "ok", "detail": {"settled": 1, "pl": -10}, "halt": false}
+{"ts": "2026-07-30T23:44:17Z", "run_id": "2026-07-30T23-44-desk", "stage": "learn", "status": "ok", "detail": {"learn": "mixed", "n": 1}, "halt": false}
+{"ts": "2026-07-30T23:44:22Z", "run_id": "2026-07-30T23-44-desk", "stage": "can_bet", "status": "ok", "detail": {"can_bet": true, "remaining_risk_nok": 12}, "halt": false}
+{"ts": "2026-07-30T23:46:02Z", "run_id": "2026-07-30T23-46-desk", "stage": "collect", "status": "ok", "detail": {"n_events": 17, "prematch": 17, "live": 0}, "halt": false}
+{"ts": "2026-07-30T23:46:02Z", "run_id": "2026-07-30T23-46-desk", "stage": "stage1", "status": "ok", "detail": {"explore": true, "n": 17, "gap": "basketball0_bbtotals1_snooker2"}, "halt": false}
+{"ts": "2026-07-30T23:49:53Z", "run_id": "2026-07-30T23-49-desk", "stage": "research", "status": "ok", "detail": {"placeable": 0, "seats": 4}, "halt": false}
+{"ts": "2026-07-30T23:49:53Z", "run_id": "2026-07-30T23-49-desk", "stage": "portfolio", "status": "ok", "detail": {"n": 0, "explore_status": "fail"}, "halt": false}
+{"ts": "2026-07-30T23:49:54Z", "run_id": "2026-07-30T23-49-desk", "stage": "auto_log", "status": "skipped", "detail": {"reason": "no_placeable"}, "halt": false}
+{"ts": "2026-07-30T23:49:54Z", "run_id": "2026-07-30T23-49-desk", "stage": "place_these", "status": "ok", "detail": {"n": 0}, "halt": false}
+{"ts": "2026-07-30T23:49:54Z", "run_id": "2026-07-30T23-49-desk", "stage": "done", "status": "ok", "detail": {"portfolio_n": 0, "explore_status": "fail"}, "halt": false}
+{"ts": "2026-07-30T23:52:29Z", "run_id": "2026-07-30T23-52-desk", "stage": "settle", "status": "ok", "detail": {"settled": 1, "gremio_btts": "Loss", "prozorova_miss_already_settled": true}, "halt": false}
+{"ts": "2026-07-31T07:28:16Z", "run_id": "2026-07-31T07-28-desk", "stage": "start", "status": "ok", "detail": {"from": "09:45", "to": "15:00", "live": "no", "date": "2026-07-31"}, "halt": false}
+{"ts": "2026-07-31T07:28:34Z", "run_id": "2026-07-31T07-28-desk", "stage": "settle", "status": "ok", "detail": {"settled": 2, "pl": -20}, "halt": false}
+{"ts": "2026-07-31T07:28:34Z", "run_id": "2026-07-31T07-28-desk", "stage": "learn", "status": "ok", "detail": {"learn": "mixed_mixed", "n": 2}, "halt": false}
+{"ts": "2026-07-31T07:28:35Z", "run_id": "2026-07-31T07-28-desk", "stage": "can_bet", "status": "ok", "detail": {"can_bet": true}, "halt": false}
+{"ts": "2026-07-31T07:29:26Z", "run_id": "2026-07-31T07-29-desk", "stage": "collect", "status": "ok", "detail": {"n_events": 4, "window_thin": true, "sports": ["LoL", "CS"]}, "halt": false}
+{"ts": "2026-07-31T07:29:41Z", "run_id": "2026-07-31T07-29-desk", "stage": "stage1", "status": "ok", "detail": {"n": 4, "window_thin": true, "explore": ["CS", "MAP"]}, "halt": false}
+{"ts": "2026-07-31T07:34:21Z", "run_id": "2026-07-31T07-34-desk", "stage": "research", "status": "ok", "detail": {"placeable": 1, "cs": 0, "lol_map": 0, "drx_ml": true}, "halt": false}
+{"ts": "2026-07-31T07:34:21Z", "run_id": "2026-07-31T07-34-desk", "stage": "portfolio", "status": "ok", "detail": {"n": 1, "explore": "thin_LoLML"}, "halt": false}
+{"ts": "2026-07-31T07:34:29Z", "run_id": "2026-07-31T07-34-desk", "stage": "auto_log", "status": "ok", "detail": {"n": 1}, "halt": false}
+{"ts": "2026-07-31T07:34:47Z", "run_id": "2026-07-31T07-34-desk", "stage": "place_these", "status": "ok", "detail": {}, "halt": false}
+{"ts": "2026-07-31T07:34:47Z", "run_id": "2026-07-31T07-34-desk", "stage": "done", "status": "ok", "detail": {"portfolio_n": 1, "bet_id": "ccd2f18b99ce"}, "halt": false}

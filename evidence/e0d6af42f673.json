@@ -1,0 +1,31 @@
+{
+  "bet_id": "e0d6af42f673",
+  "match": "Start vs Viking",
+  "selection": "Totalt antall Viking hjørnespark 6.5: Over 6.5",
+  "label": "Start vs Viking",
+  "p_model": 0.54,
+  "ev": 0.064,
+  "summary": "Portfolio 13:30–18:00 live=yes — 2026-08-01",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.flashscore.com/football/norway/eliteserien/start-viking/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.sofascore.com/football/match/start-viking",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.fotball.no/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-08-01_1330_portfolio.md",
+      "takeaway": "Portfolio 13:30–18:00 live=yes — 2026-08-01"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-08-01_1330_portfolio.md",
+  "grade": "C"
+}

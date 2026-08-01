@@ -16,6 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 BETS = ROOT / "data" / "bets.csv"
 STATE = ROOT / "data" / "state"
 CAL_PATH = STATE / "calibration.jsonl"
+SUMMARY_PATH = STATE / "calibration_summary.json"
+
+# Match engine phase_health defaults (nt.phase_factors.phase_health_cfg)
+CALIBRATION_MIN_N = 15
+CALIBRATION_POOR_BRIER = 0.28
 
 _CAL_RESULTS = frozenset({"win", "loss", "halfwin", "halfloss"})
 
@@ -109,7 +114,119 @@ def write_calibration(
     STATE.mkdir(parents=True, exist_ok=True)
     body = "\n".join(json.dumps(r, ensure_ascii=False) for r in records)
     CAL_PATH.write_text(body + ("\n" if body else ""), encoding="utf-8")
+    write_calibration_summary(records)
     return records
+
+
+def _clamp01(x: float) -> float:
+    return max(0.0, min(1.0, float(x)))
+
+
+def summarize_calibration(
+    records: list[dict[str, Any]] | None = None,
+    *,
+    min_n: int = CALIBRATION_MIN_N,
+    poor_brier: float = CALIBRATION_POOR_BRIER,
+) -> dict[str, Any]:
+    """
+    Brier + phase radar calibration_score from bridge calibration rows.
+
+    Higher score = healthier. Thin sample (n < min_n) → neutral 0.5, cal_poor False.
+    Formula matches engine: score = clamp01(1 - (brier - 0.15) / 0.20).
+    """
+    if records is None:
+        records = []
+        if CAL_PATH.is_file():
+            for ln in CAL_PATH.read_text(encoding="utf-8").splitlines():
+                s = ln.strip()
+                if not s:
+                    continue
+                try:
+                    rec = json.loads(s)
+                except json.JSONDecodeError:
+                    continue
+                if isinstance(rec, dict):
+                    records.append(rec)
+
+    briers: list[float] = []
+    for r in records:
+        p = r.get("p_model")
+        y = r.get("outcome", r.get("y"))
+        if p is None or y is None:
+            continue
+        try:
+            p_f = float(p)
+            y_f = float(y)
+        except (TypeError, ValueError):
+            continue
+        if not (0.0 <= p_f <= 1.0) or not (0.0 <= y_f <= 1.0):
+            continue
+        briers.append((p_f - y_f) ** 2)
+
+    n = len(briers)
+    if n == 0:
+        return {
+            "n": 0,
+            "brier": None,
+            "calibration_score": 0.5,
+            "cal_poor": False,
+            "thin_sample": True,
+            "min_n": int(min_n),
+            "mean_p_model": None,
+            "mean_outcome": None,
+        }
+
+    brier = sum(briers) / n
+    mean_p = sum(float(r.get("p_model") or 0) for r in records if r.get("p_model") is not None) / max(
+        1, sum(1 for r in records if r.get("p_model") is not None)
+    )
+    mean_y = sum(
+        float(r.get("outcome", r.get("y")) or 0)
+        for r in records
+        if r.get("outcome", r.get("y")) is not None
+    ) / max(
+        1,
+        sum(1 for r in records if r.get("outcome", r.get("y")) is not None),
+    )
+
+    if n >= int(min_n):
+        calibration_score = _clamp01(1.0 - (float(brier) - 0.15) / 0.20)
+        cal_poor = float(brier) > float(poor_brier)
+        thin = False
+    else:
+        calibration_score = 0.5
+        cal_poor = False
+        thin = True
+
+    return {
+        "n": n,
+        "brier": round(brier, 4),
+        "calibration_score": round(calibration_score, 4),
+        "cal_poor": bool(cal_poor),
+        "thin_sample": thin,
+        "min_n": int(min_n),
+        "mean_p_model": round(mean_p, 4),
+        "mean_outcome": round(mean_y, 4),
+        "calibration_gap": round(mean_y - mean_p, 4),
+    }
+
+
+def write_calibration_summary(
+    records: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    summary = summarize_calibration(records)
+    STATE.mkdir(parents=True, exist_ok=True)
+    payload = {
+        **summary,
+        "updated_at": _now_iso(),
+        "source": "classic_bridge_notes",
+        "bins": _bin_report(records or []),
+    }
+    SUMMARY_PATH.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return summary
 
 
 def _bin_report(records: list[dict[str, Any]]) -> list[dict[str, Any]]:

@@ -1,31 +1,32 @@
 {
   "ok": true,
-  "collected_at": "2026-07-29T20:01:17Z",
-  "window_from": "22:10",
-  "window_to": "01:00",
+  "collected_at": "2026-08-01T13:51:11Z",
+  "window_from": "16:00",
+  "window_to": "19:00",
   "live": true,
-  "day": "2026-07-29",
-  "n_events": 19,
-  "n_events_collected": 19,
+  "day": "2026-08-01",
+  "n_events": 29,
+  "n_events_collected": 29,
   "by_sport": {
-    "Baseball": 4,
-    "Football": 7,
-    "Tennis": 7,
-    "LoL": 1
+    "Football": 23,
+    "Snooker": 1,
+    "Counter-Strike": 1,
+    "LoL": 2,
+    "Basketball": 2
   },
-  "dump_path": "C:\\Users\\Sander\\Documents\\GitHub\\nt-betting-export\\nt-betting-tracker\\inbox\\odds\\current_odds_2026-07-29_2201.txt",
-  "odds_latest": "C:\\Users\\Sander\\Documents\\GitHub\\nt-betting-export\\data\\odds\\latest.json",
-  "odds_structured": "C:\\Users\\Sander\\Documents\\GitHub\\nt-betting-export\\artifacts\\odds_structured.json",
-  "collection_path": "C:\\Users\\Sander\\Documents\\GitHub\\nt-betting-export\\data\\odds\\collections\\collection_20260729_220117.json",
+  "dump_path": "D:\\Work\\Code\\GitHub\\nt-betting-export\\nt-betting-tracker\\inbox\\odds\\current_odds_2026-08-01_1551.txt",
+  "odds_latest": "D:\\Work\\Code\\GitHub\\nt-betting-export\\data\\odds\\latest.json",
+  "odds_structured": "D:\\Work\\Code\\GitHub\\nt-betting-export\\artifacts\\odds_structured.json",
+  "collection_path": "D:\\Work\\Code\\GitHub\\nt-betting-export\\data\\odds\\collections\\collection_20260801_155111.json",
   "source": "dump_parser_ssot",
   "board_overwritten": true,
   "audits": [
     {
       "mode": "prematch",
       "window": {
-        "now": "2026-07-29T22:00:35.171805+02:00",
-        "min_ko": "2026-07-29T22:10:00+02:00",
-        "max_ko": "2026-07-30T01:00:00+02:00"
+        "now": "2026-08-01T15:50:29.860728+02:00",
+        "min_ko": "2026-08-01T16:00:00+02:00",
+        "max_ko": "2026-08-01T19:00:00+02:00"
       },
       "errors": [],
       "n_roots": 60,
@@ -61,8 +62,8 @@
         "Vannpolo",
         "eSports - Overwatch"
       ],
-      "n_market_groups": 29,
-      "n_events": 7,
+      "n_market_groups": 31,
+      "n_events": 8,
       "depth1_by_sport": {
         "Populære": 26,
         "Prem. League": 1,
@@ -75,7 +76,7 @@
         "Sykkel": 24,
         "Golf": 186,
         "Basketball": 150,
-        "Australsk fotball": 1,
+        "Australsk fotball": 2,
         "Formel 1": 29,
         "Amerikansk fotball": 5,
         "Badminton": 2,
@@ -92,7 +93,7 @@
         "Sandvolleyball": 15,
         "Landhockey": 4,
         "Vannpolo": 6,
-        "eSports - Overwatch": 3,
+        "eSports - Overwatch": 4,
         "eSports - Starcraft 2": 17,
         "Volleyball": 114,
         "Innebandy": 10,
@@ -127,37 +128,35 @@
         "Fotball": 25,
         "Golf": 1,
         "Basketball": 1,
-        "Snooker": 1,
         "Baseball": 3,
-        "LoL": 8,
-        "Tennis": 4
-      },
-      "depth2_fetched": 43,
-      "n_mg_fetched": 29,
-      "mg_sports": {
-        "Fotball": 15,
-        "LoL": 6,
-        "Baseball": 1,
         "Snooker": 1,
-        "Tennis": 4,
+        "LoL": 4,
+        "Tennis": 6,
+        "Counter-Strike": 1
+      },
+      "depth2_fetched": 42,
+      "n_mg_fetched": 31,
+      "mg_sports": {
+        "Fotball": 19,
+        "LoL": 4,
         "Basketball": 1,
-        "Golf": 1
+        "Tennis": 6,
+        "Baseball": 1
       },
       "by_sport": {
-        "Baseball": 2,
-        "LoL": 1,
-        "Tennis": 3,
-        "Football": 1
+        "Football": 5,
+        "LoL": 2,
+        "Basketball": 1
       },
-      "n_events_raw_in_window": 7,
+      "n_events_raw_in_window": 8,
       "full_markets_enrich": {
         "mode": "eventFullMarkets_enrich",
-        "n_in": 7,
-        "n_enriched": 7,
+        "n_in": 8,
+        "n_enriched": 8,
         "n_failed": 0,
         "n_kept_thin": 0,
         "errors": [],
-        "n_targets": 7
+        "n_targets": 8
       }
     },
     {
@@ -166,25 +165,31 @@
         {
           "code": "FBL",
           "name": "Fotball",
-          "numEvents": 8
+          "numEvents": 18
         },
         {
-          "code": "TNS",
-          "name": "Tennis",
-          "numEvents": 3
+          "code": "SNK",
+          "name": "Snooker",
+          "numEvents": 1
         },
         {
-          "code": "BSB",
-          "name": "Baseball",
-          "numEvents": 3
+          "code": "GLF",
+          "name": "Golf",
+          "numEvents": 1
+        },
+        {
+          "code": "CST",
+          "name": "Counter-Strike",
+          "numEvents": 1
         }
       ],
       "errors": [],
-      "n_events": 12,
+      "n_events": 21,
       "by_sport": {
-        "Football": 6,
-        "Tennis": 3,
-        "Baseball": 3
+        "Football": 18,
+        "Snooker": 1,
+        "Golf": 1,
+        "Counter-Strike": 1
       }
     }
   ],

@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
   "source": "classic_skills",
-  "updated_at": "2026-07-29T20:08:48Z",
-  "day": "2026-07-29",
+  "updated_at": "2026-08-01T13:55:34Z",
+  "day": "2026-08-01",
   "deep_queue": [
     {
-      "bet_id": "e53fa3e2cf6f",
-      "match": "CR Vasco da Gama RJ vs Independiente Medellin",
-      "selection": "HUB: CR Vasco da Gama RJ",
-      "grade": "B",
+      "bet_id": "782835d01f62",
+      "match": "Fredrikstad vs Sandefjord",
+      "selection": "Totalt antall mål - Over/Under 2.5: Under 2.5",
+      "grade": "C",
       "has_web_sources": true
     },
     {
-      "bet_id": "2793ca0bf788",
-      "match": "CR Vasco da Gama RJ vs Independiente Medellin",
+      "bet_id": "8afa5686cdd4",
+      "match": "Start vs Viking",
       "selection": "Begge lag scorer: Ja",
-      "grade": "B",
+      "grade": "C",
       "has_web_sources": true
     },
     {
-      "bet_id": "aa5eddf96671",
-      "match": "Michelsen, Alex vs Mannarino, Adrian",
-      "selection": "Totalt antall games 21.5: Over 21.5",
-      "grade": "B",
+      "bet_id": "9a657a068f32",
+      "match": "Start vs Viking",
+      "selection": "Dobbelsjanse 2-veis HU: Start eller Uavgjort",
+      "grade": "C",
       "has_web_sources": true
     },
     {
-      "bet_id": "499843d02317",
-      "match": "San Diego Padres vs Colorado Rockies",
-      "selection": "Handikap 2-veis -1.5 (inkludert ekstra innings): Colorado Rockies +1.5",
-      "grade": "B",
+      "bet_id": "e0d6af42f673",
+      "match": "Start vs Viking",
+      "selection": "Totalt antall Viking hjørnespark 6.5: Over 6.5",
+      "grade": "C",
       "has_web_sources": true
     }
   ],

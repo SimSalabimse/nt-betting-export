@@ -1,0 +1,26 @@
+{
+  "bet_id": "7bd0897f44f8",
+  "match": "Nongshim Redforce vs FEARX",
+  "selection": "Totalt antall kart 2.5: Over 2.5",
+  "label": "Nongshim Redforce vs FEARX",
+  "p_model": 0.55,
+  "ev": 0.056,
+  "summary": "p_model=0.55; EV=+0.056; grade=C; cat=MAP_TOTALS; explore=thin; sources=https://lol.fandom.com/|https://www.flashscore.com/esports/league-of-legends/|https://egamersworld.com/lol; learn_stake=10; learn_mult_sport=1; learn_mult_market=1; lea",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://lol.fandom.com/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.flashscore.com/esports/league-of-legends/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://egamersworld.com/lol",
+      "takeaway": "Stage 2 web source"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "grade": "C"
+}

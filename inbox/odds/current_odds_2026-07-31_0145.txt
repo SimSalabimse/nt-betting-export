@@ -1,0 +1,1805 @@
+HUB
+Chicago Sky
+1.45
+Uavgjort
+14.0
+Connecticut Sun
+2.75
+Sport: Basketball
+Event: Chicago Sky - Connecticut Sun
+Kick-off: 2026-07-31 02:00
+idfoevent: 8489575.1
+Competition: WNBA - USA
+Vinner (inkludert overtid/straffer)
+Chicago Sky
+1.37
+Connecticut Sun
+2.55
+Handikap -5.5 (inkludert overtid)
+Chicago Sky -5.5
+1.77
+Connecticut Sun +5.5
+1.8
+1. omgang - totalt antall over/under 91.5
+Over 91.5
+1.8
+Under 91.5
+1.77
+Totalt 176.5 (inkludert overtid)
+Over 176.5
+1.8
+Under 176.5
+1.77
+
+
+
+HUB
+Toronto Tempo
+5.2
+Uavgjort
+20.0
+Minnesota Lynx
+1.13
+Sport: Basketball
+Event: Toronto Tempo - Minnesota Lynx
+Kick-off: 2026-07-31 02:00
+idfoevent: 8487315.1
+Competition: WNBA - USA
+Vinner (inkludert overtid/straffer)
+Toronto Tempo
+4.7
+Minnesota Lynx
+1.1
+Handikap 12.5 (inkludert overtid)
+Toronto Tempo +12.5
+1.77
+Minnesota Lynx -12.5
+1.8
+1. omgang - totalt antall over/under 96.5
+Over 96.5
+1.85
+Under 96.5
+1.75
+Totalt 186.5 (inkludert overtid)
+Over 186.5
+1.8
+Under 186.5
+1.77
+
+
+
+Vinner
+Kudermetova, Polina
+4.2
+Svitolina, Elina
+1.17
+Sport: Tennis
+Event: Kudermetova, Polina - Svitolina, Elina
+Kick-off: 2026-07-31 02:00
+idfoevent: 8567745.1
+Competition: WTA Washington, USA Women Singles - WTA
+Kudermetova, Polina vinner minimum et sett
+Ja
+2.25
+Nei
+1.52
+Svitolina, Elina vinner minimum et sett
+Ja
+1.06
+Nei
+6.2
+2. Sett - vinner
+Kudermetova, Polina
+3.35
+Svitolina, Elina
+1.25
+1. Sett - vinner
+Kudermetova, Polina
+3.3
+Svitolina, Elina
+1.25
+1. Sett - korrekt resultat
+6-0
+100.0
+2-6
+4.9
+3-6
+4.6
+4-6
+5.3
+5-7
+11.5
+6-7
+12.0
+6-1
+35.0
+6-2
+20.0
+6-3
+13.0
+6-4
+11.0
+7-5
+25.0
+7-6
+20.0
+0-6
+14.5
+1-6
+6.2
+Korrekt resultat (best av 3)
+2-0
+7.2
+2-1
+9.4
+1-2
+4.0
+0-2
+1.52
+Eksakt antall sett (best av 3)
+2
+1.32
+3
+2.9
+Set handikap 2-veis -1.5
+Kudermetova, Polina -1.5
+7.2
+Svitolina, Elina +1.5
+1.06
+Set handikap 2-veis 1.5
+Kudermetova, Polina +1.5
+2.25
+Svitolina, Elina -1.5
+1.52
+Totalt antall games 19.5
+Over 19.5
+1.82
+Under 19.5
+1.82
+Kudermetova, Polina totalt antall games 7.5
+Over 7.5
+1.77
+Under 7.5
+1.87
+Svitolina, Elina totalt antall games 12.5
+Over 12.5
+2.1
+Under 12.5
+1.62
+Game handikap 5.5
+Kudermetova, Polina +5.5
+1.77
+Svitolina, Elina -5.5
+1.87
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.25
+Under 9.5
+1.55
+1. Sett - Game handikap 2.5
+Kudermetova, Polina +2.5
+1.62
+Svitolina, Elina -2.5
+1.7
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Kudermetova, Polina/Kudermetova, Polina
+5.7
+Svitolina, Elina/Kudermetova, Polina
+17.0
+Kudermetova, Polina/Svitolina, Elina
+7.2
+Svitolina, Elina/Svitolina, Elina
+1.32
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+5.4
+Nei
+1.09
+Vinner & total 19.5
+Kudermetova, Polina & Under 19.5
+16.0
+Svitolina, Elina og Under 19.5
+2.0
+Kudermetova, Polina & Over 19.5
+6.4
+Svitolina, Elina og Over 19.5
+2.4
+
+
+
+Vinner
+Conviction
+1.17
+Dorado Gaming
+4.1
+Sport: LoL
+Event: Conviction - Dorado Gaming
+Kick-off: 2026-07-31 02:00
+idfoevent: 8525236.1
+Competition: NACL - Riot LoL
+Kart handikap 2-veis -1.5
+Conviction -1.5
+1.72
+Dorado Gaming +1.5
+1.92
+Totalt antall kart 2.5
+Over 2.5
+2.35
+Under 2.5
+1.5
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.65
+2-1
+2.95
+1-2
+7.6
+0-2
+8.6
+1. Kart - vinner
+Conviction
+1.27
+Dorado Gaming
+3.0
+2. Kart - vinner
+Conviction
+1.3
+Dorado Gaming
+2.85
+
+
+
+HUB
+Caracas FC
+3.05
+Uavgjort
+3.05
+Independiente Santa Fe
+2.2
+Sport: Football
+Event: Caracas FC - Independiente Santa Fe
+Kick-off: 2026-07-31 02:30
+idfoevent: 8489594.1
+Competition: CONMEBOL Sudamericana - International Clubs
+Handikap 3-veis 0:1
+Caracas FC 0:1
+7.4
+Uavgjort 0:1
+4.5
+Independiente Santa Fe 0:1
+1.32
+Handikap 3-veis 1:0
+Caracas FC 1:0
+1.57
+Uavgjort 1:0
+3.75
+Independiente Santa Fe 1:0
+4.5
+Handikap 3-veis 2:0
+Caracas FC 2:0
+1.17
+Uavgjort 2:0
+6.0
+Independiente Santa Fe 2:0
+11.0
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.4
+Under 1.5
+2.55
+Totalt antall mål - over/under 2.5
+Over 2.5
+2.2
+Under 2.5
+1.52
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.9
+Under 3.5
+1.17
+Begge lag scorer
+Ja
+1.95
+Nei
+1.67
+Korrekt resultat
+0-0
+7.8
+4-1
+130.0
+0-2
+9.4
+1-2
+9.4
+2-2
+17.0
+3-2
+50.0
+4-2
+200.0
+0-3
+22.0
+1-3
+22.0
+2-3
+45.0
+3-3
+120.0
+1-0
+8.2
+4-3
+250.0
+0-4
+70.0
+1-4
+70.0
+2-4
+130.0
+3-4
+250.0
+4-4
+250.0
+Annet resultat
+60.0
+2-0
+15.0
+3-0
+45.0
+4-0
+175.0
+0-1
+6.5
+1-1
+5.8
+2-1
+11.5
+3-1
+35.0
+Uavgjort tilbakebetales
+Caracas FC
+2.15
+Independiente Santa Fe
+1.55
+1. omgang - HUB
+Caracas FC
+3.85
+Uavgjort
+1.92
+Independiente Santa Fe
+2.9
+Halvtid/Fulltid
+Caracas FC/Caracas FC
+4.9
+Caracas FC/Draw
+14.0
+Caracas FC/Independiente Santa Fe
+29.0
+Draw/Caracas FC
+6.1
+Uavgjort/Uavgjort
+3.9
+Uavgjort/Independiente Santa Fe
+4.6
+Independiente Santa Fe/Caracas FC
+35.0
+Independiente Santa Fe/Uavgjort
+13.5
+Independiente Santa Fe/Independiente Santa Fe
+3.3
+HUB og totalt antall mål 1.5
+Caracas FC & Under 1.5
+8.2
+Caracas FC & Over 1.5
+4.7
+Uavgjort og Under 1.5
+7.8
+Uavgjort og Over 1.5
+4.8
+Independiente Santa Fe & Under 1.5
+6.5
+Independiente Santa Fe & Over 1.5
+3.15
+HUB & begge lag scorer
+Caracas FC & Yes
+7.8
+Caracas FC & No
+4.7
+Uavgjort og Ja
+4.8
+Uavgjort og Nei
+7.8
+Independiente Santa Fe & Yes
+5.6
+Independiente Santa Fe & No
+3.3
+1. Mål
+Caracas FC
+2.25
+Ingen
+7.8
+Independiente Santa Fe
+1.82
+Caracas FC Totalt 0.5
+Over 0.5
+1.45
+Under 0.5
+2.35
+Caracas FC Totalt 1.5
+Over 1.5
+3.0
+Under 1.5
+1.27
+Caracas FC Totalt 2.5
+Over 2.5
+6.3
+Under 2.5
+1.04
+Independiente Santa Fe Totalt 0.5
+Over 0.5
+1.3
+Under 0.5
+2.9
+Independiente Santa Fe Totalt 1.5
+Over 1.5
+2.35
+Under 1.5
+1.42
+Independiente Santa Fe Totalt 2.5
+Over 2.5
+4.9
+Under 2.5
+1.09
+Hvilke(t) lag scorer
+Ingen
+7.8
+Only Caracas FC
+4.7
+Only Independiente Santa Fe
+3.3
+Begge lag
+1.95
+Caracas FC holder nullen
+Ja
+2.9
+Nei
+1.3
+Independiente Santa Fe holder nullen
+Ja
+2.35
+Nei
+1.45
+Caracas FC vinner og holder nullen
+Ja
+4.7
+Nei
+1.14
+Independiente Santa Fe vinner og holder nullen
+Ja
+3.3
+Nei
+1.25
+Caracas FC vinner begge omganger
+Ja
+7.2
+Nei
+1.02
+Independiente Santa Fe vinner begge omganger
+Ja
+5.7
+Nei
+1.06
+Caracas FC vinner minimum en omgang
+Ja
+2.05
+Nei
+1.6
+Independiente Santa Fe vinner minimum en omgang
+Ja
+1.65
+Nei
+1.95
+Omgang med flest mål
+1. omgang
+3.15
+2. omgang
+2.1
+Minst to med like mange
+3.05
+Caracas FC til å score i begge omganger
+Ja
+4.6
+Nei
+1.11
+Independiente Santa Fe til å score i begge omganger
+Ja
+3.6
+Nei
+1.18
+Begge omganger over 1.5 mål
+Ja
+5.8
+Nei
+1.06
+Begge omganger under 1.5 mål
+Ja
+1.9
+Nei
+1.7
+Når scores 1. mål (10 minutters intervall)
+Fra og med 1. til og med 10. minutt
+5.1
+Ingen
+7.8
+Fra og med 11. til og med 20. minutt
+5.4
+Fra og med 21. til og med 30. minutt
+6.4
+Fra og med 31. til og med 40. minutt
+7.8
+Fra og med 41. til og med 50. minutt
+8.0
+Fra og med 51. til og med 60. minutt
+11.0
+Fra og med 61. til og med 70. minutt
+14.0
+Fra og med 71. til og med 80. minutt
+18.0
+Fra og med 81. minutt og ut ordinær tid
+16.0
+10 min - HUB fra og med 1. til og med 10. minutt
+Caracas FC
+9.8
+Uavgjort
+1.13
+Independiente Santa Fe
+7.6
+1. omgang - uavgjort tilbakebetales
+Caracas FC
+2.05
+Independiente Santa Fe
+1.57
+1. omgang - handikap 3-veis 1:0
+Caracas FC 1:0
+1.35
+Uavgjort 1:0
+3.6
+Independiente Santa Fe 1:0
+10.5
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.47
+Under 0.5
+2.25
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+3.05
+Under 1.5
+1.27
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+6.2
+Under 2.5
+1.04
+1. omgang - Caracas FC totalt 0.5
+Over 0.5
+2.4
+Under 0.5
+1.42
+1. omgang - Independiente Santa Fe totalt 0.5
+Over 0.5
+2.05
+Under 0.5
+1.57
+1. omgang - begge lag scorer
+Ja
+4.5
+Nei
+1.11
+1. omgang - korrekt resultat
+0-0
+2.25
+Øvrige
+25.0
+1-1
+8.6
+2-2
+130.0
+1-0
+5.0
+2-0
+21.0
+2-1
+35.0
+0-1
+3.95
+0-2
+13.5
+1-2
+29.0
+
+
+
+HUB
+CD O´Higgins
+3.9
+Uavgjort
+3.05
+Boca Juniors
+1.9
+Sport: Football
+Event: CD O´Higgins - Boca Juniors
+Kick-off: 2026-07-31 02:30
+idfoevent: 8489591.1
+Competition: CONMEBOL Sudamericana - International Clubs
+Handikap 3-veis 0:1
+CD O´Higgins 0:1
+10.0
+Uavgjort 0:1
+5.1
+Boca Juniors 0:1
+1.22
+Handikap 3-veis 1:0
+CD O´Higgins 1:0
+1.77
+Uavgjort 1:0
+3.55
+Boca Juniors 1:0
+3.65
+Handikap 3-veis 2:0
+CD O´Higgins 2:0
+1.22
+Uavgjort 2:0
+5.3
+Boca Juniors 2:0
+8.2
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.37
+Under 1.5
+2.6
+Totalt antall mål - over/under 2.5
+Over 2.5
+2.2
+Under 2.5
+1.52
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.8
+Under 3.5
+1.18
+Begge lag scorer
+Ja
+1.95
+Nei
+1.65
+Korrekt resultat
+0-0
+7.8
+4-1
+225.0
+0-2
+7.8
+1-2
+8.8
+2-2
+18.0
+3-2
+70.0
+4-2
+250.0
+0-3
+16.0
+1-3
+18.0
+2-3
+40.0
+3-3
+120.0
+1-0
+9.8
+4-3
+250.0
+0-4
+45.0
+1-4
+50.0
+2-4
+110.0
+3-4
+250.0
+4-4
+250.0
+Annet resultat
+45.0
+2-0
+20.0
+3-0
+70.0
+4-0
+250.0
+0-1
+6.1
+1-1
+5.8
+2-1
+14.5
+3-1
+50.0
+Uavgjort tilbakebetales
+CD O´Higgins
+2.65
+Boca Juniors
+1.37
+1. omgang - HUB
+CD O´Higgins
+4.6
+Uavgjort
+2.0
+Boca Juniors
+2.5
+Halvtid/Fulltid
+CD O´Higgins/CD O´Higgins
+6.4
+CD O´Higgins/Uavgjort
+14.5
+CD O´Higgins/Boca Juniors
+27.0
+Uavgjort/CD O´Higgins
+7.4
+Uavgjort/Uavgjort
+3.9
+Uavgjort/Boca Juniors
+4.3
+Boca Juniors/CD O´Higgins
+45.0
+Boca Juniors/Uavgjort
+13.5
+Boca Juniors/Boca Juniors
+2.7
+HUB og totalt antall mål 1.5
+CD O´Higgins & Under 1.5
+9.8
+CD O´Higgins & Over 1.5
+6.3
+Uavgjort og Under 1.5
+7.8
+Uavgjort og Over 1.5
+4.8
+Boca Juniors og Under 1.5
+6.1
+Boca Juniors og Over 1.5
+2.65
+HUB & begge lag scorer
+CD O´Higgins & Yes
+9.8
+CD O´Higgins & No
+5.9
+Uavgjort og Ja
+4.8
+Uavgjort og Nei
+7.8
+Boca Juniors og Ja
+5.0
+Boca Juniors og Nei
+2.85
+1. Mål
+CD O´Higgins
+2.55
+Ingen
+7.8
+Boca Juniors
+1.67
+CD O´Higgins Totalt 0.5
+Over 0.5
+1.55
+Under 0.5
+2.1
+CD O´Higgins Totalt 1.5
+Over 1.5
+3.5
+Under 1.5
+1.2
+CD O´Higgins Totalt 2.5
+Over 2.5
+7.0
+Under 2.5
+1.02
+Boca Juniors Totalt 0.5
+Over 0.5
+1.22
+Under 0.5
+3.25
+Boca Juniors Totalt 1.5
+Over 1.5
+2.1
+Under 1.5
+1.55
+Boca Juniors Totalt 2.5
+Over 2.5
+4.2
+Under 2.5
+1.13
+Hvilke(t) lag scorer
+Ingen
+7.8
+Only CD O´Higgins
+5.9
+Bare Boca Juniors
+2.85
+Begge lag
+1.95
+CD O´Higgins holder nullen
+Ja
+3.25
+Nei
+1.22
+Boca Juniors holder nullen
+Ja
+2.1
+Nei
+1.55
+CD O´Higgins vinner og holder nullen
+Ja
+5.9
+Nei
+1.09
+Boca Juniors vinner og holder nullen
+Ja
+2.85
+Nei
+1.32
+CD O´Higgins vinner begge omganger
+Ja
+7.6
+Nei
+1.01
+Boca Juniors vinner begge omganger
+Ja
+4.9
+Nei
+1.09
+CD O´Higgins vinner minimum en omgang
+Ja
+2.3
+Nei
+1.45
+Boca Juniors vinner minimum en omgang
+Ja
+1.5
+Nei
+2.2
+Omgang med flest mål
+1. omgang
+3.1
+2. omgang
+2.15
+Minst to med like mange
+3.05
+CD O´Higgins til å score i begge omganger
+Ja
+5.2
+Nei
+1.08
+Boca Juniors til å score i begge omganger
+Ja
+3.2
+Nei
+1.25
+Begge omganger over 1.5 mål
+Ja
+5.7
+Nei
+1.06
+Begge omganger under 1.5 mål
+Ja
+1.92
+Nei
+1.67
+Når scores 1. mål (10 minutters intervall)
+Fra og med 1. til og med 10. minutt
+5.0
+Ingen
+7.8
+Fra og med 11. til og med 20. minutt
+5.3
+Fra og med 21. til og med 30. minutt
+6.4
+Fra og med 31. til og med 40. minutt
+7.8
+Fra og med 41. til og med 50. minutt
+8.0
+Fra og med 51. til og med 60. minutt
+11.5
+Fra og med 61. til og med 70. minutt
+14.5
+Fra og med 71. til og med 80. minutt
+19.0
+Fra og med 81. minutt og ut ordinær tid
+17.0
+10 min - HUB fra og med 1. til og med 10. minutt
+CD O´Higgins
+11.5
+Uavgjort
+1.13
+Boca Juniors
+6.8
+1. omgang - uavgjort tilbakebetales
+CD O´Higgins
+2.45
+Boca Juniors
+1.4
+1. omgang - handikap 3-veis 1:0
+CD O´Higgins 1:0
+1.42
+Uavgjort 1:0
+3.3
+Boca Juniors 1:0
+8.2
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.45
+Under 0.5
+2.3
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.95
+Under 1.5
+1.27
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+6.1
+Under 2.5
+1.05
+1. omgang - CD O´Higgins totalt 0.5
+Over 0.5
+2.6
+Under 0.5
+1.35
+1. omgang - Boca Juniors totalt 0.5
+Over 0.5
+1.9
+Under 0.5
+1.7
+1. omgang - begge lag scorer
+Ja
+4.5
+Nei
+1.11
+1. omgang - korrekt resultat
+0-0
+2.3
+Øvrige
+22.0
+1-1
+8.8
+2-2
+130.0
+1-0
+5.7
+2-0
+28.0
+2-1
+45.0
+0-1
+3.55
+0-2
+10.5
+1-2
+27.0
+
+
+
+Vinner
+Cerundolo, Francisco
+1.47
+Gea, Arthur
+2.4
+Sport: Tennis
+Event: Cerundolo, Francisco - Gea, Arthur
+Kick-off: 2026-07-31 03:00
+idfoevent: 8573726.1
+Competition: ATP Los Cabos, Mexico Men Singles - ATP
+Cerundolo, Francisco vinner minimum et sett
+Ja
+1.2
+Nei
+3.8
+Gea, Arthur vinner minimum et sett
+Ja
+1.57
+Nei
+2.2
+2. Sett - vinner
+Cerundolo, Francisco
+1.55
+Gea, Arthur
+2.2
+1. Sett - vinner
+Cerundolo, Francisco
+1.55
+Gea, Arthur
+2.2
+1. Sett - korrekt resultat
+6-0
+40.0
+2-6
+13.5
+3-6
+8.0
+4-6
+7.2
+5-7
+18.0
+6-7
+10.5
+6-1
+11.5
+6-2
+7.4
+6-3
+5.4
+6-4
+5.4
+7-5
+13.0
+7-6
+8.6
+0-6
+100.0
+1-6
+24.0
+Korrekt resultat (best av 3)
+2-0
+2.2
+2-1
+3.8
+1-2
+5.6
+0-2
+4.0
+Eksakt antall sett (best av 3)
+2
+1.5
+3
+2.3
+Set handikap 2-veis -1.5
+Cerundolo, Francisco -1.5
+2.2
+Gea, Arthur +1.5
+1.57
+Set handikap 2-veis 1.5
+Cerundolo, Francisco +1.5
+1.2
+Gea, Arthur -1.5
+4.0
+Totalt antall games 22.5
+Over 22.5
+1.92
+Under 22.5
+1.72
+Cerundolo, Francisco totalt antall games 12.5
+Over 12.5
+1.85
+Under 12.5
+1.77
+Gea, Arthur totalt antall games 11.5
+Over 11.5
+1.7
+Under 11.5
+1.95
+Game handikap -3.5
+Cerundolo, Francisco -3.5
+1.95
+Gea, Arthur +3.5
+1.72
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.82
+Under 9.5
+1.8
+1. Sett - Game handikap -1.5
+Cerundolo, Francisco -1.5
+1.62
+Gea, Arthur +1.5
+1.72
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Cerundolo, Francisco/Cerundolo, Francisco
+1.75
+Gea, Arthur/Cerundolo, Francisco
+7.0
+Cerundolo, Francisco/Gea, Arthur
+10.0
+Gea, Arthur/Gea, Arthur
+3.05
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+7.6
+Nei
+1.03
+Vinner & total 22.5
+Cerundolo, Francisco og Under 22.5
+2.5
+Gea, Arthur & Under 22.5
+4.9
+Cerundolo, Francisco og Over 22.5
+3.15
+Gea, Arthur & Over 22.5
+4.5
+
+
+
+Vinner
+San Diego Padres
+1.53
+San Francisco Giants
+2.24
+Sport: Baseball
+Event: San Diego Padres - San Francisco Giants
+Kick-off: 2026-07-31 03:40
+idfoevent: 8489530.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+San Diego Padres -1.5
+2.1
+San Francisco Giants +1.5
+1.61
+Totalt 8.5 (inkludert ekstra innings)
+Over 8.5
+1.91
+Under 8.5
+1.74
+San Diego Padres totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.91
+Under 4.5
+1.74
+San Francisco Giants totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.87
+Under 3.5
+1.77
+1. Inning - total 0.5
+Over 0.5
+1.85
+Under 0.5
+1.79
+
+
+
+Vinner
+Athletics
+2.4
+Boston Red Sox
+1.46
+Sport: Baseball
+Event: Athletics - Boston Red Sox
+Kick-off: 2026-07-31 03:40
+idfoevent: 8489527.1
+Competition: MLB - USA
+Handikap 2-veis 1.5 (inkludert ekstra innings)
+Athletics +1.5
+1.89
+Boston Red Sox -1.5
+1.75
+Totalt 9.5 (inkludert ekstra innings)
+Over 9.5
+1.72
+Under 9.5
+1.93
+Athletics totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.66
+Under 3.5
+2.01
+Boston Red Sox totalt 5.5 (inkludert ekstra innings)
+Over 5.5
+1.77
+Under 5.5
+1.87
+1. Inning - total 0.5
+Over 0.5
+1.65
+Under 0.5
+2.03
+
+
+
+HUB
+Las Vegas Aces
+1.57
+Uavgjort
+12.5
+New York Liberty
+2.4
+Sport: Basketball
+Event: Las Vegas Aces - New York Liberty
+Kick-off: 2026-07-31 04:00
+idfoevent: 8489568.1
+Competition: WNBA - USA
+Vinner (inkludert overtid/straffer)
+Las Vegas Aces
+1.5
+New York Liberty
+2.25
+Handikap -3.5 (inkludert overtid)
+Las Vegas Aces -3.5
+1.75
+New York Liberty +3.5
+1.82
+1. omgang - totalt antall over/under 88.5
+Over 88.5
+1.77
+Under 88.5
+1.8
+Totalt 181.5 (inkludert overtid)
+Over 181.5
+1.77
+Under 181.5
+1.82
+
+
+
+Vinner
+Wong, Coleman
+2.4
+Brooksby, Jenson
+1.45
+Sport: Tennis
+Event: Wong, Coleman - Brooksby, Jenson
+Kick-off: 2026-07-31 04:00
+idfoevent: 8573727.1
+Competition: ATP Los Cabos, Mexico Men Singles - ATP
+Wong, Coleman vinner minimum et sett
+Ja
+1.55
+Nei
+2.2
+Brooksby, Jenson vinner minimum et sett
+Ja
+1.18
+Nei
+3.85
+1. Sett - vinner
+Wong, Coleman
+2.2
+Brooksby, Jenson
+1.55
+2. Sett - vinner
+Wong, Coleman
+2.2
+Brooksby, Jenson
+1.55
+1. Sett - korrekt resultat
+6-0
+100.0
+2-6
+8.2
+3-6
+5.3
+4-6
+5.1
+5-7
+13.0
+6-7
+7.4
+6-1
+29.0
+6-2
+15.0
+6-3
+8.0
+6-4
+7.0
+7-5
+18.0
+7-6
+9.0
+0-6
+50.0
+1-6
+14.0
+Korrekt resultat (best av 3)
+2-0
+4.0
+2-1
+5.5
+1-2
+3.7
+0-2
+2.2
+Eksakt antall sett (best av 3)
+2
+1.52
+3
+2.25
+Set handikap 2-veis -1.5
+Wong, Coleman -1.5
+4.0
+Brooksby, Jenson +1.5
+1.18
+Set handikap 2-veis 1.5
+Wong, Coleman +1.5
+1.55
+Brooksby, Jenson -1.5
+2.2
+Totalt antall games 22.5
+Over 22.5
+1.9
+Under 22.5
+1.75
+Wong, Coleman totalt antall games 11.5
+Over 11.5
+1.65
+Under 11.5
+2.0
+Brooksby, Jenson totalt antall games 12.5
+Over 12.5
+1.77
+Under 12.5
+1.87
+Game handikap 2.5
+Wong, Coleman +2.5
+1.92
+Brooksby, Jenson -2.5
+1.72
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.72
+Under 9.5
+1.92
+1. Sett - Game handikap 1.5
+Wong, Coleman +1.5
+1.67
+Brooksby, Jenson -1.5
+1.67
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Wong, Coleman/Wong, Coleman
+3.1
+Brooksby, Jenson/Wong, Coleman
+10.0
+Wong, Coleman/Brooksby, Jenson
+7.0
+Brooksby, Jenson/Brooksby, Jenson
+1.75
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+8.4
+Nei
+1.02
+Vinner & total 22.5
+Wong, Coleman & Under 22.5
+5.1
+Brooksby, Jenson & Under 22.5
+2.55
+Wong, Coleman & Over 22.5
+4.5
+Brooksby, Jenson & Over 22.5
+3.1
+
+
+
+Vinner
+Los Angeles Dodgers
+1.58
+Seattle Mariners
+2.14
+Sport: Baseball
+Event: Los Angeles Dodgers - Seattle Mariners
+Kick-off: 2026-07-31 04:10
+idfoevent: 8489526.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Los Angeles Dodgers -1.5
+2.15
+Seattle Mariners +1.5
+1.57
+Totalt 8.5 (inkludert ekstra innings)
+Over 8.5
+1.77
+Under 8.5
+1.87
+Los Angeles Dodgers totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.85
+Under 4.5
+1.78
+Seattle Mariners totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.74
+Under 3.5
+1.9
+1. Inning - total 0.5
+Over 0.5
+1.82
+Under 0.5
+1.81
+
+
+
+Vinner
+Shapovalov, Denis
+1.42
+Svrcina, Dalibor
+2.55
+Sport: Tennis
+Event: Shapovalov, Denis - Svrcina, Dalibor
+Kick-off: 2026-07-31 04:10
+idfoevent: 8573728.1
+Competition: ATP Los Cabos, Mexico Men Singles - ATP
+Shapovalov, Denis vinner minimum et sett
+Ja
+1.17
+Nei
+4.0
+Svrcina, Dalibor vinner minimum et sett
+Ja
+1.62
+Nei
+2.05
+1. Sett - vinner
+Shapovalov, Denis
+1.5
+Svrcina, Dalibor
+2.35
+2. Sett - vinner
+Shapovalov, Denis
+1.5
+Svrcina, Dalibor
+2.3
+1. Sett - korrekt resultat
+6-0
+29.0
+2-6
+13.0
+3-6
+8.6
+4-6
+7.6
+5-7
+18.0
+6-7
+12.5
+6-1
+9.8
+6-2
+6.7
+6-3
+5.4
+6-4
+5.5
+7-5
+12.5
+7-6
+9.8
+0-6
+80.0
+1-6
+23.0
+Korrekt resultat (best av 3)
+2-0
+2.05
+2-1
+3.75
+1-2
+6.0
+0-2
+4.2
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.35
+Set handikap 2-veis -1.5
+Shapovalov, Denis -1.5
+2.05
+Svrcina, Dalibor +1.5
+1.62
+Set handikap 2-veis 1.5
+Shapovalov, Denis +1.5
+1.17
+Svrcina, Dalibor -1.5
+4.2
+Totalt antall games 21.5
+Over 21.5
+1.8
+Under 21.5
+1.85
+Shapovalov, Denis totalt antall games 12.5
+Over 12.5
+1.92
+Under 12.5
+1.72
+Svrcina, Dalibor totalt antall games 11.5
+Over 11.5
+1.82
+Under 11.5
+1.82
+Game handikap -3.5
+Shapovalov, Denis -3.5
+1.8
+Svrcina, Dalibor +3.5
+1.82
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.95
+Under 9.5
+1.72
+1. Sett - Game handikap -1.5
+Shapovalov, Denis -1.5
+1.55
+Svrcina, Dalibor +1.5
+1.8
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Shapovalov, Denis/Shapovalov, Denis
+1.67
+Svrcina, Dalibor/Shapovalov, Denis
+7.0
+Shapovalov, Denis/Svrcina, Dalibor
+11.0
+Svrcina, Dalibor/Svrcina, Dalibor
+3.25
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.8
+Nei
+1.05
+Vinner & total 21.5
+Shapovalov, Denis & Under 21.5
+2.55
+Svrcina, Dalibor & Under 21.5
+5.9
+Shapovalov, Denis & Over 21.5
+2.8
+Svrcina, Dalibor & Over 21.5
+4.4
+
+
+
+Vinner
+Norrie, Cameron
+1.32
+Tomic, Bernard
+2.85
+Sport: Tennis
+Event: Norrie, Cameron - Tomic, Bernard
+Kick-off: 2026-07-31 06:00
+idfoevent: 8573729.1
+Competition: ATP Los Cabos, Mexico Men Singles - ATP
+Norrie, Cameron vinner minimum et sett
+Ja
+1.13
+Nei
+4.7
+Tomic, Bernard vinner minimum et sett
+Ja
+1.75
+Nei
+1.9
+1. Sett - vinner
+Norrie, Cameron
+1.42
+Tomic, Bernard
+2.55
+2. Sett - vinner
+Norrie, Cameron
+1.42
+Tomic, Bernard
+2.55
+1. Sett - korrekt resultat
+6-0
+40.0
+2-6
+19.0
+3-6
+8.8
+4-6
+8.4
+5-7
+21.0
+6-7
+10.5
+6-1
+11.5
+6-2
+6.7
+6-3
+5.1
+6-4
+4.7
+7-5
+12.5
+7-6
+7.6
+0-6
+100.0
+1-6
+35.0
+Korrekt resultat (best av 3)
+2-0
+1.9
+2-1
+3.6
+1-2
+6.6
+0-2
+5.0
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.4
+Set handikap 2-veis -1.5
+Norrie, Cameron -1.5
+1.9
+Tomic, Bernard +1.5
+1.75
+Set handikap 2-veis 1.5
+Norrie, Cameron +1.5
+1.13
+Tomic, Bernard -1.5
+5.0
+Totalt antall games 22.5
+Over 22.5
+1.92
+Under 22.5
+1.72
+Norrie, Cameron totalt antall games 12.5
+Over 12.5
+1.77
+Under 12.5
+1.87
+Tomic, Bernard totalt antall games 10.5
+Over 10.5
+1.77
+Under 10.5
+1.87
+Game handikap -3.5
+Norrie, Cameron -3.5
+1.72
+Tomic, Bernard +3.5
+1.92
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.8
+Under 9.5
+1.85
+1. Sett - Game handikap -1.5
+Norrie, Cameron -1.5
+1.52
+Tomic, Bernard +1.5
+1.85
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Norrie, Cameron/Norrie, Cameron
+1.55
+Tomic, Bernard/Norrie, Cameron
+6.7
+Norrie, Cameron/Tomic, Bernard
+12.0
+Tomic, Bernard/Tomic, Bernard
+3.85
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+8.0
+Nei
+1.03
+Vinner & total 22.5
+Norrie, Cameron og Under 22.5
+2.2
+Tomic, Bernard & Under 22.5
+6.7
+Norrie, Cameron og Over 22.5
+2.9
+Tomic, Bernard & Over 22.5
+5.1
+
+
+
+Vinner
+Drx Challengers
+1.45
+Brion Challengers
+2.4
+Sport: LoL
+Event: Drx Challengers - Brion Challengers
+Kick-off: 2026-07-31 07:00
+idfoevent: 8527715.1
+Competition: LCK CL - KeSPA LoL
+Kart handikap 2-veis -1.5
+Drx Challengers -1.5
+2.4
+Brion Challengers +1.5
+1.47
+Totalt antall kart 2.5
+Over 2.5
+2.0
+Under 2.5
+1.67
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.35
+2-1
+3.1
+1-2
+4.5
+0-2
+4.6
+1. Kart - vinner
+Drx Challengers
+1.52
+Brion Challengers
+2.15
+2. Kart - vinner
+Drx Challengers
+1.55
+Brion Challengers
+2.1
+
+
+
+Vinner
+Soopers Challengers
+2.1
+KT Rolster Challengers
+1.6
+Sport: LoL
+Event: Soopers Challengers - KT Rolster Challengers
+Kick-off: 2026-07-31 07:00
+idfoevent: 8527719.1
+Competition: LCK CL - KeSPA LoL
+Kart handikap 2-veis 1.5
+Soopers Challengers +1.5
+1.37
+KT Rolster Challengers -1.5
+2.65
+Totalt antall kart 2.5
+Over 2.5
+1.95
+Under 2.5
+1.7
+Korrekt resultat (Kart) (Best av 3)
+2-0
+3.85
+2-1
+4.0
+1-2
+3.25
+0-2
+2.65
+2. Kart - vinner
+Soopers Challengers
+1.95
+KT Rolster Challengers
+1.65
+1. Kart - vinner
+Soopers Challengers
+2.0
+KT Rolster Challengers
+1.62
+
+
+
+Vinner
+Trump, Judd
+1.57
+Yize, Wu
+2.15
+Sport: Snooker
+Event: Trump, Judd - Yize, Wu
+Kick-off: 2026-07-31 08:00
+idfoevent: 8574983.1
+Competition: Shanghai Masters - International
+Antall partier 16.5
+Over 16.5
+1.85
+Under 16.5
+1.77
+Parti handikap -1.5
+Trump, Judd -1.5
+1.8
+Yize, Wu +1.5
+1.85
+1. Parti - Vinner
+Trump, Judd
+1.75
+Yize, Wu
+1.9

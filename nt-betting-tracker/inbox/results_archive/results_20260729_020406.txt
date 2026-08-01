@@ -1,6 +1,0 @@
-# RESULTS — process before new odds
-# Freeform → structured 2026-07-29
-
-2026-07-29 | Detroit Tigers vs Baltimore Orioles | Vinner (inkludert ekstra innings): Detroit Tigers | Win | 6.20
-2026-07-29 | AA Ponte Preta SP vs Athletic Club Sjdr MG | HUB: Athletic Club Sjdr MG | Loss | -10
-2026-07-29 | Starodubtseva, Yuliia vs Stephens, Sloane | Vinner: Starodubtseva, Yuliia | Win | 4.00

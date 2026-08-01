@@ -1,0 +1,31 @@
+{
+  "bet_id": "c4fc2d684034",
+  "match": "Derry City vs HNK Rijeka",
+  "selection": "HUB: HNK Rijeka",
+  "label": "Derry City vs HNK Rijeka",
+  "p_model": 0.63,
+  "ev": 0.052,
+  "summary": "Settlement batch — desk-run 2026-07-30 ~21:50",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.sportytrader.com/en/betting-tips/derry-city-hnk-rijeka-361988/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://tips.gg/article/derry-city-vs-rijeka-30-07-2026/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.uefa.com/uefaconferenceleague/match/2048768--derry-vs-rijeka/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 ~21:50"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+  "grade": "C"
+}

@@ -1,0 +1,31 @@
+{
+  "bet_id": "2572a78c11f6",
+  "match": "Washington Mystics vs Dallas Wings",
+  "selection": "Handikap 2.5 (inkludert overtid): Washington Mystics +2.5",
+  "label": "Washington Mystics vs Dallas Wings",
+  "p_model": 0.58,
+  "ev": 0.056,
+  "summary": "Settlement — before desk-run 04:00–14:00 (2026-08-01)",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.espn.com/wnba/game/_/gameId/401857103/wings-mystics",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.oursportscentral.com/services/releases/game-preview-dallas-wings-at-washington-mystics-game-29-july-31/n-6394902",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.covers.com/sport/basketball/wnba/matchup/374055/odds",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_0400.md",
+      "takeaway": "Settlement — before desk-run 04:00–14:00 (2026-08-01)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_0400.md",
+  "grade": "C"
+}

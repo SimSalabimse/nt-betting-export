@@ -5,7 +5,7 @@
   "label": "CR Vasco da Gama RJ vs Independiente Medellin",
   "p_model": 0.55,
   "ev": 0.056,
-  "summary": "Round 2026-07-29_1236 — auto-logged portfolio",
+  "summary": "Settlement batch — desk-run 2026-07-30 07:00–13:00",
   "failure_modes": "Variance; odds movement; unaccounted injuries.",
   "sources": [
     {
@@ -17,11 +17,11 @@
       "takeaway": "Stage 2 web source"
     },
     {
-      "url": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
-      "takeaway": "Round 2026-07-29_1236 — auto-logged portfolio"
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_0700.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 07:00–13:00"
     }
   ],
   "schema": "classic_bridge_v1",
-  "round_path": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_0700.md",
   "grade": "B"
 }

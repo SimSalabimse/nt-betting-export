@@ -373,7 +373,49 @@ def figures_from_rows(rows: list[dict]) -> dict:
     }
 
 
-def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
+def _open_risk_concentration(rows: list[dict] | None) -> dict:
+    """Largest single-sport share of open stake (Pending + ConfirmedPlaced)."""
+    from collections import defaultdict
+
+    by_sport: dict[str, float] = defaultdict(float)
+    total = 0.0
+    for r in rows or []:
+        res = (r.get("result") or "").strip().lower().replace(" ", "").replace("_", "")
+        if res not in ("pending", "confirmedplaced"):
+            continue
+        try:
+            st = float(r.get("stake_nok") or 0)
+        except (TypeError, ValueError):
+            st = 0.0
+        if st <= 0:
+            continue
+        sp = (r.get("sport") or "(unknown)").strip().lower() or "(unknown)"
+        by_sport[sp] += st
+        total += st
+    if total <= 0:
+        return {
+            "open_risk_concentration": 0.0,
+            "top_open_sport": None,
+            "top_open_share": 0.0,
+            "open_stake_total": 0.0,
+        }
+    top_sp, top_st = max(by_sport.items(), key=lambda kv: kv[1])
+    share = top_st / total
+    return {
+        "open_risk_concentration": round(share, 4),
+        "top_open_sport": top_sp,
+        "top_open_share": round(share, 4),
+        "open_stake_total": round(total, 2),
+    }
+
+
+def pick_phase(
+    equity: float,
+    settled: int,
+    *,
+    rows: list[dict] | None = None,
+    cal: dict | None = None,
+) -> tuple[str, str, dict]:
     # Ascending by enter_equity — last match wins (equity-primary).
     ladder = [
         # pid, label, enter_eq, enter_settled, smin, smax, max_bets, max_dbl, risk_pct, floor, ceil
@@ -405,6 +447,57 @@ def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
     # LuminaNT reads 0..1 fields (progress_inside_phase, phase_state.equity_score).
     # equity_progress_pct stays 0..100 for classic docs / bankroll plan markdown.
     prog_01 = round(float(prog) / 100.0, 4)
+
+    # Calibration health (from notes p_model vs outcome) — not a hardcoded neutral.
+    if cal is None:
+        try:
+            from nt_bridge.commands.calibrate import summarize_calibration  # type: ignore
+
+            cal = summarize_calibration()
+        except Exception:  # noqa: BLE001
+            cal = {
+                "n": 0,
+                "brier": None,
+                "calibration_score": 0.5,
+                "cal_poor": False,
+                "thin_sample": True,
+                "min_n": 15,
+            }
+    cal_n = int(cal.get("n") or 0)
+    cal_score = float(cal.get("calibration_score") if cal.get("calibration_score") is not None else 0.5)
+    cal_poor = bool(cal.get("cal_poor"))
+    thin = bool(cal.get("thin_sample", cal_n < int(cal.get("min_n") or 15)))
+    brier = cal.get("brier")
+
+    conc = _open_risk_concentration(rows)
+    conc_share = float(conc.get("open_risk_concentration") or 0.0)
+    # Same block heuristic as engine: high concentration or poor calibration.
+    high_odds_stress = conc_share + 1e-12 >= 0.55 or cal_poor
+
+    reasons = [
+        f"equity_phase={pid} (equity {equity:.2f})",
+        f"settled_count={settled}",
+        f"peak_equity={equity:.2f}",
+        f"progress_inside_phase={prog_01} ({prog}% of band to {next_pid or 'top'})",
+        "synced from classic skills ledger via scripts/sync_to_luminant.py",
+    ]
+    if thin:
+        reasons.append(
+            f"calibration: thin sample n={cal_n}/{cal.get('min_n', 15)} (neutral score)"
+        )
+    elif brier is not None:
+        reasons.append(
+            f"calibration: n={cal_n} brier={float(brier):.3f} score={cal_score:.2f}"
+            + (" POOR" if cal_poor else "")
+        )
+    if conc.get("open_stake_total"):
+        reasons.append(
+            f"open_risk: top_sport={conc.get('top_open_sport')} "
+            f"share={conc_share:.0%} stake={conc.get('open_stake_total')}"
+        )
+    if high_odds_stress:
+        reasons.append("phase_health: high_odds_stress_block (concentration/calibration)")
+
     phase = {
         "phase_id": pid,
         "phase_hard_id": pid,
@@ -428,26 +521,34 @@ def pick_phase(equity: float, settled: int) -> tuple[str, str, dict]:
         "rolling_roi": None,
         "peak_equity_nok": float(equity),
         "drawdown_from_peak_pct": 0.0,
-        "reasons": [
-            f"equity_phase={pid} (equity {equity:.2f})",
-            f"settled_count={settled}",
-            f"peak_equity={equity:.2f}",
-            f"progress_inside_phase={prog_01} ({prog}% of band to {next_pid or 'top'})",
-            "synced from classic skills ledger via scripts/sync_to_luminant.py",
-        ],
+        "reasons": reasons,
         "equity_nok": float(equity),
         "settled_count": settled,
         "phase_model": "classic_bridge_v1",
         "research_only": False,
-        "high_odds_stress_block": False,
-        # Bankroll plan radar (phaseRadar.ts) — higher equity_score = farther along phase path
+        "high_odds_stress_block": high_odds_stress,
+        # Bankroll plan radar (phaseRadar.ts) — higher score = healthier
         "phase_state": {
             "equity_score": prog_01,
             "dd_score": 1.0,
             "process_error_rate_14d": 0.0,
             "process_health_score": 1.0,
-            "calibration_score": 0.5,
-            "open_risk_concentration": 0.0,
+            "calibration_score": round(cal_score, 4),
+            "open_risk_concentration": conc_share,
+            "high_odds_stress_block": high_odds_stress,
+            "force_process_health": False,
+            "raw": {
+                "cal_n": cal_n,
+                "brier": brier,
+                "cal_poor": cal_poor,
+                "thin_sample": thin,
+                "calibration_min_n": int(cal.get("min_n") or 15),
+                "top_open_sport": conc.get("top_open_sport"),
+                "top_open_share": conc.get("top_open_share"),
+                "open_stake_total": conc.get("open_stake_total"),
+                "n_reviews_14d": 0,
+                "n_process_error_14d": 0,
+            },
         },
     }
     return pid, lab, phase
@@ -937,8 +1038,14 @@ def write_state(figs: dict, phase: dict) -> dict:
         "drawdown_from_peak": 0.0,
         "size_mode": "NORMAL",
         "size_mode_capital": "NORMAL",
-        "research_only": False,
-        "high_odds_stress_block": False,
+        "research_only": bool(phase.get("research_only")),
+        "high_odds_stress_block": bool(phase.get("high_odds_stress_block")),
+        "phase_health": {
+            "process_health_until": phase.get("process_health_until"),
+            "process_health_action": phase.get("process_health_action"),
+            "process_health_reason": phase.get("process_health_reason"),
+            "phase_state": phase.get("phase_state") or {},
+        },
         "freeze_manual": False,
         "dd_frozen": False,
         "week_id": week,
@@ -1133,7 +1240,32 @@ def sync() -> dict:
     rows = classic_to_luminant_rows(classic)
     write_bets_csv(rows)
     figs = figures_from_rows(rows)
-    _pid, _lab, phase = pick_phase(figs["equity_nok"], figs["settled_count"])
+
+    # Calibration first so phase radar gets a real Brier score (not hardcoded 0.5).
+    cal_summary: dict | None = None
+    try:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        from nt_bridge.commands.calibrate import (  # type: ignore
+            summarize_calibration,
+            write_calibration,
+        )
+
+        cal_records = write_calibration()
+        cal_summary = summarize_calibration(cal_records)
+    except Exception as exc:  # noqa: BLE001
+        print(f"calibration rebuild skipped: {exc}", file=sys.stderr)
+        cal_path = STATE / "calibration.jsonl"
+        if not cal_path.exists():
+            STATE.mkdir(parents=True, exist_ok=True)
+            cal_path.write_text("", encoding="utf-8")
+
+    _pid, _lab, phase = pick_phase(
+        figs["equity_nok"],
+        figs["settled_count"],
+        rows=rows,
+        cal=cal_summary,
+    )
     risk = write_state(figs, phase)
     write_bankroll_plan_doc(figs, phase, risk)
 
@@ -1234,18 +1366,7 @@ def sync() -> dict:
     write_place_these(rows)
     write_evidence_stubs(rows)
 
-    # Calibration from notes p_model (settled Win/Loss); bridge display only
-    try:
-        if str(ROOT) not in sys.path:
-            sys.path.insert(0, str(ROOT))
-        from nt_bridge.commands.calibrate import write_calibration  # type: ignore
-
-        write_calibration()  # reads data/bets.csv just written
-    except Exception as exc:  # noqa: BLE001
-        print(f"calibration rebuild skipped: {exc}", file=sys.stderr)
-        cal_path = STATE / "calibration.jsonl"
-        if not cal_path.exists():
-            cal_path.write_text("", encoding="utf-8")
+    # Calibration already rebuilt before write_state (phase radar needs live score).
 
     ensure_docs_stubs()
     (ROOT / "artifacts").mkdir(parents=True, exist_ok=True)

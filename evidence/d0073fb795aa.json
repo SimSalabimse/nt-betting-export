@@ -1,0 +1,31 @@
+{
+  "bet_id": "d0073fb795aa",
+  "match": "Manchester City vs Inter",
+  "selection": "HUB: Inter",
+  "label": "Manchester City vs Inter",
+  "p_model": 0.39,
+  "ev": 0.073,
+  "summary": "Settlement — before desk-run 16:00–19:00",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.bbc.com/sport/football",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.skysports.com/football",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.transfermarkt.com/manchester-city/startseite/verein/281",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_1600.md",
+      "takeaway": "Settlement — before desk-run 16:00–19:00"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_1600.md",
+  "grade": "C"
+}

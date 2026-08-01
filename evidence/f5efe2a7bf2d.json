@@ -1,0 +1,18 @@
+{
+  "bet_id": "f5efe2a7bf2d",
+  "match": "Weibo Gaming vs Shenzhen Ninjas In Pyjamas",
+  "selection": "Vinner: Weibo Gaming",
+  "label": "Weibo Gaming vs Shenzhen Ninjas In Pyjamas",
+  "p_model": 0.7,
+  "ev": 0.05,
+  "summary": "p_model=0.70; EV=+0.050; grade=B; cat=LoLML; sources=https://lol.fandom.com/wiki/Weibo_Gaming|NO_WEB=partial_lpl_preview",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://lol.fandom.com/wiki/Weibo_Gaming",
+      "takeaway": "Stage 2 web source"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "grade": "B"
+}

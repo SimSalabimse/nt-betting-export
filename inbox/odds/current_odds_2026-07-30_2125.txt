@@ -1,0 +1,2405 @@
+Vinner
+Gerard, Ryan
+7.75
+Fowler, Rickie
+7.75
+Sport: Golf
+LIVE
+Event: Rocket Classic
+Kick-off: 2026-07-30 02:00
+idfoevent: 8565141.1
+Competition: PGA Tour 2026 - Men
+
+
+
+Vinner
+Tjen, Janice
+7.25
+Kalinskaya, Anna
+1.04
+Sport: Tennis
+LIVE
+Event: Tjen, Janice - Kalinskaya, Anna
+Kick-off: 2026-07-30 19:00
+idfoevent: 8569251.1
+Competition: WTA Washington, USA Women Singles - WTA
+
+
+
+Vinner
+Kaufland Hangry Knights
+1.22
+VfB eSports
+3.6
+Sport: LoL
+LIVE
+Event: Kaufland Hangry Knights - VfB eSports
+Kick-off: 2026-07-30 19:00
+idfoevent: 8545493.1
+Competition: Prime League - Riot LoL
+
+
+
+Vinner
+Minnesota Twins
+7.25
+Kansas City Royals
+1.05
+Sport: Baseball
+LIVE
+Event: Minnesota Twins - Kansas City Royals
+Kick-off: 2026-07-30 19:40
+idfoevent: 8489966.1
+Competition: MLB - USA
+
+
+
+HUB
+Dinamo Kyiv
+42.0
+Uavgjort
+21.0
+Dinamo Kyiv
+42.0
+Sport: Football
+LIVE
+Event: PAOK - Dinamo Kyiv
+Kick-off: 2026-07-30 19:45
+idfoevent: 8565159.1
+Competition: Internasjonal klubb - UEFA Europa League
+Lag til å score 3. mål
+PAOK
+3.4
+Ingen
+1.7
+Dinamo Kyiv
+4.2
+Handikap 3-veis 0:2
+PAOK -2
+3.65
+Uavgjort -2
+1.58
+Dinamo Kyiv +2
+4.7
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.95
+Under 2.5
+1.7
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+5.7
+Under 3.5
+1.06
+Begge lag scorer
+Ja
+3.5
+Nei
+1.2
+
+
+
+HUB
+CSKA Sofia
+3.9
+Uavgjort
+1.62
+FK Qarabag
+4.1
+Sport: Football
+LIVE
+Event: CSKA Sofia - FK Qarabag
+Kick-off: 2026-07-30 20:00
+idfoevent: 8565157.1
+Competition: Internasjonal klubb - UEFA Europa League
+Lag til å score 1. mål
+CSKA Sofia
+3.4
+Ingen
+1.82
+FK Qarabag
+3.5
+Handikap 3-veis 0:1
+CSKA Sofia -1
+18.0
+Uavgjort -1
+4.4
+FK Qarabag +1
+1.22
+Totalt antall mål - Over/Under 0.5
+Over 0.5
+1.8
+Under 0.5
+1.82
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+4.6
+Under 1.5
+1.11
+Begge lag scorer
+Ja
+6.9
+Nei
+1.03
+
+
+
+HUB
+Vojvodina
+40.0
+Uavgjort
+29.0
+Vojvodina
+40.0
+Sport: Football
+LIVE
+Event: Ajax - Vojvodina
+Kick-off: 2026-07-30 20:00
+idfoevent: 8570431.1
+Competition: UEFA Conference League - Europe
+Lag til å score 5. mål
+Ajax
+1.6
+Ingen
+2.95
+Vojvodina
+6.4
+Handikap 3-veis 0:3
+Ajax -3
+3.75
+Uavgjort -3
+2.65
+Vojvodina +3
+2.1
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+1.3
+Under 4.5
+2.95
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+2.55
+Under 5.5
+1.38
+Totalt antall mål - Over/Under 6.5
+Over 6.5
+5.8
+Under 6.5
+1.06
+
+
+
+HUB
+IF Vestri
+9.5
+Uavgjort
+2.0
+Rigas Futbola Skola
+1.92
+Sport: Football
+LIVE
+Event: IF Vestri - Rigas Futbola Skola
+Kick-off: 2026-07-30 20:00
+idfoevent: 8570425.1
+Competition: UEFA Conference League - Europe
+Lag til å score 3. mål
+IF Vestri
+6.3
+Ingen
+2.3
+Rigas Futbola Skola
+1.87
+Handikap 3-veis 1:0
+IF Vestri +1
+1.75
+Uavgjort +1
+2.8
+Rigas Futbola Skola -1
+5.2
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.48
+Under 2.5
+2.3
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+3.25
+Under 3.5
+1.23
+
+
+
+HUB
+Shkendija
+1.07
+Uavgjort
+6.5
+NK Bravo
+32.0
+Sport: Football
+LIVE
+Event: Shkendija - NK Bravo
+Kick-off: 2026-07-30 20:00
+idfoevent: 8570427.1
+Competition: UEFA Conference League - Europe
+Lag til å score 4. mål
+Shkendija
+2.1
+Ingen
+2.3
+NK Bravo
+4.5
+Handikap 3-veis 0:1
+Shkendija -1
+2.3
+Uavgjort -1
+1.97
+NK Bravo +1
+5.6
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.48
+Under 3.5
+2.3
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.35
+Under 4.5
+1.22
+
+
+
+Vinner
+Chicago White Sox
+1.6
+New York Yankees
+2.15
+Sport: Baseball
+LIVE
+Event: Chicago White Sox - New York Yankees
+Kick-off: 2026-07-30 20:10
+idfoevent: 8490024.1
+Competition: MLB - USA
+5. Inning - HUB
+Chicago White Sox
+4.25
+Uavgjort
+1.6
+New York Yankees
+4.1
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Chicago White Sox -1.5
+2.6
+New York Yankees +1.5
+1.42
+Totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.7
+Under 4.5
+1.95
+Chicago White Sox totalt 2.5 (inkludert ekstra innings)
+Over 2.5
+1.9
+Under 2.5
+1.75
+New York Yankees totalt 1.5 (inkludert ekstra innings)
+Over 1.5
+1.65
+Under 1.5
+2.1
+1. run (inkludert ekstra innings)
+Chicago White Sox
+1.55
+New York Yankees
+2.2
+2. run (inkludert ekstra innings)
+Chicago White Sox
+1.85
+Ingen
+7.5
+New York Yankees
+2.35
+5. Inning - total 0.5
+Over 0.5
+2.05
+Under 0.5
+1.65
+5. Inning - Chicago White Sox totalt 0.5
+Over 0.5
+3.4
+Under 0.5
+1.25
+4. Inning - Chicago White Sox totalt 0.5
+Over 0.5
+2.8
+Under 0.5
+1.37
+5. Inning - New York Yankees totalt 0.5
+Over 0.5
+3.3
+Under 0.5
+1.27
+Total Over/Under home runs (incl. extra innings)
+Over 0.5
+1.4
+Under 0.5
+2.6
+Total Over/Under home runs (incl. extra innings)
+Over 1.5
+2.85
+Under 1.5
+1.35
+Total Over/Under home runs (incl. extra innings)
+Over 2.5
+6.25
+Under 2.5
+1.07
+
+
+
+HUB
+UNA Strassen
+12.0
+Uavgjort
+4.0
+Partizan Beograd
+1.27
+Sport: Football
+LIVE
+Event: UNA Strassen - Partizan Beograd
+Kick-off: 2026-07-30 20:15
+idfoevent: 8570448.1
+Competition: UEFA Conference League - Europe
+Lag til å score 2. mål
+UNA Strassen
+2.65
+Ingen
+2.8
+Partizan Beograd
+2.55
+Handikap 3-veis 1:0
+UNA Strassen +1
+3.15
+Uavgjort +1
+2.15
+Partizan Beograd -1
+2.95
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.33
+Under 1.5
+2.8
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+2.65
+Under 2.5
+1.35
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+6.0
+Under 3.5
+1.05
+Begge lag scorer
+Ja
+2.05
+Nei
+1.58
+
+
+
+Vinner
+St. Louis Cardinals
+1.75
+Chicago Cubs
+1.9
+Sport: Baseball
+LIVE
+Event: St. Louis Cardinals - Chicago Cubs
+Kick-off: 2026-07-30 20:15
+idfoevent: 8490003.1
+Competition: MLB - USA
+6. Inning - HUB
+St. Louis Cardinals
+4.2
+Uavgjort
+1.65
+Chicago Cubs
+4.05
+5. Inning - HUB
+St. Louis Cardinals
+3.3
+Uavgjort
+1.6
+Chicago Cubs
+5.8
+Handikap 2-veis 1.5 (inkludert ekstra innings)
+St. Louis Cardinals +1.5
+1.35
+Chicago Cubs -1.5
+2.85
+Totalt 6.5 (inkludert ekstra innings)
+Over 6.5
+1.85
+Under 6.5
+1.85
+St. Louis Cardinals totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+2.2
+Under 3.5
+1.57
+Chicago Cubs totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+2.2
+Under 3.5
+1.57
+3. run (inkludert ekstra innings)
+St. Louis Cardinals
+1.9
+Chicago Cubs
+1.75
+4. run (inkludert ekstra innings)
+St. Louis Cardinals
+2.15
+Ingen
+6.5
+Chicago Cubs
+2.1
+6. Inning - total 0.5
+Over 0.5
+2.0
+Under 0.5
+1.7
+5. Inning - St. Louis Cardinals totalt 0.5
+Over 0.5
+2.85
+Under 0.5
+1.35
+6. Inning - St. Louis Cardinals totalt 0.5
+Over 0.5
+3.3
+Under 0.5
+1.27
+6. Inning - Chicago Cubs totalt 0.5
+Over 0.5
+3.2
+Under 0.5
+1.3
+5. Inning - Chicago Cubs totalt 0.5
+Over 0.5
+4.2
+Under 0.5
+1.18
+Total Over/Under home runs (incl. extra innings)
+Over 0.5
+1.35
+Under 0.5
+2.85
+Total Over/Under home runs (incl. extra innings)
+Over 1.5
+2.6
+Under 1.5
+1.4
+Total Over/Under home runs (incl. extra innings)
+Over 2.5
+5.6
+Under 2.5
+1.09
+
+
+
+HUB
+Anderlecht
+6.6
+Uavgjort
+3.25
+Hammarby
+1.52
+Sport: Football
+LIVE
+Event: Anderlecht - Hammarby
+Kick-off: 2026-07-30 20:30
+idfoevent: 8565163.1
+Competition: Internasjonal klubb - UEFA Europa League
+Lag til å score 2. mål
+Anderlecht
+2.0
+Ingen
+3.8
+Hammarby
+2.75
+Handikap 3-veis 1:0
+Anderlecht +1
+2.3
+Uavgjort +1
+2.5
+Hammarby -1
+3.55
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.18
+Under 1.5
+3.8
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+2.0
+Under 2.5
+1.62
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+4.1
+Under 3.5
+1.14
+Begge lag scorer
+Ja
+1.52
+Nei
+2.15
+
+
+
+HUB
+Ferencvaros
+2.45
+Uavgjort
+2.75
+FC Twente Enschede
+2.85
+Sport: Football
+LIVE
+Event: Ferencvaros - FC Twente Enschede
+Kick-off: 2026-07-30 20:30
+idfoevent: 8565161.1
+Competition: Internasjonal klubb - UEFA Europa League
+Lag til å score 2. mål
+Ferencvaros
+4.6
+Ingen
+4.8
+FC Twente Enschede
+1.42
+Handikap 3-veis 0:1
+Ferencvaros -1
+7.35
+Uavgjort -1
+3.25
+FC Twente Enschede +1
+1.48
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.11
+Under 1.5
+4.8
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.7
+Under 2.5
+1.87
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+3.2
+Under 3.5
+1.23
+Begge lag scorer
+Ja
+1.22
+Nei
+3.4
+
+
+
+HUB
+Metalurgs Liepaja
+38.0
+Uavgjort
+10.5
+Metalurgs Liepaja
+38.0
+Sport: Football
+LIVE
+Event: Austria Wien - Metalurgs Liepaja
+Kick-off: 2026-07-30 20:30
+idfoevent: 8570470.1
+Competition: UEFA Conference League - Europe
+Lag til å score 4. mål
+Austria Wien
+1.33
+Ingen
+5.3
+Metalurgs Liepaja
+5.3
+Handikap 3-veis 0:2
+Austria Wien -2
+2.1
+Uavgjort -2
+3.2
+Metalurgs Liepaja +2
+3.0
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.09
+Under 3.5
+5.3
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+1.52
+Under 4.5
+2.15
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+2.6
+Under 5.5
+1.35
+
+
+
+HUB
+Alashkert
+40.0
+Uavgjort
+26.0
+Alashkert
+40.0
+Sport: Football
+LIVE
+Event: CFR Cluj - Alashkert
+Kick-off: 2026-07-30 20:30
+idfoevent: 8570462.1
+Competition: UEFA Conference League - Europe
+Lag til å score 3. mål
+CFR Cluj
+1.4
+Ingen
+4.7
+Alashkert
+5.0
+Handikap 3-veis 0:3
+CFR Cluj -3
+2.65
+Uavgjort -3
+2.8
+Alashkert +3
+2.6
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.11
+Under 2.5
+4.7
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.67
+Under 3.5
+1.9
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.1
+Under 4.5
+1.25
+Begge lag scorer
+Ja
+2.85
+Nei
+1.3
+
+
+
+HUB
+GKS Katowice
+1.75
+Uavgjort
+2.95
+Zilina
+4.8
+Sport: Football
+LIVE
+Event: GKS Katowice - Zilina
+Kick-off: 2026-07-30 20:30
+idfoevent: 8570461.1
+Competition: UEFA Conference League - Europe
+Lag til å score 1. mål
+GKS Katowice
+1.62
+Ingen
+5.1
+Zilina
+3.15
+Handikap 3-veis 0:1
+GKS Katowice -1
+3.65
+Uavgjort -1
+3.05
+Zilina +1
+1.92
+Totalt antall mål - Over/Under 0.5
+Over 0.5
+1.1
+Under 0.5
+5.1
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.62
+Under 1.5
+2.0
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+2.85
+Under 2.5
+1.3
+Begge lag scorer
+Ja
+2.5
+Nei
+1.38
+
+
+
+HUB
+Gent
+2.45
+Uavgjort
+2.05
+LNZ Cherkasy
+4.5
+Sport: Football
+LIVE
+Event: Gent - LNZ Cherkasy
+Kick-off: 2026-07-30 20:30
+idfoevent: 8570463.1
+Competition: UEFA Conference League - Europe
+Lag til å score 1. mål
+Gent
+2.2
+Ingen
+2.65
+LNZ Cherkasy
+3.45
+Handikap 3-veis 0:1
+Gent -1
+6.8
+Uavgjort -1
+3.35
+LNZ Cherkasy +1
+1.48
+Totalt antall mål - Over/Under 0.5
+Over 0.5
+1.37
+Under 0.5
+2.65
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+2.65
+Under 1.5
+1.35
+Begge lag scorer
+Ja
+4.1
+Nei
+1.14
+
+
+
+HUB
+Panathinaikos
+1.43
+Uavgjort
+3.6
+Paksi SE
+7.0
+Sport: Football
+LIVE
+Event: Panathinaikos - Paksi SE
+Kick-off: 2026-07-30 20:30
+idfoevent: 8570465.1
+Competition: UEFA Conference League - Europe
+Lag til å score 3. mål
+Panathinaikos
+1.4
+Ingen
+6.2
+Paksi SE
+3.95
+Handikap 3-veis 0:1
+Panathinaikos -1
+2.65
+Uavgjort -1
+2.9
+Paksi SE +1
+2.5
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.06
+Under 2.5
+6.2
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.48
+Under 3.5
+2.25
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.55
+Under 4.5
+1.38
+
+
+
+HUB
+Zrinjski Mostar
+2.1
+Uavgjort
+3.0
+Valur Reykjavik
+3.2
+Sport: Football
+LIVE
+Event: Zrinjski Mostar - Valur Reykjavik
+Kick-off: 2026-07-30 20:30
+idfoevent: 8570464.1
+Competition: UEFA Conference League - Europe
+Lag til å score 4. mål
+Zrinjski Mostar
+1.28
+Ingen
+6.2
+Valur Reykjavik
+5.3
+Handikap 3-veis 0:1
+Zrinjski Mostar -1
+4.3
+Uavgjort -1
+3.55
+Valur Reykjavik +1
+1.65
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.06
+Under 3.5
+6.2
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+1.45
+Under 4.5
+2.35
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+2.45
+Under 5.5
+1.4
+
+
+
+Vinner
+Ma, Yexin
+8.5
+McNally, Caty
+1.02
+Sport: Tennis
+LIVE
+Event: Ma, Yexin - McNally, Caty
+Kick-off: 2026-07-30 20:40
+idfoevent: 8570338.1
+Competition: WTA Memphis, USA Women Singles - WTA
+2. Sett - vinner
+Ma, Yexin
+4.15
+McNally, Caty
+1.14
+2. Sett - totalt antall Games 7.5
+Over 7.5
+1.2
+Under 7.5
+3.45
+2. Sett - totalt antall Games 8.5
+Over 8.5
+1.65
+Under 8.5
+1.95
+2. Sett - totalt antall Games 9.5
+Over 9.5
+2.35
+Under 9.5
+1.45
+Ma, Yexin totalt antall games 5.5
+Over 5.5
+1.95
+Under 5.5
+1.65
+McNally, Caty totalt antall games 12.5
+Over 12.5
+3.05
+Under 12.5
+1.27
+
+
+
+HUB
+Coleraine
+22.0
+Uavgjort
+8.8
+HJK Helsinki
+1.04
+Sport: Football
+LIVE
+Event: Coleraine - HJK Helsinki
+Kick-off: 2026-07-30 20:45
+idfoevent: 8570460.1
+Competition: UEFA Conference League - Europe
+Lag til å score 3. mål
+Coleraine
+2.2
+Ingen
+4.3
+HJK Helsinki
+2.25
+Handikap 3-veis 2:0
+Coleraine +2
+2.7
+Uavgjort +2
+2.6
+HJK Helsinki -2
+2.75
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.14
+Under 2.5
+4.3
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.77
+Under 3.5
+1.8
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.45
+Under 4.5
+1.2
+Begge lag scorer
+Ja
+1.58
+Nei
+2.05
+1. omgang - HUB
+Coleraine
+95.0
+Uavgjort
+65.0
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.1
+Under 2.5
+1.14
+
+
+
+HUB
+FC Koper
+2.4
+Uavgjort
+3.15
+NSI Runavik
+2.6
+Sport: Football
+LIVE
+Event: FC Koper - NSI Runavik
+Kick-off: 2026-07-30 20:45
+idfoevent: 8570469.1
+Competition: UEFA Conference League - Europe
+Lag til å score 2. mål
+FC Koper
+1.38
+Ingen
+7.0
+NSI Runavik
+3.95
+Handikap 3-veis 0:1
+FC Koper -1
+5.0
+Uavgjort -1
+3.95
+NSI Runavik +1
+1.5
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.38
+Under 2.5
+2.55
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.25
+Under 3.5
+1.48
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+4.1
+Under 4.5
+1.14
+Begge lag scorer
+Ja
+1.13
+Nei
+4.3
+1. omgang - HUB
+FC Koper
+30.0
+Uavgjort
+4.8
+NSI Runavik
+1.17
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+3.2
+Under 1.5
+1.23
+
+
+
+HUB
+Benfica
+1.03
+Uavgjort
+9.65
+St Gallen
+24.0
+Sport: Football
+LIVE
+Event: Benfica - St Gallen
+Kick-off: 2026-07-30 21:00
+idfoevent: 8565160.1
+Competition: Internasjonal klubb - UEFA Europa League
+Lag til å score 2. mål
+Benfica
+1.3
+Ingen
+14.5
+St Gallen
+3.75
+Handikap 3-veis 0:2
+Benfica -2
+1.95
+Uavgjort -2
+3.45
+St Gallen +2
+3.15
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.16
+Under 2.5
+3.9
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.58
+Under 3.5
+2.05
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.55
+Under 4.5
+1.38
+Begge lag scorer
+Ja
+1.7
+Nei
+1.87
+1. omgang - HUB
+Benfica
+1.07
+Uavgjort
+7.5
+St Gallen
+42.0
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.52
+Under 1.5
+2.15
+
+
+
+HUB
+Braga
+1.17
+Uavgjort
+4.9
+Zeleznicar Pancevo
+16.0
+Sport: Football
+LIVE
+Event: Braga - Zeleznicar Pancevo
+Kick-off: 2026-07-30 21:00
+idfoevent: 8570466.1
+Competition: UEFA Conference League - Europe
+Lag til å score 1. mål
+Braga
+1.2
+Ingen
+8.0
+Zeleznicar Pancevo
+6.2
+Handikap 3-veis 0:2
+Braga -2
+3.2
+Uavgjort -2
+3.5
+Zeleznicar Pancevo +2
+1.92
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.32
+Under 1.5
+2.75
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+2.0
+Under 2.5
+1.6
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+3.5
+Under 3.5
+1.2
+Begge lag scorer
+Ja
+3.15
+Nei
+1.25
+1. omgang - HUB
+Braga
+2.15
+Uavgjort
+1.77
+Zeleznicar Pancevo
+13.5
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.75
+Under 0.5
+1.82
+
+
+
+HUB
+KF Malisheva
+40.0
+Uavgjort
+22.0
+KF Malisheva
+40.0
+Sport: Football
+LIVE
+Event: Hibernian - KF Malisheva
+Kick-off: 2026-07-30 21:00
+idfoevent: 8570467.1
+Competition: UEFA Conference League - Europe
+Lag til å score 3. mål
+Hibernian
+1.32
+Ingen
+8.65
+KF Malisheva
+4.1
+Handikap 3-veis 0:3
+Hibernian -3
+2.15
+Uavgjort -3
+3.15
+KF Malisheva +3
+2.95
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.3
+Under 3.5
+2.85
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.0
+Under 4.5
+1.62
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+3.65
+Under 5.5
+1.18
+Begge lag scorer
+Ja
+2.05
+Nei
+1.58
+1. omgang - HUB
+Uavgjort
+55.0
+KF Malisheva
+95.0
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+1.8
+Under 2.5
+1.77
+
+
+
+Vinner
+Pegula, Jessica
+1.06
+Frech, Magdalena
+6.25
+Sport: Tennis
+LIVE
+Event: Pegula, Jessica - Frech, Magdalena
+Kick-off: 2026-07-30 21:00
+idfoevent: 8569272.1
+Competition: WTA Washington, USA Women Singles - WTA
+1. Sett - vinner
+Pegula, Jessica
+1.14
+Frech, Magdalena
+4.1
+2. Sett - vinner
+Pegula, Jessica
+1.12
+Frech, Magdalena
+4.4
+1. Sett - totalt antall Games 8.5
+Over 8.5
+1.37
+Under 8.5
+2.55
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.95
+Under 9.5
+1.65
+1. Sett - totalt antall Games 10.5
+Over 10.5
+3.9
+Under 10.5
+1.16
+Pegula, Jessica totalt antall games 12.5
+Over 12.5
+2.15
+Under 12.5
+1.52
+Frech, Magdalena totalt antall games 6.5
+Over 6.5
+1.7
+Under 6.5
+1.9
+
+
+
+Vinner
+Prozorova, Tatiana
+2.25
+Stearns, Peyton
+1.52
+Sport: Tennis
+Event: Prozorova, Tatiana - Stearns, Peyton
+Kick-off: 2026-07-30 21:50
+idfoevent: 8569741.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Prozorova, Tatiana vinner minimum et sett
+Ja
+1.52
+Nei
+2.25
+Stearns, Peyton vinner minimum et sett
+Ja
+1.22
+Nei
+3.5
+2. Sett - vinner
+Prozorova, Tatiana
+2.15
+Stearns, Peyton
+1.57
+1. Sett - vinner
+Prozorova, Tatiana
+2.15
+Stearns, Peyton
+1.6
+1. Sett - korrekt resultat
+6-0
+70.0
+2-6
+7.4
+3-6
+5.7
+4-6
+5.6
+5-7
+13.0
+6-7
+10.5
+6-1
+19.0
+6-2
+11.5
+6-3
+7.8
+6-4
+7.0
+7-5
+16.0
+7-6
+12.5
+0-6
+35.0
+1-6
+11.0
+Korrekt resultat (best av 3)
+2-0
+3.6
+2-1
+5.3
+1-2
+4.1
+0-2
+2.25
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.35
+Set handikap 2-veis -1.5
+Prozorova, Tatiana -1.5
+3.6
+Stearns, Peyton +1.5
+1.22
+Set handikap 2-veis 1.5
+Prozorova, Tatiana +1.5
+1.52
+Stearns, Peyton -1.5
+2.25
+Totalt antall games 21.5
+Over 21.5
+1.85
+Under 21.5
+1.8
+Prozorova, Tatiana totalt antall games 11.5
+Over 11.5
+1.67
+Under 11.5
+2.0
+Stearns, Peyton totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.67
+Game handikap 2.5
+Prozorova, Tatiana +2.5
+1.9
+Stearns, Peyton -2.5
+1.75
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.92
+Under 9.5
+1.72
+1. Sett - Game handikap 1.5
+Prozorova, Tatiana +1.5
+1.7
+Stearns, Peyton -1.5
+1.65
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Prozorova, Tatiana/Prozorova, Tatiana
+2.8
+Stearns, Peyton/Prozorova, Tatiana
+9.6
+Prozorova, Tatiana/Stearns, Peyton
+7.6
+Stearns, Peyton/Stearns, Peyton
+1.82
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+7.0
+Nei
+1.05
+Vinner & total 21.5
+Prozorova, Tatiana & Under 21.5
+4.8
+Stearns, Peyton og Under 21.5
+2.7
+Prozorova, Tatiana & Over 21.5
+4.1
+Stearns, Peyton og Over 21.5
+3.15
+
+
+
+Vinner
+Esprit Shonen
+3.9
+Tln Pirates
+1.18
+Sport: LoL
+Event: Esprit Shonen - Tln Pirates
+Kick-off: 2026-07-30 22:00
+idfoevent: 8560797.1
+Competition: LFL - Riot LoL
+
+
+
+Vinner
+Atmane, Terence
+1.72
+Tabilo, Alejandro
+1.92
+Sport: Tennis
+Event: Atmane, Terence - Tabilo, Alejandro
+Kick-off: 2026-07-30 22:50
+idfoevent: 8566845.1
+Competition: ATP Washington, USA Men Singles - ATP
+Atmane, Terence vinner minimum et sett
+Ja
+1.27
+Nei
+3.1
+Tabilo, Alejandro vinner minimum et sett
+Ja
+1.35
+Nei
+2.75
+2. Sett - vinner
+Atmane, Terence
+1.75
+Tabilo, Alejandro
+1.9
+1. Sett - vinner
+Atmane, Terence
+1.75
+Tabilo, Alejandro
+1.9
+1. Sett - korrekt resultat
+6-0
+100.0
+2-6
+18.0
+3-6
+6.8
+4-6
+5.8
+5-7
+17.0
+6-7
+5.3
+6-1
+35.0
+6-2
+16.0
+6-3
+6.2
+6-4
+5.4
+7-5
+16.0
+7-6
+5.1
+0-6
+100.0
+1-6
+40.0
+Korrekt resultat (best av 3)
+2-0
+2.8
+2-1
+3.95
+1-2
+4.3
+0-2
+3.2
+Eksakt antall sett (best av 3)
+2
+1.6
+3
+2.1
+Set handikap 2-veis -1.5
+Atmane, Terence -1.5
+2.8
+Tabilo, Alejandro +1.5
+1.35
+Set handikap 2-veis 1.5
+Atmane, Terence +1.5
+1.27
+Tabilo, Alejandro -1.5
+3.2
+Totalt antall games 23.5
+Over 23.5
+1.85
+Under 23.5
+1.8
+Atmane, Terence totalt antall games 12.5
+Over 12.5
+1.62
+Under 12.5
+2.05
+Tabilo, Alejandro totalt antall games 12.5
+Over 12.5
+1.7
+Under 12.5
+1.95
+Game handikap -0.5
+Atmane, Terence -0.5
+1.8
+Tabilo, Alejandro +0.5
+1.85
+1. Sett - totalt antall Games 10.5
+Over 10.5
+2.35
+Under 10.5
+1.47
+1. Sett - Game handikap -0.5
+Atmane, Terence -0.5
+1.62
+Tabilo, Alejandro +0.5
+1.72
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Atmane, Terence/Atmane, Terence
+2.15
+Tabilo, Alejandro/Atmane, Terence
+7.4
+Atmane, Terence/Tabilo, Alejandro
+8.0
+Tabilo, Alejandro/Tabilo, Alejandro
+2.4
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+9.8
+Nei
+1.01
+Vinner & total 23.5
+Atmane, Terence & Under 23.5
+3.25
+Tabilo, Alejandro & Under 23.5
+3.75
+Atmane, Terence & Over 23.5
+3.4
+Tabilo, Alejandro & Over 23.5
+3.7
+
+
+
+Vinner
+Winthrop University
+4.5
+NRG eSports
+1.14
+Sport: LoL
+Event: Winthrop University - NRG eSports
+Kick-off: 2026-07-30 23:00
+idfoevent: 8525235.1
+Competition: NACL - Riot LoL
+Kart handikap 2-veis 1.5
+Winthrop University +1.5
+2.05
+NRG eSports -1.5
+1.62
+Totalt antall kart 2.5
+Over 2.5
+2.45
+Under 2.5
+1.45
+Korrekt resultat (Kart) (Best av 3)
+2-0
+9.8
+2-1
+8.4
+1-2
+3.0
+0-2
+1.57
+1. Kart - vinner
+Winthrop University
+3.2
+NRG eSports
+1.25
+2. Kart - vinner
+Winthrop University
+3.05
+NRG eSports
+1.27
+
+
+
+Vinner
+Shnaider, Diana
+1.72
+Potapova, Anastasia
+1.95
+Sport: Tennis
+Event: Shnaider, Diana - Potapova, Anastasia
+Kick-off: 2026-07-31 00:00
+idfoevent: 8570398.1
+Competition: WTA Washington, USA Women Singles - WTA
+Shnaider, Diana vinner minimum et sett
+Ja
+1.3
+Nei
+3.0
+Potapova, Anastasia vinner minimum et sett
+Ja
+1.4
+Nei
+2.55
+1. Sett - vinner
+Shnaider, Diana
+1.72
+Potapova, Anastasia
+1.92
+2. Sett - vinner
+Shnaider, Diana
+1.72
+Potapova, Anastasia
+1.92
+1. Sett - korrekt resultat
+6-0
+45.0
+2-6
+10.0
+3-6
+6.9
+4-6
+6.4
+5-7
+15.0
+6-7
+11.0
+6-1
+13.5
+6-2
+8.6
+6-3
+6.2
+6-4
+5.9
+7-5
+13.5
+7-6
+10.5
+0-6
+60.0
+1-6
+16.0
+Korrekt resultat (best av 3)
+2-0
+2.6
+2-1
+4.4
+1-2
+4.8
+0-2
+3.05
+Eksakt antall sett (best av 3)
+2
+1.5
+3
+2.35
+Set handikap 2-veis -1.5
+Shnaider, Diana -1.5
+2.6
+Potapova, Anastasia +1.5
+1.4
+Set handikap 2-veis 1.5
+Shnaider, Diana +1.5
+1.3
+Potapova, Anastasia -1.5
+3.05
+Totalt antall games 22.5
+Over 22.5
+1.92
+Under 22.5
+1.72
+Shnaider, Diana totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Potapova, Anastasia totalt antall games 12.5
+Over 12.5
+2.2
+Under 12.5
+1.55
+Game handikap -1.5
+Shnaider, Diana -1.5
+1.85
+Potapova, Anastasia +1.5
+1.8
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.87
+Under 9.5
+1.77
+1. Sett - Game handikap -0.5
+Shnaider, Diana -0.5
+1.6
+Potapova, Anastasia +0.5
+1.75
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Shnaider, Diana/Shnaider, Diana
+2.05
+Potapova, Anastasia/Shnaider, Diana
+8.0
+Shnaider, Diana/Potapova, Anastasia
+8.8
+Potapova, Anastasia/Potapova, Anastasia
+2.4
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+7.2
+Nei
+1.04
+Vinner & total 22.5
+Shnaider, Diana og Under 22.5
+3.05
+Potapova, Anastasia & Under 22.5
+3.6
+Shnaider, Diana og Over 22.5
+3.6
+Potapova, Anastasia & Over 22.5
+3.9
+
+
+
+HUB
+Gremio FB Porto Alegrense RS
+1.25
+Uavgjort
+5.0
+Club Bolivar
+8.6
+Sport: Football
+Event: Gremio FB Porto Alegrense RS - Club Bolivar
+Kick-off: 2026-07-31 00:00
+idfoevent: 8487386.1
+Competition: CONMEBOL Sudamericana - International Clubs
+Handikap 3-veis 0:3
+Gremio FB Porto Alegrense RS 0:3
+5.8
+Uavgjort 0:3
+5.3
+Club Bolivar 0:3
+1.32
+Handikap 3-veis 0:2
+Gremio FB Porto Alegrense RS 0:2
+3.05
+Uavgjort 0:2
+3.95
+Club Bolivar 0:2
+1.87
+Handikap 3-veis 0:1
+Gremio FB Porto Alegrense RS 0:1
+1.8
+Uavgjort 0:1
+3.7
+Club Bolivar 0:1
+3.45
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.18
+Under 1.5
+3.8
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.6
+Under 2.5
+2.05
+Totalt antall mål - over/under 3.5
+Over 3.5
+2.45
+Under 3.5
+1.42
+Begge lag scorer
+Ja
+2.0
+Nei
+1.6
+Korrekt resultat
+0-0
+15.0
+4-1
+19.0
+0-2
+70.0
+1-2
+29.0
+2-2
+25.0
+3-2
+30.0
+4-2
+60.0
+0-3
+250.0
+1-3
+130.0
+2-3
+110.0
+3-3
+150.0
+1-0
+6.9
+4-3
+250.0
+0-4
+250.0
+1-4
+250.0
+2-4
+250.0
+3-4
+250.0
+4-4
+250.0
+Annet resultat
+9.0
+2-0
+5.8
+3-0
+7.4
+4-0
+12.5
+0-1
+23.0
+1-1
+10.0
+2-1
+8.4
+3-1
+11.0
+Uavgjort tilbakebetales
+Gremio FB Porto Alegrense RS
+1.07
+Club Bolivar
+5.7
+1. omgang - HUB
+Gremio FB Porto Alegrense RS
+1.65
+Uavgjort
+2.55
+Club Bolivar
+8.0
+Halvtid/Fulltid
+Gremio FB Porto Alegrense RS/Gremio FB Porto Alegrense RS
+1.6
+Gremio FB Porto Alegrense RS/Uavgjort
+19.0
+Gremio FB Porto Alegrense RS/Club Bolivar
+90.0
+Uavgjort/Gremio FB Porto Alegrense RS
+3.5
+Uavgjort/Uavgjort
+6.6
+Uavgjort/Club Bolivar
+16.0
+Club Bolivar/Gremio FB Porto Alegrense RS
+21.0
+Club Bolivar/Uavgjort
+22.0
+Club Bolivar/Club Bolivar
+14.5
+HUB og totalt antall mål 1.5
+Gremio FB Porto Alegrense RS og Under 1.5
+6.9
+Gremio FB Porto Alegrense RS og Over 1.5
+1.47
+Uavgjort og Under 1.5
+15.0
+Uavgjort og Over 1.5
+7.6
+Club Bolivar og Under 1.5
+23.0
+Club Bolivar og Over 1.5
+14.5
+HUB & begge lag scorer
+Gremio FB Porto Alegrense RS og Ja
+3.15
+Gremio FB Porto Alegrense RS og Nei
+1.95
+Uavgjort og Ja
+7.6
+Uavgjort og Nei
+15.0
+Club Bolivar og Ja
+20.0
+Club Bolivar og Nei
+14.0
+1. Mål
+Gremio FB Porto Alegrense RS
+1.27
+Ingen
+15.0
+Club Bolivar
+3.8
+Gremio FB Porto Alegrense RS Totalt 1.5
+Over 1.5
+1.37
+Under 1.5
+2.55
+Gremio FB Porto Alegrense RS Totalt 2.5
+Over 2.5
+2.15
+Under 2.5
+1.55
+Gremio FB Porto Alegrense RS Totalt 3.5
+Over 3.5
+3.7
+Under 3.5
+1.18
+Club Bolivar Totalt 0.5
+Over 0.5
+1.82
+Under 0.5
+1.75
+Club Bolivar Totalt 1.5
+Over 1.5
+4.7
+Under 1.5
+1.1
+Club Bolivar Totalt 2.5
+Over 2.5
+7.8
+Under 2.5
+1.01
+Hvilke(t) lag scorer
+Ingen
+15.0
+Bare Gremio FB Porto Alegrense RS
+1.95
+Bare Club Bolivar
+14.0
+Begge lag
+2.0
+Gremio FB Porto Alegrense RS holder nullen
+Ja
+1.75
+Nei
+1.82
+Club Bolivar holder nullen
+Ja
+5.7
+Nei
+1.06
+Gremio FB Porto Alegrense RS vinner og holder nullen
+Ja
+1.95
+Nei
+1.67
+Club Bolivar vinner og holder nullen
+Ja
+14.0
+Nei
+1.02
+Gremio FB Porto Alegrense RS vinner begge omganger
+Ja
+2.6
+Nei
+1.37
+Club Bolivar vinner begge omganger
+Ja
+8.2
+Nei
+1.01
+Gremio FB Porto Alegrense RS vinner minimum en omgang
+Ja
+1.15
+Nei
+4.0
+Club Bolivar vinner minimum en omgang
+Ja
+3.65
+Nei
+1.18
+Omgang med flest mål
+1. omgang
+2.8
+2. omgang
+2.1
+Minst to med like mange
+3.55
+Gremio FB Porto Alegrense RS til å score i begge omganger
+Ja
+1.9
+Nei
+1.7
+Club Bolivar til å score i begge omganger
+Ja
+6.3
+Nei
+1.04
+Begge omganger over 1.5 mål
+Ja
+3.85
+Nei
+1.17
+Begge omganger under 1.5 mål
+Ja
+2.65
+Nei
+1.35
+Når scores 1. mål (10 minutters intervall)
+Fra og med 1. til og med 10. minutt
+3.85
+Ingen
+15.0
+Fra og med 11. til og med 20. minutt
+4.4
+Fra og med 21. til og med 30. minutt
+5.6
+Fra og med 31. til og med 40. minutt
+7.4
+Fra og med 41. til og med 50. minutt
+8.4
+Fra og med 51. til og med 60. minutt
+13.0
+Fra og med 61. til og med 70. minutt
+18.0
+Fra og med 71. til og med 80. minutt
+25.0
+Fra og med 81. minutt og ut ordinær tid
+25.0
+10 min - HUB fra og med 1. til og med 10. minutt
+Gremio FB Porto Alegrense RS
+4.5
+Uavgjort
+1.2
+Club Bolivar
+17.0
+1. omgang - uavgjort tilbakebetales
+Gremio FB Porto Alegrense RS
+1.12
+Club Bolivar
+4.4
+1. omgang - handikap 3-veis 0:1
+Gremio FB Porto Alegrense RS 0:1
+3.7
+Uavgjort 0:1
+2.75
+Club Bolivar 0:1
+2.05
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.25
+Under 0.5
+3.2
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.2
+Under 1.5
+1.5
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.5
+Under 2.5
+1.12
+1. omgang - Gremio FB Porto Alegrense RS totalt 0.5
+Over 0.5
+1.4
+Under 0.5
+2.45
+1. omgang - Club Bolivar totalt 0.5
+Over 0.5
+3.1
+Under 0.5
+1.25
+1. omgang - begge lag scorer
+Ja
+4.2
+Nei
+1.13
+1. omgang - korrekt resultat
+0-0
+3.2
+Øvrige
+8.2
+1-1
+9.6
+2-2
+120.0
+1-0
+2.95
+2-0
+5.4
+2-1
+18.0
+0-1
+10.0
+0-2
+70.0
+1-2
+60.0
+
+
+
+Vinner
+Humbert, Ugo
+2.5
+Shelton, Ben
+1.42
+Sport: Tennis
+Event: Humbert, Ugo - Shelton, Ben
+Kick-off: 2026-07-31 00:30
+idfoevent: 8569755.1
+Competition: ATP Washington, USA Men Singles - ATP
+Humbert, Ugo vinner minimum et sett
+Ja
+1.52
+Nei
+2.25
+Shelton, Ben vinner minimum et sett
+Ja
+1.17
+Nei
+4.1
+2. Sett - vinner
+Humbert, Ugo
+2.25
+Shelton, Ben
+1.52
+1. Sett - vinner
+Humbert, Ugo
+2.25
+Shelton, Ben
+1.52
+1. Sett - korrekt resultat
+6-0
+100.0
+2-6
+16.0
+3-6
+6.6
+4-6
+4.3
+5-7
+14.5
+6-7
+3.7
+6-1
+90.0
+6-2
+45.0
+6-3
+8.0
+6-4
+8.4
+7-5
+23.0
+7-6
+4.6
+0-6
+100.0
+1-6
+45.0
+Korrekt resultat (best av 3)
+2-0
+4.4
+2-1
+5.2
+1-2
+3.45
+0-2
+2.25
+Eksakt antall sett (best av 3)
+2
+1.57
+3
+2.15
+Set handikap 2-veis -1.5
+Humbert, Ugo -1.5
+4.4
+Shelton, Ben +1.5
+1.17
+Set handikap 2-veis 1.5
+Humbert, Ugo +1.5
+1.52
+Shelton, Ben -1.5
+2.25
+Totalt antall games 24.5
+Over 24.5
+1.77
+Under 24.5
+1.87
+Humbert, Ugo totalt antall games 12.5
+Over 12.5
+1.75
+Under 12.5
+1.9
+Shelton, Ben totalt antall games 13.5
+Over 13.5
+2.0
+Under 13.5
+1.67
+Game handikap 2.5
+Humbert, Ugo +2.5
+1.7
+Shelton, Ben -2.5
+1.95
+1. Sett - totalt antall Games 10.5
+Over 10.5
+2.0
+Under 10.5
+1.67
+1. Sett - Game handikap 1.5
+Humbert, Ugo +1.5
+1.42
+Shelton, Ben -1.5
+2.0
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Humbert, Ugo/Humbert, Ugo
+3.2
+Shelton, Ben/Humbert, Ugo
+9.6
+Humbert, Ugo/Shelton, Ben
+6.5
+Shelton, Ben/Shelton, Ben
+1.75
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+10.0
+Nei
+1.01
+Vinner & total 24.5
+Humbert, Ugo & Under 24.5
+5.8
+Shelton, Ben og Under 24.5
+2.65
+Humbert, Ugo & Over 24.5
+4.2
+Shelton, Ben og Over 24.5
+2.8
+
+
+
+Vinner
+Stephens, Sloane
+2.2
+Vidmanova, Darja
+1.55
+Sport: Tennis
+Event: Stephens, Sloane - Vidmanova, Darja
+Kick-off: 2026-07-31 01:00
+idfoevent: 8569738.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Stephens, Sloane vinner minimum et sett
+Ja
+1.52
+Nei
+2.25
+Vidmanova, Darja vinner minimum et sett
+Ja
+1.25
+Nei
+3.4
+2. Sett - vinner
+Stephens, Sloane
+2.1
+Vidmanova, Darja
+1.6
+1. Sett - vinner
+Stephens, Sloane
+2.1
+Vidmanova, Darja
+1.6
+1. Sett - korrekt resultat
+6-0
+50.0
+2-6
+7.2
+3-6
+5.9
+4-6
+5.8
+5-7
+12.5
+6-7
+11.5
+6-1
+17.0
+6-2
+10.5
+6-3
+7.8
+6-4
+7.2
+7-5
+16.0
+7-6
+13.5
+0-6
+29.0
+1-6
+10.5
+Korrekt resultat (best av 3)
+2-0
+3.5
+2-1
+5.3
+1-2
+4.2
+0-2
+2.25
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.4
+Set handikap 2-veis -1.5
+Stephens, Sloane -1.5
+3.5
+Vidmanova, Darja +1.5
+1.25
+Set handikap 2-veis 1.5
+Stephens, Sloane +1.5
+1.52
+Vidmanova, Darja -1.5
+2.25
+Totalt antall games 21.5
+Over 21.5
+1.9
+Under 21.5
+1.75
+Stephens, Sloane totalt antall games 11.5
+Over 11.5
+1.67
+Under 11.5
+2.0
+Vidmanova, Darja totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Game handikap 2.5
+Stephens, Sloane +2.5
+1.87
+Vidmanova, Darja -2.5
+1.77
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.0
+Under 9.5
+1.67
+1. Sett - Game handikap 1.5
+Stephens, Sloane +1.5
+1.7
+Vidmanova, Darja -1.5
+1.62
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Stephens, Sloane/Stephens, Sloane
+2.75
+Vidmanova, Darja/Stephens, Sloane
+9.6
+Stephens, Sloane/Vidmanova, Darja
+7.6
+Vidmanova, Darja/Vidmanova, Darja
+1.85
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.4
+Nei
+1.06
+Vinner & total 21.5
+Stephens, Sloane & Under 21.5
+4.5
+Vidmanova, Darja & Under 21.5
+2.7
+Stephens, Sloane & Over 21.5
+4.2
+Vidmanova, Darja & Over 21.5
+3.25

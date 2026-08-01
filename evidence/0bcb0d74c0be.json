@@ -1,0 +1,31 @@
+{
+  "bet_id": "0bcb0d74c0be",
+  "match": "Team Spirit vs Faze Clan",
+  "selection": "Kart handikap 2-veis -1.5: Faze Clan +1.5",
+  "label": "Team Spirit vs Faze Clan",
+  "p_model": 0.58,
+  "ev": 0.102,
+  "summary": "Round portfolio — rescan 2026-07-31 09:45–23:00",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.hltv.org/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://egamersworld.com/counterstrike/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://tips.gg/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-07-31_0945_rescan_portfolio.md",
+      "takeaway": "Round portfolio — rescan 2026-07-31 09:45–23:00"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-07-31_0945_rescan_portfolio.md",
+  "grade": "C"
+}

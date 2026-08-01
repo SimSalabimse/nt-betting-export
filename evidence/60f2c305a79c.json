@@ -1,0 +1,31 @@
+{
+  "bet_id": "60f2c305a79c",
+  "match": "Bilibili Gaming vs Team WE",
+  "selection": "Kart handikap 2-veis -1.5: Team WE +1.5",
+  "label": "Bilibili Gaming vs Team WE",
+  "p_model": 0.64,
+  "ev": 0.056,
+  "summary": "Settlement — desk-run Stage 0 (before 16:00–21:00)",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.sofascore.com/esports/match/bilibili-gaming-team-we/EeWcslmWc",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.strafe.com/match/team-we-vs-bilibili-gaming-round-1-lpl-split-3-2026-241ec5/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.gosugamers.net/lol/tournaments/62995-lol-pro-league-lpl-2026-split-3/matches/657571-bilibili-gaming-vs-team-we",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_1600.md",
+      "takeaway": "Settlement — desk-run Stage 0 (before 16:00–21:00)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_1600.md",
+  "grade": "C"
+}

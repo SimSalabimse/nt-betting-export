@@ -1,0 +1,27 @@
+{
+  "bet_id": "508c450201cd",
+  "match": "Atletic Club Escaldes vs FC Vaduz",
+  "selection": "HUB: FC Vaduz",
+  "label": "Atletic Club Escaldes vs FC Vaduz",
+  "p_model": 0.68,
+  "ev": 0.074,
+  "summary": "Settlement batch — desk-run 2026-07-30 ~18:00 window prep",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://tips.gg/article/atletic-escaldes-vs-vaduz-30-07-2026/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://scores24.live/en/soccer/m-30-07-2026-atletic-club-d-escaldes-vaduz-prediction",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_1800.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 ~18:00 window prep"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_1800.md",
+  "grade": "B"
+}

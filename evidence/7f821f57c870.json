@@ -1,0 +1,22 @@
+{
+  "bet_id": "7f821f57c870",
+  "match": "Xintong, Zhao vs Robertson, Neil",
+  "selection": "Parti handikap -1.5: Xintong, Zhao -1.5",
+  "label": "Xintong, Zhao vs Robertson, Neil",
+  "p_model": 0.66,
+  "ev": 0.056,
+  "summary": "p_model=0.66; EV=+0.056; grade=B; cat=FramesHC; sources=https://www.racingpost.com/sport/snooker-tips/shanghai-masters-outright-predictions-and-snooker-betting-tips-aPDZy4N7eeXP/|https://insights.betfred.com/snooker/shanghai-masters-2026-pr",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.racingpost.com/sport/snooker-tips/shanghai-masters-outright-predictions-and-snooker-betting-tips-aPDZy4N7eeXP/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://insights.betfred.com/snooker/shanghai-masters-2026-predictions-betting-tips/",
+      "takeaway": "Stage 2 web source"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "grade": "B"
+}

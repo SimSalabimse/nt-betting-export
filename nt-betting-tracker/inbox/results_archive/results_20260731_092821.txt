@@ -1,0 +1,18 @@
+﻿# RESULTS — process before new odds
+# Freeform or pipe/CSV. Then settle_from_results.py
+
+
+
+
+
+
+New York Mets
+U3.5
+loss
+
+
+
+
+Sloan Stephens
+O21.5
+loss

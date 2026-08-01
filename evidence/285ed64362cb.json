@@ -1,0 +1,31 @@
+{
+  "bet_id": "285ed64362cb",
+  "match": "Fritz, Taylor vs Michelsen, Alex",
+  "selection": "Set handikap 2-veis -1.5: Michelsen, Alex +1.5",
+  "label": "Fritz, Taylor vs Michelsen, Alex",
+  "p_model": 0.65,
+  "ev": 0.073,
+  "summary": "Settlement — before desk-run 23:00–01:40",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://pickdawgz.com/tennis-picks/taylor-fritz-vs-alex-michelsen-prediction-7-31-2026-todays-tennis-picks/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.sportytrader.com/us/picks/taylor-fritz-alex-michelsen-362529/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.thestatszone.com/taylor-fritz-vs-alex-michelsen-preview-prediction-2026-washington-open-mubadala-dc-open-quarter-final-212612",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_2300.md",
+      "takeaway": "Settlement — before desk-run 23:00–01:40"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_2300.md",
+  "grade": "B"
+}

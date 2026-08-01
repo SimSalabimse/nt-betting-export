@@ -1,0 +1,50 @@
+{
+  "n": 41,
+  "brier": 0.2599,
+  "calibration_score": 0.4504,
+  "cal_poor": false,
+  "thin_sample": false,
+  "min_n": 15,
+  "mean_p_model": 0.608,
+  "mean_outcome": 0.561,
+  "calibration_gap": -0.0471,
+  "updated_at": "2026-08-01T13:55:34Z",
+  "source": "classic_bridge_notes",
+  "bins": [
+    {
+      "bin": "0.3-0.4",
+      "n": 2,
+      "mean_p_model": 0.385,
+      "mean_outcome": 0.5,
+      "calibration_gap": 0.115
+    },
+    {
+      "bin": "0.5-0.6",
+      "n": 21,
+      "mean_p_model": 0.5557,
+      "mean_outcome": 0.5714,
+      "calibration_gap": 0.0157
+    },
+    {
+      "bin": "0.6-0.7",
+      "n": 12,
+      "mean_p_model": 0.6658,
+      "mean_outcome": 0.5,
+      "calibration_gap": -0.1658
+    },
+    {
+      "bin": "0.7-0.8",
+      "n": 5,
+      "mean_p_model": 0.728,
+      "mean_outcome": 0.8,
+      "calibration_gap": 0.072
+    },
+    {
+      "bin": "0.8-0.9",
+      "n": 1,
+      "mean_p_model": 0.86,
+      "mean_outcome": 0.0,
+      "calibration_gap": -0.86
+    }
+  ]
+}

@@ -1,44 +1,52 @@
 # PLACE_THESE
 
-Classic skills bridge — place on **Norsk Tipping Oddsen manually**, then:
-
 ```text
-python run_nt.py place-ack --ids e53fa3e2cf6f,2793ca0bf788,aa5eddf96671,499843d02317
+python run_nt.py place-ack --ids 9a657a068f32,e0d6af42f673
 ```
 
-If a ticket was not placed:
+If not placing:
 
 ```text
-python run_nt.py abandon --ids <bet_id> --reason not_placed
+python run_nt.py abandon --ids 9a657a068f32,e0d6af42f673 --reason not_placed
 ```
 
-**Run window:** from=`22:10` to=`01:00` live=`yes` date=`2026-07-29`  
-**Hold:** no — auto-logged Pending (place mode B)
+**Args:** from=`16:00` to=`19:00` live=`yes` date=`2026-08-01`  
+**Odds SSOT (this run):** `collection_20260801_155111.json` · dump `current_odds_2026-08-01_1551.txt`  
+**n_seats_spawned:** **4** · **n_settle_learn_seats:** **0** (no new settles this turn)  
+**Learnings applied:** football edges thin; avoid short Viking ML; Inter process_miss noted; mults auto on append (football ×1.05, stake still ~10)
 
-| # | bet_id | Match | Selection | Odds | Stake NOK | EV | Grade | Kick-off date | Status |
-|---|--------|-------|-----------|------|-----------|----|-------|---------------|--------|
-| 1 | e53fa3e2cf6f | CR Vasco da Gama RJ vs Independiente Medellin | HUB: CR Vasco da Gama RJ | 1.47 | 10 | +0.058 | B | 2026-07-30 | **PLACE NOW** |
-| 2 | 2793ca0bf788 | CR Vasco da Gama RJ vs Independiente Medellin | Begge lag scorer: Ja | 1.92 | 10 | +0.056 | B | 2026-07-30 | **PLACE NOW** |
-| 3 | aa5eddf96671 | Michelsen, Alex vs Mannarino, Adrian | Totalt antall games 21.5: Over 21.5 | 1.75 | 10 | +0.050 | B | 2026-07-30 | **PLACE NOW** |
-| 4 | 499843d02317 | San Diego Padres vs Colorado Rockies | Handikap 2-veis -1.5 (inkludert ekstra innings): Colorado Rockies +1.5 | 1.67 | 10 | +0.085 | B | 2026-07-29 | **PLACE NOW** |
+## Removed before re-run
 
-## Notes
+| bet_id | Selection | Reason |
+|--------|-----------|--------|
+| 234048aaa467 | Lys–Bjarg U3.5 | operator_remove_before_rerun_1600 |
+| c67320e506c8 | Start DNB @3.90 | operator_remove_before_rerun_1600 |
 
-- All four seats auto-logged as **Pending** with `sources=` (desk-run place mode B).
-- Min stake 10 NOK; cats: HUB, BTTS, GamesTotal, Runline; sports: Football, Tennis, Baseball.
-- No NT auto-place — operator places on Oddsen, then place-ack.
+## New this run (price-locked)
 
-### Sources
-1. Vasco HUB: https://www.sportsmole.co.uk/football/vasco/preview/vasco-vs-medellin-prediction-team-news-lineups_602005.html | https://www.sportytrader.com/en/betting-tips/vasco-da-gama-independiente-medellin-361645/
-2. Vasco BTTS: https://www.sportytrader.com/en/betting-tips/vasco-da-gama-independiente-medellin-361645/ | https://scores24.live/en/soccer/m-27-07-2026-vasco-da-gama-independiente-medellin-prediction
-3. Michelsen O21.5: https://www.sportskeeda.com/tennis/alex-michelsen-vs-adrian-mannarino-preview-head-to-head-odds-prediction-betting-tips-mubadala-dc-open-2026 | https://lastwordonsports.com/tennis/2026/07/28/atp-washington-predictions-fritz-majchrzak/
-4. Rockies +1.5: https://pickdawgz.com/mlb-picks/colorado-rockies-vs-san-diego-padres-prediction-7-29-2026-todays-mlb-picks/ | https://www.thespread.com/mlb-articles/rockies-vs-padres-prediction-july-29-can-san-diego-win-5-in-a-row/
+| # | bet_id | Structure | Market ID | Match | Selection | Odds | Stake | EV |
+|---|--------|-----------|-----------|-------|-----------|------|-------|-----|
+| 1 | **9a657a068f32** | mid **DC** | **Dobbelsjanse HU** (≠ DNB) | Start vs Viking | **Start eller Uavgjort** | **2.55** | 10 | +0.071 |
+| 2 | **e0d6af42f673** | **total** corners | Team corners O | Start vs Viking | **Viking hjørnespark O6.5** | **1.97** | 10 | +0.064 |
 
-## Portfolio risk snapshot
+### Market ID check (Start)
 
-| Metric | Value |
-|--------|-------|
-| Equity | 516.65 |
-| Open risk | 40.00 |
-| New stakes sum | 40.00 |
-| Remaining daily risk | ~1.33 (can_bet=false — room full) |
+| Product | NT string | Odds on SSOT |
+|---------|-----------|--------------|
+| **DNB** | Uavgjort tilbakebetales: Start | **3.90** (not logged this run) |
+| **DC 1X** | Dobbelsjanse 2-veis HU: Start eller Uavgjort | **2.55** ← logged |
+| HUB Start | HUB: Start | 5.20 |
+
+## Already open (ConfirmedPlaced)
+
+| bet_id | Match | Selection | Odds |
+|--------|-------|-----------|------|
+| 782835d01f62 | Fredrikstad vs Sandefjord | Under 2.5 | 2.00 (board now 2.05) |
+| 8afa5686cdd4 | Start vs Viking | BTTS Ja | 1.62 |
+
+**Concentration note:** 3 open exposures on Start–Viking (BTTS + DC + Viking corners).  
+**Dog+HC count: 0** · Seats B/C/D returned **0** placeables (honest −EV)
+
+## Risk
+
+Equity **528.73** · Open **40** · Remaining **~2**

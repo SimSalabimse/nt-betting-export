@@ -1,0 +1,185 @@
+Vinner
+Gen.g Esports
+1.45
+T1
+2.45
+Sport: LoL
+Event: Gen.g Esports - T1
+Kick-off: 2026-07-31 10:00
+idfoevent: 8494431.1
+Competition: LCK - Riot LoL
+Kart handikap 2-veis -1.5
+Gen.g Esports -1.5
+2.35
+T1 +1.5
+1.47
+Totalt antall kart 2.5
+Over 2.5
+2.0
+Under 2.5
+1.67
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.3
+2-1
+3.1
+1-2
+4.6
+0-2
+4.7
+1. Kart - vinner
+Gen.g Esports
+1.5
+T1
+2.2
+2. Kart - vinner
+Gen.g Esports
+1.55
+T1
+2.15
+
+
+
+Vinner
+Bilibili Gaming
+1.27
+Team WE
+3.15
+Sport: LoL
+Event: Bilibili Gaming - Team WE
+Kick-off: 2026-07-31 11:00
+idfoevent: 8525238.1
+Competition: LPL - TJ Sports
+Kart handikap 2-veis -1.5
+Bilibili Gaming -1.5
+2.0
+Team WE +1.5
+1.67
+Totalt antall kart 2.5
+Over 2.5
+2.1
+Under 2.5
+1.6
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.92
+2-1
+2.95
+1-2
+5.7
+0-2
+6.3
+1. Kart - vinner
+Bilibili Gaming
+1.37
+Team WE
+2.55
+2. Kart - vinner
+Bilibili Gaming
+1.4
+Team WE
+2.45
+
+
+
+Vinner
+Brion
+1.57
+DRX
+2.15
+Sport: LoL
+Event: Brion - DRX
+Kick-off: 2026-07-31 12:00
+idfoevent: 8494432.1
+Competition: LCK - Riot LoL
+Kart handikap 2-veis -1.5
+Brion -1.5
+2.65
+DRX +1.5
+1.4
+Totalt antall kart 2.5
+Over 2.5
+1.95
+Under 2.5
+1.7
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.6
+2-1
+3.25
+1-2
+4.1
+0-2
+3.95
+1. Kart - vinner
+Brion
+1.6
+DRX
+2.0
+2. Kart - vinner
+Brion
+1.62
+DRX
+1.95
+
+
+
+Vinner
+The Mongolz
+2.4
+Faze Clan
+1.5
+Sport: Counter-Strike
+Event: The Mongolz - Faze Clan
+Kick-off: 2026-07-31 14:30
+idfoevent: 8574122.1
+Competition: Blast Premier Series - BLAST
+Kart handikap 2-veis 1.5
+The Mongolz +1.5
+1.42
+Faze Clan -1.5
+2.55
+Totalt antall kart 2.5
+Over 2.5
+1.87
+Under 2.5
+1.77
+Korrekt resultat (Kart) (Best av 3)
+2-0
+4.8
+2-1
+4.2
+1-2
+3.05
+0-2
+2.55
+2. Kart - vinner (inkl. overtid)
+The Mongolz
+2.15
+Faze Clan
+1.57
+1. Kart - vinner (inkl. overtid)
+The Mongolz
+2.15
+Faze Clan
+1.57
+1. Kart - handikap runde 2.5 (inkl. overtid)
+The Mongolz +2.5
+1.77
+Faze Clan -2.5
+1.85
+1. Kart - totalt antall runder (inkl. overtid)
+Over 21.5
+1.87
+Under 21.5
+1.72
+1. Kart - 1. Kill
+The Mongolz
+1.85
+Faze Clan
+1.75
+1. Kart runde 1 - vinner
+The Mongolz
+1.87
+Faze Clan
+1.75

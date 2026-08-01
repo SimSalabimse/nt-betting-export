@@ -1,11 +1,11 @@
 # NT Status (classic skills bridge → LuminaNT)
 
 ## Bankroll
-- **Equity**: 516.65 NOK
-- Realized P/L: +16.65 NOK (baseline 500.0)
+- **Equity**: 528.73 NOK
+- Realized P/L: +28.73 NOK (baseline 500.0)
 - Pending risk: 40.00 NOK
-- Liquid: 476.65 NOK
-- Ledger: 28 bets (classic `nt-betting-tracker/bet_log.csv`)
+- Liquid: 488.73 NOK
+- Ledger: 77 bets (classic `nt-betting-tracker/bet_log.csv`)
 
 ## Phase
 - **1A** — Protect
@@ -13,12 +13,12 @@
 - Max bets/round: 5 | Max doubles: 0
 
 ## Daily risk
-- Cap: **41.33 NOK**
+- Cap: **42.00 NOK**
 - Open pending: 40.00
-- Remaining today: **1.33 NOK**
+- Remaining today: **2.00 NOK**
 - Can bet: **False**
 
 ## Sync
-- Updated: 2026-07-29T20:08:48Z
+- Updated: 2026-08-01T13:55:34Z
 - Bridge: `scripts/sync_to_luminant.py`
 - Grok skills remain source of truth for append/settle via `nt-betting-tracker/scripts/safe_bet_log_edit.py`

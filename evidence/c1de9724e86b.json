@@ -1,0 +1,35 @@
+{
+  "bet_id": "c1de9724e86b",
+  "match": "Hradec Kralove vs Tromsø",
+  "selection": "Uavgjort tilbakebetales: Hradec Kralove",
+  "label": "Hradec Kralove vs Tromsø",
+  "p_model": 0.38,
+  "ev": 0.144,
+  "summary": "Settlement batch — desk-run 2026-07-30 ~21:50",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.sportytrader.com/en/betting-tips/hradec-kralove-tromso-il-361874/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.uefa.com/uefaeuropaleague/match/2048751--hradec-kralove-vs-tromso/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.uefa.com/uefaeuropaleague/match/2048743--tromso-vs-hradec-kralove/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.uefa.com/uefaeuropaleague/hist",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 ~21:50"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+  "grade": "C"
+}

@@ -1,0 +1,35 @@
+{
+  "bet_id": "c3896d0f7570",
+  "match": "Tampa Bay Rays vs Texas Rangers",
+  "selection": "Vinner (inkludert ekstra innings): Tampa Bay Rays",
+  "label": "Tampa Bay Rays vs Texas Rangers",
+  "p_model": 0.72,
+  "ev": 0.073,
+  "summary": "Settlement batch — desk-run 2026-07-30 ~21:50",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.mlb.com/rays/roster/probable-pitchers",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.mlb.com/rangers/roster/probable-pitchers",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://baseballsavant.mlb.com/preview?game_pk=822946&game_date=2026-07-30",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.mlb.com/rays/player/shane-mcclanahan-663556",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 ~21:50"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_2150.md",
+  "grade": "B"
+}

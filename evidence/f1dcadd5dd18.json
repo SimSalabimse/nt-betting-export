@@ -1,0 +1,31 @@
+{
+  "bet_id": "f1dcadd5dd18",
+  "match": "Bilibili Gaming vs JD Gaming",
+  "selection": "Totalt antall kart 2.5: Over 2.5",
+  "label": "Bilibili Gaming vs JD Gaming",
+  "p_model": 0.56,
+  "ev": 0.204,
+  "summary": "Settlement — desk-run Stage 0 (before 16:00–21:00)",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://lol.fandom.com/wiki/Bilibili_Gaming",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.flashscore.com/esports/league-of-legends/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://egamersworld.com/lol",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_1600.md",
+      "takeaway": "Settlement — desk-run Stage 0 (before 16:00–21:00)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_1600.md",
+  "grade": "B"
+}

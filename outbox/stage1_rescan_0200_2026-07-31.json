@@ -1,0 +1,125 @@
+{
+  "shortlist": [
+    {
+      "match": "Las Vegas Aces vs New York Liberty",
+      "selection": "Handikap -3.5 (inkludert overtid): New York Liberty +3.5",
+      "odds": 1.82,
+      "cat": "HC",
+      "sport": "Basketball"
+    },
+    {
+      "match": "Las Vegas Aces vs New York Liberty",
+      "selection": "Totalt 181.5 (inkludert overtid): Under 181.5",
+      "odds": 1.82,
+      "cat": "TOTALS",
+      "sport": "Basketball"
+    },
+    {
+      "match": "Chicago Sky vs Connecticut Sun",
+      "selection": "Totalt 176.5 (inkludert overtid): Under 176.5",
+      "odds": 1.77,
+      "cat": "TOTALS",
+      "sport": "Basketball"
+    },
+    {
+      "match": "San Diego Padres vs San Francisco Giants",
+      "selection": "Totalt 8.5 (inkludert ekstra innings): Under 8.5",
+      "odds": 1.74,
+      "cat": "BB_TOTALS",
+      "sport": "Baseball"
+    },
+    {
+      "match": "San Diego Padres vs San Francisco Giants",
+      "selection": "Handikap 2-veis -1.5 (inkludert ekstra innings): San Francisco Giants +1.5",
+      "odds": 1.61,
+      "cat": "HC",
+      "sport": "Baseball"
+    },
+    {
+      "match": "Athletics vs Boston Red Sox",
+      "selection": "Totalt 9.5 (inkludert ekstra innings): Under 9.5",
+      "odds": 1.93,
+      "cat": "BB_TOTALS",
+      "sport": "Baseball"
+    },
+    {
+      "match": "Los Angeles Dodgers vs Seattle Mariners",
+      "selection": "Totalt 8.5 (inkludert ekstra innings): Under 8.5",
+      "odds": 1.87,
+      "cat": "BB_TOTALS",
+      "sport": "Baseball"
+    },
+    {
+      "match": "Trump, Judd vs Yize, Wu",
+      "selection": "Antall partier 16.5: Over 16.5",
+      "odds": 1.85,
+      "cat": "FramesTotal",
+      "sport": "Snooker"
+    },
+    {
+      "match": "Trump, Judd vs Yize, Wu",
+      "selection": "Parti handikap -1.5: Trump, Judd -1.5",
+      "odds": 1.8,
+      "cat": "FramesHC",
+      "sport": "Snooker"
+    },
+    {
+      "match": "Caracas FC vs Independiente Santa Fe",
+      "selection": "Uavgjort tilbakebetales: Independiente Santa Fe",
+      "odds": 1.55,
+      "cat": "DNB",
+      "sport": "Football"
+    },
+    {
+      "match": "Caracas FC vs Independiente Santa Fe",
+      "selection": "Begge lag scorer: Ja",
+      "odds": 1.95,
+      "cat": "BTTS",
+      "sport": "Football"
+    },
+    {
+      "match": "CD O\u00b4Higgins vs Boca Juniors",
+      "selection": "HUB: Boca Juniors",
+      "odds": 1.9,
+      "cat": "HUB",
+      "sport": "Football"
+    },
+    {
+      "match": "Drx Challengers vs Brion Challengers",
+      "selection": "Kart handikap 2-veis -1.5: Drx Challengers -1.5",
+      "odds": 2.4,
+      "cat": "MAP_HC",
+      "sport": "LoL"
+    },
+    {
+      "match": "Soopers Challengers vs KT Rolster Challengers",
+      "selection": "Vinner: KT Rolster Challengers",
+      "odds": 1.6,
+      "cat": "ML",
+      "sport": "LoL"
+    },
+    {
+      "match": "Cerundolo, Francisco vs Gea, Arthur",
+      "selection": "Vinner: Cerundolo, Francisco",
+      "odds": 1.47,
+      "cat": "ML",
+      "sport": "Tennis"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "reasons": [],
+    "n_events": 17,
+    "sports": [
+      "Baseball",
+      "Basketball",
+      "Football",
+      "LoL",
+      "Snooker",
+      "Tennis"
+    ],
+    "non_hub_market_count": 231,
+    "shortlist_hub_fraction": 0.06666666666666667,
+    "action": "pass"
+  }
+}

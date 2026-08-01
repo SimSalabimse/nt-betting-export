@@ -1,0 +1,3585 @@
+Vinner
+Young, Cameron
+4.0
+Fowler, Rickie
+7.0
+Sport: Golf
+LIVE
+Event: Rocket Classic
+Kick-off: 2026-07-30 02:00
+idfoevent: 8565141.1
+Competition: PGA Tour 2026 - Men
+
+
+
+Vinner
+Astralis
+1.6
+Pain Gaming
+2.1
+Sport: Counter-Strike
+LIVE
+Event: Astralis - Pain Gaming
+Kick-off: 2026-07-31 17:30
+idfoevent: 8576113.1
+Competition: Blast Premier Series - BLAST
+3. Kart - blir det overtid?
+Ja
+5.6
+Nei
+1.09
+
+
+
+HUB
+LASK Linz
+1.01
+Uavgjort
+12.0
+Grazer AK 1902
+85.0
+Sport: Football
+LIVE
+Event: LASK Linz - Grazer AK 1902
+Kick-off: 2026-07-31 19:30
+idfoevent: 8482788.1
+Competition: Bundesliga - Austria
+3. Mål
+LASK Linz
+2.05
+Ingen
+2.25
+Grazer AK 1902
+5.7
+Handikap 3-veis 0:4
+LASK Linz 0:4
+23.0
+Uavgjort 0:4
+6.5
+Grazer AK 1902 0:4
+1.08
+Handikap 3-veis 0:3
+LASK Linz 0:3
+6.75
+Uavgjort 0:3
+2.95
+Grazer AK 1902 0:3
+1.6
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.55
+Under 2.5
+2.25
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.55
+Under 3.5
+1.22
+Totalt antall mål - over/under 4.5
+Over 4.5
+8.0
+Under 4.5
+1.03
+Begge lag scorer
+Ja
+3.75
+Nei
+1.18
+Korrekt resultat
+4-1
+35.0
+2-2
+75.0
+3-2
+100.0
+4-2
+100.0
+2-3
+100.0
+3-3
+100.0
+4-3
+100.0
+2-4
+100.0
+3-4
+100.0
+4-4
+100.0
+Annet resultat
+25.0
+2-0
+2.25
+3-0
+3.1
+4-0
+8.75
+2-1
+8.75
+3-1
+12.5
+LASK Linz Totalt 2.5
+Over 2.5
+1.8
+Under 2.5
+1.8
+Grazer AK 1902 totalt 0.5
+Over 0.5
+3.75
+Under 0.5
+1.18
+Når scores 3. mål (10 minutters intervall)
+Ingen
+2.25
+Fra og med 71. til og med 80. minutt
+3.2
+Fra og med 81. minutt og ut ordinær tid
+2.85
+10 min - HUB fra og med 71. til og med 80. minutt
+LASK Linz
+4.1
+Uavgjort
+1.3
+Grazer AK 1902
+12.5
+10 min - totalt ant. mål 0.5 fra og med 71. til og med 80. minutt
+Over 0.5
+3.0
+Under 0.5
+1.3
+
+
+
+Vinner
+Kalieva, Elvina
+1.7
+Stearns, Peyton
+1.95
+Sport: Tennis
+LIVE
+Event: Kalieva, Elvina - Stearns, Peyton
+Kick-off: 2026-07-31 19:50
+idfoevent: 8576093.1
+Competition: WTA Memphis, USA Women Singles - WTA
+2. Sett - vinner
+Kalieva, Elvina
+2.95
+Stearns, Peyton
+1.27
+2. Sett - totalt antall Games 8.5
+Over 8.5
+1.3
+Under 8.5
+2.9
+2. Sett - totalt antall Games 9.5
+Over 9.5
+1.7
+Under 9.5
+1.9
+2. Sett - totalt antall Games 10.5
+Over 10.5
+3.3
+Under 10.5
+1.22
+Kalieva, Elvina totalt antall games 12.5
+Over 12.5
+1.55
+Under 12.5
+2.1
+Stearns, Peyton totalt antall games 12.5
+Over 12.5
+1.75
+Under 12.5
+1.8
+
+
+
+HUB
+GNK Dinamo Zagreb
+1.07
+Uavgjort
+6.5
+NK Slaven Belupo
+27.0
+Sport: Football
+LIVE
+Event: GNK Dinamo Zagreb - NK Slaven Belupo
+Kick-off: 2026-07-31 20:00
+idfoevent: 8545407.1
+Competition: HNL - Croatia
+2. Mål
+GNK Dinamo Zagreb
+1.45
+Ingen
+4.6
+NK Slaven Belupo
+4.3
+Handikap 3-veis 0:2
+GNK Dinamo Zagreb 0:2
+2.7
+Uavgjort 0:2
+2.9
+NK Slaven Belupo 0:2
+2.3
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.12
+Under 1.5
+4.6
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.65
+Under 2.5
+1.9
+Totalt antall mål - over/under 3.5
+Over 3.5
+2.9
+Under 3.5
+1.27
+
+
+
+HUB
+Puskas Akademia FC Felcsut
+4.3
+Uavgjort
+2.85
+Kisvarda FC
+1.8
+Sport: Football
+LIVE
+Event: Puskas Akademia FC Felcsut - Kisvarda FC
+Kick-off: 2026-07-31 20:00
+idfoevent: 8529879.1
+Competition: Ungarn - NB I
+2. Mål
+Puskas Akademia FC Felcsut
+1.7
+Ingen
+3.85
+Kisvarda FC
+3.4
+Handikap 3-veis 0:1
+Puskas Akademia FC Felcsut 0:1
+11.5
+Uavgjort 0:1
+4.95
+Kisvarda FC 0:1
+1.16
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.18
+Under 1.5
+3.85
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.9
+Under 2.5
+1.65
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.6
+Under 3.5
+1.18
+
+
+
+Vinner
+de Minaur, Alex
+1.7
+Nakashima, Brandon
+1.95
+Sport: Tennis
+LIVE
+Event: de Minaur, Alex - Nakashima, Brandon
+Kick-off: 2026-07-31 20:00
+idfoevent: 8574997.1
+Competition: ATP Washington, USA Men Singles - ATP
+2. Sett - vinner
+de Minaur, Alex
+1.65
+Nakashima, Brandon
+1.95
+
+
+
+Vinner
+Cocciaretto, Elisabetta
+2.0
+Osaka, Naomi
+1.65
+Sport: Tennis
+LIVE
+Event: Cocciaretto, Elisabetta - Osaka, Naomi
+Kick-off: 2026-07-31 20:00
+idfoevent: 8572819.1
+Competition: WTA Washington, USA Women Singles - WTA
+2. Sett - vinner
+Cocciaretto, Elisabetta
+2.95
+Osaka, Naomi
+1.27
+2. Sett - totalt antall Games 8.5
+Over 8.5
+1.27
+Under 8.5
+2.95
+2. Sett - totalt antall Games 9.5
+Over 9.5
+1.95
+Under 9.5
+1.65
+2. Sett - totalt antall Games 10.5
+Over 10.5
+3.25
+Under 10.5
+1.22
+Cocciaretto, Elisabetta totalt antall games 12.5
+Over 12.5
+1.7
+Under 12.5
+1.85
+Osaka, Naomi totalt antall games 15.5
+Over 15.5
+1.55
+Under 15.5
+2.1
+
+
+
+Vinner
+Chicago Cubs
+1.42
+New York Yankees
+2.6
+Sport: Baseball
+LIVE
+Event: Chicago Cubs - New York Yankees
+Kick-off: 2026-07-31 20:20
+idfoevent: 8483673.1
+Competition: MLB - USA
+4. Inning - HUB
+Chicago Cubs
+3.5
+Uavgjort
+1.75
+New York Yankees
+4.15
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Chicago Cubs -1.5
+2.05
+New York Yankees +1.5
+1.65
+Totalt 5.5 (inkludert ekstra innings)
+Over 5.5
+1.7
+Under 5.5
+2.0
+Chicago Cubs totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.9
+Under 3.5
+1.8
+New York Yankees totalt 2.5 (inkludert ekstra innings)
+Over 2.5
+2.05
+Under 2.5
+1.65
+2. run (inkludert ekstra innings)
+Chicago Cubs
+1.65
+Ingen
+13.5
+New York Yankees
+2.4
+1. run (inkludert ekstra innings)
+Chicago Cubs
+1.47
+New York Yankees
+2.35
+4. Inning - total 0.5
+Over 0.5
+1.85
+Under 0.5
+1.8
+3. Inning - Chicago Cubs totalt 0.5
+Over 0.5
+2.95
+Under 0.5
+1.32
+4. Inning - Chicago Cubs totalt 0.5
+Over 0.5
+2.85
+Under 0.5
+1.35
+4. Inning - New York Yankees totalt 0.5
+Over 0.5
+3.15
+Under 0.5
+1.3
+Total Over/Under home runs (incl. extra innings)
+Over 0.5
+1.2
+Under 0.5
+3.75
+Total Over/Under home runs (incl. extra innings)
+Over 1.5
+1.95
+Under 1.5
+1.7
+Total Over/Under home runs (incl. extra innings)
+Over 2.5
+3.75
+Under 2.5
+1.2
+
+
+
+HUB
+KS Lechia Gdansk
+18.5
+Uavgjort
+7.25
+Warta Poznan
+1.08
+Sport: Football
+LIVE
+Event: KS Lechia Gdansk - Warta Poznan
+Kick-off: 2026-07-31 20:30
+idfoevent: 8513686.1
+Competition: 1. Liga - Poland
+3. Mål
+KS Lechia Gdansk
+2.2
+Ingen
+6.5
+Warta Poznan
+1.85
+Handikap 3-veis 3:0
+KS Lechia Gdansk 3:0
+1.52
+Uavgjort 3:0
+3.6
+Warta Poznan 3:0
+4.55
+Totalt antall mål - over/under 3.5
+Over 3.5
+1.4
+Under 3.5
+2.45
+Totalt antall mål - over/under 4.5
+Over 4.5
+2.25
+Under 4.5
+1.5
+Totalt antall mål - over/under 5.5
+Over 5.5
+3.95
+Under 5.5
+1.16
+Uavgjort tilbakebetales
+KS Lechia Gdansk
+7.75
+Warta Poznan
+1.01
+1. omgang - HUB
+KS Lechia Gdansk
+75.0
+Uavgjort
+9.0
+Warta Poznan
+1.01
+KS Lechia Gdansk Totalt 0.5
+Over 0.5
+1.45
+Under 0.5
+2.35
+Warta Poznan Totalt 3.5
+Over 3.5
+2.45
+Under 3.5
+1.4
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+1.85
+Under 2.5
+1.75
+1. Omgang - totalt antall mål - over/under 3.5
+Over 3.5
+4.7
+Under 3.5
+1.1
+1. omgang - totalt antall mål - over/under 4.5
+Over 4.5
+8.0
+Under 4.5
+1.01
+
+
+
+HUB
+ASC Otelul Galati
+3.0
+Uavgjort
+2.65
+FC Dinamo Bucuresti 1948
+2.4
+Sport: Football
+LIVE
+Event: ASC Otelul Galati - FC Dinamo Bucuresti 1948
+Kick-off: 2026-07-31 20:30
+idfoevent: 8484990.1
+Competition: Superliga - Romania
+1. Mål
+ASC Otelul Galati
+2.3
+Ingen
+4.9
+FC Dinamo Bucuresti 1948
+1.95
+Handikap 3-veis 1:0
+ASC Otelul Galati 1:0
+1.45
+Uavgjort 1:0
+3.6
+FC Dinamo Bucuresti 1948 1:0
+5.4
+Totalt antall mål - over/under 0.5
+Over 0.5
+1.12
+Under 0.5
+4.9
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.57
+Under 1.5
+2.0
+Totalt antall mål - over/under 2.5
+Over 2.5
+2.7
+Under 2.5
+1.32
+1. omgang - HUB
+ASC Otelul Galati
+5.0
+Uavgjort
+1.5
+FC Dinamo Bucuresti 1948
+4.05
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+2.05
+Under 0.5
+1.57
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+5.4
+Under 1.5
+1.07
+
+
+
+HUB
+LKP Motor Lublin
+2.6
+Uavgjort
+3.1
+Jagiellonia Bialystok
+2.65
+Sport: Football
+LIVE
+Event: LKP Motor Lublin - Jagiellonia Bialystok
+Kick-off: 2026-07-31 20:30
+idfoevent: 8483675.1
+Competition: Polen - Ekstraklasa
+1. Mål
+LKP Motor Lublin
+2.0
+Ingen
+8.0
+Jagiellonia Bialystok
+2.05
+Handikap 3-veis 0:1
+LKP Motor Lublin 0:1
+5.5
+Uavgjort 0:1
+4.1
+Jagiellonia Bialystok 0:1
+1.45
+Handikap 3-veis 1:0
+LKP Motor Lublin 1:0
+1.42
+Uavgjort 1:0
+4.15
+Jagiellonia Bialystok 1:0
+5.6
+Totalt antall mål - over/under 0.5
+Over 0.5
+1.07
+Under 0.5
+8.0
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.37
+Under 1.5
+2.75
+Totalt antall mål - over/under 2.5
+Over 2.5
+2.15
+Under 2.5
+1.6
+Totalt antall mål - over/under 3.5
+Over 3.5
+3.8
+Under 3.5
+1.22
+Totalt antall mål - over/under 4.5
+Over 4.5
+6.75
+Under 4.5
+1.06
+Begge lag scorer
+Ja
+1.85
+Nei
+1.75
+Korrekt resultat
+0-0
+8.0
+4-1
+85.0
+0-2
+12.5
+1-2
+10.5
+2-2
+16.5
+3-2
+45.0
+4-2
+100.0
+0-3
+32.0
+1-3
+26.0
+2-3
+45.0
+3-3
+100.0
+1-0
+7.5
+4-3
+100.0
+0-4
+100.0
+1-4
+90.0
+2-4
+100.0
+3-4
+100.0
+4-4
+100.0
+Annet resultat
+55.0
+2-0
+12.5
+3-0
+30.0
+4-0
+100.0
+0-1
+7.5
+1-1
+5.9
+2-1
+10.5
+3-1
+26.0
+Uavgjort tilbakebetales
+LKP Motor Lublin
+1.8
+Jagiellonia Bialystok
+1.85
+1. omgang - HUB
+LKP Motor Lublin
+4.15
+Uavgjort
+1.65
+Jagiellonia Bialystok
+4.0
+Halvtid/Fulltid
+LKP Motor Lublin/LKP Motor Lublin
+5.5
+LKP Motor Lublin/Uavgjort
+17.0
+LKP Motor Lublin/Jagiellonia Bialystok
+34.0
+Uavgjort/LKP Motor Lublin
+4.35
+Uavgjort/Uavgjort
+4.05
+Uavgjort/Jagiellonia Bialystok
+4.5
+Jagiellonia Bialystok/LKP Motor Lublin
+31.0
+Jagiellonia Bialystok/Uavgjort
+16.0
+Jagiellonia Bialystok/Jagiellonia Bialystok
+5.4
+LKP Motor Lublin Totalt 1.5
+Over 1.5
+2.55
+Under 1.5
+1.4
+Jagiellonia Bialystok Totalt 1.5
+Over 1.5
+2.6
+Under 1.5
+1.37
+Omgang med flest mål
+1. omgang
+5.8
+2. omgang
+1.52
+Minst to med like mange
+3.55
+Når scores 1. mål (10 minutters intervall)
+Ingen
+8.0
+Fra og med 21. til og med 30. minutt
+5.2
+Fra og med 31. til og med 40. minutt
+4.5
+Fra og med 41. til og med 50. minutt
+4.65
+Fra og med 51. til og med 60. minutt
+7.25
+Fra og med 61. til og med 70. minutt
+10.0
+Fra og med 71. til og med 80. minutt
+14.0
+Fra og med 81. minutt og ut ordinær tid
+14.0
+10 min - HUB fra og med 21. til og med 30. minutt
+LKP Motor Lublin
+9.0
+Uavgjort
+1.14
+Jagiellonia Bialystok
+8.75
+10 min - totalt ant. mål 0.5 fra og med 21. til og med 30. minutt
+Over 0.5
+4.4
+Under 0.5
+1.15
+1. omgang - uavgjort tilbakebetales
+LKP Motor Lublin
+1.85
+Jagiellonia Bialystok
+1.8
+1. omgang - handikap 3-veis 1:0
+LKP Motor Lublin 1:0
+1.2
+Uavgjort 1:0
+4.3
+Jagiellonia Bialystok 1:0
+20.0
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.85
+Under 0.5
+1.8
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+4.7
+Under 1.5
+1.12
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+9.0
+Under 2.5
+1.01
+1. omgang - LKP Motor Lublin totalt 0.5
+Over 0.5
+2.95
+Under 0.5
+1.32
+1. omgang - Jagiellonia Bialystok totalt 0.5
+Over 0.5
+2.9
+Under 0.5
+1.32
+1. omgang - begge lag scorer
+Ja
+6.75
+Nei
+1.05
+1. omgang - korrekt resultat
+0-0
+1.8
+Øvrige
+70.0
+1-1
+13.5
+2-2
+100.0
+1-0
+5.0
+2-0
+27.0
+2-1
+75.0
+0-1
+4.85
+0-2
+26.0
+1-2
+75.0
+
+
+
+HUB
+FAC Wien
+1.8
+Uavgjort
+3.15
+SKN St. Pölten
+3.9
+Sport: Football
+LIVE
+Event: FAC Wien - SKN St. Pölten
+Kick-off: 2026-07-31 20:30
+idfoevent: 8484298.1
+Competition: Østerrike - 2. Liga
+2. Mål
+FAC Wien
+2.6
+Ingen
+5.9
+SKN St. Pölten
+1.65
+Handikap 3-veis 1:0
+FAC Wien 1:0
+1.2
+Uavgjort 1:0
+5.0
+SKN St. Pölten 1:0
+9.0
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.47
+Under 2.5
+2.2
+Totalt antall mål - over/under 3.5
+Over 3.5
+2.4
+Under 3.5
+1.4
+Totalt antall mål - over/under 4.5
+Over 4.5
+4.25
+Under 4.5
+1.12
+1. omgang - HUB
+FAC Wien
+1.27
+Uavgjort
+3.7
+SKN St. Pölten
+16.5
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.0
+Under 1.5
+1.65
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+5.2
+Under 2.5
+1.08
+
+
+
+HUB
+Club Brugge
+2.4
+Uavgjort
+3.0
+Union St Gilloise
+3.15
+Sport: Football
+LIVE
+Event: Club Brugge - Union St Gilloise
+Kick-off: 2026-07-31 20:30
+idfoevent: 8579512.1
+Competition: Belgium Super Cup - Belgium
+Lag til å score 1. mål
+Club Brugge
+1.97
+Ingen
+6.5
+Union St Gilloise
+2.35
+Hvilket lag scorer det siste målet?
+Club Brugge
+1.97
+Ingen
+6.5
+Union St Gilloise
+2.35
+Uavgjort tilbakebetales
+Club Brugge
+1.65
+Union St Gilloise
+2.15
+Handikap 3-veis 0:3
+Club Brugge -3
+48.0
+Uavgjort -3
+19.0
+Union St Gilloise +3
+1.02
+Handikap 3-veis 0:2
+Club Brugge -2
+14.5
+Uavgjort -2
+6.8
+Union St Gilloise +2
+1.14
+Handikap 3-veis 0:1
+Club Brugge -1
+5.4
+Uavgjort -1
+3.65
+Union St Gilloise +1
+1.55
+Handikap 3-veis 1:0
+Club Brugge +1
+1.35
+Uavgjort +1
+4.3
+Union St Gilloise -1
+7.35
+Handikap 3-veis 2:0
+Club Brugge +2
+1.06
+Uavgjort +2
+9.65
+Union St Gilloise -2
+25.0
+Totalt antall mål - Over/Under 0.5
+Over 0.5
+1.1
+Under 0.5
+6.5
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.52
+Under 1.5
+2.45
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+2.65
+Under 2.5
+1.45
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+5.2
+Under 3.5
+1.14
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+12.5
+Under 4.5
+1.03
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+30.0
+Totalt antall mål - Over/Under 6.5
+Over 6.5
+80.0
+Totalt antall Club Brugge mål over/under 0.5
+Over 0.5
+1.38
+Under 0.5
+2.85
+Totalt antall Club Brugge mål over/under 1.5
+Over 1.5
+2.8
+Under 1.5
+1.38
+Totalt antall Club Brugge mål over/under 2.5
+Over 2.5
+7.0
+Under 2.5
+1.07
+Totalt antall Club Brugge mål over/under 3.5
+Over 3.5
+23.0
+Totalt antall Club Brugge mål over/under 4.5
+Over 4.5
+60.0
+Totalt antall Union St Gilloise mål over/under 0.5
+Over 0.5
+1.52
+Under 0.5
+2.4
+Totalt antall Union St Gilloise mål over/under 1.5
+Over 1.5
+3.55
+Under 1.5
+1.25
+Totalt antall Union St Gilloise mål over/under 2.5
+Over 2.5
+10.0
+Under 2.5
+1.04
+Totalt antall Union St Gilloise mål over/under 3.5
+Over 3.5
+35.0
+Totalt antall Union St Gilloise mål over/under 4.5
+Over 4.5
+75.0
+Totalt antall mål - oddetall/partall
+Oddetal
+1.9
+Partall
+1.8
+Begge lag scorer
+Ja
+2.2
+Nei
+1.65
+Club Brugge holder nullen
+Ja
+2.4
+Nei
+1.52
+Union St Gilloise holder nullen
+Ja
+2.85
+Nei
+1.38
+Club Brugge vinner og holder nullen
+Ja
+3.5
+Nei
+1.27
+Union St Gilloise vinner og holder nullen
+Ja
+4.6
+Nei
+1.17
+HUB og begge lag scorer
+Club Brugge og Ja
+6.1
+Club Brugge og Nei
+3.5
+Union St Gilloise og Ja
+7.65
+Union St Gilloise og Nei
+4.6
+Uavgjort og Ja
+4.8
+Uavgjort og Nei
+6.5
+Begge lag scorer og over/under 2.5 mål
+Over 2.5 og Ja
+3.15
+Under 2.5 og Ja
+6.3
+Over 2.5 og Nei
+14.0
+Under 2.5 og Nei
+1.85
+Begge lag scorer og over/under 1.5 mål
+Over 1.5 og Ja
+2.2
+Over 1.5 og Nei
+4.7
+Under 1.5 og Nei
+2.45
+HUB og antall mål
+Club Brugge og Over 2.5 mål
+5.0
+Club Brugge og Under 2.5 mål
+4.1
+Uavgjort og Under 2.5 mål
+3.4
+Uavgjort og Over 2.5 mål
+17.0
+Union St Gilloise og Under 2.5 mål
+5.2
+Union St Gilloise og Over 2.5 mål
+6.7
+HUB og antall mål
+Club Brugge og Under 1.5 mål
+6.2
+Club Brugge og Over 1.5 mål
+3.55
+Uavgjort og Under 1.5 mål
+6.5
+Uavgjort og Over 1.5 mål
+4.8
+Union St Gilloise og Under 1.5 mål
+7.35
+Union St Gilloise og Over 1.5 mål
+4.9
+HUB og antall mål
+Club Brugge og Under 3.5 mål
+2.85
+Club Brugge og Over 3.5 mål
+11.5
+Uavgjort og Under 3.5 mål
+3.4
+Uavgjort og Over 3.5 mål
+17.0
+Union St Gilloise og Under 3.5 mål
+3.65
+Union St Gilloise og Over 3.5 mål
+17.0
+Halvtid/Fulltid
+Club Brugge - Club Brugge
+5.5
+Uavgjort - Club Brugge
+4.1
+Union St Gilloise - Club Brugge
+32.0
+Club Brugge - Uavgjort
+18.0
+Uavgjort - Uavgjort
+3.9
+Union St Gilloise - Uavgjort
+19.0
+Club Brugge - Union St Gilloise
+40.0
+Uavgjort - Union St Gilloise
+5.3
+Union St Gilloise - Union St Gilloise
+7.35
+Club Brugge vinner begge omgangene
+Ja
+9.5
+Nei
+1.04
+Union St Gilloise vinner begge omgangene
+Ja
+14.5
+Nei
+1.02
+Club Brugge vinner minst en omgang
+Ja
+1.87
+Nei
+1.82
+Union St Gilloise vinner minst en omgang
+Ja
+2.3
+Nei
+1.55
+Omgang med flest mål
+1. omgang
+6.1
+Uavgjort
+3.4
+2. omgang
+1.58
+Club Brugge til å score i begge omganger
+Ja
+5.2
+Nei
+1.13
+Union St Gilloise scorer i begge omganger
+Ja
+6.5
+Nei
+1.08
+1. omgang - HUB
+Club Brugge
+4.3
+Uavgjort
+1.55
+Union St Gilloise
+5.3
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+2.1
+Under 0.5
+1.7
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+6.9
+Under 1.5
+1.08
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+29.0
+Club Brugge antall mål i 1. omgang: over/under 0.5 mål
+Over 0.5
+3.2
+Under 0.5
+1.3
+Club Brugge antall mål i 1. omgang: over/under 1.5 mål
+Over 1.5
+17.0
+Under 1.5
+1.02
+Club Brugge antall mål i 1. omgang: over/under 2.5 mål
+Over 2.5
+65.0
+Club Brugge antall mål i 1. omgang: over/under 3.5 mål
+Over 3.5
+95.0
+Club Brugge antall mål i 1. omgang: over/under 4.5 mål
+Over 4.5
+95.0
+Union St Gilloise antall mål i 1. omgang: over/under 0.5 mål
+Over 0.5
+3.75
+Under 0.5
+1.23
+Union St Gilloise antall mål i 1. omgang: over/under 1.5 mål
+Over 1.5
+21.0
+Union St Gilloise antall mål i 1. omgang: over/under 2.5 mål
+Over 2.5
+75.0
+Union St Gilloise antall mål i 1. omgang: over/under 3.5 mål
+Over 3.5
+95.0
+Union St Gilloise antall mål i 1. omgang: over/under 4.5 mål
+Over 4.5
+95.0
+1. omgang - totalt antall mål - oddetall/partall
+Oddetal
+2.6
+Partall
+1.4
+Scorer begge lag i 1. omgang?
+Ja
+11.0
+HUB 2. omgang
+Club Brugge
+2.6
+Uavgjort
+2.5
+Union St Gilloise
+3.3
+Club Brugge antall mål i 2. omgang: over/under 0.5 mål
+Over 0.5
+1.65
+Under 0.5
+2.1
+Club Brugge antall mål i 2. omgang: over/under 1.5 mål
+Over 1.5
+4.3
+Under 1.5
+1.18
+Club Brugge antall mål i 2. omgang: over/under 2.5 mål
+Over 2.5
+14.5
+Under 2.5
+1.02
+Club Brugge antall mål i 2. omgang: over/under 3.5 mål
+Over 3.5
+48.0
+Club Brugge antall mål i 2. omgang: over/under 4.5 mål
+Over 4.5
+85.0
+Union St Gilloise antall mål i 2. omgang: over/under 0.5 mål
+Over 0.5
+1.85
+Under 0.5
+1.85
+Union St Gilloise antall mål i 2. omgang: over/under 1.5 mål
+Over 1.5
+5.3
+Under 1.5
+1.12
+Union St Gilloise antall mål i 2. omgang: over/under 2.5 mål
+Over 2.5
+21.0
+Under 2.5
+1.01
+Union St Gilloise antall mål i 2. omgang: over/under 3.5 mål
+Over 3.5
+60.0
+Union St Gilloise antall mål i 2. omgang: over/under 4.5 mål
+Over 4.5
+90.0
+Scorer begge lag i 2. omgang?
+Ja
+3.1
+Nei
+1.32
+Dobbelsjanse 2-veis HU
+Club Brugge eller uavgjort
+1.35
+Union St Gilloise
+3.15
+Dobbelsjanse 2-veis UB
+Union St Gilloise eller Uavgjort
+1.55
+Club Brugge
+2.4
+Dobbelsjanse 2-veis HB
+Club Brugge eller Union St Gilloise
+1.38
+Uavgjort
+3.0
+Korrekt resultat
+Uavgjort  0 - 0
+6.5
+Club Brugge  2 - 1
+10.0
+Club Brugge 3-1
+26.0
+Club Brugge 4-1
+75.0
+Club Brugge  5-1
+150.0
+Union St Gilloise  2 - 0
+15.0
+Union St Gilloise  2 - 1
+12.5
+Uavgjort 2 - 2
+20.0
+Club Brugge 3-2
+45.0
+Club Brugge 4-2
+110.0
+Union St Gilloise 3-0
+45.0
+Club Brugge  1 - 0
+6.2
+Union St Gilloise 3-1
+35.0
+Union St Gilloise 3-2
+55.0
+Uavgjort 3-3
+100.0
+Union St Gilloise 4-0
+120.0
+Union St Gilloise 4-1
+100.0
+Union St Gilloise 4-2
+130.0
+Union St Gilloise  5-0
+150.0
+Union St Gilloise  5-1
+150.0
+Union St Gilloise 6-0
+200.0
+Annet resultat
+80.0
+Club Brugge  2 - 0
+10.5
+Club Brugge 3-0
+27.0
+Club Brugge 4-0
+80.0
+Club Brugge  5-0
+150.0
+Club Brugge 6-0
+200.0
+Union St Gilloise  1 - 0
+7.35
+Uavgjort 1 - 1
+6.3
+Tidspunkt for 1. kampmål
+Fra og med 16. til og med 30. minutt
+10.0
+Fra og med 31. minutt og ut 1. omgang
+2.6
+Fra og med 46. til og med 60. minutt
+5.1
+Fra og med 61. til og med 75. minutt
+6.3
+Fra og med 76. minutt og ut ordinær tid
+6.9
+Ingen mål
+6.5
+Tidspunkt for 1st Club Brugge mål
+Fra og med 16. til og med 30. minutt
+18.0
+Fra og med 31. minutt og ut 1. omgang
+4.0
+Fra og med 46. til og med 60. minutt
+6.3
+Fra og med 61. til og med 75. minutt
+6.7
+Fra og med 76. minutt og ut ordinær tid
+5.9
+Ingen mål
+2.85
+Tidspunkt for 1st Union St Gilloise mål
+Fra og med 16. til og med 30. minutt
+22.0
+Fra og med 31. minutt og ut 1. omgang
+4.6
+Fra og med 46. til og med 60. minutt
+7.0
+Fra og med 61. til og med 75. minutt
+7.2
+Fra og med 76. minutt og ut ordinær tid
+6.0
+Ingen mål
+2.4
+Sammenlagtvinner inkl. ekstraomg./straffer
+Club Brugge
+1.75
+Union St Gilloise
+2.1
+Sammenlagt vinnermetode inkl. ekstraomg./straffer
+Club Brugge etter fulltid
+2.4
+Union St Gilloise etter fulltid
+3.15
+Club Brugge etter straffesparkkonkurranse
+5.5
+Union St Gilloise etter straffesparkkonkurranse
+5.5
+Scorer begge lag i begge omganger?
+Ja
+22.0
+Vinnermargin
+Uavgjort
+3.0
+Nøyaktig 1 mål
+2.2
+Nøyaktig 2 mål
+4.8
+3 mål eller mer
+11.0
+Scores det mål i begge ender av bana?
+Ja
+2.15
+Nei
+1.62
+Pauseresultat
+Club Brugge 1-0
+5.1
+Annet resultat
+90.0
+Club Brugge 2-0
+28.0
+Club Brugge 2-1
+75.0
+Uavgjort 0-0
+1.7
+Uavgjort 1-1
+17.0
+Uavgjort 2-2
+150.0
+Union St Gilloise 1-0
+6.1
+Union St Gilloise 2-0
+38.0
+Union St Gilloise 2-1
+85.0
+Club Brugge vinner etter å ha ligget min. ett mål bak
+Ja
+13.0
+Nei
+1.02
+Union St Gilloise vinner etter å ha ligget min. ett mål bak
+Ja
+16.0
+Nei
+1.01
+Mål i begge omganger
+Ja
+2.65
+Nei
+1.42
+Kampresultat når 40 minutter er spilt
+Club Brugge når 40 minutter er spilt
+5.6
+Uavgjort når 40 minutter er spilt
+1.32
+Union St Gilloise når 40 minutter er spilt
+6.7
+Kampresultat når 30 minutter er spilt
+Club Brugge når 30 minutter er spilt
+18.0
+Uavgjort når 30 minutter er spilt
+1.05
+Union St Gilloise når 30 minutter er spilt
+21.0
+Kampresultat når 35 minutter er spilt
+Club Brugge når 35 minutter er spilt
+7.8
+Uavgjort når 35 minutter er spilt
+1.18
+Union St Gilloise når 35 minutter er spilt
+9.35
+Kampresultat når 55 minutter er spilt
+Club Brugge når 55 minutter er spilt
+3.4
+Uavgjort når 55 minutter er spilt
+1.8
+Union St Gilloise når 55 minutter er spilt
+4.2
+Kampresultat når 50 minutter er spilt
+Club Brugge når 50 minutter er spilt
+3.75
+Uavgjort når 50 minutter er spilt
+1.67
+Union St Gilloise når 50 minutter er spilt
+4.5
+Totalt antall mål - Over/Under 0.5 når 35 minutter er spilt
+Over 0.5 når 35 minutter er spilt
+4.4
+Under 0.5 når 35 minutter er spilt
+1.17
+Totalt antall mål - Over/Under 0.5 når 30 minutter er spilt
+Over 0.5 når 30 minutter er spilt
+10.0
+Under 0.5 når 30 minutter er spilt
+1.04
+Totalt antall mål - Over/Under 0.5 når 55 minutter er spilt
+Over 0.5 når 55 minutter er spilt
+1.7
+Under 0.5 når 55 minutter er spilt
+2.05
+Totalt antall mål - Over/Under 0.5 når 50 minutter er spilt
+Over 0.5 når 50 minutter er spilt
+1.87
+Under 0.5 når 50 minutter er spilt
+1.82
+Totalt antall mål - Over/Under 0.5 når 40 minutter er spilt
+Over 0.5 når 40 minutter er spilt
+3.05
+Under 0.5 når 40 minutter er spilt
+1.33
+Totalt antall mål - Over/Under 1.5 når 55 minutter er spilt
+Over 1.5 når 55 minutter er spilt
+4.3
+Under 1.5 når 55 minutter er spilt
+1.18
+Totalt antall mål - Over/Under 1.5 når 40 minutter er spilt
+Over 1.5 når 40 minutter er spilt
+15.0
+Under 1.5 når 40 minutter er spilt
+1.02
+Totalt antall mål - Over/Under 1.5 når 50 minutter er spilt
+Over 1.5 når 50 minutter er spilt
+5.3
+Under 1.5 når 50 minutter er spilt
+1.12
+Totalt antall mål - Over/Under 2.5 når 55 minutter er spilt
+Over 2.5 når 55 minutter er spilt
+14.5
+Under 2.5 når 55 minutter er spilt
+1.02
+Totalt antall mål - Over/Under 2.5 når 50 minutter er spilt
+Over 2.5 når 50 minutter er spilt
+21.0
+Under 2.5 når 50 minutter er spilt
+1.01
+Handikap 2-veis -1.5 over/under 1.5
+Club Brugge -1.5 over 1.5
+5.4
+Union St Gilloise +1.5 over 1.5
+2.05
+Union St Gilloise +1.5 under 1.5
+2.45
+
+
+
+HUB
+Dundalk
+1.47
+Uavgjort
+3.9
+Sligo Rovers
+5.5
+Sport: Football
+LIVE
+Event: Dundalk - Sligo Rovers
+Kick-off: 2026-07-31 20:45
+idfoevent: 8483677.1
+Competition: Irland - Premier Division
+1. Mål
+Dundalk
+1.4
+Ingen
+13.0
+Sligo Rovers
+2.9
+Handikap 3-veis 0:1
+Dundalk 0:1
+2.25
+Uavgjort 0:1
+3.5
+Sligo Rovers 0:1
+2.35
+Totalt antall mål - over/under 1.5
+Over 1.5
+1.2
+Under 1.5
+3.5
+Totalt antall mål - over/under 2.5
+Over 2.5
+1.65
+Under 2.5
+1.95
+Totalt antall mål - over/under 3.5
+Over 3.5
+2.6
+Under 3.5
+1.37
+Uavgjort tilbakebetales
+Dundalk
+1.16
+Sligo Rovers
+3.8
+1. omgang - HUB
+Dundalk
+2.05
+Uavgjort
+2.15
+Sligo Rovers
+5.8
+Dundalk Totalt 1.5
+Over 1.5
+1.55
+Under 1.5
+2.15
+Sligo Rovers Totalt 0.5
+Over 0.5
+1.57
+Under 0.5
+2.1
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.37
+Under 0.5
+2.6
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.7
+Under 1.5
+1.35
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+5.6
+Under 2.5
+1.06
+
+
+
+HUB
+Bodø/Glimt
+1.2
+Uavgjort
+7.2
+Lillestrøm
+10.5
+Sport: Football
+Event: Bodø/Glimt - Lillestrøm
+Kick-off: 2026-07-31 21:00
+idfoevent: 8555105.1
+Competition: Norge - Eliteserien
+Lag til å score 1. mål
+Bodø/Glimt
+1.25
+Ingen
+22.0
+Lillestrøm
+4.1
+Uavgjort tilbakebetales
+Bodø/Glimt
+1.04
+Lillestrøm
+7.5
+Handikap 3-veis 0:4
+Bodø/Glimt -4
+6.1
+Uavgjort -4
+6.0
+Lillestrøm +4
+1.28
+Handikap 3-veis 0:3
+Bodø/Glimt -3
+3.35
+Uavgjort -3
+4.7
+Lillestrøm +3
+1.67
+Handikap 3-veis 0:2
+Bodø/Glimt -2
+2.1
+Uavgjort -2
+4.3
+Lillestrøm +2
+2.5
+Handikap 3-veis 0:1
+Bodø/Glimt -1
+1.5
+Uavgjort -1
+4.7
+Lillestrøm +1
+4.4
+Handikap 3-veis 1:0
+Bodø/Glimt +1
+1.04
+Uavgjort +1
+12.5
+Lillestrøm -1
+21.0
+Totalt antall mål - Over/Under 0.5
+Under 0.5
+21.0
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.07
+Under 1.5
+7.35
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.28
+Under 2.5
+3.5
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.72
+Under 3.5
+2.05
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.55
+Under 4.5
+1.47
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+4.2
+Under 5.5
+1.2
+Totalt antall mål - Over/Under 6.5
+Over 6.5
+7.5
+Under 6.5
+1.07
+Totalt antall mål - Over/Under 7.5
+Over 7.5
+14.5
+Under 7.5
+1.02
+Totalt antall mål - Over/Under 8.5
+Over 8.5
+24.0
+Totalt antall Bodø/Glimt mål over/under 1.5
+Over 1.5
+1.16
+Under 1.5
+4.0
+Totalt antall Bodø/Glimt mål over/under 2.5
+Over 2.5
+1.55
+Under 2.5
+2.15
+Totalt antall Bodø/Glimt mål over/under 3.5
+Over 3.5
+2.3
+Under 3.5
+1.48
+Totalt antall Lillestrøm mål over/under 0.5
+Over 0.5
+1.65
+Under 0.5
+2.0
+Totalt antall Lillestrøm mål over/under 1.5
+Over 1.5
+3.9
+Under 1.5
+1.17
+Begge lag scorer
+Ja
+1.75
+Nei
+1.92
+Bodø/Glimt holder nullen
+Ja
+2.0
+Nei
+1.65
+Lillestrøm holder nullen
+Ja
+10.0
+Bodø/Glimt vinner og holder nullen
+Ja
+2.15
+Nei
+1.58
+Lillestrøm vinner og holder nullen
+Ja
+15.0
+HUB og begge lag scorer
+Bodø/Glimt og Ja
+2.4
+Bodø/Glimt og Nei
+2.25
+Lillestrøm og Ja
+15.0
+Lillestrøm og Nei
+22.0
+Uavgjort og Ja
+8.5
+Uavgjort og Nei
+26.0
+Begge lag scorer og over/under 1.5 mål
+Over 1.5 og Ja
+1.8
+Over 1.5 og Nei
+2.55
+Under 1.5 og Nei
+8.0
+Begge lag scorer og over/under 2.5 mål
+Over 2.5 og Ja
+2.0
+Under 2.5 og Ja
+14.0
+Over 2.5 og Nei
+3.4
+Under 2.5 og Nei
+4.4
+HUB og antall mål
+Bodø/Glimt og Under 3.5 mål
+2.85
+Bodø/Glimt og Over 3.5 mål
+1.97
+Uavgjort og Under 3.5 mål
+10.5
+Uavgjort og Over 3.5 mål
+16.0
+Lillestrøm og Under 3.5 mål
+14.0
+Lillestrøm og Over 3.5 mål
+24.0
+Kampens 1. målscorer
+Ola Brynhildsen
+4.8
+Ole Didrik Blomberg
+5.9
+Jens Petter Hauge
+5.9
+Sondre Brunstad Fet
+6.5
+Patrick Berg
+7.35
+Sondre Auklend
+7.35
+Thomas Lehne Olsen
+9.5
+Fredrik Sjøvold
+12.5
+Gustav Nyheim
+13.5
+Felix Vá
+14.5
+Yaw Paintsil
+15.0
+Haitam Aleesami
+16.0
+Ingen mål
+16.0
+Odin Bjørtuft
+16.0
+Fredrik Bjørkan
+16.0
+Ylldren Ibrahimaj
+19.0
+Lars Ranger
+22.0
+Stian Kristiansen
+22.0
+Kevin Krygård
+22.0
+Frederik Elkær
+23.0
+Ruben Gabrielsen
+24.0
+Halvtid/Fulltid
+Bodø/Glimt - Bodø/Glimt
+1.65
+Uavgjort - Bodø/Glimt
+4.6
+Lillestrom SK - Bodo Glimt
+18.0
+Bodø/Glimt - Uavgjort
+24.0
+Uavgjort - Uavgjort
+11.5
+Lillestrøm - Uavgjort
+23.0
+Bodo Glimt - Lillestrom SK
+48.0
+Uavgjort - Lillestrøm
+22.0
+Lillestrøm - Lillestrøm
+17.0
+Bodø/Glimt vinner begge omgangene
+Ja
+2.1
+Nei
+1.6
+Lillestrøm vinner begge omgangene
+Ja
+23.0
+Bodø/Glimt vinner minst en omgang
+Ja
+1.07
+Nei
+5.9
+Lillestrøm vinner minst en omgang
+Ja
+4.2
+Nei
+1.16
+Omgang med flest mål
+1. omgang
+3.1
+Uavgjort
+4.3
+2. omgang
+1.87
+Bodø/Glimt scorer i begge omganger
+Ja
+1.52
+Nei
+2.25
+Lillestrøm scorer i begge omganger
+Ja
+6.3
+Nei
+1.06
+1. omgang - HUB
+Bodø/Glimt
+1.55
+Uavgjort
+3.15
+Lillestrøm
+7.65
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.16
+Under 0.5
+4.2
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.8
+Under 1.5
+1.85
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.5
+Under 2.5
+1.23
+Scorer begge lag i 1. omgang?
+Ja
+3.75
+Nei
+1.2
+1. omgang: HUB og begge lag scorer
+Bodø/Glimt og Ja
+8.0
+Bodø/Glimt og Nei
+1.87
+Lillestrøm og Ja
+28.0
+Lillestrøm og Nei
+9.5
+Uavgjort og Ja
+8.2
+Uavgjort og Nei
+4.6
+1. omgang: HUB og over/under 1.5 mål
+Bodø/Glimt og Under 1.5 mål
+3.85
+Bodø/Glimt og Over 1.5 mål
+2.5
+Uavgjort og Under 1.5 mål
+4.7
+Uavgjort og Over 1.5 mål
+8.2
+Lillestrøm og Under 1.5 mål
+11.0
+Lillestrøm og Over 1.5 mål
+19.0
+Scorer begge lag i 2. omgang?
+Ja
+2.85
+Nei
+1.33
+Lag med flest kortpoeng
+Bodø/Glimt
+5.0
+Uavgjort
+3.95
+Lillestrøm
+1.5
+Antall kort over/under 1.5
+Over 1.5
+1.28
+Under 1.5
+3.15
+Antall kort over/under 2.5
+Over 2.5
+1.85
+Under 2.5
+1.8
+Antall kort over/under 3.5
+Over 3.5
+2.95
+Under 3.5
+1.32
+Bodø/Glimt antall kort over/under 1.5
+Over 1.5
+4.0
+Under 1.5
+1.18
+Lillestrøm antall kort over/under 1.5
+Over 1.5
+1.67
+Under 1.5
+2.0
+Hjørnespark HUB
+Bodø/Glimt
+1.06
+Uavgjort
+14.5
+Lillestrøm
+11.5
+Totalt antall hjørnespark - over/under 10.5
+Over 10.5
+1.52
+Under 10.5
+2.25
+Totalt antall hjørnespark - over/under 11.5
+Over 11.5
+1.85
+Under 11.5
+1.8
+Totalt antall hjørnespark - over/under 12.5
+Over 12.5
+2.3
+Under 12.5
+1.5
+Totalt antall Bodø/Glimt hjørnespark 8.5
+Over 8.5
+1.95
+Under 8.5
+1.7
+Totalt antall Lillestrøm hjørnespark 3.5
+Over 3.5
+2.2
+Under 3.5
+1.55
+1. Bodø/Glimt målscorer
+Patrick Berg
+6.3
+Sondre Auklend
+6.3
+Fredrik Sjøvold
+11.0
+Odin Bjørtuft
+15.0
+Ola Brynhildsen
+4.0
+Fredrik Bjørkan
+15.0
+Haitam Aleesami
+15.0
+Ingen mål
+10.0
+Ole Didrik Blomberg
+5.0
+Jens Petter Hauge
+5.0
+Sondre Brunstad Fet
+5.6
+1st Lillestrom SK målscorer
+Thomas Lehne Olsen
+4.7
+Yaw Paintsil
+8.65
+Ylldren Ibrahimaj
+12.0
+Kevin Krygård
+15.0
+Lars Ranger
+15.0
+Stian Kristiansen
+15.0
+Frederik Elkær
+16.0
+Ruben Gabrielsen
+18.0
+Ingen mål
+2.0
+Gustav Nyheim
+7.2
+Felix Vá
+8.0
+Dobbelsjanse 2-veis HU
+Bodø/Glimt eller Uavgjort
+1.04
+Lillestrøm
+9.65
+Dobbelsjanse 2-veis UB
+Lillestrøm eller Uavgjort
+4.5
+Bodø/Glimt
+1.18
+Dobbelsjanse 2-veis HB
+Bodø/Glimt eller Lillestrøm
+1.09
+Uavgjort
+6.6
+Korrekt resultat
+Uavgjort  0 - 0
+27.0
+Bodø/Glimt  2 - 1
+10.5
+Bodø/Glimt 3-1
+10.5
+Bodø/Glimt 4-1
+12.5
+Bodø/Glimt  5-1
+17.0
+Lillestrøm  2 - 0
+48.0
+Lillestrøm  2 - 1
+27.0
+Uavgjort 2 - 2
+21.0
+Bodø/Glimt 3-2
+21.0
+Bodø/Glimt 4-2
+26.0
+Lillestrøm  3-0
+65.0
+Bodø/Glimt  1 - 0
+13.0
+Lillestrøm  3-1
+50.0
+Lillestrøm 3-2
+45.0
+Uavgjort 3-3
+45.0
+Lillestrøm  4-0
+80.0
+Lillestrøm  4-1
+75.0
+Lillestrøm  4-2
+70.0
+Lillestrøm  5-0
+85.0
+Lillestrøm  5-1
+80.0
+Lillestrøm 6-0
+85.0
+Annet resultat
+8.35
+Bodø/Glimt  2 - 0
+9.0
+Bodø/Glimt 3-0
+8.65
+Bodø/Glimt 4-0
+10.0
+Bodø/Glimt  5-0
+15.0
+Bodø/Glimt 6-0
+26.0
+Lillestrøm  1 - 0
+32.0
+Uavgjort 1 - 1
+14.5
+Tidspunkt for 1. kampmål
+Fra og med 1. til og med 15. minutt
+2.6
+Fra og med 16. til og med 30. minutt
+3.4
+Fra og med 31. minutt og ut 1. omgang
+4.7
+Fra og med 46. til og med 60. minutt
+9.65
+Fra og med 61. til og med 75. minutt
+13.5
+Fra og med 76. minutt og ut ordinær tid
+18.0
+Ingen mål
+24.0
+Tidspunkt for 1. Bodø/Glimt mål
+Fra og med 1. til og med 15. minutt
+2.95
+Fra og med 16. til og med 30. minutt
+3.5
+Fra og med 31. minutt og ut 1. omgang
+4.2
+Fra og med 46. til og med 60. minutt
+7.2
+Fra og med 61. til og med 75. minutt
+9.2
+Fra og med 76. minutt og ut ordinær tid
+10.5
+Ingen mål
+11.5
+Tidspunkt for 1st Lillestrom SK mål
+Fra og med 1. til og med 15. minutt
+7.35
+Fra og med 16. til og med 30. minutt
+7.0
+Fra og med 31. minutt og ut 1. omgang
+6.4
+Fra og med 46. til og med 60. minutt
+8.5
+Fra og med 61. til og med 75. minutt
+8.35
+Fra og med 76. minutt og ut ordinær tid
+6.9
+Ingen mål
+2.05
+Blir det rødt kort?
+Ja
+7.0
+Nei
+1.05
+Vil Bodø/Glimt få et rødt kort?
+Ja
+16.0
+Vil Lillestrøm få et rødt kort?
+Ja
+8.65
+Nei
+1.03
+Blir det straffespark?
+Ja
+2.45
+Nei
+1.45
+Blir det straffescoring?
+Ja
+2.9
+Nei
+1.32
+Scorer mål
+Ola Brynhildsen
+2.1
+Jens Petter Hauge
+2.6
+Ole Didrik Blomberg
+2.6
+Sondre Brunstad Fet
+2.9
+Sondre Auklend
+3.3
+Patrick Berg
+3.3
+Thomas Lehne Olsen
+4.4
+Fredrik Sjøvold
+6.3
+Gustav Nyheim
+7.0
+Felix Vá
+8.0
+Yaw Paintsil
+8.8
+Fredrik Bjørkan
+9.8
+Odin Bjørtuft
+9.8
+Haitam Aleesami
+9.8
+Ylldren Ibrahimaj
+14.0
+Stian Kristiansen
+18.0
+Lars Ranger
+18.0
+Kevin Krygård
+18.0
+Frederik Elkær
+21.0
+Ruben Gabrielsen
+27.0
+Scorer 2 eller flere mål
+Ola Brynhildsen
+7.2
+Jens Petter Hauge
+11.0
+Ole Didrik Blomberg
+11.0
+Sondre Brunstad Fet
+14.5
+Sondre Auklend
+19.0
+Patrick Berg
+19.0
+Thomas Lehne Olsen
+32.0
+Fredrik Sjøvold
+70.0
+Gustav Nyheim
+90.0
+Felix Vá
+110.0
+Yaw Paintsil
+120.0
+Haitam Aleesami
+150.0
+Fredrik Bjørkan
+150.0
+Odin Bjørtuft
+150.0
+Ylldren Ibrahimaj
+200.0
+Stian Kristiansen
+300.0
+Lars Ranger
+300.0
+Kevin Krygård
+300.0
+Frederik Elkær
+350.0
+Ruben Gabrielsen
+350.0
+Scorer hat-trick
+Ola Brynhildsen
+26.0
+Ole Didrik Blomberg
+50.0
+Jens Petter Hauge
+50.0
+Sondre Brunstad Fet
+75.0
+Patrick Berg
+120.0
+Sondre Auklend
+120.0
+Thomas Lehne Olsen
+300.0
+Fredrik Sjøvold
+800.0
+Kevin Krygård
+1000.0
+Lars Ranger
+1000.0
+Gustav Nyheim
+1000.0
+Fredrik Bjørkan
+1000.0
+Felix Vá
+1000.0
+Stian Kristiansen
+1000.0
+Odin Bjørtuft
+1000.0
+Ylldren Ibrahimaj
+1000.0
+Yaw Paintsil
+1000.0
+Ruben Gabrielsen
+1000.0
+Frederik Elkær
+1000.0
+Haitam Aleesami
+1000.0
+Scorer begge lag i begge omganger?
+Ja
+9.5
+Nei
+1.02
+HUB fra og med 1. til og med 15. minutt
+Bodø/Glimt
+3.0
+Uavgjort
+1.43
+Lillestrøm
+8.8
+Scores det mål i begge ender av bana?
+Ja
+1.3
+Nei
+3.25
+Pauseresultat
+Bodø/Glimt 1-0
+3.5
+Annet resultat
+4.8
+Bodø/Glimt 2-0
+4.7
+Bodø/Glimt 2-1
+10.0
+Uavgjort 0-0
+4.1
+Uavgjort 1-1
+7.5
+Uavgjort 2-2
+24.0
+Lillestrøm  1-0
+9.0
+Lillestrøm  2-0
+22.0
+Lillestrøm  2-1
+20.0
+Bodø/Glimt straffescoring
+Ja
+3.5
+Nei
+1.23
+Lillestrøm straffescoring
+Ja
+8.65
+Nei
+1.03
+Straffebom av ett eller begge lag
+Ja
+7.0
+Nei
+1.05
+Bodø/Glimt straffebom
+Ja
+8.35
+Nei
+1.03
+Lillestrøm straffebom
+Ja
+18.0
+Bodø/Glimt vinner etter å ha ligget min. ett mål bak
+Ja
+6.2
+Nei
+1.07
+Lillestrøm vinner etter å ha ligget min. ett mål bak
+Ja
+19.0
+Mål i begge omganger
+Ja
+1.28
+Nei
+3.1
+Spiller scorer på direkte frispark
+Patrick Berg Ja
+16.0
+Thomas Lehne Olsen Ja
+55.0
+Spiller scorer på en heading
+Odin Bjørtuft Ja
+19.0
+Ola Brynhildsen Ja
+10.5
+Haitam Aleesami Ja
+19.0
+Thomas Lehne Olsen Ja
+18.0
+Gustav Nyheim Ja
+32.0
+Felix Vá Ja
+90.0
+Stian Kristiansen Ja
+38.0
+Ruben Gabrielsen Ja
+60.0
+Ole Didrik Blomberg Ja
+26.0
+Jens Petter Hauge Ja
+26.0
+Spiller scorer fra utenfor 16-meter feltet
+Patrick Berg Ja
+6.5
+Sondre Auklend Ja
+17.0
+Fredrik Sjøvold Ja
+29.0
+Ola Brynhildsen Ja
+10.0
+Fredrik Bjørkan Ja
+65.0
+Thomas Lehne Olsen Ja
+25.0
+Gustav Nyheim Ja
+42.0
+Felix Vá Ja
+55.0
+Ylldren Ibrahimaj Ja
+70.0
+Ole Didrik Blomberg Ja
+17.0
+Jens Petter Hauge Ja
+10.0
+Sondre Brunstad Fet Ja
+15.0
+Spiller gjør en assist
+Patrick Berg Ja
+2.5
+Sondre Auklend Ja
+3.95
+Joshua Kitolano Ja
+4.1
+Fredrik Sjøvold Ja
+6.2
+Odin Bjørtuft Ja
+10.0
+Ola Brynhildsen Ja
+3.1
+Jostein Gundersen Ja
+8.0
+Fredrik Bjørkan Ja
+3.4
+Haitam Aleesami Ja
+10.0
+Thomas Lehne Olsen Ja
+24.0
+Fredrik Gulbrandsen Ja
+15.0
+Kparobo Arierhi Ja
+17.0
+Gustav Nordh Ja
+9.8
+Markus Karlsbakk Ja
+9.8
+Gustav Nyheim Ja
+12.0
+Felix Vá Ja
+10.5
+Ylldren Ibrahimaj Ja
+8.65
+Lars Ranger Ja
+21.0
+Stian Kristiansen Ja
+29.0
+Frederik Elkær Ja
+8.5
+Ruben Gabrielsen Ja
+28.0
+Ole Didrik Blomberg Ja
+3.45
+Sturla Ottesen Ja
+28.0
+Sander Moen Foss Ja
+45.0
+Jens Petter Hauge Ja
+3.45
+Sondre Brunstad Fet Ja
+6.7
+Spiller gjør 2 eller flere assists
+Patrick Berg Ja
+9.65
+Sondre Auklend Ja
+25.0
+Joshua Kitolano Ja
+29.0
+Fredrik Sjøvold Ja
+65.0
+Odin Bjørtuft Ja
+150.0
+Ola Brynhildsen Ja
+13.5
+Jostein Gundersen Ja
+110.0
+Fredrik Bjørkan Ja
+21.0
+Haitam Aleesami Ja
+150.0
+Thomas Lehne Olsen Ja
+350.0
+Fredrik Gulbrandsen Ja
+200.0
+Kparobo Arierhi Ja
+250.0
+Gustav Nordh Ja
+130.0
+Markus Karlsbakk Ja
+130.0
+Gustav Nyheim Ja
+150.0
+Felix Vá Ja
+150.0
+Ylldren Ibrahimaj Ja
+120.0
+Lars Ranger Ja
+350.0
+Stian Kristiansen Ja
+400.0
+Frederik Elkær Ja
+120.0
+Ruben Gabrielsen Ja
+400.0
+Ole Didrik Blomberg Ja
+19.0
+Sturla Ottesen Ja
+400.0
+Sander Moen Foss Ja
+450.0
+Jens Petter Hauge Ja
+19.0
+Sondre Brunstad Fet Ja
+75.0
+Spiller scorer og gjør assist
+Patrick Berg Ja
+8.5
+Sondre Auklend Ja
+13.5
+Fredrik Sjøvold Ja
+42.0
+Odin Bjørtuft Ja
+100.0
+Ola Brynhildsen Ja
+6.6
+Fredrik Bjørkan Ja
+35.0
+Haitam Aleesami Ja
+100.0
+Thomas Lehne Olsen Ja
+100.0
+Gustav Nyheim Ja
+85.0
+Felix Vá Ja
+85.0
+Ylldren Ibrahimaj Ja
+120.0
+Lars Ranger Ja
+250.0
+Stian Kristiansen Ja
+300.0
+Frederik Elkær Ja
+150.0
+Ruben Gabrielsen Ja
+350.0
+Ole Didrik Blomberg Ja
+9.2
+Jens Petter Hauge Ja
+9.2
+Sondre Brunstad Fet Ja
+21.0
+
+
+
+Vinner
+Bodø/Glimt
+1.5
+Viking
+2.35
+Sport: Football
+Event: Eliteserien 2026
+Kick-off: 2026-07-31 21:00
+idfoevent: 7836133.1
+Competition: Norge - Eliteserien
+
+
+
+Vinner
+Fritz, Taylor
+1.35
+Michelsen, Alex
+2.75
+Sport: Tennis
+Event: Fritz, Taylor - Michelsen, Alex
+Kick-off: 2026-07-31 21:10
+idfoevent: 8573025.1
+Competition: ATP Washington, USA Men Singles - ATP
+Fritz, Taylor vinner minimum et sett
+Ja
+1.14
+Nei
+4.5
+Michelsen, Alex vinner minimum et sett
+Ja
+1.65
+Nei
+2.0
+2. Sett - vinner
+Fritz, Taylor
+1.45
+Michelsen, Alex
+2.4
+1. Sett - vinner
+Fritz, Taylor
+1.45
+Michelsen, Alex
+2.45
+1. Sett - korrekt resultat
+6-0
+90.0
+2-6
+26.0
+3-6
+9.0
+4-6
+7.4
+5-7
+22.0
+6-7
+7.0
+6-1
+18.0
+6-2
+9.6
+6-3
+4.9
+6-4
+4.6
+7-5
+13.0
+7-6
+5.2
+0-6
+100.0
+1-6
+60.0
+Korrekt resultat (best av 3)
+2-0
+2.05
+2-1
+3.5
+1-2
+6.0
+0-2
+4.8
+Eksakt antall sett (best av 3)
+2
+1.52
+3
+2.25
+Set handikap 2-veis -1.5
+Fritz, Taylor -1.5
+2.05
+Michelsen, Alex +1.5
+1.65
+Set handikap 2-veis 1.5
+Fritz, Taylor +1.5
+1.14
+Michelsen, Alex -1.5
+4.8
+Totalt antall games 23.5
+Over 23.5
+1.95
+Under 23.5
+1.7
+Fritz, Taylor totalt antall games 12.5
+Over 12.5
+1.57
+Under 12.5
+2.15
+Michelsen, Alex totalt antall games 11.5
+Over 11.5
+1.7
+Under 11.5
+1.95
+Game handikap -3.5
+Fritz, Taylor -3.5
+2.0
+Michelsen, Alex +3.5
+1.67
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.55
+Under 9.5
+2.2
+1. Sett - Game handikap -1.5
+Fritz, Taylor -1.5
+1.67
+Michelsen, Alex +1.5
+1.67
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Fritz, Taylor/Fritz, Taylor
+1.62
+Michelsen, Alex/Fritz, Taylor
+6.6
+Fritz, Taylor/Michelsen, Alex
+11.0
+Michelsen, Alex/Michelsen, Alex
+3.65
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+9.4
+Nei
+1.01
+Vinner & total 23.5
+Fritz, Taylor og Under 23.5
+2.25
+Michelsen, Alex & Under 23.5
+6.0
+Fritz, Taylor og Over 23.5
+3.0
+Michelsen, Alex & Over 23.5
+5.1
+
+
+
+Vinner
+Shnaider, Diana
+1.72
+Samsonova, Liudmila
+1.92
+Sport: Tennis
+Event: Shnaider, Diana - Samsonova, Liudmila
+Kick-off: 2026-07-31 21:10
+idfoevent: 8576274.1
+Competition: WTA Washington, USA Women Singles - WTA
+Shnaider, Diana vinner minimum et sett
+Ja
+1.32
+Nei
+2.95
+Samsonova, Liudmila vinner minimum et sett
+Ja
+1.4
+Nei
+2.6
+2. Sett - vinner
+Shnaider, Diana
+1.75
+Samsonova, Liudmila
+1.9
+1. Sett - vinner
+Shnaider, Diana
+1.75
+Samsonova, Liudmila
+1.9
+1. Sett - korrekt resultat
+6-0
+50.0
+2-6
+10.5
+3-6
+6.7
+4-6
+6.2
+5-7
+15.0
+6-7
+10.0
+6-1
+15.0
+6-2
+9.0
+6-3
+6.1
+6-4
+5.8
+7-5
+14.0
+7-6
+9.8
+0-6
+70.0
+1-6
+18.0
+Korrekt resultat (best av 3)
+2-0
+2.65
+2-1
+4.4
+1-2
+4.7
+0-2
+3.05
+Eksakt antall sett (best av 3)
+2
+1.5
+3
+2.3
+Set handikap 2-veis -1.5
+Shnaider, Diana -1.5
+2.65
+Samsonova, Liudmila +1.5
+1.4
+Set handikap 2-veis 1.5
+Shnaider, Diana +1.5
+1.32
+Samsonova, Liudmila -1.5
+3.05
+Totalt antall games 21.5
+Over 21.5
+1.75
+Under 21.5
+1.9
+Shnaider, Diana totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.65
+Samsonova, Liudmila totalt antall games 12.5
+Over 12.5
+2.1
+Under 12.5
+1.6
+Game handikap -1.5
+Shnaider, Diana -1.5
+1.87
+Samsonova, Liudmila +1.5
+1.77
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.82
+Under 9.5
+1.82
+1. Sett - Game handikap -0.5
+Shnaider, Diana -0.5
+1.6
+Samsonova, Liudmila +0.5
+1.72
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Shnaider, Diana/Shnaider, Diana
+2.1
+Samsonova, Liudmila/Shnaider, Diana
+8.0
+Shnaider, Diana/Samsonova, Liudmila
+8.6
+Samsonova, Liudmila/Samsonova, Liudmila
+2.4
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+7.8
+Nei
+1.03
+Vinner & total 21.5
+Shnaider, Diana og Under 21.5
+3.35
+Samsonova, Liudmila og Under 21.5
+4.0
+Shnaider, Diana og Over 21.5
+3.25
+Samsonova, Liudmila og Over 21.5
+3.5
+
+
+
+Vinner
+Zakharova, Anastasia
+1.57
+Zarazua, Renata
+2.15
+Sport: Tennis
+Event: Zakharova, Anastasia - Zarazua, Renata
+Kick-off: 2026-07-31 21:10
+idfoevent: 8573024.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Zakharova, Anastasia vinner minimum et sett
+Ja
+1.25
+Nei
+3.4
+Zarazua, Renata vinner minimum et sett
+Ja
+1.5
+Nei
+2.3
+1. Sett - vinner
+Zakharova, Anastasia
+1.62
+Zarazua, Renata
+2.1
+2. Sett - vinner
+Zakharova, Anastasia
+1.6
+Zarazua, Renata
+2.1
+1. Sett - korrekt resultat
+6-0
+40.0
+2-6
+11.5
+3-6
+7.6
+4-6
+6.8
+5-7
+16.0
+6-7
+11.5
+6-1
+12.0
+6-2
+7.6
+6-3
+5.7
+6-4
+5.6
+7-5
+13.0
+7-6
+10.0
+0-6
+70.0
+1-6
+19.0
+Korrekt resultat (best av 3)
+2-0
+2.3
+2-1
+4.2
+1-2
+5.2
+0-2
+3.5
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.35
+Set handikap 2-veis -1.5
+Zakharova, Anastasia -1.5
+2.3
+Zarazua, Renata +1.5
+1.5
+Set handikap 2-veis 1.5
+Zakharova, Anastasia +1.5
+1.25
+Zarazua, Renata -1.5
+3.5
+Totalt antall games 21.5
+Over 21.5
+1.72
+Under 21.5
+1.95
+Zakharova, Anastasia totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.67
+Zarazua, Renata totalt antall games 11.5
+Over 11.5
+1.62
+Under 11.5
+2.05
+Game handikap -2.5
+Zakharova, Anastasia -2.5
+1.8
+Zarazua, Renata +2.5
+1.82
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.9
+Under 9.5
+1.75
+1. Sett - Game handikap -1.5
+Zakharova, Anastasia -1.5
+1.67
+Zarazua, Renata +1.5
+1.67
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Zakharova, Anastasia/Zakharova, Anastasia
+1.87
+Zarazua, Renata/Zakharova, Anastasia
+7.6
+Zakharova, Anastasia/Zarazua, Renata
+9.4
+Zarazua, Renata/Zarazua, Renata
+2.7
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+7.2
+Nei
+1.04
+Vinner & total 21.5
+Zakharova, Anastasia & Under 21.5
+3.05
+Zarazua, Renata & Under 21.5
+4.9
+Zakharova, Anastasia & Over 21.5
+2.95
+Zarazua, Renata & Over 21.5
+3.7
+
+
+
+Vinner
+Maryville University
+2.2
+Cupid eSports
+1.55
+Sport: LoL
+Event: Maryville University - Cupid eSports
+Kick-off: 2026-07-31 23:00
+idfoevent: 8525239.1
+Competition: NACL - Riot LoL
+Kart handikap 2-veis 1.5
+Maryville University +1.5
+1.4
+Cupid eSports -1.5
+2.6
+Totalt antall kart 2.5
+Over 2.5
+1.95
+Under 2.5
+1.7
+Korrekt resultat (Kart) (Best av 3)
+2-0
+4.0
+2-1
+4.1
+1-2
+3.2
+0-2
+2.55
+1. Kart - vinner
+Maryville University
+2.05
+Cupid eSports
+1.6
+2. Kart - vinner
+Maryville University
+2.0
+Cupid eSports
+1.62
+
+
+
+Vinner
+Jodar, Rafael
+1.45
+Musetti, Lorenzo
+2.45
+Sport: Tennis
+Event: Jodar, Rafael - Musetti, Lorenzo
+Kick-off: 2026-08-01 00:00
+idfoevent: 8573023.1
+Competition: ATP Washington, USA Men Singles - ATP
+Jodar, Rafael vinner minimum et sett
+Ja
+1.18
+Nei
+3.9
+Musetti, Lorenzo vinner minst ett sett
+Ja
+1.57
+Nei
+2.15
+1. Sett - vinner
+Jodar, Rafael
+1.52
+Musetti, Lorenzo
+2.25
+2. Sett - vinner
+Jodar, Rafael
+1.55
+Musetti, Lorenzo
+2.25
+1. Sett - korrekt resultat
+6-0
+50.0
+2-6
+15.0
+3-6
+8.0
+4-6
+7.0
+5-7
+19.0
+6-7
+9.0
+6-1
+13.5
+6-2
+8.2
+6-3
+5.3
+6-4
+5.1
+7-5
+13.0
+7-6
+7.4
+0-6
+100.0
+1-6
+30.0
+Korrekt resultat (best av 3)
+2-0
+2.2
+2-1
+3.7
+1-2
+5.5
+0-2
+4.1
+Eksakt antall sett (best av 3)
+2
+1.52
+3
+2.25
+Set handikap 2-veis -1.5
+Jodar, Rafael -1.5
+2.2
+Musetti, Lorenzo +1.5
+1.57
+Set handikap 2-veis 1.5
+Jodar, Rafael +1.5
+1.18
+Musetti, Lorenzo -1.5
+4.1
+Totalt antall games 22.5
+Over 22.5
+1.9
+Under 22.5
+1.75
+Jodar, Rafael totalt antall games 12.5
+Over 12.5
+1.75
+Under 12.5
+1.87
+Musetti, Lorenzo totalt antall games 11.5
+Over 11.5
+1.67
+Under 11.5
+2.0
+Game handikap -2.5
+Jodar, Rafael -2.5
+1.7
+Musetti, Lorenzo +2.5
+1.95
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.72
+Under 9.5
+1.92
+1. Sett - Game handikap -1.5
+Jodar, Rafael -1.5
+1.65
+Musetti, Lorenzo +1.5
+1.67
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Jodar, Rafael/Jodar, Rafael
+1.72
+Musetti, Lorenzo/Jodar, Rafael
+6.9
+Jodar, Rafael/Musetti, Lorenzo
+10.0
+Musetti, Lorenzo/Musetti, Lorenzo
+3.15
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+8.4
+Nei
+1.02
+Vinner & total 22.5
+Jodar, Rafael & Under 22.5
+2.5
+Musetti, Lorenzo og Under 22.5
+5.2
+Jodar, Rafael & Over 22.5
+3.05
+Musetti, Lorenzo og Over 22.5
+4.5
+
+
+
+Vinner
+Cincinnati Reds
+2.0
+Pittsburgh Pirates
+1.67
+Sport: Baseball
+Event: Cincinnati Reds - Pittsburgh Pirates
+Kick-off: 2026-08-01 00:10
+idfoevent: 8489531.1
+Competition: MLB - USA
+Handikap 2-veis 1.5 (inkludert ekstra innings)
+Cincinnati Reds +1.5
+1.56
+Pittsburgh Pirates -1.5
+2.17
+Totalt 7.5 (inkludert ekstra innings)
+Over 7.5
+1.78
+Under 7.5
+1.86
+Cincinnati Reds totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.9
+Under 3.5
+1.74
+Pittsburgh Pirates totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.66
+Under 3.5
+2.01
+1. Inning - total 0.5
+Over 0.5
+2.04
+Under 0.5
+1.64
+
+
+
+Vinner
+Eala, Alexandra
+2.15
+Svitolina, Elina
+1.57
+Sport: Tennis
+Event: Eala, Alexandra - Svitolina, Elina
+Kick-off: 2026-08-01 00:30
+idfoevent: 8576299.1
+Competition: WTA Washington, USA Women Singles - WTA
+Eala, Alexandra vinner minimum et sett
+Ja
+1.5
+Nei
+2.3
+Svitolina, Elina vinner minimum et sett
+Ja
+1.25
+Nei
+3.35
+2. Sett - vinner
+Eala, Alexandra
+2.1
+Svitolina, Elina
+1.62
+1. Sett - vinner
+Eala, Alexandra
+2.05
+Svitolina, Elina
+1.62
+1. Sett - korrekt resultat
+6-0
+60.0
+2-6
+7.4
+3-6
+5.9
+4-6
+5.8
+5-7
+13.0
+6-7
+11.0
+6-1
+18.0
+6-2
+10.5
+6-3
+7.6
+6-4
+7.0
+7-5
+16.0
+7-6
+12.5
+0-6
+30.0
+1-6
+11.0
+Korrekt resultat (best av 3)
+2-0
+3.45
+2-1
+5.2
+1-2
+4.2
+0-2
+2.3
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.35
+Set handikap 2-veis -1.5
+Eala, Alexandra -1.5
+3.45
+Svitolina, Elina +1.5
+1.25
+Set handikap 2-veis 1.5
+Eala, Alexandra +1.5
+1.5
+Svitolina, Elina -1.5
+2.3
+Totalt antall games 21.5
+Over 21.5
+1.82
+Under 21.5
+1.82
+Eala, Alexandra totalt antall games 11.5
+Over 11.5
+1.65
+Under 11.5
+2.05
+Svitolina, Elina totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Game handikap 2.5
+Eala, Alexandra +2.5
+1.85
+Svitolina, Elina -2.5
+1.8
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.95
+Under 9.5
+1.7
+1. Sett - Game handikap 1.5
+Eala, Alexandra +1.5
+1.67
+Svitolina, Elina -1.5
+1.65
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Eala, Alexandra/Eala, Alexandra
+2.7
+Svitolina, Elina/Eala, Alexandra
+9.4
+Eala, Alexandra/Svitolina, Elina
+7.6
+Svitolina, Elina/Svitolina, Elina
+1.87
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.7
+Nei
+1.05
+Vinner & total 21.5
+Eala, Alexandra og Under 21.5
+4.6
+Svitolina, Elina og Under 21.5
+2.85
+Eala, Alexandra og Over 21.5
+3.9
+Svitolina, Elina og Over 21.5
+3.15
+
+
+
+Vinner
+Vidmanova, Darja
+2.55
+Volynets, Katie
+1.4
+Sport: Tennis
+Event: Vidmanova, Darja - Volynets, Katie
+Kick-off: 2026-08-01 01:00
+idfoevent: 8576300.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Vidmanova, Darja vinner minimum et sett
+Ja
+1.65
+Nei
+2.05
+Volynets, Katie vinner minimum et sett
+Ja
+1.2
+Nei
+3.85
+1. Sett - vinner
+Vidmanova, Darja
+2.25
+Volynets, Katie
+1.52
+2. Sett - vinner
+Vidmanova, Darja
+2.35
+Volynets, Katie
+1.47
+1. Sett - korrekt resultat
+6-0
+50.0
+2-6
+6.6
+3-6
+5.7
+4-6
+5.8
+5-7
+12.0
+6-7
+12.5
+6-1
+19.0
+6-2
+11.5
+6-3
+8.6
+6-4
+7.6
+7-5
+17.0
+7-6
+15.0
+0-6
+23.0
+1-6
+9.2
+Korrekt resultat (best av 3)
+2-0
+4.0
+2-1
+6.0
+1-2
+4.0
+0-2
+2.05
+Eksakt antall sett (best av 3)
+2
+1.45
+3
+2.45
+Set handikap 2-veis -1.5
+Vidmanova, Darja -1.5
+4.0
+Volynets, Katie +1.5
+1.2
+Set handikap 2-veis 1.5
+Vidmanova, Darja +1.5
+1.65
+Volynets, Katie -1.5
+2.05
+Totalt antall games 20.5
+Over 20.5
+1.77
+Under 20.5
+1.87
+Vidmanova, Darja totalt antall games 11.5
+Over 11.5
+1.85
+Under 11.5
+1.8
+Volynets, Katie totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Game handikap 3.5
+Vidmanova, Darja +3.5
+1.87
+Volynets, Katie -3.5
+1.77
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.05
+Under 9.5
+1.65
+1. Sett - Game handikap 1.5
+Vidmanova, Darja +1.5
+1.8
+Volynets, Katie -1.5
+1.55
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Vidmanova, Darja/Vidmanova, Darja
+3.1
+Volynets, Katie/Vidmanova, Darja
+11.5
+Vidmanova, Darja/Volynets, Katie
+7.0
+Volynets, Katie/Volynets, Katie
+1.7
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+5.9
+Nei
+1.07
+Vinner & total 20.5
+Vidmanova, Darja & Under 20.5
+6.2
+Volynets, Katie & Under 20.5
+2.55
+Vidmanova, Darja & Over 20.5
+4.3
+Volynets, Katie & Over 20.5
+2.8

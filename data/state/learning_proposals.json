@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-07-30T22:17:10Z",
+  "updated_at": "2026-08-01T13:55:34Z",
   "proposals": [
     {
       "id": "sport:football",
@@ -8,8 +8,27 @@
       "key": "football",
       "name": "football",
       "status": "applied_bridge",
-      "n": 17,
-      "roi": 0.2039,
+      "n": 21,
+      "roi": 0.0434,
+      "current": {
+        "stake_mult": 1.0,
+        "ev_boost": 0.0
+      },
+      "proposed": {
+        "stake_mult": 1.05,
+        "ev_boost": 0.01
+      },
+      "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Market mults are per sport (sports[s].markets). Desk-run may scale stake via learning_mults.suggest_stake_nok / resolve_mults."
+    },
+    {
+      "id": "sport_market:football|Match result (HUB)",
+      "dim": "sport_market",
+      "kind": "market",
+      "key": "football|Match result (HUB)",
+      "name": "football|Match result (HUB)",
+      "status": "applied_bridge",
+      "n": 10,
+      "roi": 0.2903,
       "current": {
         "stake_mult": 1.0,
         "ev_boost": 0.0
@@ -27,15 +46,15 @@
       "key": "1.8-2.2",
       "name": "1.8-2.2",
       "status": "applied_bridge",
-      "n": 12,
-      "roi": 0.1786,
+      "n": 22,
+      "roi": 0.0935,
       "current": {
         "stake_mult": 1.0,
         "ev_boost": 0.0
       },
       "proposed": {
-        "stake_mult": 1.1,
-        "ev_boost": 0.02
+        "stake_mult": 1.05,
+        "ev_boost": 0.01
       },
       "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Market mults are per sport (sports[s].markets). Desk-run may scale stake via learning_mults.suggest_stake_nok / resolve_mults."
     },
@@ -46,23 +65,23 @@
       "key": "1.5-1.8",
       "name": "1.5-1.8",
       "status": "applied_bridge",
-      "n": 10,
-      "roi": 0.3431,
+      "n": 15,
+      "roi": -0.0987,
       "current": {
         "stake_mult": 1.0,
         "ev_boost": 0.0
       },
       "proposed": {
-        "stake_mult": 1.1,
-        "ev_boost": 0.02
+        "stake_mult": 0.95,
+        "ev_boost": 0.0
       },
       "note": "Bridge auto-applies mults in learning.json when n>=min_sample. Market mults are per sport (sports[s].markets). Desk-run may scale stake via learning_mults.suggest_stake_nok / resolve_mults."
     }
   ],
-  "last_batch_summary": "n_settled=31; min_sample=10; n_moves=3; mults unlock at n>=10",
+  "last_batch_summary": "n_settled=50; min_sample=10; n_moves=4; mults unlock at n>=10",
   "last_narrative": [
     "Skills learning still updates sport_edges_and_filters.md (additive, learn= gate).",
-    "Bridge mults unlock at n>=10: 3 active move(s); proposals status=applied_bridge.",
+    "Bridge mults unlock at n>=10: 4 active move(s); proposals status=applied_bridge.",
     "Desk-run may scale stake via nt_bridge.learning_mults.suggest_stake_nok (phase 10–12 NOK)."
   ]
 }

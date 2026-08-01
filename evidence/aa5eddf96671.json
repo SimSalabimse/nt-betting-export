@@ -5,7 +5,7 @@
   "label": "Michelsen, Alex vs Mannarino, Adrian",
   "p_model": 0.6,
   "ev": 0.05,
-  "summary": "p_model=0.60; EV=+0.050; grade=B; cat=GamesTotal; sources=https://www.sportskeeda.com/tennis/alex-michelsen-vs-adrian-mannarino-preview-head-to-head-odds-prediction-betting-tips-mubadala-dc-open-2026|https://lastwordonsports.com/tennis/2026",
+  "summary": "Settlement batch — desk-run 2026-07-30 07:00–13:00",
   "failure_modes": "Variance; odds movement; unaccounted injuries.",
   "sources": [
     {
@@ -15,8 +15,13 @@
     {
       "url": "https://lastwordonsports.com/tennis/2026/07/28/atp-washington-predictions-fritz-majchrzak/",
       "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_0700.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 07:00–13:00"
     }
   ],
   "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_0700.md",
   "grade": "B"
 }

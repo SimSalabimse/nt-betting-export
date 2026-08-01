@@ -1,0 +1,158 @@
+Vinner
+Edward Gaming
+5.3
+Team WE
+1.1
+Sport: LoL
+LIVE
+Event: Edward Gaming - Team WE
+Kick-off: 2026-07-30 11:00
+idfoevent: 8573730.1
+Competition: LPL - TJ Sports
+3. Kart - vinner
+Edward Gaming
+2.55
+Team WE
+1.42
+
+
+
+Vinner
+Hanwha Life Esports
+1.55
+Dplus
+2.2
+Sport: LoL
+LIVE
+Event: Hanwha Life Esports - Dplus
+Kick-off: 2026-07-30 12:00
+idfoevent: 8571536.1
+Competition: LCK - Riot LoL
+Kart handikap 2-veis -1.5
+Hanwha Life Esports -1.5
+2.95
+Dplus +1.5
+1.32
+Totalt antall kart 2.5
+Over 2.5
+1.85
+Under 2.5
+1.8
+2. Kart - vinner
+Hanwha Life Esports
+1.5
+Dplus
+2.3
+1. Kart - vinner
+Hanwha Life Esports
+2.0
+Dplus
+1.65
+
+
+
+HUB
+Tobol Kostanay
+1.3
+Uavgjort
+4.3
+FK Panevezys
+8.5
+Sport: Football
+Event: Tobol Kostanay - FK Panevezys
+Kick-off: 2026-07-30 16:00
+idfoevent: 8570402.1
+Competition: UEFA Conference League - Europe
+Handikap 3-veis 0:1
+Tobol Kostanay -1
+1.87
+Uavgjort -1
+3.7
+FK Panevezys +1
+3.2
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.16
+Under 1.5
+3.85
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.58
+Under 2.5
+2.05
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.4
+Under 3.5
+1.42
+Begge lag scorer
+Ja
+1.97
+Nei
+1.75
+1. omgang - HUB
+Tobol Kostanay
+1.82
+Uavgjort
+2.3
+FK Panevezys
+7.35
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.4
+Under 1.5
+1.43
+
+
+
+HUB
+Atletic Club Escaldes
+4.5
+Uavgjort
+3.85
+FC Vaduz
+1.58
+Sport: Football
+Event: Atletic Club Escaldes - FC Vaduz
+Kick-off: 2026-07-30 16:00
+idfoevent: 8570411.1
+Competition: UEFA Conference League - Europe
+Handikap 3-veis 1:0
+Atletic Club Escaldes +1
+2.25
+Uavgjort +1
+3.7
+FC Vaduz -1
+2.45
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.2
+Under 1.5
+3.5
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.67
+Under 2.5
+1.92
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.65
+Under 3.5
+1.35
+Begge lag scorer
+Ja
+1.82
+Nei
+1.87
+1. omgang - HUB
+Atletic Club Escaldes
+5.0
+Uavgjort
+2.2
+FC Vaduz
+2.15
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.55
+Under 1.5
+1.38

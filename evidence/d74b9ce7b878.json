@@ -1,0 +1,18 @@
+{
+  "bet_id": "d74b9ce7b878",
+  "match": "Dobbel: Brion vs DRX + Gen.g Esports vs T1",
+  "selection": "Dobbel: Vinner DRX + Kart HC T1 +1.5",
+  "label": "Dobbel: Brion vs DRX + Gen.g Esports vs T1",
+  "p_model": null,
+  "ev": null,
+  "summary": "Settlement — before desk-run 21:00–01:00",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_2100.md",
+      "takeaway": "Settlement — before desk-run 21:00–01:00"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_2100.md"
+}

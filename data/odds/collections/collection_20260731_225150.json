@@ -1,0 +1,3064 @@
+{
+  "collected_at": "2026-07-31T20:51:51Z",
+  "window_from": "23:00",
+  "window_to": "01:40",
+  "live": true,
+  "day": "2026-07-31",
+  "n_events": 20,
+  "n_events_board": 20,
+  "board_overwritten": true,
+  "audits": [
+    {
+      "mode": "prematch",
+      "window": {
+        "now": "2026-07-31T22:51:05.729310+02:00",
+        "min_ko": "2026-07-31T23:00:00+02:00",
+        "max_ko": "2026-08-01T01:40:00+02:00"
+      },
+      "errors": [],
+      "n_roots": 60,
+      "root_names": [
+        "Populære",
+        "Prem. League",
+        "Eliteserien",
+        "VM 2026",
+        "Fotball",
+        "Ishockey",
+        "Håndball",
+        "Tennis",
+        "Sykkel",
+        "Golf",
+        "Basketball",
+        "Australsk fotball",
+        "Formel 1",
+        "Formel 1",
+        "Amerikansk fotball",
+        "Badminton",
+        "Bandy",
+        "Baseball",
+        "Bowls",
+        "Bordtennis",
+        "Boksing",
+        "Darts",
+        "Snooker",
+        "Cricket",
+        "Curling",
+        "Rugby Union",
+        "Sandvolleyball",
+        "Landhockey",
+        "Vannpolo",
+        "eSports - Overwatch"
+      ],
+      "n_market_groups": 32,
+      "n_events": 13,
+      "depth1_by_sport": {
+        "Populære": 26,
+        "Prem. League": 1,
+        "Eliteserien": 2,
+        "VM 2026": 1,
+        "Fotball": 188,
+        "Ishockey": 43,
+        "Håndball": 86,
+        "Tennis": 27,
+        "Sykkel": 24,
+        "Golf": 186,
+        "Basketball": 150,
+        "Australsk fotball": 2,
+        "Formel 1": 29,
+        "Amerikansk fotball": 5,
+        "Badminton": 2,
+        "Bandy": 5,
+        "Baseball": 19,
+        "Bowls": 1,
+        "Bordtennis": 6,
+        "Boksing": 6,
+        "Darts": 8,
+        "Snooker": 4,
+        "Cricket": 73,
+        "Curling": 1,
+        "Rugby Union": 5,
+        "Sandvolleyball": 15,
+        "Landhockey": 4,
+        "Vannpolo": 6,
+        "eSports - Overwatch": 4,
+        "eSports - Starcraft 2": 17,
+        "Volleyball": 114,
+        "Innebandy": 10,
+        "Counter-Strike": 180,
+        "Rugby League": 1,
+        "LoL": 39,
+        "Sandfotball": 2,
+        "Dota 2": 67,
+        "MMA Fighting": 53,
+        "Pesapallo": 1,
+        "SQU": 1,
+        "SNG": 1,
+        "Motorsport": 3,
+        "Futsal": 81,
+        "COD": 2,
+        "SMT": 1,
+        "EQU": 3,
+        "DIV": 1,
+        "BK3": 12,
+        "TRI": 1,
+        "SWM": 1,
+        "Toppserien": 1,
+        "ROW": 1,
+        "OBOS-ligaen": 1,
+        "ARC": 1,
+        "ATL": 1,
+        "WAS": 15,
+        "WBI": 14
+      },
+      "depth1_fetched": 400,
+      "depth2_by_sport": {
+        "Fotball": 24,
+        "Golf": 1,
+        "Basketball": 1,
+        "Baseball": 3,
+        "Snooker": 1,
+        "LoL": 5,
+        "Tennis": 4
+      },
+      "depth2_fetched": 39,
+      "n_mg_fetched": 32,
+      "mg_sports": {
+        "Fotball": 20,
+        "Basketball": 1,
+        "Snooker": 1,
+        "LoL": 5,
+        "Tennis": 4,
+        "Baseball": 1
+      },
+      "by_sport": {
+        "LoL": 1,
+        "Tennis": 3,
+        "Baseball": 7,
+        "Basketball": 2
+      },
+      "n_events_raw_in_window": 13,
+      "full_markets_enrich": {
+        "mode": "eventFullMarkets_enrich",
+        "n_in": 13,
+        "n_enriched": 13,
+        "n_failed": 0,
+        "n_kept_thin": 0,
+        "errors": [],
+        "n_targets": 13
+      }
+    },
+    {
+      "mode": "live",
+      "sports": [
+        {
+          "code": "FBL",
+          "name": "Fotball",
+          "numEvents": 3
+        },
+        {
+          "code": "TNS",
+          "name": "Tennis",
+          "numEvents": 3
+        },
+        {
+          "code": "GLF",
+          "name": "Golf",
+          "numEvents": 1
+        }
+      ],
+      "errors": [],
+      "n_events": 7,
+      "by_sport": {
+        "Football": 3,
+        "Tennis": 3,
+        "Golf": 1
+      }
+    }
+  ],
+  "events": [
+    {
+      "idfoevent": "8565141.1",
+      "event": "Rocket Classic",
+      "home": "",
+      "away": "",
+      "sport": "Golf",
+      "sport_code": "GLF",
+      "tournament": "PGA Tour 2026 - Men",
+      "kickoff": "2026-07-30T02:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 2,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Riley, Davis",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Young, Cameron",
+              "odds": 4.0
+            },
+            {
+              "outcome": "Cantlay, Patrick",
+              "odds": 6.0
+            },
+            {
+              "outcome": "Gerard, Ryan",
+              "odds": 8.25
+            },
+            {
+              "outcome": "Schauffele, Xander",
+              "odds": 12.0
+            },
+            {
+              "outcome": "Fowler, Rickie",
+              "odds": 12.0
+            },
+            {
+              "outcome": "Wallace, Matt",
+              "odds": 17.5
+            },
+            {
+              "outcome": "Brennan, Michael",
+              "odds": 25.0
+            },
+            {
+              "outcome": "Ghim, Doug",
+              "odds": 21.0
+            },
+            {
+              "outcome": "Thorbjornsen, Michael",
+              "odds": 34.0
+            },
+            {
+              "outcome": "Koivun, Jackson",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Kirk, Chris",
+              "odds": 12.0
+            },
+            {
+              "outcome": "Bridgeman, Jacob",
+              "odds": 40.0
+            },
+            {
+              "outcome": "Grillo, Emiliano",
+              "odds": 80.0
+            },
+            {
+              "outcome": "Spaun, J. J.",
+              "odds": 45.0
+            },
+            {
+              "outcome": "Thompson, Davis",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Henley, Russell",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Kim, Michael",
+              "odds": 35.0
+            },
+            {
+              "outcome": "Penge, Marco",
+              "odds": 65.0
+            },
+            {
+              "outcome": "Jager, Stephan",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Fishburn, Patrick",
+              "odds": 27.0
+            },
+            {
+              "outcome": "Spieth, Jordan",
+              "odds": 70.0
+            },
+            {
+              "outcome": "Conners, Corey",
+              "odds": 75.0
+            },
+            {
+              "outcome": "Bradley, Keegan",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Matsuyama, Hideki",
+              "odds": 85.0
+            },
+            {
+              "outcome": "Hojgaard, Nicolai",
+              "odds": 90.0
+            },
+            {
+              "outcome": "Malnati, Peter",
+              "odds": 90.0
+            },
+            {
+              "outcome": "Kim, Si-woo",
+              "odds": 110.0
+            },
+            {
+              "outcome": "Yu, Chun-an",
+              "odds": 140.0
+            },
+            {
+              "outcome": "Kohles, Ben",
+              "odds": 140.0
+            },
+            {
+              "outcome": "Clanton, Luke",
+              "odds": 140.0
+            },
+            {
+              "outcome": "James, Benjamin",
+              "odds": 140.0
+            },
+            {
+              "outcome": "Hubbard, Mark",
+              "odds": 180.0
+            },
+            {
+              "outcome": "English, Harris",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Lower, Justin",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Ventura, Kristoffer",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Keefer, Johnny",
+              "odds": 225.0
+            },
+            {
+              "outcome": "Dou, Zecheng",
+              "odds": 275.0
+            },
+            {
+              "outcome": "Saddier, Adrien",
+              "odds": 275.0
+            },
+            {
+              "outcome": "Castillo, Ricky",
+              "odds": 275.0
+            },
+            {
+              "outcome": "Lipsky, David",
+              "odds": 325.0
+            },
+            {
+              "outcome": "Greyserman, Max",
+              "odds": 325.0
+            },
+            {
+              "outcome": "Hoey, Rico",
+              "odds": 325.0
+            },
+            {
+              "outcome": "Coody, Pierceson",
+              "odds": 350.0
+            },
+            {
+              "outcome": "Nakajima, Keita",
+              "odds": 350.0
+            },
+            {
+              "outcome": "Cole, Eric",
+              "odds": 350.0
+            },
+            {
+              "outcome": "Taylor, Nick",
+              "odds": 350.0
+            },
+            {
+              "outcome": "Wise, Aaron",
+              "odds": 350.0
+            },
+            {
+              "outcome": "Roy, Kevin",
+              "odds": 350.0
+            },
+            {
+              "outcome": "Hisatsune, Ryo",
+              "odds": 375.0
+            },
+            {
+              "outcome": "Smith, Jordan",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Eckroat, Austin",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Shipley, Neal",
+              "odds": 450.0
+            },
+            {
+              "outcome": "Suber, Jackson",
+              "odds": 450.0
+            },
+            {
+              "outcome": "Im, Sung-jae",
+              "odds": 450.0
+            },
+            {
+              "outcome": "Meissner, Mac",
+              "odds": 450.0
+            }
+          ]
+        },
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Cantlay, Patrick",
+              "odds": 7.75
+            },
+            {
+              "outcome": "Gerard, Ryan",
+              "odds": 8.0
+            },
+            {
+              "outcome": "Fowler, Rickie",
+              "odds": 8.25
+            },
+            {
+              "outcome": "Schauffele, Xander",
+              "odds": 14.5
+            },
+            {
+              "outcome": "Brennan, Michael",
+              "odds": 18.0
+            },
+            {
+              "outcome": "Bradley, Keegan",
+              "odds": 21.0
+            },
+            {
+              "outcome": "Ghim, Doug",
+              "odds": 28.0
+            },
+            {
+              "outcome": "Malnati, Peter",
+              "odds": 28.0
+            },
+            {
+              "outcome": "Hojgaard, Nicolai",
+              "odds": 28.0
+            },
+            {
+              "outcome": "Young, Cameron",
+              "odds": 30.0
+            },
+            {
+              "outcome": "Spaun, J. J.",
+              "odds": 30.0
+            },
+            {
+              "outcome": "Gotterup, Chris",
+              "odds": 30.0
+            },
+            {
+              "outcome": "Kim, Michael",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Knapp, Jake",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Matsuyama, Hideki",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Suber, Jackson",
+              "odds": 33.0
+            },
+            {
+              "outcome": "Henley, Russell",
+              "odds": 40.0
+            },
+            {
+              "outcome": "Kirk, Chris",
+              "odds": 45.0
+            },
+            {
+              "outcome": "Hisatsune, Ryo",
+              "odds": 45.0
+            },
+            {
+              "outcome": "Thompson, Davis",
+              "odds": 50.0
+            },
+            {
+              "outcome": "English, Harris",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Fishburn, Patrick",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Im, Sung-jae",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Jager, Stephan",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Keefer, Johnny",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Koivun, Jackson",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Smith, Jordan",
+              "odds": 50.0
+            },
+            {
+              "outcome": "Cole, Eric",
+              "odds": 55.0
+            },
+            {
+              "outcome": "Yu, Chun-an",
+              "odds": 60.0
+            },
+            {
+              "outcome": "Bhatia, Akshay",
+              "odds": 60.0
+            },
+            {
+              "outcome": "Kim, Si-woo",
+              "odds": 65.0
+            },
+            {
+              "outcome": "Griffin, Benjamin",
+              "odds": 65.0
+            },
+            {
+              "outcome": "Grillo, Emiliano",
+              "odds": 75.0
+            },
+            {
+              "outcome": "Spieth, Jordan",
+              "odds": 80.0
+            },
+            {
+              "outcome": "Greyserman, Max",
+              "odds": 80.0
+            },
+            {
+              "outcome": "Conners, Corey",
+              "odds": 80.0
+            },
+            {
+              "outcome": "Castillo, Ricky",
+              "odds": 85.0
+            },
+            {
+              "outcome": "James, Benjamin",
+              "odds": 95.0
+            },
+            {
+              "outcome": "Hoey, Rico",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Hubbard, Mark",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Clanton, Luke",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Eckroat, Austin",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Wallace, Matt",
+              "odds": 100.0
+            },
+            {
+              "outcome": "Bezuidenhout, Christiaan",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Springer, Hayden",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Jennings, William",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Thorbjornsen, Michael",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Neergaard-Petersen, Rasmus",
+              "odds": 120.0
+            },
+            {
+              "outcome": "Dou, Zecheng",
+              "odds": 130.0
+            },
+            {
+              "outcome": "Pavon, Matthieu",
+              "odds": 150.0
+            },
+            {
+              "outcome": "Horschel, Billy",
+              "odds": 150.0
+            },
+            {
+              "outcome": "Shipley, Neal",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Sargent, Gordon",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Clark, Wyndham",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Bauchou, Zachary",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Bridgeman, Jacob",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Finau, Tony",
+              "odds": 180.0
+            },
+            {
+              "outcome": "Yellamaraju, Sudarshan",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Stevens, Samuel",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Ventura, Kristoffer",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Hojgaard, Rasmus",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Saddier, Adrien",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Olesen, Thorbjorn",
+              "odds": 200.0
+            },
+            {
+              "outcome": "McGreevy, Max",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Snedeker, Brandt",
+              "odds": 200.0
+            },
+            {
+              "outcome": "Kohles, Ben",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Schmid, Matthias",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Taylor, Nick",
+              "odds": 250.0
+            },
+            {
+              "outcome": "McCarty, Matt",
+              "odds": 250.0
+            },
+            {
+              "outcome": "McCarthy, Denny",
+              "odds": 250.0
+            },
+            {
+              "outcome": "Fisk, Steven",
+              "odds": 300.0
+            },
+            {
+              "outcome": "Davis, Cameron",
+              "odds": 300.0
+            },
+            {
+              "outcome": "Penge, Marco",
+              "odds": 400.0
+            },
+            {
+              "outcome": "Coody, Pierceson",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Meissner, Mac",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Lipsky, David",
+              "odds": 425.0
+            },
+            {
+              "outcome": "Roy, Kevin",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Riley, Davis",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Blair, Zac",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Schenk, Adam",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Nakajima, Keita",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Hughes, Mackenzie",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Hodges, Lee",
+              "odds": 500.0
+            },
+            {
+              "outcome": "Wise, Aaron",
+              "odds": 750.0
+            },
+            {
+              "outcome": "Lower, Justin",
+              "odds": 750.0
+            },
+            {
+              "outcome": "Kuchar, Matt",
+              "odds": 800.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8576093.1",
+      "event": "Kalieva, Elvina - Stearns, Peyton",
+      "home": "Kalieva, Elvina",
+      "away": "Stearns, Peyton",
+      "sport": "Tennis",
+      "sport_code": "TNS",
+      "tournament": "WTA Memphis, USA Women Singles - WTA",
+      "kickoff": "2026-07-31T19:50:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Kalieva, Elvina",
+              "odds": 2.4
+            },
+            {
+              "outcome": "Stearns, Peyton",
+              "odds": 1.47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8555095.1",
+      "event": "Bodø/Glimt - Lillestrøm",
+      "home": "Bodø/Glimt",
+      "away": "Lillestrøm",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Norge - Eliteserien",
+      "kickoff": "2026-07-31T21:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "Lag til å score 5. mål",
+          "outcomes": [
+            {
+              "outcome": "Bodø/Glimt",
+              "odds": 22.0
+            },
+            {
+              "outcome": "Ingen",
+              "odds": 1.02
+            },
+            {
+              "outcome": "Lillestrøm",
+              "odds": 70.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8483676.1",
+      "event": "Drogheda United - Shamrock Rovers",
+      "home": "Drogheda United",
+      "away": "Shamrock Rovers",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Irland - Premier Division",
+      "kickoff": "2026-07-31T21:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Drogheda United",
+              "odds": 15.0
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.16
+            },
+            {
+              "outcome": "Shamrock Rovers",
+              "odds": 5.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8545432.1",
+      "event": "Dundee United - Glasgow Rangers",
+      "home": "Dundee United",
+      "away": "Glasgow Rangers",
+      "sport": "Football",
+      "sport_code": "FBL",
+      "tournament": "Premiership - Scotland",
+      "kickoff": "2026-07-31T21:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 1,
+      "markets": [
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Dundee United",
+              "odds": 11.5
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 1.15
+            },
+            {
+              "outcome": "Glasgow Rangers",
+              "odds": 7.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8572829.1",
+      "event": "Fritz, Taylor - Michelsen, Alex",
+      "home": "Fritz, Taylor",
+      "away": "Michelsen, Alex",
+      "sport": "Tennis",
+      "sport_code": "TNS",
+      "tournament": "ATP Washington, USA Men Singles - ATP",
+      "kickoff": "2026-07-31T22:20:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 7,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Fritz, Taylor",
+              "odds": 1.05
+            },
+            {
+              "outcome": "Michelsen, Alex",
+              "odds": 6.75
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Fritz, Taylor",
+              "odds": 1.22
+            },
+            {
+              "outcome": "Michelsen, Alex",
+              "odds": 3.25
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - totalt antall Games 9.5",
+          "outcomes": [
+            {
+              "outcome": "Over 9.5",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Under 9.5",
+              "odds": 2.25
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - totalt antall Games 10.5",
+          "outcomes": [
+            {
+              "outcome": "Over 10.5",
+              "odds": 2.8
+            },
+            {
+              "outcome": "Under 10.5",
+              "odds": 1.32
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - totalt antall Games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 3.55
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.2
+            }
+          ]
+        },
+        {
+          "market": "Fritz, Taylor totalt antall games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.57
+            }
+          ]
+        },
+        {
+          "market": "Michelsen, Alex totalt antall games 5.5",
+          "outcomes": [
+            {
+              "outcome": "Over 5.5",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Under 5.5",
+              "odds": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8576097.1",
+      "event": "Shnaider, Diana - Samsonova, Liudmila",
+      "home": "Shnaider, Diana",
+      "away": "Samsonova, Liudmila",
+      "sport": "Tennis",
+      "sport_code": "TNS",
+      "tournament": "WTA Washington, USA Women Singles - WTA",
+      "kickoff": "2026-07-31T22:40:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": true,
+      "n_markets": 8,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Shnaider, Diana",
+              "odds": 1.65
+            },
+            {
+              "outcome": "Samsonova, Liudmila",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Shnaider, Diana",
+              "odds": 1.52
+            },
+            {
+              "outcome": "Samsonova, Liudmila",
+              "odds": 2.15
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Shnaider, Diana",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Samsonova, Liudmila",
+              "odds": 1.9
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - totalt antall Games 9.5",
+          "outcomes": [
+            {
+              "outcome": "Over 9.5",
+              "odds": 1.57
+            },
+            {
+              "outcome": "Under 9.5",
+              "odds": 2.1
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - totalt antall Games 10.5",
+          "outcomes": [
+            {
+              "outcome": "Over 10.5",
+              "odds": 2.75
+            },
+            {
+              "outcome": "Under 10.5",
+              "odds": 1.32
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - totalt antall Games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 4.2
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.14
+            }
+          ]
+        },
+        {
+          "market": "Shnaider, Diana totalt antall games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 1.85
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.75
+            }
+          ]
+        },
+        {
+          "market": "Samsonova, Liudmila totalt antall games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8525239.1",
+      "event": "Maryville University - Cupid eSports",
+      "home": "Maryville University",
+      "away": "Cupid eSports",
+      "sport": "LoL",
+      "sport_code": "LOL",
+      "tournament": "NACL - Riot LoL",
+      "kickoff": "2026-07-31T23:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Maryville University",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Cupid eSports",
+              "odds": 1.52
+            }
+          ]
+        },
+        {
+          "market": "Kart handikap 2-veis 1.5",
+          "outcomes": [
+            {
+              "outcome": "Maryville University +1.5",
+              "odds": 1.42
+            },
+            {
+              "outcome": "Cupid eSports -1.5",
+              "odds": 2.55
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall kart 2.5",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.95
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 1.7
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (Kart) (Best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 4.2
+            },
+            {
+              "outcome": "2-1",
+              "odds": 4.2
+            },
+            {
+              "outcome": "1-2",
+              "odds": 3.2
+            },
+            {
+              "outcome": "0-2",
+              "odds": 2.5
+            }
+          ]
+        },
+        {
+          "market": "1. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Maryville University",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Cupid eSports",
+              "odds": 1.57
+            }
+          ]
+        },
+        {
+          "market": "2. Kart - vinner",
+          "outcomes": [
+            {
+              "outcome": "Maryville University",
+              "odds": 2.0
+            },
+            {
+              "outcome": "Cupid eSports",
+              "odds": 1.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8573023.1",
+      "event": "Jodar, Rafael - Musetti, Lorenzo",
+      "home": "Jodar, Rafael",
+      "away": "Musetti, Lorenzo",
+      "sport": "Tennis",
+      "sport_code": "TNS",
+      "tournament": "ATP Washington, USA Men Singles - ATP",
+      "kickoff": "2026-08-01T00:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 19,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael",
+              "odds": 1.47
+            },
+            {
+              "outcome": "Musetti, Lorenzo",
+              "odds": 2.4
+            }
+          ]
+        },
+        {
+          "market": "Jodar, Rafael vinner minimum et sett",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 3.85
+            }
+          ]
+        },
+        {
+          "market": "Musetti, Lorenzo vinner minst ett sett",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.55
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.2
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael",
+              "odds": 1.55
+            },
+            {
+              "outcome": "Musetti, Lorenzo",
+              "odds": 2.2
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael",
+              "odds": 1.55
+            },
+            {
+              "outcome": "Musetti, Lorenzo",
+              "odds": 2.2
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "6-0",
+              "odds": 60.0
+            },
+            {
+              "outcome": "2-6",
+              "odds": 16.0
+            },
+            {
+              "outcome": "3-6",
+              "odds": 8.0
+            },
+            {
+              "outcome": "4-6",
+              "odds": 6.9
+            },
+            {
+              "outcome": "5-7",
+              "odds": 19.0
+            },
+            {
+              "outcome": "6-7",
+              "odds": 8.6
+            },
+            {
+              "outcome": "6-1",
+              "odds": 14.5
+            },
+            {
+              "outcome": "6-2",
+              "odds": 8.6
+            },
+            {
+              "outcome": "6-3",
+              "odds": 5.3
+            },
+            {
+              "outcome": "6-4",
+              "odds": 5.1
+            },
+            {
+              "outcome": "7-5",
+              "odds": 13.5
+            },
+            {
+              "outcome": "7-6",
+              "odds": 7.0
+            },
+            {
+              "outcome": "0-6",
+              "odds": 100.0
+            },
+            {
+              "outcome": "1-6",
+              "odds": 30.0
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 2.25
+            },
+            {
+              "outcome": "2-1",
+              "odds": 3.7
+            },
+            {
+              "outcome": "1-2",
+              "odds": 5.4
+            },
+            {
+              "outcome": "0-2",
+              "odds": 4.0
+            }
+          ]
+        },
+        {
+          "market": "Eksakt antall sett (best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2",
+              "odds": 1.52
+            },
+            {
+              "outcome": "3",
+              "odds": 2.25
+            }
+          ]
+        },
+        {
+          "market": "Set handikap 2-veis -1.5",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael -1.5",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Musetti, Lorenzo +1.5",
+              "odds": 1.55
+            }
+          ]
+        },
+        {
+          "market": "Set handikap 2-veis 1.5",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael +1.5",
+              "odds": 1.2
+            },
+            {
+              "outcome": "Musetti, Lorenzo -1.5",
+              "odds": 4.0
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall games 22.5",
+          "outcomes": [
+            {
+              "outcome": "Over 22.5",
+              "odds": 1.87
+            },
+            {
+              "outcome": "Under 22.5",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "Jodar, Rafael totalt antall games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.9
+            }
+          ]
+        },
+        {
+          "market": "Musetti, Lorenzo totalt antall games 11.5",
+          "outcomes": [
+            {
+              "outcome": "Over 11.5",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Under 11.5",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Game handikap -2.5",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael -2.5",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Musetti, Lorenzo +2.5",
+              "odds": 1.9
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - totalt antall Games 9.5",
+          "outcomes": [
+            {
+              "outcome": "Over 9.5",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Under 9.5",
+              "odds": 1.95
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - Game handikap -1.5",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael -1.5",
+              "odds": 1.7
+            },
+            {
+              "outcome": "Musetti, Lorenzo +1.5",
+              "odds": 1.65
+            }
+          ]
+        },
+        {
+          "market": "Dobbelresultat (Vinner 1. sett/kampvinner)",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael/Jodar, Rafael",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Musetti, Lorenzo/Jodar, Rafael",
+              "odds": 7.0
+            },
+            {
+              "outcome": "Jodar, Rafael/Musetti, Lorenzo",
+              "odds": 10.0
+            },
+            {
+              "outcome": "Musetti, Lorenzo/Musetti, Lorenzo",
+              "odds": 3.05
+            }
+          ]
+        },
+        {
+          "market": "Ender minimum ett sett 6-0 eller 0-6?",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 8.6
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.02
+            }
+          ]
+        },
+        {
+          "market": "Vinner & total 22.5",
+          "outcomes": [
+            {
+              "outcome": "Jodar, Rafael & Under 22.5",
+              "odds": 2.6
+            },
+            {
+              "outcome": "Musetti, Lorenzo og Under 22.5",
+              "odds": 5.1
+            },
+            {
+              "outcome": "Jodar, Rafael & Over 22.5",
+              "odds": 3.05
+            },
+            {
+              "outcome": "Musetti, Lorenzo og Over 22.5",
+              "odds": 4.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489531.1",
+      "event": "Cincinnati Reds - Pittsburgh Pirates",
+      "home": "Cincinnati Reds",
+      "away": "Pittsburgh Pirates",
+      "sport": "Baseball",
+      "sport_code": "BSB",
+      "tournament": "MLB - USA",
+      "kickoff": "2026-08-01T00:10:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Cincinnati Reds",
+              "odds": 1.97
+            },
+            {
+              "outcome": "Pittsburgh Pirates",
+              "odds": 1.69
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2-veis 1.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Cincinnati Reds +1.5",
+              "odds": 1.56
+            },
+            {
+              "outcome": "Pittsburgh Pirates -1.5",
+              "odds": 2.18
+            }
+          ]
+        },
+        {
+          "market": "Totalt 7.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 7.5",
+              "odds": 1.78
+            },
+            {
+              "outcome": "Under 7.5",
+              "odds": 1.85
+            }
+          ]
+        },
+        {
+          "market": "Cincinnati Reds totalt 3.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 1.91
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.74
+            }
+          ]
+        },
+        {
+          "market": "Pittsburgh Pirates totalt 3.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 1.66
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 2.01
+            }
+          ]
+        },
+        {
+          "market": "1. Inning - total 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.63
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8576299.1",
+      "event": "Eala, Alexandra - Svitolina, Elina",
+      "home": "Eala, Alexandra",
+      "away": "Svitolina, Elina",
+      "sport": "Tennis",
+      "sport_code": "TNS",
+      "tournament": "WTA Washington, USA Women Singles - WTA",
+      "kickoff": "2026-08-01T00:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 19,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra",
+              "odds": 2.15
+            },
+            {
+              "outcome": "Svitolina, Elina",
+              "odds": 1.57
+            }
+          ]
+        },
+        {
+          "market": "Eala, Alexandra vinner minimum et sett",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.3
+            }
+          ]
+        },
+        {
+          "market": "Svitolina, Elina vinner minimum et sett",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.25
+            },
+            {
+              "outcome": "Nei",
+              "odds": 3.35
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Svitolina, Elina",
+              "odds": 1.62
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra",
+              "odds": 2.1
+            },
+            {
+              "outcome": "Svitolina, Elina",
+              "odds": 1.62
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "6-0",
+              "odds": 60.0
+            },
+            {
+              "outcome": "2-6",
+              "odds": 7.6
+            },
+            {
+              "outcome": "3-6",
+              "odds": 5.8
+            },
+            {
+              "outcome": "4-6",
+              "odds": 5.7
+            },
+            {
+              "outcome": "5-7",
+              "odds": 13.0
+            },
+            {
+              "outcome": "6-7",
+              "odds": 11.0
+            },
+            {
+              "outcome": "6-1",
+              "odds": 18.0
+            },
+            {
+              "outcome": "6-2",
+              "odds": 11.0
+            },
+            {
+              "outcome": "6-3",
+              "odds": 7.6
+            },
+            {
+              "outcome": "6-4",
+              "odds": 6.9
+            },
+            {
+              "outcome": "7-5",
+              "odds": 16.0
+            },
+            {
+              "outcome": "7-6",
+              "odds": 12.5
+            },
+            {
+              "outcome": "0-6",
+              "odds": 35.0
+            },
+            {
+              "outcome": "1-6",
+              "odds": 11.5
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 3.45
+            },
+            {
+              "outcome": "2-1",
+              "odds": 5.2
+            },
+            {
+              "outcome": "1-2",
+              "odds": 4.2
+            },
+            {
+              "outcome": "0-2",
+              "odds": 2.3
+            }
+          ]
+        },
+        {
+          "market": "Eksakt antall sett (best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2",
+              "odds": 1.47
+            },
+            {
+              "outcome": "3",
+              "odds": 2.35
+            }
+          ]
+        },
+        {
+          "market": "Set handikap 2-veis -1.5",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra -1.5",
+              "odds": 3.45
+            },
+            {
+              "outcome": "Svitolina, Elina +1.5",
+              "odds": 1.25
+            }
+          ]
+        },
+        {
+          "market": "Set handikap 2-veis 1.5",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra +1.5",
+              "odds": 1.5
+            },
+            {
+              "outcome": "Svitolina, Elina -1.5",
+              "odds": 2.3
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall games 21.5",
+          "outcomes": [
+            {
+              "outcome": "Over 21.5",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Under 21.5",
+              "odds": 1.85
+            }
+          ]
+        },
+        {
+          "market": "Eala, Alexandra totalt antall games 11.5",
+          "outcomes": [
+            {
+              "outcome": "Over 11.5",
+              "odds": 1.65
+            },
+            {
+              "outcome": "Under 11.5",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Svitolina, Elina totalt antall games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.65
+            }
+          ]
+        },
+        {
+          "market": "Game handikap 2.5",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra +2.5",
+              "odds": 1.85
+            },
+            {
+              "outcome": "Svitolina, Elina -2.5",
+              "odds": 1.8
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - totalt antall Games 9.5",
+          "outcomes": [
+            {
+              "outcome": "Over 9.5",
+              "odds": 1.92
+            },
+            {
+              "outcome": "Under 9.5",
+              "odds": 1.72
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - Game handikap 1.5",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra +1.5",
+              "odds": 1.67
+            },
+            {
+              "outcome": "Svitolina, Elina -1.5",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "Dobbelresultat (Vinner 1. sett/kampvinner)",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra/Eala, Alexandra",
+              "odds": 2.7
+            },
+            {
+              "outcome": "Svitolina, Elina/Eala, Alexandra",
+              "odds": 9.4
+            },
+            {
+              "outcome": "Eala, Alexandra/Svitolina, Elina",
+              "odds": 7.6
+            },
+            {
+              "outcome": "Svitolina, Elina/Svitolina, Elina",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "Ender minimum ett sett 6-0 eller 0-6?",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 6.8
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.05
+            }
+          ]
+        },
+        {
+          "market": "Vinner & total 21.5",
+          "outcomes": [
+            {
+              "outcome": "Eala, Alexandra og Under 21.5",
+              "odds": 4.6
+            },
+            {
+              "outcome": "Svitolina, Elina og Under 21.5",
+              "odds": 2.9
+            },
+            {
+              "outcome": "Eala, Alexandra og Over 21.5",
+              "odds": 3.9
+            },
+            {
+              "outcome": "Svitolina, Elina og Over 21.5",
+              "odds": 3.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8576300.1",
+      "event": "Vidmanova, Darja - Volynets, Katie",
+      "home": "Vidmanova, Darja",
+      "away": "Volynets, Katie",
+      "sport": "Tennis",
+      "sport_code": "TNS",
+      "tournament": "WTA Memphis, USA Women Singles - WTA",
+      "kickoff": "2026-08-01T01:00:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 19,
+      "markets": [
+        {
+          "market": "Vinner",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja",
+              "odds": 2.55
+            },
+            {
+              "outcome": "Volynets, Katie",
+              "odds": 1.4
+            }
+          ]
+        },
+        {
+          "market": "Vidmanova, Darja vinner minimum et sett",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.65
+            },
+            {
+              "outcome": "Nei",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Volynets, Katie vinner minimum et sett",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 1.2
+            },
+            {
+              "outcome": "Nei",
+              "odds": 3.85
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Volynets, Katie",
+              "odds": 1.52
+            }
+          ]
+        },
+        {
+          "market": "2. Sett - vinner",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja",
+              "odds": 2.35
+            },
+            {
+              "outcome": "Volynets, Katie",
+              "odds": 1.47
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - korrekt resultat",
+          "outcomes": [
+            {
+              "outcome": "6-0",
+              "odds": 50.0
+            },
+            {
+              "outcome": "2-6",
+              "odds": 6.6
+            },
+            {
+              "outcome": "3-6",
+              "odds": 5.7
+            },
+            {
+              "outcome": "4-6",
+              "odds": 5.8
+            },
+            {
+              "outcome": "5-7",
+              "odds": 12.0
+            },
+            {
+              "outcome": "6-7",
+              "odds": 12.5
+            },
+            {
+              "outcome": "6-1",
+              "odds": 19.0
+            },
+            {
+              "outcome": "6-2",
+              "odds": 11.5
+            },
+            {
+              "outcome": "6-3",
+              "odds": 8.6
+            },
+            {
+              "outcome": "6-4",
+              "odds": 7.6
+            },
+            {
+              "outcome": "7-5",
+              "odds": 17.0
+            },
+            {
+              "outcome": "7-6",
+              "odds": 15.0
+            },
+            {
+              "outcome": "0-6",
+              "odds": 23.0
+            },
+            {
+              "outcome": "1-6",
+              "odds": 9.2
+            }
+          ]
+        },
+        {
+          "market": "Korrekt resultat (best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2-0",
+              "odds": 4.0
+            },
+            {
+              "outcome": "2-1",
+              "odds": 6.0
+            },
+            {
+              "outcome": "1-2",
+              "odds": 4.0
+            },
+            {
+              "outcome": "0-2",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Eksakt antall sett (best av 3)",
+          "outcomes": [
+            {
+              "outcome": "2",
+              "odds": 1.45
+            },
+            {
+              "outcome": "3",
+              "odds": 2.45
+            }
+          ]
+        },
+        {
+          "market": "Set handikap 2-veis -1.5",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja -1.5",
+              "odds": 4.0
+            },
+            {
+              "outcome": "Volynets, Katie +1.5",
+              "odds": 1.2
+            }
+          ]
+        },
+        {
+          "market": "Set handikap 2-veis 1.5",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja +1.5",
+              "odds": 1.65
+            },
+            {
+              "outcome": "Volynets, Katie -1.5",
+              "odds": 2.05
+            }
+          ]
+        },
+        {
+          "market": "Totalt antall games 20.5",
+          "outcomes": [
+            {
+              "outcome": "Over 20.5",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Under 20.5",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "Vidmanova, Darja totalt antall games 11.5",
+          "outcomes": [
+            {
+              "outcome": "Over 11.5",
+              "odds": 1.85
+            },
+            {
+              "outcome": "Under 11.5",
+              "odds": 1.8
+            }
+          ]
+        },
+        {
+          "market": "Volynets, Katie totalt antall games 12.5",
+          "outcomes": [
+            {
+              "outcome": "Over 12.5",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Under 12.5",
+              "odds": 1.62
+            }
+          ]
+        },
+        {
+          "market": "Game handikap 3.5",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja +3.5",
+              "odds": 1.87
+            },
+            {
+              "outcome": "Volynets, Katie -3.5",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - totalt antall Games 9.5",
+          "outcomes": [
+            {
+              "outcome": "Over 9.5",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Under 9.5",
+              "odds": 1.65
+            }
+          ]
+        },
+        {
+          "market": "1. Sett - Game handikap 1.5",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja +1.5",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Volynets, Katie -1.5",
+              "odds": 1.55
+            }
+          ]
+        },
+        {
+          "market": "Dobbelresultat (Vinner 1. sett/kampvinner)",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja/Vidmanova, Darja",
+              "odds": 3.1
+            },
+            {
+              "outcome": "Volynets, Katie/Vidmanova, Darja",
+              "odds": 11.5
+            },
+            {
+              "outcome": "Vidmanova, Darja/Volynets, Katie",
+              "odds": 7.0
+            },
+            {
+              "outcome": "Volynets, Katie/Volynets, Katie",
+              "odds": 1.7
+            }
+          ]
+        },
+        {
+          "market": "Ender minimum ett sett 6-0 eller 0-6?",
+          "outcomes": [
+            {
+              "outcome": "Ja",
+              "odds": 5.9
+            },
+            {
+              "outcome": "Nei",
+              "odds": 1.07
+            }
+          ]
+        },
+        {
+          "market": "Vinner & total 20.5",
+          "outcomes": [
+            {
+              "outcome": "Vidmanova, Darja & Under 20.5",
+              "odds": 6.2
+            },
+            {
+              "outcome": "Volynets, Katie & Under 20.5",
+              "odds": 2.55
+            },
+            {
+              "outcome": "Vidmanova, Darja & Over 20.5",
+              "odds": 4.3
+            },
+            {
+              "outcome": "Volynets, Katie & Over 20.5",
+              "odds": 2.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489529.1",
+      "event": "Baltimore Orioles - Philadelphia Phillies",
+      "home": "Baltimore Orioles",
+      "away": "Philadelphia Phillies",
+      "sport": "Baseball",
+      "sport_code": "BSB",
+      "tournament": "MLB - USA",
+      "kickoff": "2026-08-01T01:05:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Baltimore Orioles",
+              "odds": 1.78
+            },
+            {
+              "outcome": "Philadelphia Phillies",
+              "odds": 1.85
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2-veis 1.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Baltimore Orioles +1.5",
+              "odds": 1.48
+            },
+            {
+              "outcome": "Philadelphia Phillies -1.5",
+              "odds": 2.35
+            }
+          ]
+        },
+        {
+          "market": "Totalt 8.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 8.5",
+              "odds": 1.73
+            },
+            {
+              "outcome": "Under 8.5",
+              "odds": 1.92
+            }
+          ]
+        },
+        {
+          "market": "Baltimore Orioles totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 2.02
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.65
+            }
+          ]
+        },
+        {
+          "market": "Philadelphia Phillies totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 1.96
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.69
+            }
+          ]
+        },
+        {
+          "market": "1. Inning - total 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.81
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.83
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489532.1",
+      "event": "Toronto Blue Jays - St. Louis Cardinals",
+      "home": "Toronto Blue Jays",
+      "away": "St. Louis Cardinals",
+      "sport": "Baseball",
+      "sport_code": "BSB",
+      "tournament": "MLB - USA",
+      "kickoff": "2026-08-01T01:07:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Toronto Blue Jays",
+              "odds": 1.46
+            },
+            {
+              "outcome": "St. Louis Cardinals",
+              "odds": 2.41
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2-veis -1.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Toronto Blue Jays -1.5",
+              "odds": 1.96
+            },
+            {
+              "outcome": "St. Louis Cardinals +1.5",
+              "odds": 1.7
+            }
+          ]
+        },
+        {
+          "market": "Totalt 7.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 7.5",
+              "odds": 1.85
+            },
+            {
+              "outcome": "Under 7.5",
+              "odds": 1.79
+            }
+          ]
+        },
+        {
+          "market": "Toronto Blue Jays totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 1.99
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.68
+            }
+          ]
+        },
+        {
+          "market": "St. Louis Cardinals totalt 2.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 2.5",
+              "odds": 1.66
+            },
+            {
+              "outcome": "Under 2.5",
+              "odds": 2.01
+            }
+          ]
+        },
+        {
+          "market": "1. Inning - total 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.97
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.68
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489533.1",
+      "event": "New York Mets - Miami Marlins",
+      "home": "New York Mets",
+      "away": "Miami Marlins",
+      "sport": "Baseball",
+      "sport_code": "BSB",
+      "tournament": "MLB - USA",
+      "kickoff": "2026-08-01T01:10:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "New York Mets",
+              "odds": 1.74
+            },
+            {
+              "outcome": "Miami Marlins",
+              "odds": 1.9
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2-veis -1.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "New York Mets -1.5",
+              "odds": 2.41
+            },
+            {
+              "outcome": "Miami Marlins +1.5",
+              "odds": 1.46
+            }
+          ]
+        },
+        {
+          "market": "Totalt 8.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 8.5",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Under 8.5",
+              "odds": 1.87
+            }
+          ]
+        },
+        {
+          "market": "New York Mets totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 1.99
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "Miami Marlins totalt 3.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 1.64
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 2.04
+            }
+          ]
+        },
+        {
+          "market": "1. Inning - total 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.81
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.83
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489535.1",
+      "event": "Cleveland Guardians - Arizona Diamondbacks",
+      "home": "Cleveland Guardians",
+      "away": "Arizona Diamondbacks",
+      "sport": "Baseball",
+      "sport_code": "BSB",
+      "tournament": "MLB - USA",
+      "kickoff": "2026-08-01T01:10:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Cleveland Guardians",
+              "odds": 1.62
+            },
+            {
+              "outcome": "Arizona Diamondbacks",
+              "odds": 2.07
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2-veis -1.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Cleveland Guardians -1.5",
+              "odds": 2.19
+            },
+            {
+              "outcome": "Arizona Diamondbacks +1.5",
+              "odds": 1.55
+            }
+          ]
+        },
+        {
+          "market": "Totalt 8.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 8.5",
+              "odds": 1.78
+            },
+            {
+              "outcome": "Under 8.5",
+              "odds": 1.86
+            }
+          ]
+        },
+        {
+          "market": "Cleveland Guardians totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 1.88
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.76
+            }
+          ]
+        },
+        {
+          "market": "Arizona Diamondbacks totalt 3.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 1.72
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.93
+            }
+          ]
+        },
+        {
+          "market": "1. Inning - total 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.81
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.83
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489534.1",
+      "event": "Tampa Bay Rays - Chicago White Sox",
+      "home": "Tampa Bay Rays",
+      "away": "Chicago White Sox",
+      "sport": "Baseball",
+      "sport_code": "BSB",
+      "tournament": "MLB - USA",
+      "kickoff": "2026-08-01T01:10:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Tampa Bay Rays",
+              "odds": 1.66
+            },
+            {
+              "outcome": "Chicago White Sox",
+              "odds": 2.01
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2-veis -1.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Tampa Bay Rays -1.5",
+              "odds": 2.33
+            },
+            {
+              "outcome": "Chicago White Sox +1.5",
+              "odds": 1.49
+            }
+          ]
+        },
+        {
+          "market": "Totalt 8.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 8.5",
+              "odds": 1.88
+            },
+            {
+              "outcome": "Under 8.5",
+              "odds": 1.76
+            }
+          ]
+        },
+        {
+          "market": "Tampa Bay Rays totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 2.04
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.64
+            }
+          ]
+        },
+        {
+          "market": "Chicago White Sox totalt 3.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 3.5",
+              "odds": 1.73
+            },
+            {
+              "outcome": "Under 3.5",
+              "odds": 1.91
+            }
+          ]
+        },
+        {
+          "market": "1. Inning - total 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.82
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.81
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489536.1",
+      "event": "Atlanta Braves - Washington Nationals",
+      "home": "Atlanta Braves",
+      "away": "Washington Nationals",
+      "sport": "Baseball",
+      "sport_code": "BSB",
+      "tournament": "MLB - USA",
+      "kickoff": "2026-08-01T01:15:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 6,
+      "markets": [
+        {
+          "market": "Vinner (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Atlanta Braves",
+              "odds": 1.73
+            },
+            {
+              "outcome": "Washington Nationals",
+              "odds": 1.91
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2-veis 1.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Atlanta Braves +1.5",
+              "odds": 1.47
+            },
+            {
+              "outcome": "Washington Nationals -1.5",
+              "odds": 2.39
+            }
+          ]
+        },
+        {
+          "market": "Totalt 9.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 9.5",
+              "odds": 1.99
+            },
+            {
+              "outcome": "Under 9.5",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "Atlanta Braves totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 1.9
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.74
+            }
+          ]
+        },
+        {
+          "market": "Washington Nationals totalt 4.5 (inkludert ekstra innings)",
+          "outcomes": [
+            {
+              "outcome": "Over 4.5",
+              "odds": 1.91
+            },
+            {
+              "outcome": "Under 4.5",
+              "odds": 1.74
+            }
+          ]
+        },
+        {
+          "market": "1. Inning - total 0.5",
+          "outcomes": [
+            {
+              "outcome": "Over 0.5",
+              "odds": 1.78
+            },
+            {
+              "outcome": "Under 0.5",
+              "odds": 1.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489921.1",
+      "event": "Atlanta Dream - Seattle Storm",
+      "home": "Atlanta Dream",
+      "away": "Seattle Storm",
+      "sport": "Basketball",
+      "sport_code": "BKB",
+      "tournament": "WNBA - USA",
+      "kickoff": "2026-08-01T01:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 5,
+      "markets": [
+        {
+          "market": "Vinner (inkludert overtid/straffer)",
+          "outcomes": [
+            {
+              "outcome": "Atlanta Dream",
+              "odds": 1.11
+            },
+            {
+              "outcome": "Seattle Storm",
+              "odds": 4.5
+            }
+          ]
+        },
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Atlanta Dream",
+              "odds": 1.14
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 20.0
+            },
+            {
+              "outcome": "Seattle Storm",
+              "odds": 5.0
+            }
+          ]
+        },
+        {
+          "market": "Handikap -12.5 (inkludert overtid)",
+          "outcomes": [
+            {
+              "outcome": "Atlanta Dream -12.5",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Seattle Storm +12.5",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall over/under 91.5",
+          "outcomes": [
+            {
+              "outcome": "Over 91.5",
+              "odds": 1.77
+            },
+            {
+              "outcome": "Under 91.5",
+              "odds": 1.8
+            }
+          ]
+        },
+        {
+          "market": "Totalt 178.5 (inkludert overtid)",
+          "outcomes": [
+            {
+              "outcome": "Over 178.5",
+              "odds": 1.75
+            },
+            {
+              "outcome": "Under 178.5",
+              "odds": 1.82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "idfoevent": "8489857.1",
+      "event": "Washington Mystics - Dallas Wings",
+      "home": "Washington Mystics",
+      "away": "Dallas Wings",
+      "sport": "Basketball",
+      "sport_code": "BKB",
+      "tournament": "WNBA - USA",
+      "kickoff": "2026-08-01T01:30:00+02:00",
+      "istradable": true,
+      "source": "eventFullMarkets",
+      "is_live": false,
+      "n_markets": 5,
+      "markets": [
+        {
+          "market": "Vinner (inkludert overtid/straffer)",
+          "outcomes": [
+            {
+              "outcome": "Washington Mystics",
+              "odds": 2.05
+            },
+            {
+              "outcome": "Dallas Wings",
+              "odds": 1.57
+            }
+          ]
+        },
+        {
+          "market": "HUB",
+          "outcomes": [
+            {
+              "outcome": "Washington Mystics",
+              "odds": 2.25
+            },
+            {
+              "outcome": "Uavgjort",
+              "odds": 12.5
+            },
+            {
+              "outcome": "Dallas Wings",
+              "odds": 1.67
+            }
+          ]
+        },
+        {
+          "market": "Handikap 2.5 (inkludert overtid)",
+          "outcomes": [
+            {
+              "outcome": "Washington Mystics +2.5",
+              "odds": 1.82
+            },
+            {
+              "outcome": "Dallas Wings -2.5",
+              "odds": 1.75
+            }
+          ]
+        },
+        {
+          "market": "1. omgang - totalt antall over/under 82.5",
+          "outcomes": [
+            {
+              "outcome": "Over 82.5",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Under 82.5",
+              "odds": 1.77
+            }
+          ]
+        },
+        {
+          "market": "Totalt 167.5 (inkludert overtid)",
+          "outcomes": [
+            {
+              "outcome": "Over 167.5",
+              "odds": 1.8
+            },
+            {
+              "outcome": "Under 167.5",
+              "odds": 1.77
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

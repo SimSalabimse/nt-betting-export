@@ -5,7 +5,7 @@
   "label": "SC Internacional RS vs CR Flamengo RJ",
   "p_model": 0.62,
   "ev": 0.066,
-  "summary": "Round 2026-07-29_1236 — auto-logged portfolio",
+  "summary": "Settlement — Gremio BTTS Yes (second results block)",
   "failure_modes": "Variance; odds movement; unaccounted injuries.",
   "sources": [
     {
@@ -17,11 +17,11 @@
       "takeaway": "Stage 2 web source"
     },
     {
-      "url": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
-      "takeaway": "Round 2026-07-29_1236 — auto-logged portfolio"
+      "url": "nt-betting-tracker/rounds/2026-07-31_settlement_gremio_btts.md",
+      "takeaway": "Settlement — Gremio BTTS Yes (second results block)"
     }
   ],
   "schema": "classic_bridge_v1",
-  "round_path": "nt-betting-tracker/rounds/round_2026-07-29_1236_portfolio.md",
+  "round_path": "nt-betting-tracker/rounds/2026-07-31_settlement_gremio_btts.md",
   "grade": "B"
 }

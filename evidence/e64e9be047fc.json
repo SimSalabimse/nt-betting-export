@@ -1,0 +1,31 @@
+{
+  "bet_id": "e64e9be047fc",
+  "match": "Austevoll vs Os",
+  "selection": "Totalt antall mål - Over/Under 3.5: Over 3.5",
+  "label": "Austevoll vs Os",
+  "p_model": 0.76,
+  "ev": 0.049,
+  "summary": "Settlement — before desk-run 16:00–19:00",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.3div.no/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.fotmob.com/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.flashscore.com/football/norway/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_1600.md",
+      "takeaway": "Settlement — before desk-run 16:00–19:00"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_1600.md",
+  "grade": "C"
+}

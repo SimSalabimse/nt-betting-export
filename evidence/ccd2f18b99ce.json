@@ -1,0 +1,31 @@
+{
+  "bet_id": "ccd2f18b99ce",
+  "match": "Brion vs DRX",
+  "selection": "Vinner: DRX",
+  "label": "Brion vs DRX",
+  "p_model": 0.5,
+  "ev": 0.075,
+  "summary": "Settlement — before desk-run 21:00–01:00",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://lol.fandom.com/wiki/DRX",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.flashscore.com/esports/league-of-legends/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://egamersworld.com/lol",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_2100.md",
+      "takeaway": "Settlement — before desk-run 21:00–01:00"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_2100.md",
+  "grade": "C"
+}

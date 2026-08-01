@@ -1,0 +1,31 @@
+{
+  "bet_id": "7d23527f718b",
+  "match": "New York Mets vs Miami Marlins",
+  "selection": "New York Mets totalt 3.5 (inkludert ekstra innings): Under 3.5",
+  "label": "New York Mets vs Miami Marlins",
+  "p_model": 0.58,
+  "ev": 0.032,
+  "summary": "Settlement batch — desk-run 2026-07-31 09:45 window",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.mlb.com/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://baseballsavant.mlb.com/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.espn.com/mlb/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_0945.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-31 09:45 window"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-31_settlement_deskrun_0945.md",
+  "grade": "B"
+}

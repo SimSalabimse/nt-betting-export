@@ -1,0 +1,186 @@
+{
+  "shortlist": [
+    {
+      "match": "Hradec Kralove vs Troms\u00f8",
+      "selection": "Uavgjort tilbakebetales: Troms\u00f8",
+      "market": "Uavgjort tilbakebetales",
+      "odds": 1.48,
+      "cat": "DNB",
+      "sport": "Football",
+      "live": false,
+      "why": "explore thin market family DNB",
+      "explore": true
+    },
+    {
+      "match": "Hradec Kralove vs Troms\u00f8",
+      "selection": "Uavgjort tilbakebetales: Hradec Kralove",
+      "market": "Uavgjort tilbakebetales",
+      "odds": 2.3,
+      "cat": "DNB",
+      "sport": "Football",
+      "live": false,
+      "why": "explore thin market family DNB",
+      "explore": true
+    },
+    {
+      "match": "Tjen, Janice vs Kalinskaya, Anna",
+      "selection": "Tjen, Janice vinner minimum et sett: Nei",
+      "market": "Tjen, Janice vinner minimum et sett",
+      "odds": 1.85,
+      "cat": "GAMES_SETS",
+      "sport": "Tennis",
+      "live": false,
+      "why": "explore thin market family GAMES_SETS",
+      "explore": true
+    },
+    {
+      "match": "Prozorova, Tatiana vs Stearns, Peyton",
+      "selection": "Totalt antall games 21.5: Over 21.5",
+      "market": "Totalt antall games 21.5",
+      "odds": 1.85,
+      "cat": "GAMES_SETS",
+      "sport": "Tennis",
+      "live": false,
+      "why": "explore thin market family GAMES_SETS",
+      "explore": true
+    },
+    {
+      "match": "Atmane, Terence vs Tabilo, Alejandro",
+      "selection": "2. Sett - vinner: Tabilo, Alejandro",
+      "market": "2. Sett - vinner",
+      "odds": 1.87,
+      "cat": "GAMES_SETS",
+      "sport": "Tennis",
+      "live": false,
+      "why": "explore thin market family GAMES_SETS",
+      "explore": true
+    },
+    {
+      "match": "de Minaur, Alex vs Hewitt, Cruz",
+      "selection": "Game handikap -5.5: de Minaur, Alex -5.5",
+      "market": "Game handikap -5.5",
+      "odds": 1.85,
+      "cat": "HC",
+      "sport": "Tennis",
+      "live": false,
+      "why": "explore thin market family HC",
+      "explore": true
+    },
+    {
+      "match": "VMFD Zalgiris Vilnius vs Dinamo Tbilisi",
+      "selection": "Handikap 3-veis 0:1: Dinamo Tbilisi +1",
+      "market": "Handikap 3-veis 0:1",
+      "odds": 1.85,
+      "cat": "HC",
+      "sport": "Football",
+      "live": false,
+      "why": "explore thin market family HC",
+      "explore": true
+    },
+    {
+      "match": "Shnaider, Diana vs Potapova, Anastasia",
+      "selection": "Game handikap -1.5: Shnaider, Diana -1.5",
+      "market": "Game handikap -1.5",
+      "odds": 1.85,
+      "cat": "HC",
+      "sport": "Tennis",
+      "live": false,
+      "why": "explore thin market family HC",
+      "explore": true
+    },
+    {
+      "match": "Chicago White Sox vs New York Yankees",
+      "selection": "Chicago White Sox totalt 3.5 (inkludert ekstra innings): Over 3.5",
+      "market": "Chicago White Sox totalt 3.5 (inkludert ekstra innings)",
+      "odds": 1.84,
+      "cat": "BB_TOTALS",
+      "sport": "Baseball",
+      "live": false,
+      "why": "explore thin market family BB_TOTALS",
+      "explore": true
+    },
+    {
+      "match": "Minnesota Twins vs Kansas City Royals",
+      "selection": "Minnesota Twins totalt 4.5 (inkludert ekstra innings): Under 4.5",
+      "market": "Minnesota Twins totalt 4.5 (inkludert ekstra innings)",
+      "odds": 1.83,
+      "cat": "BB_TOTALS",
+      "sport": "Baseball",
+      "live": false,
+      "why": "explore thin market family BB_TOTALS",
+      "explore": true
+    },
+    {
+      "match": "St. Louis Cardinals vs Chicago Cubs",
+      "selection": "Totalt 8.5 (inkludert ekstra innings): Over 8.5",
+      "market": "Totalt 8.5 (inkludert ekstra innings)",
+      "odds": 1.88,
+      "cat": "BB_TOTALS",
+      "sport": "Baseball",
+      "live": false,
+      "why": "explore thin market family BB_TOTALS",
+      "explore": true
+    },
+    {
+      "match": "HB Torshavn vs Motherwell",
+      "selection": "Begge lag scorer: Ja",
+      "market": "Begge lag scorer",
+      "odds": 1.85,
+      "cat": "PLAYER_PROPS",
+      "sport": "Football",
+      "live": false,
+      "why": "explore thin market family PLAYER_PROPS",
+      "explore": true
+    },
+    {
+      "match": "Beitar Jerusalem vs AEK Larnaca",
+      "selection": "Begge lag scorer: Ja",
+      "market": "Begge lag scorer",
+      "odds": 1.85,
+      "cat": "PLAYER_PROPS",
+      "sport": "Football",
+      "live": false,
+      "why": "explore thin market family PLAYER_PROPS",
+      "explore": true
+    },
+    {
+      "match": "Brann vs Universitatea Cluj",
+      "selection": "Brann scorer i begge omganger: Ja",
+      "market": "Brann scorer i begge omganger",
+      "odds": 1.87,
+      "cat": "PLAYER_PROPS",
+      "sport": "Football",
+      "live": false,
+      "why": "explore thin market family PLAYER_PROPS",
+      "explore": true
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "reasons": [],
+    "n_events": 68,
+    "sports": [
+      "Baseball",
+      "Counter-Strike",
+      "Football",
+      "Golf",
+      "LoL",
+      "Tennis"
+    ],
+    "non_hub_market_count": 602,
+    "shortlist_hub_fraction": 0.0,
+    "action": "pass"
+  },
+  "fam_count": {
+    "ML": 30,
+    "GAMES_SETS": 94,
+    "OTHER": 73,
+    "HC": 81,
+    "HUB": 97,
+    "TOTALS": 221,
+    "PLAYER_PROPS": 73,
+    "DNB": 4,
+    "CS": 20,
+    "BB_TOTALS": 9
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "bet_id": "c193d6360b9b",
+  "match": "Wilson, Kyren vs Xintong, Zhao",
+  "selection": "Parti handikap 2.5: Wilson, Kyren +2.5",
+  "label": "Wilson, Kyren vs Xintong, Zhao",
+  "p_model": 0.57,
+  "ev": 0.066,
+  "summary": "Portfolio 04:00–14:00 live=no — 2026-08-01",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.worldsnooker.com/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.flashscore.com/snooker/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.sofascore.com/snooker",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/round_2026-08-01_0400_portfolio.md",
+      "takeaway": "Portfolio 04:00–14:00 live=no — 2026-08-01"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/round_2026-08-01_0400_portfolio.md",
+  "grade": "C"
+}

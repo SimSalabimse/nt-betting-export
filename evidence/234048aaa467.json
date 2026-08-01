@@ -1,0 +1,30 @@
+{
+  "bet_id": "234048aaa467",
+  "match": "Lysekloster vs Bjarg",
+  "selection": "Totalt antall mål - Over/Under 3.5: Under 3.5",
+  "label": "Lysekloster vs Bjarg",
+  "p_model": 0.64,
+  "ev": 0.069,
+  "summary": "p_model=0.64; EV=+0.069; grade=C; cat=TOTALS; structure=total; explore=thin; sources=https://2divisjon.no/kamp/lysekloster-bjarg-2026-08-01/|https://2divisjon.no/lag/bjarg/|https://2divisjon.no/lag/lysekloster/|https://www.soccerstats.com/l",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://2divisjon.no/kamp/lysekloster-bjarg-2026-08-01/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://2divisjon.no/lag/bjarg/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://2divisjon.no/lag/lysekloster/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.soccerstats.com/latest.asp?league=norway3",
+      "takeaway": "Stage 2 web source"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "grade": "C"
+}

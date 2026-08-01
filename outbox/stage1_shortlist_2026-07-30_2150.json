@@ -1,0 +1,151 @@
+{
+  "shortlist": [
+    {
+      "match": "Prozorova, Tatiana vs Stearns, Peyton",
+      "selection": "Vinner: Stearns, Peyton",
+      "odds": 1.52,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "WTA Memphis prematch fav \u2014 recheck form"
+    },
+    {
+      "match": "Prozorova, Tatiana vs Stearns, Peyton",
+      "selection": "Totalt antall games 21.5: Over 21.5",
+      "odds": 1.85,
+      "cat": "GAMES",
+      "sport": "Tennis",
+      "why": "prior explore +EV thesis O21.5"
+    },
+    {
+      "match": "Atmane, Terence vs Tabilo, Alejandro",
+      "selection": "Vinner: Atmane, Terence",
+      "odds": 1.72,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "ATP near-even; slight lean"
+    },
+    {
+      "match": "Shnaider, Diana vs Potapova, Anastasia",
+      "selection": "Vinner: Shnaider, Diana",
+      "odds": 1.72,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "WTA mid-band"
+    },
+    {
+      "match": "Shnaider, Diana vs Potapova, Anastasia",
+      "selection": "Totalt antall games 22.5: Under 22.5",
+      "odds": 1.72,
+      "cat": "GAMES",
+      "sport": "Tennis",
+      "why": "games total if market exists ~mid"
+    },
+    {
+      "match": "Humbert, Ugo vs Shelton, Ben",
+      "selection": "Vinner: Shelton, Ben",
+      "odds": 1.42,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "ATP fav mid-short"
+    },
+    {
+      "match": "Humbert, Ugo vs Shelton, Ben",
+      "selection": "Vinner: Humbert, Ugo",
+      "odds": 2.5,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "value dog check"
+    },
+    {
+      "match": "Stephens, Sloane vs Vidmanova, Darja",
+      "selection": "Vinner: Vidmanova, Darja",
+      "odds": 1.55,
+      "cat": "ML",
+      "sport": "Tennis",
+      "why": "WTA fav"
+    },
+    {
+      "match": "Gremio FB Porto Alegrense RS vs Club Bolivar",
+      "selection": "HUB: Gremio FB Porto Alegrense RS og Nei",
+      "odds": 1.95,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "Libertadores-style home chalk \u2014 only if structural"
+    },
+    {
+      "match": "Gremio FB Porto Alegrense RS vs Club Bolivar",
+      "selection": "Totalt antall m\u00e5l - Over/Under 2.5: Over 2.5",
+      "odds": 1.7,
+      "cat": "TOTALS",
+      "sport": "Football",
+      "why": "totals if priced mid \u2014 verify board"
+    },
+    {
+      "match": "Winthrop University vs NRG eSports",
+      "selection": "Vinner: NRG eSports",
+      "odds": 1.14,
+      "cat": "ML",
+      "sport": "LoL",
+      "why": "likely reject short juice"
+    },
+    {
+      "match": "Chicago White Sox vs New York Yankees",
+      "selection": "Vinner (inkludert ekstra innings): Chicago White Sox",
+      "odds": 1.6,
+      "cat": "ML",
+      "sport": "Baseball",
+      "why": "LIVE mid \u2014 only if score state supports",
+      "live": true
+    },
+    {
+      "match": "Anderlecht vs Hammarby",
+      "selection": "HUB: Hammarby",
+      "odds": 1.52,
+      "cat": "HUB",
+      "sport": "Football",
+      "why": "LIVE \u2014 score-aware only",
+      "live": true
+    },
+    {
+      "match": "St. Louis Cardinals vs Chicago Cubs",
+      "selection": "Vinner (inkludert ekstra innings): St. Louis Cardinals",
+      "odds": 1.75,
+      "cat": "ML",
+      "sport": "Baseball",
+      "why": "LIVE even game",
+      "live": true
+    },
+    {
+      "match": "Gremio FB Porto Alegrense RS vs Club Bolivar",
+      "selection": "Begge lag scorer: Ja",
+      "odds": 2.0,
+      "cat": "BTTS",
+      "sport": "Football",
+      "why": "BTTS sample diversify"
+    },
+    {
+      "match": "Gremio FB Porto Alegrense RS vs Club Bolivar",
+      "selection": "Begge lag scorer: Nei",
+      "odds": 1.6,
+      "cat": "BTTS",
+      "sport": "Football",
+      "why": "BTTS sample diversify"
+    }
+  ],
+  "gate": {
+    "ok": true,
+    "reasons": [],
+    "n_events": 35,
+    "sports": [
+      "Baseball",
+      "Football",
+      "Golf",
+      "LoL",
+      "Tennis"
+    ],
+    "non_hub_market_count": 303,
+    "shortlist_hub_fraction": 0.125,
+    "action": "pass"
+  },
+  "n_events": 35
+}

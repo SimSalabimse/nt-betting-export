@@ -1,0 +1,22 @@
+{
+  "bet_id": "3c2e11e6270c",
+  "match": "Dplus Challengers vs T1 Esports Academy",
+  "selection": "Vinner: T1 Esports Academy",
+  "label": "Dplus Challengers vs T1 Esports Academy",
+  "p_model": 0.72,
+  "ev": 0.022,
+  "summary": "p_model=0.72; EV=+0.022; grade=B; cat=LoLML; sources=https://egamersworld.com/lol/history/t1-academy-vs-dplus-kia-challengers-AhYzIT2Tst|https://www.strafe.com/match/t1-academy-vs-dplus-kia-challengers-round-1-lck-challengers-league-2026-7b",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://egamersworld.com/lol/history/t1-academy-vs-dplus-kia-challengers-AhYzIT2Tst",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.strafe.com/match/t1-academy-vs-dplus-kia-challengers-round-1-lck-challengers-league-2026-7bf14f/",
+      "takeaway": "Stage 2 web source"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "grade": "B"
+}

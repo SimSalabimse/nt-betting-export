@@ -1,0 +1,1833 @@
+HUB
+Portland Fire
+3.35
+Uavgjort
+17.0
+Indiana Fever
+1.3
+Sport: Basketball
+Event: Portland Fire - Indiana Fever
+Kick-off: 2026-08-01 04:00
+idfoevent: 8492744.1
+Competition: WNBA - USA
+Vinner (inkludert overtid/straffer)
+Portland Fire
+3.1
+Indiana Fever
+1.25
+Handikap 8.5 (inkludert overtid)
+Portland Fire +8.5
+1.72
+Indiana Fever -8.5
+1.85
+1. omgang - totalt antall over/under 96.5
+Over 96.5
+1.77
+Under 96.5
+1.8
+Totalt 186.5 (inkludert overtid)
+Over 186.5
+1.75
+Under 186.5
+1.82
+
+
+
+Vinner
+Seattle Mariners
+1.54
+Minnesota Twins
+2.22
+Sport: Baseball
+Event: Seattle Mariners - Minnesota Twins
+Kick-off: 2026-08-01 04:10
+idfoevent: 8492616.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Seattle Mariners -1.5
+2.14
+Minnesota Twins +1.5
+1.58
+Totalt 7.5 (inkludert ekstra innings)
+Over 7.5
+1.8
+Under 7.5
+1.84
+Seattle Mariners totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+2.06
+Under 4.5
+1.62
+Minnesota Twins totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+2.0
+Under 3.5
+1.67
+1. Inning - total 0.5
+Over 0.5
+1.95
+Under 0.5
+1.71
+
+
+
+Vinner
+Los Angeles Dodgers
+1.66
+Boston Red Sox
+2.02
+Sport: Baseball
+Event: Los Angeles Dodgers - Boston Red Sox
+Kick-off: 2026-08-01 04:10
+idfoevent: 8492613.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Los Angeles Dodgers -1.5
+2.32
+Boston Red Sox +1.5
+1.5
+Totalt 7.5 (inkludert ekstra innings)
+Over 7.5
+1.71
+Under 7.5
+1.95
+Los Angeles Dodgers totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.63
+Under 3.5
+2.05
+Boston Red Sox totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.8
+Under 3.5
+1.83
+1. Inning - total 0.5
+Over 0.5
+1.92
+Under 0.5
+1.72
+
+
+
+Vinner
+Wong, Coleman
+2.0
+Gea, Arthur
+1.67
+Sport: Tennis
+Event: Wong, Coleman - Gea, Arthur
+Kick-off: 2026-08-01 04:30
+idfoevent: 8578388.1
+Competition: ATP Los Cabos, Mexico Men Singles - ATP
+Wong, Coleman vinner minimum et sett
+Ja
+1.37
+Nei
+2.65
+Gea, Arthur vinner minimum et sett
+Ja
+1.27
+Nei
+3.15
+1. Sett - vinner
+Wong, Coleman
+1.92
+Gea, Arthur
+1.72
+2. Sett - vinner
+Wong, Coleman
+1.92
+Gea, Arthur
+1.72
+1. Sett - korrekt resultat
+6-0
+100.0
+2-6
+12.0
+3-6
+6.0
+4-6
+5.4
+5-7
+15.0
+6-7
+6.3
+6-1
+29.0
+6-2
+14.5
+6-3
+6.8
+6-4
+6.0
+7-5
+17.0
+7-6
+6.7
+0-6
+100.0
+1-6
+22.0
+Korrekt resultat (best av 3)
+2-0
+3.25
+2-1
+4.5
+1-2
+4.0
+0-2
+2.7
+Eksakt antall sett (best av 3)
+2
+1.57
+3
+2.15
+Set handikap 2-veis -1.5
+Wong, Coleman -1.5
+3.25
+Gea, Arthur +1.5
+1.27
+Set handikap 2-veis 1.5
+Wong, Coleman +1.5
+1.37
+Gea, Arthur -1.5
+2.7
+Totalt antall games 22.5
+Over 22.5
+1.72
+Under 22.5
+1.92
+Wong, Coleman totalt antall games 12.5
+Over 12.5
+1.85
+Under 12.5
+1.8
+Gea, Arthur totalt antall games 12.5
+Over 12.5
+1.72
+Under 12.5
+1.92
+Game handikap 1.5
+Wong, Coleman +1.5
+1.77
+Gea, Arthur -1.5
+1.87
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.57
+Under 9.5
+2.15
+1. Sett - Game handikap -0.5
+Wong, Coleman -0.5
+1.75
+Gea, Arthur +0.5
+1.6
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Wong, Coleman/Wong, Coleman
+2.45
+Gea, Arthur/Wong, Coleman
+8.4
+Wong, Coleman/Gea, Arthur
+7.4
+Gea, Arthur/Gea, Arthur
+2.05
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+9.4
+Nei
+1.01
+Vinner & total 22.5
+Wong, Coleman & Under 22.5
+4.2
+Gea, Arthur & Under 22.5
+3.35
+Wong, Coleman & Over 22.5
+3.55
+Gea, Arthur & Over 22.5
+3.15
+
+
+
+Vinner
+Norrie, Cameron
+1.55
+Shapovalov, Denis
+2.2
+Sport: Tennis
+Event: Norrie, Cameron - Shapovalov, Denis
+Kick-off: 2026-08-01 06:00
+idfoevent: 8578394.1
+Competition: ATP Los Cabos, Mexico Men Singles - ATP
+Norrie, Cameron vinner minimum et sett
+Ja
+1.22
+Nei
+3.5
+Shapovalov, Denis vinner minimum et sett
+Ja
+1.47
+Nei
+2.35
+2. Sett - vinner
+Norrie, Cameron
+1.62
+Shapovalov, Denis
+2.05
+1. Sett - vinner
+Norrie, Cameron
+1.62
+Shapovalov, Denis
+2.1
+1. Sett - korrekt resultat
+6-0
+60.0
+2-6
+13.5
+3-6
+7.4
+4-6
+6.6
+5-7
+17.0
+6-7
+8.6
+6-1
+15.0
+6-2
+8.8
+6-3
+5.6
+6-4
+5.3
+7-5
+13.5
+7-6
+7.6
+0-6
+100.0
+1-6
+25.0
+Korrekt resultat (best av 3)
+2-0
+2.4
+2-1
+3.85
+1-2
+5.0
+0-2
+3.65
+Eksakt antall sett (best av 3)
+2
+1.52
+3
+2.25
+Set handikap 2-veis -1.5
+Norrie, Cameron -1.5
+2.4
+Shapovalov, Denis +1.5
+1.47
+Set handikap 2-veis 1.5
+Norrie, Cameron +1.5
+1.22
+Shapovalov, Denis -1.5
+3.65
+Totalt antall games 22.5
+Over 22.5
+1.77
+Under 22.5
+1.85
+Norrie, Cameron totalt antall games 12.5
+Over 12.5
+1.8
+Under 12.5
+1.85
+Shapovalov, Denis totalt antall games 12.5
+Over 12.5
+2.1
+Under 12.5
+1.62
+Game handikap -2.5
+Norrie, Cameron -2.5
+1.85
+Shapovalov, Denis +2.5
+1.77
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.72
+Under 9.5
+1.95
+1. Sett - Game handikap -1.5
+Norrie, Cameron -1.5
+1.75
+Shapovalov, Denis +1.5
+1.6
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Norrie, Cameron/Norrie, Cameron
+1.87
+Shapovalov, Denis/Norrie, Cameron
+7.2
+Norrie, Cameron/Shapovalov, Denis
+9.4
+Shapovalov, Denis/Shapovalov, Denis
+2.8
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+8.6
+Nei
+1.02
+Vinner & total 22.5
+Norrie, Cameron og Under 22.5
+2.9
+Shapovalov, Denis og Under 22.5
+4.7
+Norrie, Cameron og Over 22.5
+3.05
+Shapovalov, Denis og Over 22.5
+3.9
+
+
+
+Vinner
+Wilson, Kyren
+2.8
+Xintong, Zhao
+1.35
+Sport: Snooker
+Event: Wilson, Kyren - Xintong, Zhao
+Kick-off: 2026-08-01 08:00
+idfoevent: 8574457.1
+Competition: Shanghai Masters - International
+Antall partier 16.5
+Over 16.5
+2.0
+Under 16.5
+1.67
+Parti handikap 2.5
+Wilson, Kyren +2.5
+1.87
+Xintong, Zhao -2.5
+1.75
+1. Parti - Vinner
+Wilson, Kyren
+2.05
+Xintong, Zhao
+1.65
+
+
+
+Vinner
+Anyones Legend
+1.15
+ThunderTalk Gaming
+4.3
+Sport: LoL
+Event: Anyones Legend - ThunderTalk Gaming
+Kick-off: 2026-08-01 09:00
+idfoevent: 8525241.1
+Competition: LPL - TJ Sports
+Kart handikap 2-veis -1.5
+Anyones Legend -1.5
+1.67
+ThunderTalk Gaming +1.5
+2.0
+Totalt antall kart 2.5
+Over 2.5
+2.4
+Under 2.5
+1.47
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.6
+2-1
+3.0
+1-2
+8.2
+0-2
+9.4
+1. Kart - vinner
+Anyones Legend
+1.25
+ThunderTalk Gaming
+3.1
+2. Kart - vinner
+Anyones Legend
+1.27
+ThunderTalk Gaming
+2.95
+
+
+
+Vinner
+Nongshim Redforce
+1.87
+FEARX
+1.75
+Sport: LoL
+Event: Nongshim Redforce - FEARX
+Kick-off: 2026-08-01 10:00
+idfoevent: 8494440.1
+Competition: LCK - Riot LoL
+Kart handikap 2-veis 1.5
+Nongshim Redforce +1.5
+1.3
+FEARX -1.5
+3.0
+Totalt antall kart 2.5
+Over 2.5
+1.92
+Under 2.5
+1.72
+Korrekt resultat (Kart) (Best av 3)
+2-0
+3.3
+2-1
+3.65
+1-2
+3.5
+0-2
+3.05
+1. Kart - vinner
+Nongshim Redforce
+1.82
+FEARX
+1.75
+2. Kart - vinner
+Nongshim Redforce
+1.82
+FEARX
+1.75
+
+
+
+Vinner
+LGD Gaming
+3.65
+TOP Esports
+1.22
+Sport: LoL
+Event: LGD Gaming - TOP Esports
+Kick-off: 2026-08-01 11:00
+idfoevent: 8525242.1
+Competition: LPL - TJ Sports
+Kart handikap 2-veis 1.5
+LGD Gaming +1.5
+1.82
+TOP Esports -1.5
+1.82
+Totalt antall kart 2.5
+Over 2.5
+2.25
+Under 2.5
+1.52
+Korrekt resultat (Kart) (Best av 3)
+2-0
+7.6
+2-1
+6.7
+1-2
+2.95
+0-2
+1.75
+1. Kart - vinner
+LGD Gaming
+2.8
+TOP Esports
+1.3
+2. Kart - vinner
+LGD Gaming
+2.65
+TOP Esports
+1.35
+
+
+
+Vinner
+Gen.g Esports
+1.47
+Dplus
+2.4
+Sport: LoL
+Event: Gen.g Esports - Dplus
+Kick-off: 2026-08-01 12:00
+idfoevent: 8494441.1
+Competition: LCK - Riot LoL
+Kart handikap 2-veis -1.5
+Gen.g Esports -1.5
+2.4
+Dplus +1.5
+1.47
+Totalt antall kart 2.5
+Over 2.5
+2.0
+Under 2.5
+1.67
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.35
+2-1
+3.1
+1-2
+4.5
+0-2
+4.5
+2. Kart - vinner
+Gen.g Esports
+1.55
+Dplus
+2.1
+1. Kart - vinner
+Gen.g Esports
+1.52
+Dplus
+2.15
+
+
+
+Vinner
+Team Spirit
+1.17
+Faze Clan
+4.4
+Sport: Counter-Strike
+Event: Team Spirit - Faze Clan
+Kick-off: 2026-08-01 12:30
+idfoevent: 8580361.1
+Competition: Blast Premier Series - BLAST
+Kart handikap 2-veis -1.5
+Team Spirit -1.5
+1.72
+Faze Clan +1.5
+1.9
+Totalt antall kart 2.5
+Over 2.5
+2.2
+Under 2.5
+1.55
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.72
+2-1
+2.9
+1-2
+7.2
+0-2
+10.5
+1. Kart - vinner (inkl. overtid)
+Team Spirit
+1.3
+Faze Clan
+3.05
+2. Kart - vinner (inkl. overtid)
+Team Spirit
+1.3
+Faze Clan
+3.05
+1. Kart - totalt antall runder (inkl. overtid)
+Over 20.5
+1.67
+Under 20.5
+1.95
+1. Kart - 1. Kill
+Team Spirit
+1.67
+Faze Clan
+1.95
+1. Kart runde 1 - vinner
+Team Spirit
+1.65
+Faze Clan
+2.0
+
+
+
+HUB
+Frigg
+1.58
+Uavgjort
+4.9
+Ullern
+3.55
+Sport: Football
+Event: Frigg - Ullern
+Kick-off: 2026-08-01 12:30
+idfoevent: 8570501.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 1
+Handikap 3-veis 0:1
+Frigg -1
+2.2
+Uavgjort -1
+4.2
+Ullern +1
+2.2
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.47
+Under 3.5
+2.25
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.05
+Under 4.5
+1.58
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+3.2
+Under 5.5
+1.23
+Totalt antall Frigg mål over/under 2.5
+Over 2.5
+1.82
+Under 2.5
+1.75
+Totalt antall Ullern mål over/under 1.5
+Over 1.5
+1.85
+Under 1.5
+1.72
+Begge lag scorer
+Ja
+1.25
+Nei
+3.15
+1. omgang - HUB
+Frigg
+1.92
+Uavgjort
+3.0
+Ullern
+3.75
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.09
+Under 0.5
+4.9
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.55
+Under 1.5
+2.1
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+2.7
+Under 2.5
+1.33
+
+
+
+HUB
+Konnerud
+2.8
+Uavgjort
+4.1
+Nordstrand
+1.92
+Sport: Football
+Event: Konnerud - Nordstrand
+Kick-off: 2026-08-01 13:00
+idfoevent: 8570502.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 1
+Handikap 3-veis 1:0
+Konnerud +1
+1.77
+Uavgjort +1
+4.0
+Nordstrand -1
+3.0
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.32
+Under 2.5
+2.75
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.85
+Under 3.5
+1.72
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.85
+Under 4.5
+1.3
+Totalt antall Konnerud mål over/under 1.5
+Over 1.5
+1.92
+Under 1.5
+1.67
+Totalt antall Nordstrand mål over/under 1.5
+Over 1.5
+1.52
+Under 1.5
+2.15
+Begge lag scorer
+Ja
+1.37
+Nei
+2.55
+1. omgang - HUB
+Konnerud
+3.2
+Uavgjort
+2.55
+Nordstrand
+2.4
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.17
+Under 0.5
+3.75
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.9
+Under 1.5
+1.67
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.75
+Under 2.5
+1.17
+
+
+
+HUB
+Pors Fotball
+3.4
+Uavgjort
+3.7
+Brattvåg
+1.8
+Sport: Football
+Event: Pors Fotball - Brattvåg
+Kick-off: 2026-08-01 13:00
+idfoevent: 8574973.1
+Competition: Norge - 2. divisjon, avdeling 1
+Handikap 3-veis 1:0
+Pors Fotball +1
+1.87
+Uavgjort +1
+3.6
+Brattvåg -1
+2.95
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.15
+Under 1.5
+4.0
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.52
+Under 2.5
+2.15
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.3
+Under 3.5
+1.45
+Totalt antall Pors Fotball mål over/under 1.5
+Over 1.5
+2.45
+Under 1.5
+1.4
+Totalt antall Brattvåg mål over/under 1.5
+Over 1.5
+1.62
+Under 1.5
+1.97
+Begge lag scorer
+Ja
+1.52
+Nei
+2.15
+1. omgang - HUB
+Pors Fotball
+3.8
+Uavgjort
+2.3
+Brattvåg
+2.35
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.25
+Under 0.5
+3.15
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.2
+Under 1.5
+1.5
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.7
+Under 2.5
+1.1
+
+
+
+Vinner
+Bilibili Gaming
+1.27
+JD Gaming
+3.2
+Sport: LoL
+Event: Bilibili Gaming - JD Gaming
+Kick-off: 2026-08-01 13:00
+idfoevent: 8525243.1
+Competition: LPL - TJ Sports
+Kart handikap 2-veis -1.5
+Bilibili Gaming -1.5
+1.95
+JD Gaming +1.5
+1.7
+Totalt antall kart 2.5
+Over 2.5
+2.15
+Under 2.5
+1.57
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.9
+2-1
+2.95
+1-2
+5.8
+0-2
+6.4
+2. Kart - vinner
+Bilibili Gaming
+1.4
+JD Gaming
+2.45
+1. Kart - vinner
+Bilibili Gaming
+1.37
+JD Gaming
+2.6
+
+
+
+HUB
+Stjørdals-Blink
+1.77
+Uavgjort
+3.85
+Rana
+3.4
+Sport: Football
+Event: Stjørdals-Blink - Rana
+Kick-off: 2026-08-01 13:00
+idfoevent: 8570357.1
+Competition: Norge - 2. divisjon, avdeling 2
+Handikap 3-veis 0:1
+Stjørdals-Blink -1
+2.85
+Uavgjort -1
+3.7
+Rana +1
+1.9
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.45
+Under 2.5
+2.35
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.1
+Under 3.5
+1.55
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.5
+Under 4.5
+1.2
+Totalt antall Stjørdals-Blink mål over/under 1.5
+Over 1.5
+1.55
+Under 1.5
+2.1
+Totalt antall Rana mål over/under 1.5
+Over 1.5
+2.3
+Under 1.5
+1.45
+Begge lag scorer
+Ja
+1.45
+Nei
+2.3
+1. omgang - HUB
+Stjørdals-Blink
+2.3
+Uavgjort
+2.4
+Rana
+3.75
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.23
+Under 0.5
+3.25
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.1
+Under 1.5
+1.55
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.4
+Under 2.5
+1.12
+
+
+
+HUB
+Alta
+2.4
+Uavgjort
+4.0
+Fløya
+2.2
+Sport: Football
+Event: Alta - Fløya
+Kick-off: 2026-08-01 13:00
+idfoevent: 8574954.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 5
+Handikap 3-veis 1:0
+Alta +1
+1.55
+Uavgjort +1
+4.3
+Fløya -1
+3.65
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.25
+Under 2.5
+3.15
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.67
+Under 3.5
+1.92
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.5
+Under 4.5
+1.38
+Totalt antall Alta mål over/under 1.5
+Over 1.5
+1.62
+Under 1.5
+2.0
+Totalt antall Fløya mål over/under 1.5
+Over 1.5
+1.55
+Under 1.5
+2.1
+Begge lag scorer
+Ja
+1.27
+Nei
+3.05
+1. omgang - HUB
+Alta
+2.8
+Uavgjort
+2.6
+Fløya
+2.65
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.14
+Under 0.5
+4.1
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.77
+Under 1.5
+1.8
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.35
+Under 2.5
+1.22
+
+
+
+HUB
+Fauske/Sprint
+2.7
+Uavgjort
+4.2
+Skjetten
+1.95
+Sport: Football
+Event: Fauske/Sprint - Skjetten
+Kick-off: 2026-08-01 13:00
+idfoevent: 8574955.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 5
+Handikap 3-veis 1:0
+Fauske/Sprint +1
+1.72
+Uavgjort +1
+4.2
+Skjetten -1
+3.05
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.5
+Under 3.5
+2.2
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.15
+Under 4.5
+1.52
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+3.35
+Under 5.5
+1.22
+Totalt antall Fauske/Sprint mål over/under 1.5
+Over 1.5
+1.58
+Under 1.5
+2.05
+Totalt antall Skjetten mål over/under 2.5
+Over 2.5
+2.15
+Under 2.5
+1.52
+Begge lag scorer
+Ja
+1.2
+Nei
+3.45
+1. omgang - HUB
+Fauske/Sprint
+3.0
+Uavgjort
+2.75
+Skjetten
+2.35
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.11
+Under 0.5
+4.6
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.65
+Under 1.5
+1.95
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+2.95
+Under 2.5
+1.28
+
+
+
+HUB
+Viking (kvinner)
+1.28
+Uavgjort
+4.8
+Odds BK (kvinner)
+7.65
+Sport: Football
+Event: Viking (kvinner) - Odds BK (kvinner)
+Kick-off: 2026-08-01 13:00
+idfoevent: 8570510.1
+Competition: Norge - 1. divisjon kvinner
+Handikap 3-veis 0:2
+Viking (kvinner) -2
+2.55
+Uavgjort -2
+4.0
+Odds BK (kvinner) +2
+1.97
+Handikap 3-veis 0:1
+Viking (kvinner) -1
+1.67
+Uavgjort -1
+4.1
+Odds BK (kvinner) +1
+3.25
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.2
+Under 2.5
+3.5
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.55
+Under 3.5
+2.1
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.2
+Under 4.5
+1.5
+Totalt antall Viking (kvinner) mål over/under 2.5
+Over 2.5
+1.58
+Under 2.5
+2.05
+Totalt antall Odds BK (kvinner) mål over/under 0.5
+Over 0.5
+1.35
+Under 0.5
+2.65
+Begge lag scorer
+Ja
+1.4
+Nei
+2.45
+1. omgang - HUB
+Viking (kvinner)
+1.7
+Uavgjort
+2.7
+Odds BK (kvinner)
+6.2
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.15
+Under 0.5
+3.95
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.7
+Under 1.5
+1.87
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.15
+Under 2.5
+1.25
+
+
+
+HUB
+Heming
+2.15
+Uavgjort
+4.5
+Bærum
+2.3
+Sport: Football
+Event: Heming - Bærum
+Kick-off: 2026-08-01 14:00
+idfoevent: 8570505.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 1
+Handikap 3-veis 0:1
+Heming -1
+3.3
+Uavgjort -1
+4.5
+Bærum +1
+1.6
+Handikap 3-veis 1:0
+Heming +1
+1.5
+Uavgjort +1
+4.6
+Bærum -1
+3.7
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.2
+Under 2.5
+3.5
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.55
+Under 3.5
+2.1
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.25
+Under 4.5
+1.48
+Totalt antall Heming mål over/under 1.5
+Over 1.5
+1.5
+Under 1.5
+2.2
+Totalt antall Bærum mål over/under 1.5
+Over 1.5
+1.55
+Under 1.5
+2.1
+Begge lag scorer
+Ja
+1.25
+Nei
+3.1
+1. omgang - HUB
+Heming
+2.55
+Uavgjort
+2.8
+Bærum
+2.7
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.12
+Under 0.5
+4.4
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.67
+Under 1.5
+1.9
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.15
+Under 2.5
+1.25
+
+
+
+HUB
+Sandviken
+2.4
+Uavgjort
+3.7
+Kvik Halden
+2.3
+Sport: Football
+Event: Sandviken - Kvik Halden
+Kick-off: 2026-08-01 14:00
+idfoevent: 8574974.1
+Competition: Norge - 2. divisjon, avdeling 1
+Handikap 3-veis 0:1
+Sandviken -1
+4.3
+Uavgjort -1
+4.1
+Kvik Halden +1
+1.48
+Handikap 3-veis 1:0
+Sandviken +1
+1.52
+Uavgjort +1
+4.0
+Kvik Halden -1
+4.1
+Handikap 3-veis 2:0
+Sandviken +2
+1.17
+Uavgjort +2
+6.0
+Kvik Halden -2
+8.0
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.45
+Under 2.5
+2.3
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.15
+Under 3.5
+1.52
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.5
+Under 4.5
+1.2
+Totalt antall Sandviken mål over/under 1.5
+Over 1.5
+1.87
+Under 1.5
+1.7
+Totalt antall Kvik Halden mål over/under 1.5
+Over 1.5
+1.82
+Under 1.5
+1.75
+Begge lag scorer
+Ja
+1.42
+Nei
+2.4
+1. omgang - HUB
+Sandviken
+2.95
+Uavgjort
+2.35
+Kvik Halden
+2.8
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.23
+Under 0.5
+3.25
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.1
+Under 1.5
+1.55
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.4
+Under 2.5
+1.12
+
+
+
+HUB
+Lørenskog
+2.5
+Uavgjort
+3.65
+Hønefoss
+2.25
+Sport: Football
+Event: Lørenskog - Hønefoss
+Kick-off: 2026-08-01 14:00
+idfoevent: 8570360.1
+Competition: Norge - 2. divisjon, avdeling 2
+Handikap 3-veis 0:1
+Lørenskog -1
+4.5
+Uavgjort -1
+4.2
+Hønefoss +1
+1.45
+Handikap 3-veis 1:0
+Lørenskog +1
+1.55
+Uavgjort +1
+4.0
+Hønefoss -1
+3.9
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.45
+Under 2.5
+2.3
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.15
+Under 3.5
+1.52
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.65
+Under 4.5
+1.18
+Totalt antall Lørenskog mål over/under 1.5
+Over 1.5
+1.92
+Under 1.5
+1.67
+Totalt antall Hønefoss mål over/under 1.5
+Over 1.5
+1.82
+Under 1.5
+1.75
+Begge lag scorer
+Ja
+1.43
+Nei
+2.4
+1. omgang - HUB
+Lørenskog
+3.0
+Uavgjort
+2.35
+Hønefoss
+2.8
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.23
+Under 0.5
+3.25
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.15
+Under 1.5
+1.52
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.4
+Under 2.5
+1.12
+
+
+
+HUB
+Skeid
+2.35
+Uavgjort
+3.5
+Grorud
+2.45
+Sport: Football
+Event: Skeid - Grorud
+Kick-off: 2026-08-01 14:00
+idfoevent: 8570358.1
+Competition: Norge - 2. divisjon, avdeling 2
+Handikap 3-veis 0:1
+Skeid -1
+4.2
+Uavgjort -1
+4.0
+Grorud +1
+1.52
+Handikap 3-veis 1:0
+Skeid +1
+1.47
+Uavgjort +1
+4.1
+Grorud -1
+4.5
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.14
+Under 1.5
+4.1
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.5
+Under 2.5
+2.2
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.25
+Under 3.5
+1.47
+Totalt antall Skeid mål over/under 1.5
+Over 1.5
+1.87
+Under 1.5
+1.7
+Totalt antall Grorud mål over/under 1.5
+Over 1.5
+1.95
+Under 1.5
+1.65
+Begge lag scorer
+Ja
+1.45
+Nei
+2.3
+1. omgang - HUB
+Skeid
+2.9
+Uavgjort
+2.25
+Grorud
+3.0
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.25
+Under 0.5
+3.15
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.2
+Under 1.5
+1.5
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.7
+Under 2.5
+1.1
+
+
+
+HUB
+Gneist
+3.65
+Uavgjort
+4.4
+Vard Haugesund
+1.62
+Sport: Football
+Event: Gneist - Vard Haugesund
+Kick-off: 2026-08-01 14:00
+idfoevent: 8574958.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 3
+Handikap 3-veis 1:0
+Gneist +1
+2.1
+Uavgjort +1
+3.9
+Vard Haugesund -1
+2.4
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.25
+Under 2.5
+3.15
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.67
+Under 3.5
+1.92
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.55
+Under 4.5
+1.38
+Totalt antall Gneist mål over/under 1.5
+Over 1.5
+2.0
+Under 1.5
+1.62
+Totalt antall Vard Haugesund mål over/under 2.5
+Over 2.5
+2.1
+Under 2.5
+1.55
+Begge lag scorer
+Ja
+1.32
+Nei
+2.75
+1. omgang - HUB
+Gneist
+3.75
+Uavgjort
+2.65
+Vard Haugesund
+2.1
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.15
+Under 0.5
+4.0
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.77
+Under 1.5
+1.8
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.4
+Under 2.5
+1.22
+
+
+
+HUB
+Askøy
+1.3
+Uavgjort
+5.7
+Fyllingsdalen
+5.7
+Sport: Football
+Event: Askøy - Fyllingsdalen
+Kick-off: 2026-08-01 14:00
+idfoevent: 8574956.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 3
+Handikap 3-veis 0:1
+Askøy -1
+1.72
+Uavgjort -1
+4.2
+Fyllingsdalen +1
+3.05
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.18
+Under 2.5
+3.65
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.52
+Under 3.5
+2.15
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.2
+Under 4.5
+1.5
+Totalt antall Askøy mål over/under 2.5
+Over 2.5
+1.62
+Under 2.5
+2.0
+Totalt antall Fyllingsdalen mål over/under 1.5
+Over 1.5
+2.55
+Under 1.5
+1.38
+Begge lag scorer
+Ja
+1.4
+Nei
+2.45
+1. omgang - HUB
+Askøy
+1.7
+Uavgjort
+3.0
+Fyllingsdalen
+5.0
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.11
+Under 0.5
+4.5
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.67
+Under 1.5
+1.92
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.0
+Under 2.5
+1.27
+
+
+
+HUB
+Austevoll
+3.75
+Uavgjort
+4.8
+Os
+1.55
+Sport: Football
+Event: Austevoll - Os
+Kick-off: 2026-08-01 14:00
+idfoevent: 8574957.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 3
+Handikap 3-veis 1:0
+Austevoll +1
+2.2
+Uavgjort +1
+4.2
+Os -1
+2.2
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.38
+Under 3.5
+2.5
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+1.9
+Under 4.5
+1.67
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+2.85
+Under 5.5
+1.3
+Totalt antall Austevoll mål over/under 1.5
+Over 1.5
+1.72
+Under 1.5
+1.85
+Totalt antall Os mål over/under 2.5
+Over 2.5
+1.72
+Under 2.5
+1.85
+Begge lag scorer
+Ja
+1.2
+Nei
+3.5
+1. omgang - HUB
+Austevoll
+3.7
+Uavgjort
+2.9
+Os
+1.97
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.09
+Under 0.5
+4.9
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.55
+Under 1.5
+2.1
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+2.7
+Under 2.5
+1.33
+
+
+
+HUB
+Staal Jørpeland
+1.67
+Uavgjort
+4.4
+Åkra
+3.4
+Sport: Football
+Event: Staal Jørpeland - Åkra
+Kick-off: 2026-08-01 14:00
+idfoevent: 8570504.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 4
+Handikap 3-veis 0:1
+Staal Jørpeland -1
+2.45
+Uavgjort -1
+4.0
+Åkra +1
+2.05
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.3
+Under 2.5
+2.85
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.8
+Under 3.5
+1.77
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.75
+Under 4.5
+1.32
+Totalt antall Staal Jørpeland mål over/under 2.5
+Over 2.5
+2.25
+Under 2.5
+1.48
+Totalt antall Åkra mål over/under 1.5
+Over 1.5
+2.1
+Under 1.5
+1.55
+Begge lag scorer
+Ja
+1.38
+Nei
+2.5
+1. omgang - HUB
+Staal Jørpeland
+2.15
+Uavgjort
+2.65
+Åkra
+3.6
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.16
+Under 0.5
+3.85
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.87
+Under 1.5
+1.7
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.65
+Under 2.5
+1.18

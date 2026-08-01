@@ -1,0 +1,4117 @@
+Vinner
+Cantlay, Patrick
+7.75
+Gerard, Ryan
+8.0
+Sport: Golf
+LIVE
+Event: Rocket Classic
+Kick-off: 2026-07-30 02:00
+idfoevent: 8565141.1
+Competition: PGA Tour 2026 - Men
+
+
+
+Vinner
+Trump, Judd
+1.27
+Yize, Wu
+3.25
+Sport: Snooker
+LIVE
+Event: Trump, Judd - Yize, Wu
+Kick-off: 2026-07-31 08:00
+idfoevent: 8574995.1
+Competition: Shanghai Masters - International
+Antall partier 16.5
+Over 16.5
+1.7
+Under 16.5
+1.95
+7. Parti - Vinner
+Trump, Judd
+1.7
+Yize, Wu
+1.9
+7. Parti - Først til 30 poeng
+Trump, Judd
+1.75
+Yize, Wu
+1.9
+7. Parti - Antall poeng 99.5
+Over 99.5
+1.57
+Under 99.5
+2.15
+7. Parti - Over 100 poeng på en serie
+Ja
+3.6
+Nei
+1.2
+7th frame: Breaker Trump, Judd 100+
+Ja
+5.7
+Nei
+1.07
+7th frame: Breaker Yize, Wu 100+
+Ja
+5.7
+Nei
+1.07
+7. Parti - Høyeste poengserie
+0-49
+3.6
+50-99
+1.6
+100-119
+5.9
+120-146
+10.0
+147 (høyest oppnåelige)
+100.0
+
+
+
+Vinner
+Anyones Legend
+1.02
+Edward Gaming
+8.75
+Sport: LoL
+LIVE
+Event: Anyones Legend - Edward Gaming
+Kick-off: 2026-07-31 09:00
+idfoevent: 8578393.1
+Competition: LPL - TJ Sports
+Kart handikap 2-veis -1.5
+Anyones Legend -1.5
+1.16
+Edward Gaming +1.5
+4.1
+2. Kart - vinner
+Anyones Legend
+1.16
+Edward Gaming
+4.1
+
+
+
+Vinner
+Gen.g Esports
+1.45
+T1
+2.45
+Sport: LoL
+Event: Gen.g Esports - T1
+Kick-off: 2026-07-31 10:00
+idfoevent: 8494431.1
+Competition: LCK - Riot LoL
+Kart handikap 2-veis -1.5
+Gen.g Esports -1.5
+2.35
+T1 +1.5
+1.47
+Totalt antall kart 2.5
+Over 2.5
+2.0
+Under 2.5
+1.67
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.3
+2-1
+3.1
+1-2
+4.6
+0-2
+4.7
+1. Kart - vinner
+Gen.g Esports
+1.5
+T1
+2.2
+2. Kart - vinner
+Gen.g Esports
+1.55
+T1
+2.15
+
+
+
+Vinner
+Bilibili Gaming
+1.27
+Team WE
+3.15
+Sport: LoL
+Event: Bilibili Gaming - Team WE
+Kick-off: 2026-07-31 11:00
+idfoevent: 8525238.1
+Competition: LPL - TJ Sports
+Kart handikap 2-veis -1.5
+Bilibili Gaming -1.5
+2.0
+Team WE +1.5
+1.67
+Totalt antall kart 2.5
+Over 2.5
+2.1
+Under 2.5
+1.6
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.92
+2-1
+2.95
+1-2
+5.7
+0-2
+6.3
+1. Kart - vinner
+Bilibili Gaming
+1.37
+Team WE
+2.55
+2. Kart - vinner
+Bilibili Gaming
+1.4
+Team WE
+2.45
+
+
+
+Vinner
+Brion
+1.57
+DRX
+2.15
+Sport: LoL
+Event: Brion - DRX
+Kick-off: 2026-07-31 12:00
+idfoevent: 8494432.1
+Competition: LCK - Riot LoL
+Kart handikap 2-veis -1.5
+Brion -1.5
+2.65
+DRX +1.5
+1.4
+Totalt antall kart 2.5
+Over 2.5
+1.95
+Under 2.5
+1.7
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.6
+2-1
+3.25
+1-2
+4.1
+0-2
+3.95
+1. Kart - vinner
+Brion
+1.6
+DRX
+2.0
+2. Kart - vinner
+Brion
+1.62
+DRX
+1.95
+
+
+
+Vinner
+The Mongolz
+2.4
+Faze Clan
+1.5
+Sport: Counter-Strike
+Event: The Mongolz - Faze Clan
+Kick-off: 2026-07-31 14:30
+idfoevent: 8574122.1
+Competition: Blast Premier Series - BLAST
+Kart handikap 2-veis 1.5
+The Mongolz +1.5
+1.42
+Faze Clan -1.5
+2.55
+Totalt antall kart 2.5
+Over 2.5
+1.87
+Under 2.5
+1.77
+Korrekt resultat (Kart) (Best av 3)
+2-0
+4.8
+2-1
+4.2
+1-2
+3.05
+0-2
+2.55
+2. Kart - vinner (inkl. overtid)
+The Mongolz
+2.15
+Faze Clan
+1.57
+1. Kart - vinner (inkl. overtid)
+The Mongolz
+2.15
+Faze Clan
+1.57
+1. Kart - handikap runde 2.5 (inkl. overtid)
+The Mongolz +2.5
+1.77
+Faze Clan -2.5
+1.85
+1. Kart - totalt antall runder (inkl. overtid)
+Over 21.5
+1.87
+Under 21.5
+1.72
+1. Kart - 1. Kill
+The Mongolz
+1.85
+Faze Clan
+1.75
+1. Kart runde 1 - vinner
+The Mongolz
+1.87
+Faze Clan
+1.75
+
+
+
+Vinner
+Team Vitality
+1.25
+Team Heretics
+3.5
+Sport: LoL
+Event: Team Vitality - Team Heretics
+Kick-off: 2026-07-31 17:00
+idfoevent: 8489661.1
+Competition: LEC - Riot LoL
+Kart handikap 2-veis -1.5
+Team Vitality -1.5
+1.9
+Team Heretics +1.5
+1.75
+Totalt antall kart 2.5
+Over 2.5
+2.2
+Under 2.5
+1.57
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.85
+2-1
+3.0
+1-2
+6.4
+0-2
+7.0
+1. Kart - vinner
+Team Vitality
+1.35
+Team Heretics
+2.75
+2. Kart - vinner
+Team Vitality
+1.4
+Team Heretics
+2.6
+
+
+
+Vinner
+Astralis
+1.62
+Pain Gaming
+2.15
+Sport: Counter-Strike
+Event: Astralis - Pain Gaming
+Kick-off: 2026-07-31 17:30
+idfoevent: 8574211.1
+Competition: Blast Premier Series - BLAST
+Kart handikap 2-veis -1.5
+Astralis -1.5
+2.85
+Pain Gaming +1.5
+1.35
+Totalt antall kart 2.5
+Over 2.5
+1.82
+Under 2.5
+1.8
+Korrekt resultat (Kart) (Best av 3)
+2-0
+2.85
+2-1
+3.15
+1-2
+3.8
+0-2
+4.2
+1. Kart - vinner (inkl. overtid)
+Astralis
+1.67
+Pain Gaming
+2.0
+2. Kart - vinner (inkl. overtid)
+Astralis
+1.67
+Pain Gaming
+2.0
+1. Kart - handikap runde -2.5 (inkl. overtid)
+Astralis -2.5
+1.95
+Pain Gaming +2.5
+1.67
+1. Kart - totalt antall runder (inkl. overtid)
+Over 21.5
+1.82
+Under 21.5
+1.77
+1. Kart - 1. Kill
+Astralis
+1.77
+Pain Gaming
+1.82
+1. Kart runde 1 - vinner
+Astralis
+1.77
+Pain Gaming
+1.85
+
+
+
+Vinner
+Pegula, Jessica
+1.3
+Kalinskaya, Anna
+3.05
+Sport: Tennis
+Event: Pegula, Jessica - Kalinskaya, Anna
+Kick-off: 2026-07-31 18:00
+idfoevent: 8576094.1
+Competition: WTA Washington, USA Women Singles - WTA
+Pegula, Jessica vinner minimum et sett
+Ja
+1.13
+Nei
+4.7
+Kalinskaya, Anna vinner minimum et sett
+Ja
+1.85
+Nei
+1.8
+2. Sett - vinner
+Pegula, Jessica
+1.37
+Kalinskaya, Anna
+2.7
+1. Sett - vinner
+Pegula, Jessica
+1.4
+Kalinskaya, Anna
+2.65
+1. Sett - korrekt resultat
+6-0
+20.0
+2-6
+15.0
+3-6
+10.0
+4-6
+8.6
+5-7
+20.0
+6-7
+16.0
+6-1
+7.8
+6-2
+5.8
+6-3
+5.1
+6-4
+5.4
+7-5
+12.0
+7-6
+11.5
+0-6
+90.0
+1-6
+26.0
+Korrekt resultat (best av 3)
+2-0
+1.8
+2-1
+3.95
+1-2
+7.0
+0-2
+5.1
+Eksakt antall sett (best av 3)
+2
+1.4
+3
+2.6
+Set handikap 2-veis -1.5
+Pegula, Jessica -1.5
+1.8
+Kalinskaya, Anna +1.5
+1.85
+Set handikap 2-veis 1.5
+Pegula, Jessica +1.5
+1.13
+Kalinskaya, Anna -1.5
+5.1
+Totalt antall games 20.5
+Over 20.5
+1.85
+Under 20.5
+1.8
+Pegula, Jessica totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.65
+Kalinskaya, Anna totalt antall games 9.5
+Over 9.5
+1.82
+Under 9.5
+1.82
+Game handikap -4.5
+Pegula, Jessica -4.5
+1.85
+Kalinskaya, Anna +4.5
+1.8
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.05
+Under 9.5
+1.62
+1. Sett - Game handikap -2.5
+Pegula, Jessica -2.5
+1.95
+Kalinskaya, Anna +2.5
+1.45
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Pegula, Jessica/Pegula, Jessica
+1.5
+Kalinskaya, Anna/Pegula, Jessica
+7.2
+Pegula, Jessica/Kalinskaya, Anna
+12.5
+Kalinskaya, Anna/Kalinskaya, Anna
+3.9
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.0
+Nei
+1.07
+Vinner & total 20.5
+Pegula, Jessica og Under 20.5
+2.2
+Kalinskaya, Anna og Under 20.5
+8.0
+Pegula, Jessica og Over 20.5
+2.75
+Kalinskaya, Anna og Over 20.5
+5.0
+
+
+
+Vinner
+Liutova, Kristina
+2.8
+McNally, Caty
+1.35
+Sport: Tennis
+Event: Liutova, Kristina - McNally, Caty
+Kick-off: 2026-07-31 18:00
+idfoevent: 8576095.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Liutova, Kristina vinner minimum et sett
+Ja
+1.75
+Nei
+1.9
+McNally, Caty vinner minimum et sett
+Ja
+1.15
+Nei
+4.3
+1. Sett - vinner
+Liutova, Kristina
+2.5
+McNally, Caty
+1.42
+2. Sett - vinner
+Liutova, Kristina
+2.5
+McNally, Caty
+1.42
+1. Sett - korrekt resultat
+6-0
+80.0
+2-6
+6.1
+3-6
+5.2
+4-6
+5.5
+5-7
+12.0
+6-7
+11.5
+6-1
+23.0
+6-2
+13.5
+6-3
+9.4
+6-4
+8.2
+7-5
+18.0
+7-6
+15.0
+0-6
+22.0
+1-6
+8.4
+Korrekt resultat (best av 3)
+2-0
+4.6
+2-1
+6.5
+1-2
+4.0
+0-2
+1.9
+Eksakt antall sett (best av 3)
+2
+1.42
+3
+2.5
+Set handikap 2-veis -1.5
+Liutova, Kristina -1.5
+4.6
+McNally, Caty +1.5
+1.15
+Set handikap 2-veis 1.5
+Liutova, Kristina +1.5
+1.75
+McNally, Caty -1.5
+1.9
+Totalt antall games 20.5
+Over 20.5
+1.8
+Under 20.5
+1.82
+Liutova, Kristina totalt antall games 10.5
+Over 10.5
+1.85
+Under 10.5
+1.77
+McNally, Caty totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.65
+Game handikap 4.5
+Liutova, Kristina +4.5
+1.7
+McNally, Caty -4.5
+1.95
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.05
+Under 9.5
+1.65
+1. Sett - Game handikap 1.5
+Liutova, Kristina +1.5
+1.92
+McNally, Caty -1.5
+1.47
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Liutova, Kristina/Liutova, Kristina
+3.55
+McNally, Caty/Liutova, Kristina
+11.5
+Liutova, Kristina/McNally, Caty
+7.2
+McNally, Caty/McNally, Caty
+1.57
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+6.1
+Nei
+1.07
+Vinner & total 20.5
+Liutova, Kristina & Under 20.5
+7.0
+McNally, Caty og Under 20.5
+2.35
+Liutova, Kristina & Over 20.5
+4.6
+McNally, Caty og Over 20.5
+2.75
+
+
+
+HUB
+Vålerenga
+1.55
+Uavgjort
+4.4
+HamKam
+5.1
+Sport: Football
+Event: Vålerenga - HamKam
+Kick-off: 2026-07-31 19:00
+idfoevent: 8555102.1
+Competition: Norge - Eliteserien
+Lag til å score 1. mål
+Vålerenga
+1.48
+Ingen
+17.0
+HamKam
+2.8
+Uavgjort tilbakebetales
+Vålerenga
+1.2
+HamKam
+3.75
+Handikap 3-veis 0:3
+Vålerenga -3
+9.0
+Uavgjort -3
+6.8
+HamKam +3
+1.18
+Handikap 3-veis 0:2
+Vålerenga -2
+4.4
+Uavgjort -2
+4.4
+HamKam +2
+1.52
+Handikap 3-veis 0:1
+Vålerenga -1
+2.4
+Uavgjort -1
+3.65
+HamKam +1
+2.4
+Handikap 3-veis 1:0
+Vålerenga +1
+1.16
+Uavgjort +1
+6.6
+HamKam -1
+11.0
+Handikap 3-veis 2:0
+Vålerenga +2
+1.03
+Uavgjort +2
+13.5
+HamKam -2
+25.0
+Totalt antall mål - Over/Under 0.5
+Over 0.5
+1.01
+Under 0.5
+16.0
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.13
+Under 1.5
+5.4
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.45
+Under 2.5
+2.65
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+2.15
+Under 3.5
+1.65
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.55
+Under 4.5
+1.27
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+6.5
+Under 5.5
+1.09
+Totalt antall mål - Over/Under 6.5
+Over 6.5
+13.0
+Under 6.5
+1.02
+Totalt antall mål - Over/Under 7.5
+Over 7.5
+22.0
+Totalt antall mål - Over/Under 8.5
+Over 8.5
+32.0
+Totalt antall Vålerenga mål over/under 1.5
+Over 1.5
+1.4
+Under 1.5
+2.55
+Totalt antall Vålerenga mål over/under 2.5
+Over 2.5
+2.3
+Under 2.5
+1.48
+Totalt antall Vålerenga mål over/under 3.5
+Over 3.5
+4.4
+Under 3.5
+1.13
+Totalt antall HamKam mål over/under 0.5
+Over 0.5
+1.33
+Under 0.5
+2.75
+Totalt antall HamKam mål over/under 1.5
+Over 1.5
+2.65
+Under 1.5
+1.37
+Totalt antall HamKam mål over/under 2.5
+Over 2.5
+6.3
+Under 2.5
+1.05
+Begge lag scorer
+Ja
+1.5
+Nei
+2.35
+Vålerenga holder nullen
+Ja
+2.75
+Nei
+1.33
+HamKam holder nullen
+Ja
+6.3
+Nei
+1.05
+Vålerenga vinner og holder nullen
+Ja
+3.15
+Nei
+1.28
+HamKam vinner og holder nullen
+Ja
+9.5
+Nei
+1.02
+HUB og begge lag scorer
+Vålerenga og Ja
+2.7
+Vålerenga og Nei
+3.35
+HamKam og Ja
+7.5
+HamKam og Nei
+11.5
+Uavgjort og Ja
+5.1
+Uavgjort og Nei
+18.0
+Begge lag scorer og over/under 2.5 mål
+Over 2.5 og Ja
+1.77
+Under 2.5 og Ja
+9.0
+Over 2.5 og Nei
+7.0
+Under 2.5 og Nei
+3.55
+Begge lag scorer og over/under 1.5 mål
+Over 1.5 og Ja
+1.52
+Over 1.5 og Nei
+4.0
+Under 1.5 og Nei
+5.8
+HUB og antall mål
+Vålerenga og Under 3.5 mål
+2.85
+Vålerenga og Over 3.5 mål
+3.15
+Uavgjort og Under 3.5 mål
+6.7
+Uavgjort og Over 3.5 mål
+9.65
+HamKam og Under 3.5 mål
+7.2
+HamKam og Over 3.5 mål
+12.0
+Kampens 1. målscorer
+Mathias Grundetjern
+5.3
+Filip Thorvaldsen
+5.7
+Henrik Bjørdal
+5.9
+Lucas Haren
+5.9
+Mohamed Ofkir
+5.9
+Promise Meliga
+6.4
+Gabriel Rajkovic
+6.4
+Petter Strand
+7.0
+Carl Lange
+7.8
+Henrik Udahl
+8.0
+Julian Gonstad
+9.35
+David Benjamin
+10.0
+Danilo Al-Saed
+10.0
+Blerton Isufi
+10.0
+Markus Johnsgård
+10.0
+Aksel Potur
+12.0
+Magnus Westergaard
+12.5
+Brice Ambina
+12.5
+Luc Mares
+12.5
+Ingen mål
+13.0
+Anders Trondsen
+14.0
+Gard Simenstad
+14.0
+William Osnes-Ringen
+15.0
+Patrick Metcalfe
+15.0
+Vidar Ari Jonsson
+15.0
+Snorre Strand Nilsen
+15.0
+Anton Ekeroth
+16.0
+Vegar Eggen Hedenstad
+18.0
+Kevin Tshiembe
+18.0
+Aaron Kiil Olsen
+18.0
+Sebastian Jarl
+18.0
+Håkon Sjåtil
+18.0
+Ethan Amundsen-Day
+22.0
+Martin Gjone
+22.0
+Fredrik Sjølstad
+22.0
+Halvor Opsahl
+25.0
+Halvtid/Fulltid
+Vålerenga - Vålerenga
+2.4
+Uavgjort - Vålerenga
+4.7
+Ham-Kam - Valerenga
+17.0
+Vålerenga - Uavgjort
+14.5
+Uavgjort - Uavgjort
+7.35
+HamKam - Uavgjort
+15.0
+Valerenga - Ham-Kam
+32.0
+Uavgjort - HamKam
+11.0
+HamKam - HamKam
+8.65
+Vålerenga vinner begge omgangene
+Ja
+3.55
+Nei
+1.22
+HamKam vinner begge omgangene
+Ja
+14.0
+Vålerenga vinner minst en omgang
+Ja
+1.28
+Nei
+3.15
+HamKam vinner minst en omgang
+Ja
+2.6
+Nei
+1.4
+Omgang med flest mål
+1. omgang
+3.05
+Uavgjort
+3.95
+2. omgang
+1.97
+Vålerenga scorer i begge omganger
+Ja
+2.0
+Nei
+1.67
+HamKam scorer i begge omganger
+Ja
+4.2
+Nei
+1.16
+1. omgang - HUB
+Vålerenga
+2.05
+Uavgjort
+2.55
+HamKam
+4.8
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.22
+Under 0.5
+3.55
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+2.05
+Under 1.5
+1.62
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+4.3
+Under 2.5
+1.15
+Scorer begge lag i 1. omgang?
+Ja
+3.35
+Nei
+1.25
+1. omgang: HUB og begge lag scorer
+Vålerenga og Ja
+9.35
+Vålerenga og Nei
+2.5
+HamKam og Ja
+18.0
+HamKam og Nei
+6.0
+Uavgjort og Ja
+6.5
+Uavgjort og Nei
+3.85
+1. omgang: HUB og over/under 1.5 mål
+Vålerenga og Under 1.5 mål
+4.0
+Vålerenga og Over 1.5 mål
+3.85
+Uavgjort og Under 1.5 mål
+3.85
+Uavgjort og Over 1.5 mål
+6.5
+HamKam og Under 1.5 mål
+7.35
+HamKam og Over 1.5 mål
+11.5
+Scorer begge lag i 2. omgang?
+Ja
+2.5
+Nei
+1.43
+Lag med flest kortpoeng
+Vålerenga
+2.45
+Uavgjort
+4.1
+HamKam
+2.15
+Antall kort over/under 2.5
+Over 2.5
+1.35
+Under 2.5
+2.8
+Antall kort over/under 3.5
+Over 3.5
+1.85
+Under 3.5
+1.8
+Antall kort over/under 4.5
+Over 4.5
+2.8
+Under 4.5
+1.35
+Vålerenga antall kort over/under 1.5
+Over 1.5
+1.77
+Under 1.5
+1.87
+HamKam antall kort over/under 1.5
+Over 1.5
+1.65
+Under 1.5
+2.0
+Hjørnespark HUB
+Vålerenga
+1.37
+Uavgjort
+7.65
+HamKam
+3.85
+Totalt antall hjørnespark - over/under 9.5
+Over 9.5
+1.4
+Under 9.5
+2.6
+Totalt antall hjørnespark - over/under 10.5
+Over 10.5
+1.67
+Under 10.5
+2.0
+Totalt antall hjørnespark - over/under 11.5
+Over 11.5
+2.05
+Under 11.5
+1.62
+Totalt antall Vålerenga hjørnespark 6.5
+Over 6.5
+1.82
+Under 6.5
+1.82
+Totalt antall HamKam hjørnespark 4.5
+Over 4.5
+2.0
+Under 4.5
+1.67
+1. Vålerenga målscorer
+Carl Lange
+6.2
+Brice Ambina
+10.0
+Magnus Westergaard
+10.0
+Vegar Eggen Hedenstad
+15.0
+Håkon Sjåtil
+15.0
+Sebastian Jarl
+15.0
+Aaron Kiil Olsen
+15.0
+Mathias Grundetjern
+4.1
+Kevin Tshiembe
+15.0
+Filip Thorvaldsen
+4.5
+Henrik Bjørdal
+4.7
+Ingen mål
+5.9
+Lucas Haren
+4.7
+Mohamed Ofkir
+4.7
+Promise Meliga
+5.1
+Gabriel Rajkovic
+5.1
+Petter Strand
+5.6
+1. HamKam målscorer
+Henrik Udahl
+4.7
+Anders Trondsen
+8.65
+Patrick Metcalfe
+10.0
+William Osnes-Ringen
+10.0
+Snorre Strand Nilsen
+10.0
+Vidar Ari Jonsson
+10.0
+Anton Ekeroth
+11.0
+Martin Gjone
+17.0
+Fredrik Sjølstad
+17.0
+Julian Gonstad
+5.4
+Ethan Amundsen-Day
+17.0
+Halvor Opsahl
+20.0
+Blerton Isufi
+5.9
+Danilo Al-Saed
+5.9
+David Benjamin
+5.9
+Markus Johnsgård
+5.9
+Ingen mål
+2.6
+Aksel Potur
+7.0
+Luc Mares
+7.5
+Gard Simenstad
+8.65
+Dobbelsjanse 2-veis HU
+Vålerenga eller Uavgjort
+1.16
+HamKam
+4.8
+Dobbelsjanse 2-veis UB
+HamKam eller Uavgjort
+2.4
+Vålerenga
+1.52
+Dobbelsjanse 2-veis HB
+Vålerenga eller HamKam
+1.2
+Uavgjort
+4.2
+Korrekt resultat
+Uavgjort  0 - 0
+19.0
+Vålerenga  2 - 1
+8.0
+Vålerenga  3-1
+10.5
+Vålerenga  4-1
+18.0
+Vålerenga  5-1
+35.0
+HamKam  2 - 0
+30.0
+HamKam  2 - 1
+15.0
+Uavgjort 2 - 2
+13.0
+Vålerenga 3-2
+16.0
+Vålerenga  4-2
+26.0
+HamKam 3-0
+50.0
+Vålerenga  1 - 0
+10.5
+HamKam 3-1
+32.0
+HamKam 3-2
+27.0
+Uavgjort 3-3
+32.0
+HamKam 4-0
+70.0
+HamKam 4-1
+60.0
+HamKam 4-2
+55.0
+HamKam  5-0
+80.0
+HamKam  5-1
+75.0
+HamKam 6-0
+80.0
+Annet resultat
+14.5
+Vålerenga  2 - 0
+9.5
+Vålerenga  3-0
+12.5
+Vålerenga  4-0
+22.0
+Vålerenga  5-0
+38.0
+Vålerenga 6-0
+55.0
+HamKam  1 - 0
+19.0
+Uavgjort 1 - 1
+9.2
+Tidspunkt for 1. kampmål
+Fra og med 1. til og med 15. minutt
+2.85
+Fra og med 16. til og med 30. minutt
+3.55
+Fra og med 31. minutt og ut 1. omgang
+4.6
+Fra og med 46. til og med 60. minutt
+8.8
+Fra og med 61. til og med 75. minutt
+11.5
+Fra og med 76. minutt og ut ordinær tid
+15.0
+Ingen mål
+18.0
+Tidspunkt for 1. Vålerenga mål
+Fra og med 1. til og med 15. minutt
+3.65
+Fra og med 16. til og med 30. minutt
+3.95
+Fra og med 31. minutt og ut 1. omgang
+4.2
+Fra og med 46. til og med 60. minutt
+6.7
+Fra og med 61. til og med 75. minutt
+7.8
+Fra og med 76. minutt og ut ordinær tid
+8.2
+Ingen mål
+6.8
+Tidspunkt for 1. HamKam mål
+Fra og med 1. til og med 15. minutt
+6.0
+Fra og med 16. til og med 30. minutt
+5.7
+Fra og med 31. minutt og ut 1. omgang
+5.4
+Fra og med 46. til og med 60. minutt
+7.2
+Fra og med 61. til og med 75. minutt
+7.35
+Fra og med 76. minutt og ut ordinær tid
+6.5
+Ingen mål
+2.8
+Blir det rødt kort?
+Ja
+5.5
+Nei
+1.09
+Vil Vålerenga få et rødt kort?
+Ja
+9.35
+Nei
+1.02
+Vil HamKam få et rødt kort?
+Ja
+8.5
+Nei
+1.03
+Blir det straffespark?
+Ja
+2.7
+Nei
+1.37
+Blir det straffescoring?
+Ja
+3.2
+Nei
+1.27
+Scorer mål
+Mathias Grundetjern
+2.5
+Filip Thorvaldsen
+2.65
+Henrik Bjørdal
+2.75
+Mohamed Ofkir
+2.75
+Lucas Haren
+2.75
+Gabriel Rajkovic
+3.05
+Promise Meliga
+3.05
+Petter Strand
+3.45
+Carl Lange
+3.85
+Henrik Udahl
+3.85
+Julian Gonstad
+4.5
+David Benjamin
+4.9
+Danilo Al-Saed
+4.9
+Blerton Isufi
+4.9
+Markus Johnsgård
+4.9
+Aksel Potur
+6.2
+Luc Mares
+6.6
+Magnus Westergaard
+6.8
+Brice Ambina
+6.8
+Anders Trondsen
+7.8
+Gard Simenstad
+7.8
+Patrick Metcalfe
+9.5
+William Osnes-Ringen
+9.5
+Vidar Ari Jonsson
+9.5
+Snorre Strand Nilsen
+9.5
+Anton Ekeroth
+10.5
+Aaron Kiil Olsen
+12.5
+Kevin Tshiembe
+12.5
+Håkon Sjåtil
+12.5
+Vegar Eggen Hedenstad
+12.5
+Sebastian Jarl
+12.5
+Fredrik Sjølstad
+21.0
+Ethan Amundsen-Day
+21.0
+Martin Gjone
+21.0
+Halvor Opsahl
+29.0
+Scorer 2 eller flere mål
+Mathias Grundetjern
+9.8
+Filip Thorvaldsen
+12.0
+Lucas Haren
+13.0
+Mohamed Ofkir
+13.0
+Henrik Bjørdal
+13.0
+Gabriel Rajkovic
+16.0
+Promise Meliga
+16.0
+Petter Strand
+20.0
+Carl Lange
+26.0
+Henrik Udahl
+26.0
+Julian Gonstad
+35.0
+Danilo Al-Saed
+42.0
+Markus Johnsgård
+42.0
+David Benjamin
+42.0
+Blerton Isufi
+42.0
+Aksel Potur
+65.0
+Luc Mares
+75.0
+Magnus Westergaard
+80.0
+Brice Ambina
+80.0
+Gard Simenstad
+100.0
+Anders Trondsen
+100.0
+Patrick Metcalfe
+140.0
+Snorre Strand Nilsen
+140.0
+William Osnes-Ringen
+140.0
+Vidar Ari Jonsson
+140.0
+Anton Ekeroth
+150.0
+Håkon Sjåtil
+200.0
+Sebastian Jarl
+200.0
+Vegar Eggen Hedenstad
+200.0
+Kevin Tshiembe
+200.0
+Aaron Kiil Olsen
+200.0
+Ethan Amundsen-Day
+350.0
+Fredrik Sjølstad
+350.0
+Martin Gjone
+350.0
+Halvor Opsahl
+400.0
+Scorer hat-trick
+Mathias Grundetjern
+45.0
+Filip Thorvaldsen
+55.0
+Lucas Haren
+65.0
+Mohamed Ofkir
+65.0
+Henrik Bjørdal
+65.0
+Gabriel Rajkovic
+90.0
+Promise Meliga
+90.0
+Petter Strand
+130.0
+Carl Lange
+200.0
+Henrik Udahl
+200.0
+Julian Gonstad
+300.0
+Markus Johnsgård
+400.0
+Danilo Al-Saed
+400.0
+Blerton Isufi
+400.0
+David Benjamin
+400.0
+Aksel Potur
+800.0
+Luc Mares
+900.0
+William Osnes-Ringen
+1000.0
+Vidar Ari Jonsson
+1000.0
+Brice Ambina
+1000.0
+Aaron Kiil Olsen
+1000.0
+Patrick Metcalfe
+1000.0
+Martin Gjone
+1000.0
+Gard Simenstad
+1000.0
+Halvor Opsahl
+1000.0
+Anton Ekeroth
+1000.0
+Snorre Strand Nilsen
+1000.0
+Ethan Amundsen-Day
+1000.0
+Anders Trondsen
+1000.0
+Vegar Eggen Hedenstad
+1000.0
+Sebastian Jarl
+1000.0
+Kevin Tshiembe
+1000.0
+Magnus Westergaard
+1000.0
+Håkon Sjåtil
+1000.0
+Fredrik Sjølstad
+1000.0
+Scorer begge lag i begge omganger?
+Ja
+7.5
+Nei
+1.04
+HUB fra og med 1. til og med 15. minutt
+Vålerenga
+3.8
+Uavgjort
+1.35
+HamKam
+6.9
+Scores det mål i begge ender av bana?
+Ja
+1.42
+Nei
+2.65
+Pauseresultat
+Vålerenga  1-0
+3.65
+Annet resultat
+7.8
+Vålerenga  2-0
+6.4
+Vålerenga  2-1
+10.0
+Uavgjort 0-0
+3.5
+Uavgjort 1-1
+6.1
+Uavgjort 2-2
+21.0
+HamKam 1-0
+6.3
+HamKam 2-0
+16.0
+HamKam 2-1
+15.0
+Vålerenga straffescoring
+Ja
+4.3
+Nei
+1.15
+HamKam straffescoring
+Ja
+6.8
+Nei
+1.05
+Straffebom av ett eller begge lag
+Ja
+8.0
+Nei
+1.03
+Vålerenga straffebom
+Ja
+11.0
+Nei
+1.01
+HamKam straffebom
+Ja
+15.0
+Vålerenga vinner etter å ha ligget min. ett mål bak
+Ja
+6.3
+Nei
+1.06
+HamKam vinner etter å ha ligget min. ett mål bak
+Ja
+12.5
+Mål i begge omganger
+Ja
+1.43
+Nei
+2.5
+Spiller scorer på direkte frispark
+Carl Lange Ja
+26.0
+Henrik Bjørdal Ja
+26.0
+Julian Gonstad Ja
+45.0
+Spiller scorer på en heading
+Sebastian Jarl Ja
+27.0
+Aaron Kiil Olsen Ja
+23.0
+Mathias Grundetjern Ja
+13.5
+Filip Thorvaldsen Ja
+35.0
+Henrik Bjørdal Ja
+16.0
+Henrik Udahl Ja
+29.0
+Julian Gonstad Ja
+26.0
+David Benjamin Ja
+50.0
+Markus Johnsgård Ja
+42.0
+Luc Mares Ja
+50.0
+Lucas Haren Ja
+19.0
+Snorre Strand Nilsen Ja
+42.0
+Martin Gjone Ja
+45.0
+Fredrik Sjølstad Ja
+50.0
+Mohamed Ofkir Ja
+23.0
+Ethan Amundsen-Day Ja
+50.0
+Promise Meliga Ja
+25.0
+Spiller scorer fra utenfor 16-meter feltet
+Carl Lange Ja
+9.5
+Brice Ambina Ja
+45.0
+Mathias Grundetjern Ja
+10.5
+Filip Thorvaldsen Ja
+9.65
+Henrik Bjørdal Ja
+12.0
+Henrik Udahl Ja
+27.0
+Julian Gonstad Ja
+18.0
+David Benjamin Ja
+35.0
+Markus Johnsgård Ja
+29.0
+Aksel Potur Ja
+20.0
+Luc Mares Ja
+40.0
+Gard Simenstad Ja
+17.0
+Lucas Haren Ja
+12.0
+Anders Trondsen Ja
+29.0
+Vidar Ari Jonsson Ja
+55.0
+Mohamed Ofkir Ja
+11.0
+Promise Meliga Ja
+12.5
+Petter Strand Ja
+20.0
+Spiller gjør en assist
+Carl Lange Ja
+4.6
+Brice Ambina Ja
+5.2
+Magnus Westergaard Ja
+5.6
+Håkon Sjåtil Ja
+9.35
+Sebastian Jarl Ja
+18.0
+Aaron Kiil Olsen Ja
+18.0
+Mathias Grundetjern Ja
+6.2
+Filip Thorvaldsen Ja
+4.7
+Henrik Bjørdal Ja
+4.4
+Henrik Udahl Ja
+13.5
+Julian Gonstad Ja
+13.0
+David Benjamin Ja
+12.5
+Markus Johnsgård Ja
+10.5
+Aksel Potur Ja
+13.5
+Luc Mares Ja
+16.0
+Gard Simenstad Ja
+8.35
+Lucas Haren Ja
+4.7
+Anders Trondsen Ja
+9.65
+Patrick Metcalfe Ja
+19.0
+Snorre Strand Nilsen Ja
+9.5
+Vidar Ari Jonsson Ja
+9.5
+Anton Ekeroth Ja
+6.5
+Martin Gjone Ja
+25.0
+Fredrik Sjølstad Ja
+21.0
+Mohamed Ofkir Ja
+4.9
+Ethan Amundsen-Day Ja
+25.0
+Promise Meliga Ja
+4.6
+Petter Strand Ja
+5.0
+Spiller gjør 2 eller flere assists
+Carl Lange Ja
+35.0
+Brice Ambina Ja
+50.0
+Magnus Westergaard Ja
+55.0
+Håkon Sjåtil Ja
+150.0
+Sebastian Jarl Ja
+300.0
+Aaron Kiil Olsen Ja
+300.0
+Mathias Grundetjern Ja
+60.0
+Filip Thorvaldsen Ja
+35.0
+Henrik Bjørdal Ja
+32.0
+Henrik Udahl Ja
+200.0
+Julian Gonstad Ja
+200.0
+David Benjamin Ja
+200.0
+Markus Johnsgård Ja
+150.0
+Aksel Potur Ja
+200.0
+Luc Mares Ja
+250.0
+Gard Simenstad Ja
+110.0
+Lucas Haren Ja
+35.0
+Anders Trondsen Ja
+140.0
+Patrick Metcalfe Ja
+300.0
+Snorre Strand Nilsen Ja
+140.0
+Vidar Ari Jonsson Ja
+140.0
+Anton Ekeroth Ja
+75.0
+Martin Gjone Ja
+400.0
+Fredrik Sjølstad Ja
+350.0
+Mohamed Ofkir Ja
+38.0
+Ethan Amundsen-Day Ja
+400.0
+Promise Meliga Ja
+32.0
+Petter Strand Ja
+42.0
+Spiller scorer og gjør assist
+Carl Lange Ja
+19.0
+Brice Ambina Ja
+38.0
+Magnus Westergaard Ja
+40.0
+Håkon Sjåtil Ja
+110.0
+Sebastian Jarl Ja
+150.0
+Aaron Kiil Olsen Ja
+150.0
+Mathias Grundetjern Ja
+16.0
+Filip Thorvaldsen Ja
+13.0
+Henrik Bjørdal Ja
+13.0
+Henrik Udahl Ja
+50.0
+Julian Gonstad Ja
+60.0
+David Benjamin Ja
+60.0
+Markus Johnsgård Ja
+50.0
+Aksel Potur Ja
+80.0
+Luc Mares Ja
+100.0
+Gard Simenstad Ja
+65.0
+Lucas Haren Ja
+13.5
+Anders Trondsen Ja
+75.0
+Patrick Metcalfe Ja
+150.0
+Snorre Strand Nilsen Ja
+90.0
+Vidar Ari Jonsson Ja
+90.0
+Anton Ekeroth Ja
+70.0
+Martin Gjone Ja
+300.0
+Fredrik Sjølstad Ja
+250.0
+Mohamed Ofkir Ja
+14.0
+Ethan Amundsen-Day Ja
+300.0
+Promise Meliga Ja
+14.5
+Petter Strand Ja
+18.0
+
+
+
+HUB
+Herd
+2.55
+Uavgjort
+3.95
+Volda
+2.1
+Sport: Football
+Event: Herd - Volda
+Kick-off: 2026-07-31 19:00
+idfoevent: 8570363.1
+Competition: Norge - Norsk Tipping-ligaen, avd. 2
+Handikap 3-veis 0:1
+Herd -1
+4.5
+Uavgjort -1
+4.4
+Volda +1
+1.43
+Handikap 3-veis 2:0
+Herd +2
+1.22
+Uavgjort +2
+5.6
+Volda -2
+6.6
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.35
+Under 2.5
+2.65
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.92
+Under 3.5
+1.67
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+3.0
+Under 4.5
+1.27
+Totalt antall Herd mål over/under 1.5
+Over 1.5
+1.8
+Under 1.5
+1.77
+Totalt antall Volda mål over/under 1.5
+Over 1.5
+1.62
+Under 1.5
+2.0
+Begge lag scorer
+Ja
+1.35
+Nei
+2.65
+1. omgang - HUB
+Herd
+3.0
+Uavgjort
+2.5
+Volda
+2.6
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.18
+Under 0.5
+3.65
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.95
+Under 1.5
+1.65
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.9
+Under 2.5
+1.16
+
+
+
+Vinner
+Kalieva, Elvina
+3.15
+Stearns, Peyton
+1.27
+Sport: Tennis
+Event: Kalieva, Elvina - Stearns, Peyton
+Kick-off: 2026-07-31 19:10
+idfoevent: 8576096.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Kalieva, Elvina vinner minimum et sett
+Ja
+1.9
+Nei
+1.75
+Stearns, Peyton vinner minimum et sett
+Ja
+1.12
+Nei
+4.9
+2. Sett - vinner
+Kalieva, Elvina
+2.75
+Stearns, Peyton
+1.35
+1. Sett - vinner
+Kalieva, Elvina
+2.7
+Stearns, Peyton
+1.37
+1. Sett - korrekt resultat
+6-0
+90.0
+2-6
+5.7
+3-6
+5.0
+4-6
+5.4
+5-7
+11.5
+6-7
+11.5
+6-1
+27.0
+6-2
+15.0
+6-3
+10.5
+6-4
+8.8
+7-5
+20.0
+7-6
+16.0
+0-6
+19.0
+1-6
+7.6
+Korrekt resultat (best av 3)
+2-0
+5.3
+2-1
+7.2
+1-2
+3.95
+0-2
+1.75
+Eksakt antall sett (best av 3)
+2
+1.4
+3
+2.6
+Set handikap 2-veis -1.5
+Kalieva, Elvina -1.5
+5.3
+Stearns, Peyton +1.5
+1.12
+Set handikap 2-veis 1.5
+Kalieva, Elvina +1.5
+1.9
+Stearns, Peyton -1.5
+1.75
+Totalt antall games 20.5
+Over 20.5
+1.87
+Under 20.5
+1.77
+Kalieva, Elvina totalt antall games 9.5
+Over 9.5
+1.85
+Under 9.5
+1.77
+Stearns, Peyton totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.65
+Game handikap 4.5
+Kalieva, Elvina +4.5
+1.82
+Stearns, Peyton -4.5
+1.8
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.1
+Under 9.5
+1.62
+1. Sett - Game handikap 2.5
+Kalieva, Elvina +2.5
+1.47
+Stearns, Peyton -2.5
+1.92
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Kalieva, Elvina/Kalieva, Elvina
+4.1
+Stearns, Peyton/Kalieva, Elvina
+13.0
+Kalieva, Elvina/Stearns, Peyton
+7.2
+Stearns, Peyton/Stearns, Peyton
+1.47
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+5.9
+Nei
+1.07
+Vinner & total 20.5
+Kalieva, Elvina & Under 20.5
+8.2
+Stearns, Peyton og Under 20.5
+2.15
+Kalieva, Elvina & Over 20.5
+5.2
+Stearns, Peyton og Over 20.5
+2.75
+
+
+
+Vinner
+Movistar Koi
+1.11
+Shifters
+5.7
+Sport: LoL
+Event: Movistar Koi - Shifters
+Kick-off: 2026-07-31 19:15
+idfoevent: 8489806.1
+Competition: LEC - Riot LoL
+Kart handikap 2-veis -1.5
+Movistar Koi -1.5
+1.5
+Shifters +1.5
+2.3
+Totalt antall kart 2.5
+Over 2.5
+2.65
+Under 2.5
+1.37
+Korrekt resultat (Kart) (Best av 3)
+2-0
+1.47
+2-1
+3.15
+1-2
+11.0
+0-2
+12.5
+1. Kart - vinner
+Movistar Koi
+1.2
+Shifters
+3.7
+2. Kart - vinner
+Movistar Koi
+1.22
+Shifters
+3.5
+
+
+
+Vinner
+Cocciaretto, Elisabetta
+4.9
+Osaka, Naomi
+1.12
+Sport: Tennis
+Event: Cocciaretto, Elisabetta - Osaka, Naomi
+Kick-off: 2026-07-31 20:00
+idfoevent: 8573027.1
+Competition: WTA Washington, USA Women Singles - WTA
+Cocciaretto, Elisabetta vinner minimum et sett
+Ja
+2.45
+Nei
+1.45
+Osaka, Naomi vinner minimum et sett
+Ja
+1.04
+Nei
+7.0
+1. Sett - vinner
+Cocciaretto, Elisabetta
+3.65
+Osaka, Naomi
+1.2
+2. Sett - vinner
+Cocciaretto, Elisabetta
+3.7
+Osaka, Naomi
+1.2
+1. Sett - korrekt resultat
+6-0
+100.0
+2-6
+4.7
+3-6
+4.3
+4-6
+5.0
+5-7
+11.5
+6-7
+11.0
+6-1
+50.0
+6-2
+26.0
+6-3
+14.5
+6-4
+11.5
+7-5
+29.0
+7-6
+20.0
+0-6
+16.0
+1-6
+6.1
+Korrekt resultat (best av 3)
+2-0
+8.6
+2-1
+11.0
+1-2
+4.0
+0-2
+1.42
+Eksakt antall sett (best av 3)
+2
+1.3
+3
+3.05
+Set handikap 2-veis -1.5
+Cocciaretto, Elisabetta -1.5
+8.6
+Osaka, Naomi +1.5
+1.04
+Set handikap 2-veis 1.5
+Cocciaretto, Elisabetta +1.5
+2.45
+Osaka, Naomi -1.5
+1.42
+Totalt antall games 19.5
+Over 19.5
+1.87
+Under 19.5
+1.77
+Cocciaretto, Elisabetta totalt antall games 7.5
+Over 7.5
+1.85
+Under 7.5
+1.8
+Osaka, Naomi totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Game handikap 5.5
+Cocciaretto, Elisabetta +5.5
+1.82
+Osaka, Naomi -5.5
+1.82
+1. Sett - totalt antall Games 9.5
+Over 9.5
+2.2
+Under 9.5
+1.55
+1. Sett - Game handikap 2.5
+Cocciaretto, Elisabetta +2.5
+1.67
+Osaka, Naomi -2.5
+1.67
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Cocciaretto, Elisabetta/Cocciaretto, Elisabetta
+6.7
+Osaka, Naomi/Cocciaretto, Elisabetta
+19.0
+Cocciaretto, Elisabetta/Osaka, Naomi
+7.2
+Osaka, Naomi/Osaka, Naomi
+1.25
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+5.8
+Nei
+1.08
+Vinner & total 19.5
+Cocciaretto, Elisabetta & Under 19.5
+21.0
+Osaka, Naomi & Under 19.5
+1.9
+Cocciaretto, Elisabetta & Over 19.5
+7.4
+Osaka, Naomi & Over 19.5
+2.35
+
+
+
+Vinner
+de Minaur, Alex
+1.5
+Nakashima, Brandon
+2.3
+Sport: Tennis
+Event: de Minaur, Alex - Nakashima, Brandon
+Kick-off: 2026-07-31 20:00
+idfoevent: 8575301.1
+Competition: ATP Washington, USA Men Singles - ATP
+de Minaur, Alex vinner minimum et sett
+Ja
+1.2
+Nei
+3.75
+Nakashima, Brandon vinner minimum et sett
+Ja
+1.5
+Nei
+2.3
+2. Sett - vinner
+de Minaur, Alex
+1.57
+Nakashima, Brandon
+2.15
+1. Sett - vinner
+de Minaur, Alex
+1.57
+Nakashima, Brandon
+2.15
+1. Sett - korrekt resultat
+6-0
+90.0
+2-6
+17.0
+3-6
+7.6
+4-6
+6.6
+5-7
+19.0
+6-7
+7.2
+6-1
+18.0
+6-2
+10.0
+6-3
+5.4
+6-4
+5.0
+7-5
+14.0
+7-6
+6.1
+0-6
+100.0
+1-6
+35.0
+Korrekt resultat (best av 3)
+2-0
+2.3
+2-1
+3.7
+1-2
+5.1
+0-2
+3.9
+Eksakt antall sett (best av 3)
+2
+1.55
+3
+2.2
+Set handikap 2-veis -1.5
+de Minaur, Alex -1.5
+2.3
+Nakashima, Brandon +1.5
+1.5
+Set handikap 2-veis 1.5
+de Minaur, Alex +1.5
+1.2
+Nakashima, Brandon -1.5
+3.9
+Totalt antall games 22.5
+Over 22.5
+1.77
+Under 22.5
+1.87
+de Minaur, Alex totalt antall games 12.5
+Over 12.5
+1.67
+Under 12.5
+2.0
+Nakashima, Brandon totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.67
+Game handikap -2.5
+de Minaur, Alex -2.5
+1.82
+Nakashima, Brandon +2.5
+1.8
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.6
+Under 9.5
+2.1
+1. Sett - Game handikap -1.5
+de Minaur, Alex -1.5
+1.77
+Nakashima, Brandon +1.5
+1.57
+Dobbelresultat (Vinner 1. sett/kampvinner)
+de Minaur, Alex/de Minaur, Alex
+1.82
+Nakashima, Brandon/de Minaur, Alex
+7.0
+de Minaur, Alex/Nakashima, Brandon
+9.4
+Nakashima, Brandon/Nakashima, Brandon
+2.95
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+9.2
+Nei
+1.01
+Vinner & total 22.5
+de Minaur, Alex og Under 22.5
+2.8
+Nakashima, Brandon & Under 22.5
+5.2
+de Minaur, Alex og Over 22.5
+2.95
+Nakashima, Brandon & Over 22.5
+4.1
+
+
+
+Vinner
+Chicago Cubs
+1.58
+New York Yankees
+2.15
+Sport: Baseball
+Event: Chicago Cubs - New York Yankees
+Kick-off: 2026-07-31 20:20
+idfoevent: 8489528.1
+Competition: MLB - USA
+Handikap 2-veis -1.5 (inkludert ekstra innings)
+Chicago Cubs -1.5
+2.12
+New York Yankees +1.5
+1.59
+Totalt 9.5 (inkludert ekstra innings)
+Over 9.5
+1.95
+Under 9.5
+1.7
+Chicago Cubs totalt 4.5 (inkludert ekstra innings)
+Over 4.5
+1.73
+Under 4.5
+1.91
+New York Yankees totalt 3.5 (inkludert ekstra innings)
+Over 3.5
+1.65
+Under 3.5
+2.02
+1. Inning - total 0.5
+Over 0.5
+1.75
+Under 0.5
+1.89
+
+
+
+Vinner
+Zakharova, Anastasia
+1.57
+Zarazua, Renata
+2.15
+Sport: Tennis
+Event: Zakharova, Anastasia - Zarazua, Renata
+Kick-off: 2026-07-31 20:20
+idfoevent: 8573024.1
+Competition: WTA Memphis, USA Women Singles - WTA
+Zakharova, Anastasia vinner minimum et sett
+Ja
+1.25
+Nei
+3.4
+Zarazua, Renata vinner minimum et sett
+Ja
+1.5
+Nei
+2.3
+1. Sett - vinner
+Zakharova, Anastasia
+1.62
+Zarazua, Renata
+2.1
+2. Sett - vinner
+Zakharova, Anastasia
+1.6
+Zarazua, Renata
+2.1
+1. Sett - korrekt resultat
+6-0
+40.0
+2-6
+11.5
+3-6
+7.6
+4-6
+6.8
+5-7
+16.0
+6-7
+11.5
+6-1
+12.0
+6-2
+7.6
+6-3
+5.7
+6-4
+5.6
+7-5
+13.0
+7-6
+10.0
+0-6
+70.0
+1-6
+19.0
+Korrekt resultat (best av 3)
+2-0
+2.3
+2-1
+4.2
+1-2
+5.2
+0-2
+3.5
+Eksakt antall sett (best av 3)
+2
+1.47
+3
+2.35
+Set handikap 2-veis -1.5
+Zakharova, Anastasia -1.5
+2.3
+Zarazua, Renata +1.5
+1.5
+Set handikap 2-veis 1.5
+Zakharova, Anastasia +1.5
+1.25
+Zarazua, Renata -1.5
+3.5
+Totalt antall games 21.5
+Over 21.5
+1.72
+Under 21.5
+1.95
+Zakharova, Anastasia totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.67
+Zarazua, Renata totalt antall games 11.5
+Over 11.5
+1.62
+Under 11.5
+2.05
+Game handikap -2.5
+Zakharova, Anastasia -2.5
+1.8
+Zarazua, Renata +2.5
+1.82
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.9
+Under 9.5
+1.75
+1. Sett - Game handikap -1.5
+Zakharova, Anastasia -1.5
+1.67
+Zarazua, Renata +1.5
+1.67
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Zakharova, Anastasia/Zakharova, Anastasia
+1.87
+Zarazua, Renata/Zakharova, Anastasia
+7.6
+Zakharova, Anastasia/Zarazua, Renata
+9.4
+Zarazua, Renata/Zarazua, Renata
+2.7
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+7.2
+Nei
+1.04
+Vinner & total 21.5
+Zakharova, Anastasia & Under 21.5
+3.05
+Zarazua, Renata & Under 21.5
+4.9
+Zakharova, Anastasia & Over 21.5
+2.95
+Zarazua, Renata & Over 21.5
+3.7
+
+
+
+HUB
+Bodø/Glimt
+1.25
+Uavgjort
+6.4
+Lillestrøm
+8.8
+Sport: Football
+Event: Bodø/Glimt - Lillestrøm
+Kick-off: 2026-07-31 21:00
+idfoevent: 8555105.1
+Competition: Norge - Eliteserien
+Lag til å score 1. mål
+Bodø/Glimt
+1.3
+Ingen
+21.0
+Lillestrøm
+3.75
+Uavgjort tilbakebetales
+Bodø/Glimt
+1.06
+Lillestrøm
+6.4
+Handikap 3-veis 0:4
+Bodø/Glimt -4
+7.2
+Uavgjort -4
+6.6
+Lillestrøm +4
+1.22
+Handikap 3-veis 0:3
+Bodø/Glimt -3
+3.95
+Uavgjort -3
+5.0
+Lillestrøm +3
+1.52
+Handikap 3-veis 0:2
+Bodø/Glimt -2
+2.35
+Uavgjort -2
+4.3
+Lillestrøm +2
+2.2
+Handikap 3-veis 0:1
+Bodø/Glimt -1
+1.6
+Uavgjort -1
+4.5
+Lillestrøm +1
+3.8
+Handikap 3-veis 1:0
+Bodø/Glimt +1
+1.06
+Uavgjort +1
+10.5
+Lillestrøm -1
+18.0
+Totalt antall mål - Over/Under 0.5
+Under 0.5
+19.0
+Totalt antall mål - Over/Under 1.5
+Over 1.5
+1.08
+Under 1.5
+6.9
+Totalt antall mål - Over/Under 2.5
+Over 2.5
+1.32
+Under 2.5
+3.2
+Totalt antall mål - Over/Under 3.5
+Over 3.5
+1.8
+Under 3.5
+1.95
+Totalt antall mål - Over/Under 4.5
+Over 4.5
+2.8
+Under 4.5
+1.4
+Totalt antall mål - Over/Under 5.5
+Over 5.5
+4.7
+Under 5.5
+1.17
+Totalt antall mål - Over/Under 6.5
+Over 6.5
+8.8
+Under 6.5
+1.05
+Totalt antall mål - Over/Under 7.5
+Over 7.5
+16.0
+Under 7.5
+1.01
+Totalt antall mål - Over/Under 8.5
+Over 8.5
+27.0
+Totalt antall Bodø/Glimt mål over/under 1.5
+Over 1.5
+1.2
+Under 1.5
+3.6
+Totalt antall Bodø/Glimt mål over/under 2.5
+Over 2.5
+1.67
+Under 2.5
+1.97
+Totalt antall Bodø/Glimt mål over/under 3.5
+Over 3.5
+2.6
+Under 3.5
+1.38
+Totalt antall Lillestrøm mål over/under 0.5
+Over 0.5
+1.58
+Under 0.5
+2.1
+Totalt antall Lillestrøm mål over/under 1.5
+Over 1.5
+3.7
+Under 1.5
+1.2
+Begge lag scorer
+Ja
+1.7
+Nei
+2.0
+Bodø/Glimt holder nullen
+Ja
+2.1
+Nei
+1.58
+Lillestrøm holder nullen
+Ja
+9.35
+Nei
+1.01
+Bodø/Glimt vinner og holder nullen
+Ja
+2.25
+Nei
+1.52
+Lillestrøm vinner og holder nullen
+Ja
+13.5
+HUB og begge lag scorer
+Bodø/Glimt og Ja
+2.45
+Bodø/Glimt og Nei
+2.4
+Lillestrøm og Ja
+13.0
+Lillestrøm og Nei
+18.0
+Uavgjort og Ja
+7.65
+Uavgjort og Nei
+23.0
+Begge lag scorer og over/under 1.5 mål
+Over 1.5 og Ja
+1.75
+Over 1.5 og Nei
+2.7
+Under 1.5 og Nei
+7.35
+Begge lag scorer og over/under 2.5 mål
+Over 2.5 og Ja
+1.97
+Under 2.5 og Ja
+12.5
+Over 2.5 og Nei
+3.8
+Under 2.5 og Nei
+4.1
+HUB og antall mål
+Bodø/Glimt og Under 3.5 mål
+2.8
+Bodø/Glimt og Over 3.5 mål
+2.1
+Uavgjort og Under 3.5 mål
+9.35
+Uavgjort og Over 3.5 mål
+15.0
+Lillestrøm og Under 3.5 mål
+12.0
+Lillestrøm og Over 3.5 mål
+21.0
+Kampens 1. målscorer
+Ola Brynhildsen
+4.9
+Andreas Helmersen
+4.9
+Ole Didrik Blomberg
+6.0
+Ulrik Saltnes
+6.0
+Mikkel Bro
+6.0
+Jens Petter Hauge
+6.0
+Sondre Brunstad Fet
+6.7
+Patrick Berg
+7.65
+Sondre Auklend
+7.65
+Isak Määttä
+7.65
+Joshua Kitolano
+8.8
+Thomas Lehne Olsen
+9.2
+Fredrik Gulbrandsen
+10.0
+Gustav Nordh
+12.0
+Markus Karlsbakk
+12.0
+Kparobo Arierhi
+12.0
+Gustav Nyheim
+13.0
+Fredrik Sjøvold
+13.0
+Felix Vá
+14.5
+Harald Woxen
+14.5
+Ingen mål
+15.0
+Yaw Paintsil
+15.0
+Linus Alperud
+15.0
+Villads Nielsen
+16.0
+Jostein Gundersen
+16.0
+Haitam Aleesami
+16.0
+Fredrik Bjørkan
+16.0
+Odin Bjørtuft
+16.0
+Ylldren Ibrahimaj
+19.0
+Lars Ranger
+21.0
+Stian Kristiansen
+21.0
+Kevin Krygård
+21.0
+Espen Garnås
+23.0
+Frederik Elkær
+23.0
+Ruben Gabrielsen
+24.0
+Sander Moen Foss
+24.0
+Sturla Ottesen
+24.0
+John Kitolano
+24.0
+Halvtid/Fulltid
+Bodø/Glimt - Bodø/Glimt
+1.77
+Uavgjort - Bodø/Glimt
+4.5
+Lillestrom SK - Bodo Glimt
+18.0
+Bodø/Glimt - Uavgjort
+21.0
+Uavgjort - Uavgjort
+10.5
+Lillestrøm - Uavgjort
+21.0
+Bodo Glimt - Lillestrom SK
+42.0
+Uavgjort - Lillestrøm
+18.0
+Lillestrøm - Lillestrøm
+14.5
+Bodø/Glimt vinner begge omgangene
+Ja
+2.35
+Nei
+1.48
+Lillestrøm vinner begge omgangene
+Ja
+21.0
+Bodø/Glimt vinner minst en omgang
+Ja
+1.1
+Nei
+5.2
+Lillestrøm vinner minst en omgang
+Ja
+3.75
+Nei
+1.2
+Omgang med flest mål
+1. omgang
+3.1
+Uavgjort
+4.1
+2. omgang
+1.9
+Bodø/Glimt scorer i begge omganger
+Ja
+1.62
+Nei
+2.05
+Lillestrøm scorer i begge omganger
+Ja
+5.8
+Nei
+1.08
+1. omgang - HUB
+Bodø/Glimt
+1.65
+Uavgjort
+2.95
+Lillestrøm
+6.8
+1. omgang - totalt antall mål - over/under 0.5
+Over 0.5
+1.18
+Under 0.5
+3.95
+1. omgang - totalt antall mål - over/under 1.5
+Over 1.5
+1.87
+Under 1.5
+1.77
+1. omgang - totalt antall mål - over/under 2.5
+Over 2.5
+3.7
+Under 2.5
+1.2
+Scorer begge lag i 1. omgang?
+Ja
+3.75
+Nei
+1.2
+1. omgang: HUB og begge lag scorer
+Bodø/Glimt og Ja
+8.35
+Bodø/Glimt og Nei
+1.97
+Lillestrøm og Ja
+26.0
+Lillestrøm og Nei
+8.35
+Uavgjort og Ja
+7.8
+Uavgjort og Nei
+4.4
+1. omgang: HUB og over/under 1.5 mål
+Bodø/Glimt og Under 1.5 mål
+3.8
+Bodø/Glimt og Over 1.5 mål
+2.75
+Uavgjort og Under 1.5 mål
+4.4
+Uavgjort og Over 1.5 mål
+7.8
+Lillestrøm og Under 1.5 mål
+10.0
+Lillestrøm og Over 1.5 mål
+17.0
+Scorer begge lag i 2. omgang?
+Ja
+2.8
+Nei
+1.35
+Lag med flest kortpoeng
+Bodø/Glimt
+5.0
+Uavgjort
+3.95
+Lillestrøm
+1.5
+Antall kort over/under 1.5
+Over 1.5
+1.28
+Under 1.5
+3.15
+Antall kort over/under 2.5
+Over 2.5
+1.85
+Under 2.5
+1.8
+Antall kort over/under 3.5
+Over 3.5
+2.95
+Under 3.5
+1.32
+Bodø/Glimt antall kort over/under 1.5
+Over 1.5
+4.0
+Under 1.5
+1.18
+Lillestrøm antall kort over/under 1.5
+Over 1.5
+1.67
+Under 1.5
+2.0
+Hjørnespark HUB
+Bodø/Glimt
+1.08
+Uavgjort
+12.5
+Lillestrøm
+10.0
+Totalt antall hjørnespark - over/under 9.5
+Over 9.5
+1.6
+Under 9.5
+2.1
+Totalt antall hjørnespark - over/under 10.5
+Over 10.5
+1.97
+Under 10.5
+1.7
+Totalt antall hjørnespark - over/under 11.5
+Over 11.5
+2.5
+Under 11.5
+1.43
+Totalt antall Bodø/Glimt hjørnespark 7.5
+Over 7.5
+1.92
+Under 7.5
+1.72
+Totalt antall Lillestrøm hjørnespark 2.5
+Over 2.5
+1.72
+Under 2.5
+1.92
+1. Bodø/Glimt målscorer
+Patrick Berg
+6.4
+Sondre Auklend
+6.4
+Joshua Kitolano
+7.35
+Fredrik Sjøvold
+11.0
+Odin Bjørtuft
+15.0
+Ola Brynhildsen
+4.1
+Jostein Gundersen
+15.0
+Fredrik Bjørkan
+15.0
+Haitam Aleesami
+15.0
+Villads Nielsen
+15.0
+Andreas Helmersen
+4.1
+Mikkel Bro
+5.1
+Ingen mål
+8.2
+Ulrik Saltnes
+5.1
+Ole Didrik Blomberg
+5.1
+Jens Petter Hauge
+5.1
+Sondre Brunstad Fet
+5.7
+Isak Määttä
+6.4
+1st Lillestrom SK målscorer
+Thomas Lehne Olsen
+4.8
+Yaw Paintsil
+8.65
+Ylldren Ibrahimaj
+12.0
+Kevin Krygård
+15.0
+Lars Ranger
+15.0
+Stian Kristiansen
+15.0
+Espen Garnås
+16.0
+Frederik Elkær
+16.0
+Ruben Gabrielsen
+18.0
+Fredrik Gulbrandsen
+5.4
+Sturla Ottesen
+18.0
+John Kitolano
+18.0
+Sander Moen Foss
+18.0
+Kparobo Arierhi
+6.3
+Gustav Nordh
+6.6
+Ingen mål
+2.05
+Markus Karlsbakk
+6.6
+Gustav Nyheim
+7.2
+Harald Woxen
+8.0
+Felix Vá
+8.0
+Linus Alperud
+8.65
+Dobbelsjanse 2-veis HU
+Bodø/Glimt eller Uavgjort
+1.06
+Lillestrøm
+8.0
+Dobbelsjanse 2-veis UB
+Lillestrøm eller Uavgjort
+3.9
+Bodø/Glimt
+1.23
+Dobbelsjanse 2-veis HB
+Bodø/Glimt eller Lillestrøm
+1.11
+Uavgjort
+5.9
+Korrekt resultat
+Uavgjort  0 - 0
+25.0
+Bodø/Glimt  2 - 1
+10.0
+Bodø/Glimt 3-1
+10.5
+Bodø/Glimt 4-1
+13.0
+Bodø/Glimt  5-1
+19.0
+Lillestrøm  2 - 0
+42.0
+Lillestrøm  2 - 1
+24.0
+Uavgjort 2 - 2
+19.0
+Bodø/Glimt 3-2
+20.0
+Bodø/Glimt 4-2
+26.0
+Lillestrøm  3-0
+65.0
+Bodø/Glimt  1 - 0
+12.0
+Lillestrøm  3-1
+45.0
+Lillestrøm 3-2
+42.0
+Uavgjort 3-3
+42.0
+Lillestrøm  4-0
+75.0
+Lillestrøm  4-1
+70.0
+Lillestrøm  4-2
+65.0
+Lillestrøm  5-0
+85.0
+Lillestrøm  5-1
+80.0
+Lillestrøm 6-0
+85.0
+Annet resultat
+9.65
+Bodø/Glimt  2 - 0
+8.8
+Bodø/Glimt 3-0
+9.0
+Bodø/Glimt 4-0
+11.0
+Bodø/Glimt  5-0
+17.0
+Bodø/Glimt 6-0
+30.0
+Lillestrøm  1 - 0
+28.0
+Uavgjort 1 - 1
+13.0
+Tidspunkt for 1. kampmål
+Fra og med 1. til og med 15. minutt
+2.65
+Fra og med 16. til og med 30. minutt
+3.45
+Fra og med 31. minutt og ut 1. omgang
+4.7
+Fra og med 46. til og med 60. minutt
+9.35
+Fra og med 61. til og med 75. minutt
+13.0
+Fra og med 76. minutt og ut ordinær tid
+17.0
+Ingen mål
+22.0
+Tidspunkt for 1. Bodø/Glimt mål
+Fra og med 1. til og med 15. minutt
+3.1
+Fra og med 16. til og med 30. minutt
+3.6
+Fra og med 31. minutt og ut 1. omgang
+4.2
+Fra og med 46. til og med 60. minutt
+7.0
+Fra og med 61. til og med 75. minutt
+8.8
+Fra og med 76. minutt og ut ordinær tid
+10.0
+Ingen mål
+9.8
+Tidspunkt for 1st Lillestrom SK mål
+Fra og med 1. til og med 15. minutt
+7.0
+Fra og med 16. til og med 30. minutt
+6.7
+Fra og med 31. minutt og ut 1. omgang
+6.2
+Fra og med 46. til og med 60. minutt
+8.2
+Fra og med 61. til og med 75. minutt
+8.2
+Fra og med 76. minutt og ut ordinær tid
+6.9
+Ingen mål
+2.15
+Blir det rødt kort?
+Ja
+7.0
+Nei
+1.05
+Vil Bodø/Glimt få et rødt kort?
+Ja
+16.0
+Vil Lillestrøm få et rødt kort?
+Ja
+8.65
+Nei
+1.03
+Blir det straffespark?
+Ja
+2.5
+Nei
+1.43
+Blir det straffescoring?
+Ja
+3.0
+Nei
+1.3
+Scorer mål
+Ola Brynhildsen
+2.2
+Andreas Helmersen
+2.2
+Ulrik Saltnes
+2.75
+Jens Petter Hauge
+2.75
+Ole Didrik Blomberg
+2.75
+Mikkel Bro
+2.75
+Sondre Brunstad Fet
+3.1
+Patrick Berg
+3.55
+Isak Määttä
+3.55
+Sondre Auklend
+3.55
+Joshua Kitolano
+4.2
+Thomas Lehne Olsen
+4.4
+Fredrik Gulbrandsen
+4.9
+Kparobo Arierhi
+6.0
+Markus Karlsbakk
+6.3
+Gustav Nordh
+6.3
+Fredrik Sjøvold
+6.7
+Gustav Nyheim
+7.0
+Felix Vá
+8.0
+Harald Woxen
+8.0
+Yaw Paintsil
+8.65
+Linus Alperud
+8.65
+Villads Nielsen
+10.5
+Odin Bjørtuft
+10.5
+Fredrik Bjørkan
+10.5
+Haitam Aleesami
+10.5
+Jostein Gundersen
+10.5
+Ylldren Ibrahimaj
+14.0
+Kevin Krygård
+18.0
+Lars Ranger
+18.0
+Stian Kristiansen
+18.0
+Espen Garnås
+21.0
+Frederik Elkær
+21.0
+John Kitolano
+26.0
+Sturla Ottesen
+26.0
+Ruben Gabrielsen
+26.0
+Sander Moen Foss
+26.0
+Scorer 2 eller flere mål
+Andreas Helmersen
+8.0
+Ola Brynhildsen
+8.0
+Ulrik Saltnes
+12.5
+Ole Didrik Blomberg
+12.5
+Mikkel Bro
+12.5
+Jens Petter Hauge
+12.5
+Sondre Brunstad Fet
+16.0
+Patrick Berg
+21.0
+Sondre Auklend
+21.0
+Isak Määttä
+21.0
+Joshua Kitolano
+30.0
+Thomas Lehne Olsen
+32.0
+Fredrik Gulbrandsen
+42.0
+Kparobo Arierhi
+65.0
+Gustav Nordh
+70.0
+Markus Karlsbakk
+70.0
+Fredrik Sjøvold
+80.0
+Gustav Nyheim
+85.0
+Harald Woxen
+110.0
+Felix Vá
+110.0
+Linus Alperud
+120.0
+Yaw Paintsil
+120.0
+Villads Nielsen
+150.0
+Odin Bjørtuft
+150.0
+Jostein Gundersen
+150.0
+Haitam Aleesami
+150.0
+Fredrik Bjørkan
+150.0
+Ylldren Ibrahimaj
+200.0
+Kevin Krygård
+300.0
+Lars Ranger
+300.0
+Stian Kristiansen
+300.0
+Espen Garnås
+350.0
+Sturla Ottesen
+350.0
+Ruben Gabrielsen
+350.0
+Frederik Elkær
+350.0
+John Kitolano
+350.0
+Sander Moen Foss
+350.0
+Scorer hat-trick
+Andreas Helmersen
+30.0
+Ola Brynhildsen
+30.0
+Ole Didrik Blomberg
+65.0
+Mikkel Bro
+65.0
+Ulrik Saltnes
+65.0
+Jens Petter Hauge
+65.0
+Sondre Brunstad Fet
+95.0
+Isak Määttä
+150.0
+Patrick Berg
+150.0
+Sondre Auklend
+150.0
+Thomas Lehne Olsen
+250.0
+Joshua Kitolano
+250.0
+Fredrik Gulbrandsen
+400.0
+Kparobo Arierhi
+700.0
+Gustav Nordh
+800.0
+Markus Karlsbakk
+800.0
+Gustav Nyheim
+1000.0
+Harald Woxen
+1000.0
+Linus Alperud
+1000.0
+Villads Nielsen
+1000.0
+Fredrik Bjørkan
+1000.0
+Fredrik Sjøvold
+1000.0
+Haitam Aleesami
+1000.0
+Sturla Ottesen
+1000.0
+Stian Kristiansen
+1000.0
+Jostein Gundersen
+1000.0
+Ruben Gabrielsen
+1000.0
+Odin Bjørtuft
+1000.0
+Sander Moen Foss
+1000.0
+Ylldren Ibrahimaj
+1000.0
+Yaw Paintsil
+1000.0
+Felix Vá
+1000.0
+Lars Ranger
+1000.0
+Kevin Krygård
+1000.0
+Espen Garnås
+1000.0
+Frederik Elkær
+1000.0
+John Kitolano
+1000.0
+Scorer begge lag i begge omganger?
+Ja
+9.2
+Nei
+1.02
+HUB fra og med 1. til og med 15. minutt
+Bodø/Glimt
+3.2
+Uavgjort
+1.4
+Lillestrøm
+8.5
+Scores det mål i begge ender av bana?
+Ja
+1.33
+Nei
+3.05
+Pauseresultat
+Bodø/Glimt 1-0
+3.5
+Annet resultat
+5.3
+Bodø/Glimt 2-0
+5.0
+Bodø/Glimt 2-1
+10.0
+Uavgjort 0-0
+3.95
+Uavgjort 1-1
+7.2
+Uavgjort 2-2
+24.0
+Lillestrøm  1-0
+8.2
+Lillestrøm  2-0
+20.0
+Lillestrøm  2-1
+19.0
+Bodø/Glimt straffescoring
+Ja
+3.6
+Nei
+1.22
+Lillestrøm straffescoring
+Ja
+8.35
+Nei
+1.03
+Straffebom av ett eller begge lag
+Ja
+7.35
+Nei
+1.04
+Bodø/Glimt straffebom
+Ja
+8.8
+Nei
+1.03
+Lillestrøm straffebom
+Ja
+17.0
+Bodø/Glimt vinner etter å ha ligget min. ett mål bak
+Ja
+6.2
+Nei
+1.07
+Lillestrøm vinner etter å ha ligget min. ett mål bak
+Ja
+17.0
+Mål i begge omganger
+Ja
+1.32
+Nei
+2.9
+Spiller scorer på direkte frispark
+Patrick Berg Ja
+17.0
+Thomas Lehne Olsen Ja
+55.0
+Markus Karlsbakk Ja
+45.0
+Spiller scorer på en heading
+Joshua Kitolano Ja
+19.0
+Odin Bjørtuft Ja
+21.0
+Ola Brynhildsen Ja
+11.5
+Jostein Gundersen Ja
+21.0
+Haitam Aleesami Ja
+21.0
+Villads Nielsen Ja
+21.0
+Andreas Helmersen Ja
+8.0
+Thomas Lehne Olsen Ja
+18.0
+Fredrik Gulbrandsen Ja
+30.0
+Kparobo Arierhi Ja
+38.0
+Gustav Nordh Ja
+60.0
+Markus Karlsbakk Ja
+80.0
+Gustav Nyheim Ja
+32.0
+Felix Vá Ja
+90.0
+Ulrik Saltnes Ja
+17.0
+Stian Kristiansen Ja
+38.0
+Espen Garnås Ja
+38.0
+Ruben Gabrielsen Ja
+60.0
+Ole Didrik Blomberg Ja
+28.0
+Sander Moen Foss Ja
+60.0
+Jens Petter Hauge Ja
+28.0
+Spiller scorer fra utenfor 16-meter feltet
+Patrick Berg Ja
+6.9
+Sondre Auklend Ja
+18.0
+Fredrik Sjøvold Ja
+30.0
+Ola Brynhildsen Ja
+10.5
+Fredrik Bjørkan Ja
+70.0
+Thomas Lehne Olsen Ja
+24.0
+Fredrik Gulbrandsen Ja
+35.0
+Kparobo Arierhi Ja
+50.0
+Gustav Nordh Ja
+38.0
+Markus Karlsbakk Ja
+26.0
+Gustav Nyheim Ja
+42.0
+Felix Vá Ja
+55.0
+Ulrik Saltnes Ja
+21.0
+Ylldren Ibrahimaj Ja
+70.0
+Ole Didrik Blomberg Ja
+18.0
+Jens Petter Hauge Ja
+10.5
+Sondre Brunstad Fet Ja
+16.0
+Isak Määttä Ja
+18.0
+Spiller gjør en assist
+Patrick Berg Ja
+2.65
+Sondre Auklend Ja
+4.1
+Joshua Kitolano Ja
+4.3
+Fredrik Sjøvold Ja
+6.5
+Odin Bjørtuft Ja
+10.5
+Ola Brynhildsen Ja
+3.25
+Jostein Gundersen Ja
+8.5
+Fredrik Bjørkan Ja
+3.55
+Haitam Aleesami Ja
+10.5
+Thomas Lehne Olsen Ja
+23.0
+Fredrik Gulbrandsen Ja
+14.5
+Kparobo Arierhi Ja
+16.0
+Gustav Nordh Ja
+9.35
+Markus Karlsbakk Ja
+9.35
+Gustav Nyheim Ja
+11.5
+Felix Vá Ja
+10.0
+Ulrik Saltnes Ja
+3.65
+Ylldren Ibrahimaj Ja
+8.35
+Lars Ranger Ja
+21.0
+Stian Kristiansen Ja
+27.0
+Espen Garnås Ja
+42.0
+Frederik Elkær Ja
+8.0
+Ruben Gabrielsen Ja
+27.0
+Ole Didrik Blomberg Ja
+3.65
+Sturla Ottesen Ja
+27.0
+Sander Moen Foss Ja
+42.0
+Jens Petter Hauge Ja
+3.65
+Sondre Brunstad Fet Ja
+7.0
+Spiller gjør 2 eller flere assists
+Patrick Berg Ja
+10.5
+Sondre Auklend Ja
+29.0
+Joshua Kitolano Ja
+32.0
+Fredrik Sjøvold Ja
+75.0
+Odin Bjørtuft Ja
+150.0
+Ola Brynhildsen Ja
+15.0
+Jostein Gundersen Ja
+120.0
+Fredrik Bjørkan Ja
+23.0
+Haitam Aleesami Ja
+150.0
+Thomas Lehne Olsen Ja
+300.0
+Fredrik Gulbrandsen Ja
+200.0
+Kparobo Arierhi Ja
+250.0
+Gustav Nordh Ja
+120.0
+Markus Karlsbakk Ja
+120.0
+Gustav Nyheim Ja
+150.0
+Felix Vá Ja
+140.0
+Ulrik Saltnes Ja
+21.0
+Ylldren Ibrahimaj Ja
+110.0
+Lars Ranger Ja
+300.0
+Stian Kristiansen Ja
+400.0
+Espen Garnås Ja
+450.0
+Frederik Elkær Ja
+110.0
+Ruben Gabrielsen Ja
+400.0
+Ole Didrik Blomberg Ja
+21.0
+Sturla Ottesen Ja
+400.0
+Sander Moen Foss Ja
+450.0
+Jens Petter Hauge Ja
+21.0
+Sondre Brunstad Fet Ja
+80.0
+Spiller scorer og gjør assist
+Patrick Berg Ja
+9.5
+Sondre Auklend Ja
+15.0
+Joshua Kitolano Ja
+19.0
+Fredrik Sjøvold Ja
+48.0
+Odin Bjørtuft Ja
+110.0
+Ola Brynhildsen Ja
+7.35
+Jostein Gundersen Ja
+95.0
+Fredrik Bjørkan Ja
+40.0
+Haitam Aleesami Ja
+110.0
+Thomas Lehne Olsen Ja
+95.0
+Fredrik Gulbrandsen Ja
+70.0
+Kparobo Arierhi Ja
+95.0
+Gustav Nordh Ja
+60.0
+Markus Karlsbakk Ja
+60.0
+Gustav Nyheim Ja
+80.0
+Felix Vá Ja
+80.0
+Ulrik Saltnes Ja
+10.5
+Ylldren Ibrahimaj Ja
+110.0
+Lars Ranger Ja
+250.0
+Stian Kristiansen Ja
+300.0
+Espen Garnås Ja
+350.0
+Frederik Elkær Ja
+150.0
+Ruben Gabrielsen Ja
+350.0
+Ole Didrik Blomberg Ja
+10.5
+Sturla Ottesen Ja
+350.0
+Sander Moen Foss Ja
+400.0
+Jens Petter Hauge Ja
+10.5
+Sondre Brunstad Fet Ja
+23.0
+
+
+
+Vinner
+Bodø/Glimt
+1.5
+Viking
+2.35
+Sport: Football
+Event: Eliteserien 2026
+Kick-off: 2026-07-31 21:00
+idfoevent: 7836133.1
+Competition: Norge - Eliteserien
+
+
+
+Vinner
+Shnaider, Diana
+1.7
+Samsonova, Liudmila
+1.95
+Sport: Tennis
+Event: Shnaider, Diana - Samsonova, Liudmila
+Kick-off: 2026-07-31 21:10
+idfoevent: 8576274.1
+Competition: WTA Washington, USA Women Singles - WTA
+Shnaider, Diana vinner minimum et sett
+Ja
+1.3
+Nei
+3.0
+Samsonova, Liudmila vinner minimum et sett
+Ja
+1.42
+Nei
+2.55
+2. Sett - vinner
+Shnaider, Diana
+1.72
+Samsonova, Liudmila
+1.92
+1. Sett - vinner
+Shnaider, Diana
+1.72
+Samsonova, Liudmila
+1.92
+1. Sett - korrekt resultat
+6-0
+45.0
+2-6
+10.0
+3-6
+6.9
+4-6
+6.4
+5-7
+15.0
+6-7
+11.0
+6-1
+13.5
+6-2
+8.4
+6-3
+6.1
+6-4
+5.9
+7-5
+13.5
+7-6
+10.5
+0-6
+60.0
+1-6
+17.0
+Korrekt resultat (best av 3)
+2-0
+2.55
+2-1
+4.3
+1-2
+4.8
+0-2
+3.1
+Eksakt antall sett (best av 3)
+2
+1.5
+3
+2.35
+Set handikap 2-veis -1.5
+Shnaider, Diana -1.5
+2.55
+Samsonova, Liudmila +1.5
+1.42
+Set handikap 2-veis 1.5
+Shnaider, Diana +1.5
+1.3
+Samsonova, Liudmila -1.5
+3.1
+Totalt antall games 21.5
+Over 21.5
+1.8
+Under 21.5
+1.85
+Shnaider, Diana totalt antall games 12.5
+Over 12.5
+2.05
+Under 12.5
+1.62
+Samsonova, Liudmila totalt antall games 12.5
+Over 12.5
+2.2
+Under 12.5
+1.55
+Game handikap -1.5
+Shnaider, Diana -1.5
+1.82
+Samsonova, Liudmila +1.5
+1.8
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.87
+Under 9.5
+1.77
+1. Sett - Game handikap -0.5
+Shnaider, Diana -0.5
+1.57
+Samsonova, Liudmila +0.5
+1.75
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Shnaider, Diana/Shnaider, Diana
+2.05
+Samsonova, Liudmila/Shnaider, Diana
+8.0
+Shnaider, Diana/Samsonova, Liudmila
+8.8
+Samsonova, Liudmila/Samsonova, Liudmila
+2.45
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+7.2
+Nei
+1.04
+Vinner & total 21.5
+Shnaider, Diana og Under 21.5
+3.2
+Samsonova, Liudmila og Under 21.5
+4.0
+Shnaider, Diana og Over 21.5
+3.3
+Samsonova, Liudmila og Over 21.5
+3.65
+
+
+
+Vinner
+Fritz, Taylor
+1.4
+Michelsen, Alex
+2.6
+Sport: Tennis
+Event: Fritz, Taylor - Michelsen, Alex
+Kick-off: 2026-07-31 21:10
+idfoevent: 8573025.1
+Competition: ATP Washington, USA Men Singles - ATP
+Fritz, Taylor vinner minimum et sett
+Ja
+1.15
+Nei
+4.3
+Michelsen, Alex vinner minimum et sett
+Ja
+1.6
+Nei
+2.1
+2. Sett - vinner
+Fritz, Taylor
+1.5
+Michelsen, Alex
+2.3
+1. Sett - vinner
+Fritz, Taylor
+1.5
+Michelsen, Alex
+2.35
+1. Sett - korrekt resultat
+6-0
+100.0
+2-6
+26.0
+3-6
+8.8
+4-6
+7.2
+5-7
+21.0
+6-7
+6.5
+6-1
+20.0
+6-2
+10.5
+6-3
+5.1
+6-4
+4.7
+7-5
+13.5
+7-6
+5.0
+0-6
+100.0
+1-6
+60.0
+Korrekt resultat (best av 3)
+2-0
+2.15
+2-1
+3.5
+1-2
+5.6
+0-2
+4.5
+Eksakt antall sett (best av 3)
+2
+1.55
+3
+2.2
+Set handikap 2-veis -1.5
+Fritz, Taylor -1.5
+2.15
+Michelsen, Alex +1.5
+1.6
+Set handikap 2-veis 1.5
+Fritz, Taylor +1.5
+1.15
+Michelsen, Alex -1.5
+4.5
+Totalt antall games 23.5
+Over 23.5
+1.9
+Under 23.5
+1.75
+Fritz, Taylor totalt antall games 12.5
+Over 12.5
+1.55
+Under 12.5
+2.2
+Michelsen, Alex totalt antall games 12.5
+Over 12.5
+2.0
+Under 12.5
+1.67
+Game handikap -2.5
+Fritz, Taylor -2.5
+1.72
+Michelsen, Alex +2.5
+1.92
+1. Sett - totalt antall Games 9.5
+Over 9.5
+1.5
+Under 9.5
+2.3
+1. Sett - Game handikap -1.5
+Fritz, Taylor -1.5
+1.75
+Michelsen, Alex +1.5
+1.6
+Dobbelresultat (Vinner 1. sett/kampvinner)
+Fritz, Taylor/Fritz, Taylor
+1.67
+Michelsen, Alex/Fritz, Taylor
+6.6
+Fritz, Taylor/Michelsen, Alex
+10.5
+Michelsen, Alex/Michelsen, Alex
+3.4
+Ender minimum ett sett 6-0 eller 0-6?
+Ja
+9.6
+Nei
+1.01
+Vinner & total 23.5
+Fritz, Taylor og Under 23.5
+2.4
+Michelsen, Alex & Under 23.5
+5.6
+Fritz, Taylor og Over 23.5
+3.0
+Michelsen, Alex & Over 23.5
+4.7
+
+
+
+Vinner
+Maryville University
+2.2
+Cupid eSports
+1.55
+Sport: LoL
+Event: Maryville University - Cupid eSports
+Kick-off: 2026-07-31 23:00
+idfoevent: 8525239.1
+Competition: NACL - Riot LoL

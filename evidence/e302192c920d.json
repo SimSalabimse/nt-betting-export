@@ -1,0 +1,31 @@
+{
+  "bet_id": "e302192c920d",
+  "match": "Cincinnati Reds vs Pittsburgh Pirates",
+  "selection": "Totalt 7.5 (inkludert ekstra innings): Under 7.5",
+  "label": "Cincinnati Reds vs Pittsburgh Pirates",
+  "p_model": 0.58,
+  "ev": 0.079,
+  "summary": "Settlement — before desk-run 04:00–14:00 (2026-08-01)",
+  "failure_modes": "Variance; odds movement; unaccounted injuries.",
+  "sources": [
+    {
+      "url": "https://www.mlb.com/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://www.espn.com/mlb/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "https://baseballsavant.mlb.com/",
+      "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_0400.md",
+      "takeaway": "Settlement — before desk-run 04:00–14:00 (2026-08-01)"
+    }
+  ],
+  "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-08-01_settlement_deskrun_0400.md",
+  "grade": "C"
+}

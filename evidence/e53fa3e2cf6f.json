@@ -5,7 +5,7 @@
   "label": "CR Vasco da Gama RJ vs Independiente Medellin",
   "p_model": 0.72,
   "ev": 0.058,
-  "summary": "p_model=0.72; EV=+0.058; grade=B; cat=HUB; sources=https://www.sportsmole.co.uk/football/vasco/preview/vasco-vs-medellin-prediction-team-news-lineups_602005.html|https://www.sportytrader.com/en/betting-tips/vasco-da-gama-independiente-medel",
+  "summary": "Settlement batch — desk-run 2026-07-30 07:00–13:00",
   "failure_modes": "Variance; odds movement; unaccounted injuries.",
   "sources": [
     {
@@ -15,8 +15,13 @@
     {
       "url": "https://www.sportytrader.com/en/betting-tips/vasco-da-gama-independiente-medellin-361645/",
       "takeaway": "Stage 2 web source"
+    },
+    {
+      "url": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_0700.md",
+      "takeaway": "Settlement batch — desk-run 2026-07-30 07:00–13:00"
     }
   ],
   "schema": "classic_bridge_v1",
+  "round_path": "nt-betting-tracker/rounds/2026-07-30_settlement_deskrun_0700.md",
   "grade": "B"
 }

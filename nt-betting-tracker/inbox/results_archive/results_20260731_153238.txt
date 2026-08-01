@@ -1,0 +1,36 @@
+﻿# RESULTS — process before new odds
+# Freeform or pipe/CSV. Then settle_from_results.py
+
+
+
+
+
+T1
++1.5
+Win
+14.50 nok payout
+
+
+
+
+Team WE
+
++1.5
+
+Loss
+
+
+
+
+
+
+
+
+
+DRX
+
+Winner
+
+Win
+
+21.50 nok payout

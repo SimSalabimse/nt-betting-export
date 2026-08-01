@@ -1,15 +1,15 @@
 {
   "baseline_nok": 500.0,
-  "realized_pl_nok": 16.65,
-  "equity_nok": 516.65,
+  "realized_pl_nok": 28.73,
+  "equity_nok": 528.73,
   "pending_at_risk_nok": 40.0,
-  "liquid_nok": 476.65,
-  "settled_count": 18,
+  "liquid_nok": 488.73,
+  "settled_count": 50,
   "pending_count": 4,
   "era_archive_bets": 0,
-  "post_archive_bets": 28,
-  "total_bets": 28,
+  "post_archive_bets": 77,
+  "total_bets": 77,
   "era_start": "2026-07-28",
-  "updated_at": "2026-07-29T20:08:48Z",
+  "updated_at": "2026-08-01T13:55:34Z",
   "formula": "equity = baseline + sum(terminal P/L in data/bets.csv); open_risk = Pending + ConfirmedPlaced; Abandoned excluded; classic source nt-betting-tracker/bet_log.csv"
 }
