@@ -45,7 +45,7 @@ When tight:
 
 1. If either results file has non-comment body: copy dirty → tracker inbox (and root), run `settle_from_results.py --archive`, `run_nt.py refresh`, `assert-can-bet`.
 2. Target **<45s**. No 4-minute settle-learn seats. No round-file novel.
-3. `settle-learn-check` on this path: **`n_seats=0` is legal** (orchestrator will write `learn=` after the slip). Do not block collect.
+3. **Do not run** `settle-learn-check` before collect on the tight path. After the deferred `learn=` table exists, run it with `n_seats=0` (documentation only) or skip — collect already happened.
 4. `can_bet=false` → STOP (no collect), same as today.
 5. After the **first** `PLACE_THESE` is printed in operator chat: write `learn=` table + `nt-betting-tracker/rounds/YYYY-MM-DD_settle_learn_<hhmm>.md`. `may_update_edges` only for `process_miss` / `mixed`. Never delay U for that.
 
@@ -103,7 +103,7 @@ After L slip (if L ran): append PLACE_THESE. Then deferred learn if it was still
 |------|--------|
 | `.grok/skills/desk-run/SKILL.md` | Tight Stage 0; enforce T+4:00 APPLY; results dual-path; `settle-learn-check` n_seats=0 on tight path |
 | `.grok/skills/desk-run/research-seat.md` | U: ≤2 P1 pulls; write-at-3:00 even if unread; injury_conf single OK |
-| `nt_bridge` settle-learn-check (if it hard-fails n_seats=0) | Allow n_seats=0 when a `--tight` / env / flag is set **or** document orchestrator bypass only on tight path |
+| `settle-learn-check` | Not invoked before collect when tight. No new CLI flag required |
 | Not this spec | NT collect scraper, LuminaNT UI, 8 U seats |
 
 ---
