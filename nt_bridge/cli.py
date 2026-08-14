@@ -118,13 +118,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--odds",
         type=float,
         default=None,
-        help="Optional Decimal_Odds on the same Pending row (--odds). Omit to leave odds unchanged.",
+        help="Optional Decimal_Odds on the same Pending row (--odds). Single --ids only. Omit to leave odds unchanged.",
     )
     p_ack.add_argument(
         "--stake",
         type=float,
         default=None,
-        help="Optional Stake_NOK on the same Pending row (--stake). Min 10. Omit to leave stake unchanged.",
+        help="Optional Stake_NOK on the same Pending row (--stake). Min 10. Single --ids only. Omit to leave stake unchanged.",
     )
 
     p_ab = sub.add_parser(

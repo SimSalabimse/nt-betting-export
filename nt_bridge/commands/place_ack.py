@@ -1,9 +1,10 @@
 """``place-ack`` / ``place_ack`` — Pending → ConfirmedPlaced on classic SSOT.
 
-Lumina Ops / Shortlist: ``run_nt.py place-ack --ids id1,id2 [--odds 1.35] [--stake 20]``
+Lumina Ops / Shortlist: ``run_nt.py place-ack --ids id1[,id2] [--odds 1.35] [--stake 20]``
 Resolves bet_id via classic log (+ data/bets.csv map), mutates via
 ``safe_bet_log_edit.place_ack`` (backup + bankroll + sync_to_luminant).
-Optional ``odds`` / ``stake`` rewrite cols 3/4 on the same Pending row only.
+Optional ``odds`` / ``stake`` rewrite cols 3/4 on the same Pending row only
+and require exactly one ``--ids`` value.
 """
 from __future__ import annotations
 
@@ -45,6 +46,21 @@ def run(
             file=sys.stderr,
         )
         return 2
+
+    if (odds is not None or stake is not None) and len(id_list) != 1:
+        payload = {
+            "ok": False,
+            "action": "place-ack",
+            "bridge": "classic_skills_bridge",
+            "updated": [],
+            "errors": [
+                "--odds/--stake require exactly one --ids value "
+                f"(got {len(id_list)}); omit flags for multi-id Result-only ack"
+            ],
+            "n": 0,
+        }
+        print(json.dumps(payload, indent=2, default=str))
+        return 1
 
     resolved, missing, desync = ledger.resolve_bet_ids(id_list)
     errors: list[str] = []

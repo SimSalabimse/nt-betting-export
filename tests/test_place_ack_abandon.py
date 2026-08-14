@@ -321,6 +321,62 @@ def test_place_ack_stake_below_min_refused(edit, tmp_path, monkeypatch):
     assert rows[0]["Stake_NOK"] == "10"
 
 
+@pytest.mark.parametrize(
+    "odds,stake",
+    [
+        (float("nan"), None),
+        (float("inf"), None),
+        (float("-inf"), None),
+        (1.0, None),
+        (None, float("nan")),
+        (None, float("inf")),
+        (None, float("-inf")),
+        (1.35, float("nan")),
+        (float("nan"), 20),
+    ],
+)
+def test_place_ack_refuses_nonfinite_or_low_overrides(
+    edit, tmp_path, monkeypatch, odds, stake
+):
+    log = _patch_edit(edit, tmp_path, monkeypatch)
+    _write_log(
+        log,
+        [
+            ["2026-07-28", "Team A vs Team B", "Team A", "2.00", "10", "Pending", ""],
+        ],
+    )
+    before = log.read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match="finite"):
+        edit.place_ack(
+            "2026-07-28", "Team A vs Team B", "Team A", odds=odds, stake=stake
+        )
+    assert log.read_text(encoding="utf-8") == before
+    with log.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert rows[0]["Result"] == "Pending"
+    assert rows[0]["Decimal_Odds"] == "2.00"
+    assert rows[0]["Stake_NOK"] == "10"
+
+
+def test_place_ack_odds_min_accepted(edit, tmp_path, monkeypatch):
+    log = _patch_edit(edit, tmp_path, monkeypatch)
+    _write_log(
+        log,
+        [
+            ["2026-07-28", "Team A vs Team B", "Team A", "2.00", "10", "Pending", ""],
+        ],
+    )
+    out = edit.place_ack(
+        "2026-07-28", "Team A vs Team B", "Team A", odds=1.01, stake=10
+    )
+    assert out["ok"] is True
+    with log.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert rows[0]["Decimal_Odds"] == "1.01"
+    assert rows[0]["Stake_NOK"] == "10"
+    assert rows[0]["Result"] == "ConfirmedPlaced"
+
+
 def test_place_ack_already_confirmed_does_not_rewrite_odds_stake(
     edit, tmp_path, monkeypatch
 ):
@@ -372,6 +428,36 @@ def test_cli_place_ack_accepts_odds_stake_flags():
     payload = json.loads(r.stdout)
     assert payload.get("action") == "place-ack"
     assert payload.get("ok") is False
+
+
+def test_cli_place_ack_overrides_require_single_id():
+    r = _run_cli(
+        "place-ack",
+        "--ids",
+        "deadbeef0000,deadbeef0001",
+        "--odds",
+        "1.35",
+        "--stake",
+        "20",
+    )
+    assert r.returncode == 1, r.stdout + r.stderr
+    assert "Traceback" not in ((r.stdout or "") + (r.stderr or ""))
+    payload = json.loads(r.stdout)
+    assert payload.get("ok") is False
+    assert payload.get("n") == 0
+    assert payload.get("updated") == []
+    err = " ".join(payload.get("errors") or [])
+    assert "exactly one" in err
+    assert "unknown bet_id" not in err
+
+
+def test_cli_place_ack_multi_id_without_overrides_still_result_only():
+    r = _run_cli("place-ack", "--ids", "deadbeef0000,deadbeef0001")
+    assert r.returncode == 1
+    payload = json.loads(r.stdout)
+    err = " ".join(payload.get("errors") or [])
+    assert "exactly one" not in err
+    assert "unknown bet_id" in err
 
 
 def test_cli_place_ack_unknown_id_no_traceback():

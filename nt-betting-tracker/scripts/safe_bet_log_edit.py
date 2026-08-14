@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import shutil
 import sys
 from datetime import datetime
@@ -50,6 +51,7 @@ BASELINE_EQUITY = 500.0
 ERA_LABEL = "2026-07-28 PC reset"
 PHASE_STAKE_MIN = 10.0
 PHASE_STAKE_MAX = 12.0
+PHASE_ODDS_MIN = 1.01
 # Core columns always present. Optional 8th: Notes (sources=/NO_WEB= tokens).
 CORE_COLS = 7  # Date,Match,Selection,Decimal_Odds,Stake_NOK,Result,P_L_NOK
 HEADER_7 = [
@@ -609,6 +611,15 @@ def _format_place_override(value) -> str:
     return format(f, "g")
 
 
+def _require_place_override(value, *, label: str, minimum: float) -> str:
+    f = float(str(value).replace(",", "."))
+    if not math.isfinite(f) or f < minimum:
+        raise ValueError(
+            f"place_ack {label} must be a finite number >= {minimum:g} (got {value!r})"
+        )
+    return _format_place_override(f)
+
+
 def place_ack(date, match, selection, odds=None, stake=None):
     """Pending → ConfirmedPlaced (ticket confirmed live on Norsk Tipping).
 
@@ -652,15 +663,13 @@ def place_ack(date, match, selection, odds=None, stake=None):
                     odds_s = None
                     stake_s = None
                     if stake is not None:
-                        stake_f = float(str(stake).replace(",", "."))
-                        if stake_f < PHASE_STAKE_MIN:
-                            raise ValueError(
-                                f"place_ack stake {stake_f:g} is below "
-                                f"PHASE_STAKE_MIN ({PHASE_STAKE_MIN:g})"
-                            )
-                        stake_s = _format_place_override(stake_f)
+                        stake_s = _require_place_override(
+                            stake, label="stake", minimum=PHASE_STAKE_MIN
+                        )
                     if odds is not None:
-                        odds_s = _format_place_override(odds)
+                        odds_s = _require_place_override(
+                            odds, label="odds", minimum=PHASE_ODDS_MIN
+                        )
                     if odds_s is not None:
                         row[3] = odds_s
                     if stake_s is not None:
