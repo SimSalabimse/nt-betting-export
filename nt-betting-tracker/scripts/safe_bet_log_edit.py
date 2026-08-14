@@ -6,7 +6,8 @@ Local-first (no GitHub). Rules:
 - Append ONLY new pending bets at the bottom.
 - Settlements: match Date/Match/Selection on an open row (Pending or ConfirmedPlaced);
   update ONLY Result + P_L_NOK. Abandoned is not open risk and not settleable.
-- place_ack: Pending → ConfirmedPlaced (still open risk).
+- place_ack: Pending → ConfirmedPlaced (still open risk). Optional odds/stake
+  rewrite Decimal_Odds / Stake_NOK on that same Pending row only (never insert).
 - abandon: Pending|ConfirmedPlaced → Abandoned, P/L 0 (frees open risk).
 - Always backup to bet_log_archives/ before mutation.
 - Validate row counts pre/post.
@@ -601,10 +602,18 @@ def settle_bet(date, match, selection, new_result, p_l_nok, additional_note=""):
     return True
 
 
-def place_ack(date, match, selection):
+def _format_place_override(value) -> str:
+    f = float(str(value).replace(",", "."))
+    if abs(f - round(f)) < 1e-9:
+        return str(int(round(f)))
+    return format(f, "g")
+
+
+def place_ack(date, match, selection, odds=None, stake=None):
     """Pending → ConfirmedPlaced (ticket confirmed live on Norsk Tipping).
 
     Still open risk until Win/Loss/Void/…  Already ConfirmedPlaced is a no-op success.
+    Optional odds/stake write Decimal_Odds / Stake_NOK on that Pending row only.
     """
     pre_count = get_row_count()
     print(f"Pre-place_ack row count (data): {pre_count}")
@@ -640,6 +649,22 @@ def place_ack(date, match, selection):
                     )
                 elif row_result == "pending":
                     prev_result = row[5]
+                    odds_s = None
+                    stake_s = None
+                    if stake is not None:
+                        stake_f = float(str(stake).replace(",", "."))
+                        if stake_f < PHASE_STAKE_MIN:
+                            raise ValueError(
+                                f"place_ack stake {stake_f:g} is below "
+                                f"PHASE_STAKE_MIN ({PHASE_STAKE_MIN:g})"
+                            )
+                        stake_s = _format_place_override(stake_f)
+                    if odds is not None:
+                        odds_s = _format_place_override(odds)
+                    if odds_s is not None:
+                        row[3] = odds_s
+                    if stake_s is not None:
+                        row[4] = stake_s
                     row[5] = "ConfirmedPlaced"
                     if len(row) > 6 and (row[6] is None or str(row[6]).strip() == ""):
                         row[6] = ""

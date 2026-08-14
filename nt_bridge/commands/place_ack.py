@@ -1,8 +1,9 @@
 """``place-ack`` / ``place_ack`` — Pending → ConfirmedPlaced on classic SSOT.
 
-Lumina Ops / Shortlist: ``run_nt.py place-ack --ids id1,id2``
+Lumina Ops / Shortlist: ``run_nt.py place-ack --ids id1,id2 [--odds 1.35] [--stake 20]``
 Resolves bet_id via classic log (+ data/bets.csv map), mutates via
 ``safe_bet_log_edit.place_ack`` (backup + bankroll + sync_to_luminant).
+Optional ``odds`` / ``stake`` rewrite cols 3/4 on the same Pending row only.
 """
 from __future__ import annotations
 
@@ -31,7 +32,12 @@ def _norm_result(raw: str) -> str:
     return (raw or "").strip().lower().replace(" ", "").replace("_", "")
 
 
-def run(*, ids: str | None = None) -> int:
+def run(
+    *,
+    ids: str | None = None,
+    odds: float | None = None,
+    stake: float | None = None,
+) -> int:
     id_list = ledger.parse_ids_arg(ids)
     if not id_list:
         print(
@@ -87,7 +93,13 @@ def run(*, ids: str | None = None) -> int:
             )
             continue
         try:
-            edit.place_ack(item["date"], item["match"], item["selection"])
+            edit.place_ack(
+                item["date"],
+                item["match"],
+                item["selection"],
+                odds=odds,
+                stake=stake,
+            )
             updated.append(
                 {
                     "bet_id": bid,

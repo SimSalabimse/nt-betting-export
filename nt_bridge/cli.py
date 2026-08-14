@@ -114,6 +114,18 @@ def build_parser() -> argparse.ArgumentParser:
         default="",
         help="Comma-separated bet_id list (from data/bets.csv)",
     )
+    p_ack.add_argument(
+        "--odds",
+        type=float,
+        default=None,
+        help="Optional Decimal_Odds on the same Pending row (--odds). Omit to leave odds unchanged.",
+    )
+    p_ack.add_argument(
+        "--stake",
+        type=float,
+        default=None,
+        help="Optional Stake_NOK on the same Pending row (--stake). Min 10. Omit to leave stake unchanged.",
+    )
 
     p_ab = sub.add_parser(
         "abandon",
@@ -365,7 +377,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.cmd == "place-ack":
         from nt_bridge.commands.place_ack import run
 
-        return run(ids=getattr(args, "ids", "") or "")
+        return run(
+            ids=getattr(args, "ids", "") or "",
+            odds=getattr(args, "odds", None),
+            stake=getattr(args, "stake", None),
+        )
     if args.cmd == "abandon":
         from nt_bridge.commands.abandon import run
 

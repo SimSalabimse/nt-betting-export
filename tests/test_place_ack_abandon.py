@@ -71,6 +71,8 @@ def test_place_ack_pending_to_confirmed(edit, tmp_path, monkeypatch):
     with log.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     assert rows[0]["Result"] == "ConfirmedPlaced"
+    assert rows[0]["Decimal_Odds"] == "2.00"
+    assert rows[0]["Stake_NOK"] == "10"
     assert (rows[0].get("P_L_NOK") or "") == ""
 
     after = edit.compute_bankroll_figures()
@@ -125,6 +127,8 @@ def test_place_ack_already_confirmed_noop(edit, tmp_path, monkeypatch):
     with log.open(newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     assert rows[0]["Result"] == "ConfirmedPlaced"
+    assert rows[0]["Decimal_Odds"] == "2.00"
+    assert rows[0]["Stake_NOK"] == "10"
 
 
 def test_abandon_frees_open_risk(edit, tmp_path, monkeypatch):
@@ -245,6 +249,129 @@ def _run_cli(*args: str) -> subprocess.CompletedProcess[str]:
         encoding="utf-8",
         errors="replace",
     )
+
+
+def test_place_ack_odds_stake_same_pending_row(edit, tmp_path, monkeypatch):
+    """Optional --odds/--stake rewrite cols 3/4 on the same Pending row, then Result."""
+    log = _patch_edit(edit, tmp_path, monkeypatch)
+    _write_log(
+        log,
+        [
+            ["2026-07-28", "Team A vs Team B", "Team A", "2.00", "10", "Pending", ""],
+            ["2026-07-28", "Other vs Side", "Other", "3.00", "12", "Pending", ""],
+        ],
+    )
+    pre = edit.get_row_count()
+    out = edit.place_ack(
+        "2026-07-28", "Team A vs Team B", "Team A", odds=1.35, stake=20
+    )
+    assert out["ok"] is True
+    assert out.get("already") is False
+    assert edit.get_row_count() == pre
+
+    with log.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 2
+    assert rows[0]["Decimal_Odds"] == "1.35"
+    assert rows[0]["Stake_NOK"] == "20"
+    assert rows[0]["Result"] == "ConfirmedPlaced"
+    assert (rows[0].get("P_L_NOK") or "") == ""
+    assert rows[1]["Decimal_Odds"] == "3.00"
+    assert rows[1]["Stake_NOK"] == "12"
+    assert rows[1]["Result"] == "Pending"
+
+    after = edit.compute_bankroll_figures()
+    assert after["pending_risk"] == 32.0  # 20 + 12
+    assert after["pending_count"] == 2
+
+
+def test_place_ack_refuse_non_pending_does_not_overwrite(edit, tmp_path, monkeypatch):
+    log = _patch_edit(edit, tmp_path, monkeypatch)
+    _write_log(
+        log,
+        [
+            ["2026-07-28", "W vs L", "W", "2.00", "10", "Win", "10"],
+            ["2026-07-28", "X vs Y", "X", "1.80", "11", "Loss", "-11"],
+        ],
+    )
+    before = log.read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match="Pending"):
+        edit.place_ack("2026-07-28", "W vs L", "W", odds=1.35, stake=20)
+    with pytest.raises(ValueError, match="Pending"):
+        edit.place_ack("2026-07-28", "X vs Y", "X", odds=1.35, stake=20)
+    assert log.read_text(encoding="utf-8") == before
+
+
+def test_place_ack_stake_below_min_refused(edit, tmp_path, monkeypatch):
+    log = _patch_edit(edit, tmp_path, monkeypatch)
+    _write_log(
+        log,
+        [
+            ["2026-07-28", "Team A vs Team B", "Team A", "2.00", "10", "Pending", ""],
+        ],
+    )
+    before = log.read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match="10"):
+        edit.place_ack("2026-07-28", "Team A vs Team B", "Team A", stake=9)
+    assert log.read_text(encoding="utf-8") == before
+    with log.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert rows[0]["Result"] == "Pending"
+    assert rows[0]["Decimal_Odds"] == "2.00"
+    assert rows[0]["Stake_NOK"] == "10"
+
+
+def test_place_ack_already_confirmed_does_not_rewrite_odds_stake(
+    edit, tmp_path, monkeypatch
+):
+    log = _patch_edit(edit, tmp_path, monkeypatch)
+    _write_log(
+        log,
+        [
+            [
+                "2026-07-28",
+                "Team A vs Team B",
+                "Team A",
+                "2.00",
+                "10",
+                "ConfirmedPlaced",
+                "",
+            ],
+        ],
+    )
+    pre = edit.get_row_count()
+    out = edit.place_ack(
+        "2026-07-28", "Team A vs Team B", "Team A", odds=1.35, stake=20
+    )
+    assert out["ok"] is True
+    assert out.get("already") is True
+    assert edit.get_row_count() == pre
+    with log.open(newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert rows[0]["Result"] == "ConfirmedPlaced"
+    assert rows[0]["Decimal_Odds"] == "2.00"
+    assert rows[0]["Stake_NOK"] == "10"
+
+
+def test_cli_place_ack_help_lists_odds_and_stake():
+    r = _run_cli("place-ack", "--help")
+    assert r.returncode == 0, r.stderr + r.stdout
+    out = r.stdout or ""
+    assert "--odds" in out
+    assert "--stake" in out
+
+
+def test_cli_place_ack_accepts_odds_stake_flags():
+    r = _run_cli(
+        "place-ack", "--ids", "deadbeef0000", "--odds", "1.35", "--stake", "20"
+    )
+    assert r.returncode == 1
+    combined = ((r.stdout or "") + (r.stderr or "")).lower()
+    assert "unrecognized arguments" not in combined
+    assert "traceback" not in combined
+    payload = json.loads(r.stdout)
+    assert payload.get("action") == "place-ack"
+    assert payload.get("ok") is False
 
 
 def test_cli_place_ack_unknown_id_no_traceback():
