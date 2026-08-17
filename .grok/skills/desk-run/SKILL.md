@@ -1,411 +1,330 @@
 ---
 name: desk-run
-description: Primary daily desk orchestrator. Activate on /desk-run, “full run”, “daily desk run”, or when the operator supplies a kick-off window (from/to/live) for settle → learn → can_bet → collect → Stage 1–2 research → auto-log → PLACE_THESE. Requires from, to, live. Never auto-places on Norsk Tipping.
+description: Primary daily desk orchestrator. Activate on /desk-run, “full run”, “daily desk run”, or when the operator supplies a kick-off window (from/to/live) for settle → learn → can_bet → collect → coverage ledger → research → desk-pipeline → auto-log → PLACE_THESE. Requires from, to, live. Never auto-places on Norsk Tipping.
 ---
 
-# Desk-run (primary daily entry)
+# Desk-run (coverage machine + urgent / later waves)
 
 **Single operator day path.** Skills remain the sole pick author. Classic `bet_log.csv` is SSOT. Bridge CLI is helpers only.
 
 **Place mode B:** auto-log Pending + write `outbox/PLACE_THESE.md` + print place-ack checklist. **Never** submit tickets on the NT website/API.
 
-## Phase F — sub-agents + mutation monopoly
+Specs: `docs/superpowers/specs/2026-08-12-coverage-machine-pipeline-design.md`, `docs/superpowers/specs/2026-08-12-urgent-later-waves-design.md`, `docs/superpowers/specs/2026-08-13-desk-run-u-clock-speed-design.md`, `docs/superpowers/specs/2026-08-17-desk-run-audit-before-seats-design.md`
 
-| Stage | Owner | Side-effects |
-|-------|--------|--------------|
-| 0a–0c | **settle-learn** | settle + learn= table; edges only if `may_update_edges` |
-| 0d | orchestrator | `assert-can-bet`; halt if exit 1 |
-| 1 collect | **collect** | `run_nt.py collect`; empty → fail closed |
-| 2 stage1 | **stage1-scan** | shortlist 8–15; **board quality gate** |
-| 3 research | **research-seat** × **N ≤ 4** (parallel) | **none** on ledger — see `research-seat.md` |
-| 4 portfolio | **portfolio** | proposal only; **no** append |
-| 5–7 | **mutator** only | `append_pending` + refresh + PLACE_THESE — see `mutator.md` |
-| 8 reply | orchestrator | operator sections |
+## Constitution (operating law)
 
-**Mutation monopoly (hard):** research-seat and portfolio **must not** call `append_pending`, place-ack, abandon, or settle. Only the mutator step may append Pending after portfolio.
+1. **The file is the job.** Every this-run collection event gets a place-or-reject row on the coverage ledger.
+2. **Wave-2 finishes unread events in the current band**, not a ticket quota. It does **not** fire because `n_logged < 3`, remaining risk, or `rich_board`.
+3. **0 pipeline survivors after a complete pass → one automated re-scan.** Still 0 → `full_coverage_empty` (legal, not celebrated).
+4. **Every family stays eligible.** Thin products need more automated evidence, not a ban. ExactSets / corners / 1H compete when the floor is met.
+5. **Same bar in a heater and a fade.** Recent family ROI does not raise, lower, or freeze anything.
+6. **Auto-log stays.** Pipeline filters. Operator drops a bad seat after `PLACE_THESE` (`abandon` / do not place). No extra yes-gate.
+7. **2–6 is a Stage 8 report, not a trigger.** One honest ticket after a finished file is a finished run.
+8. **Clock is law.** Operator starts **15–20 min before first kick-off**. **Wave U** (urgent) hard **5 / ~7 min from collect**. **Wave L** (later) soft **8 / 12 min from L start** (after U PLACE_THESE is in chat) — not leftover time from collect. Two mutator pulses. A slip that arrives after urgent games have started is a process miss.
 
-**Board quality gate:** after stage1 shortlist, evaluate with `nt_bridge.board_quality.assess_board(events, shortlist)`. If `action=rebuild_shortlist`, rebuild across market families (not 2× HUB-only when diversifying markets exist). Optional re-collect once if board thin.
+`quality_mode.json` **enabled** means: coverage ledger + these floors are ON. It does **not** mean any family is illegal.
 
-## Exploration mandate (learning-first while sample is early)
+## Time budget (urgent / later waves — 2026-08-13)
 
-**Standing rule** until operator turns it off or desk leaves pure exploration (e.g. settled ≫ 40 and operator says “core only”). Goal: build samples on **zero / thin** market families and sports — not only re-run HUB / ML / BTTS / O2.5.
+Two **independent** clocks. Print `elapsed_u=` (from collect) and `elapsed_l=` (**from L start**, not collect) in Stage 8.
 
-### Definitions
+Collect **once**. Then two research+log pulses.
 
-| Bucket | Criterion (count = classic `bet_log.csv` rows, any Result) |
-|--------|-----------------------------------------------------------|
-| **zero-history** | family or sport **n = 0** |
-| **thin** | **n &lt; 3** |
-| **familiar** | **n ≥ 3** on that family (HUB, ML, BTTS, TOTALS/O2.5, GamesTotal once n≥3, etc.) |
+| Pulse | Clock starts | Target | Stop |
+|-------|--------------|--------|------|
+| Collect + coverage + ledger INIT | collect | 45s | 90s |
+| Stage 1c `machine_board` (optional) | after INIT | **2s** | **5s abort** |
+| **Wave U** (urgent only) | collect | **5 min** | **~7 min** hard |
+| **Wave L** (later only) | **L start** (after U PLACE_THESE is in the operator chat) | **8 min** | **12 min** soft |
+| Wave-2 inside U | U clock | if time remains | 2 min |
+| Wave-2 / re-scan inside L | L clock | only if **≥2 min** remain on L 12-min clock | 2 min |
+| Pipeline + pack + mutator | that wave | 45s per pulse | 60s |
 
-**Family labels (examples):** HUB · ML · BTTS · TOTALS/O2.5 · DNB · HC · GamesTotal · BB_ML · BB_TOTALS · Runline · PLAYER_PROP · CORNERS · CARDS · MAP_HC · MAP_TOTALS · CS · SnookerML · LoLML · set markets · win-to-nil · other named exotic.
+**N per wave:** `N = min(n_research_seats(n_band), 4)`. Do **not** spawn 5–8 seats. If `n_urgent=0`, skip Wave U seats, go Wave L.
 
-### Selection law (restored — overrides accidental “no-bet” culture)
+**Wave U seat order:** live (KO ≤5 min ago) first, then soonest prematch KO.
 
-**Sources are law for evidence; selection law is the original playbook + protocol.**
+**Skip Wave L if any of:** no later events · remaining risk <10 · phase max already full from U (1B: **4**) · hold/dry after U. Check `python -m nt_bridge.coverage_ledger --status --ledger PATH --remaining-risk N`.
 
-| Law | Binding rule |
-|-----|----------------|
-| **Web role** | Internet = **form / H2H / injuries / motivation / sources=**. **Not** a veto that rules out NT prices just because DK/Pinnacle/US books are longer. |
-| **Place bar (core)** | After honest Stage 2: **EV &gt; 0** (`p_model × odds − 1 &gt; 0`) and stake ≥ **10 NOK**. Stage 1 rough flag ≈ **prob×odds &gt; 1.05** (~+5%+); do not invent a **+4% hard floor** that empties the slip. |
-| **Explore / thin (n&lt;3)** | May place at **EV ≥ +0.02** with sources (or strong narrative + `NO_WEB=`). Prefer learning volume over empty “perfect” seats. |
-| **Volume (protocol)** | Mixed board + risk room: aim **2–6 quality bets**. **Overly conservative** (0–1 seats when several +EV candidates exist) is a **process miss**, not success. |
-| **Empty slip** | OK only when **no** honest +EV after full shortlist research — not when seats were killed by sharp-price comparison. |
-| **p_model** | Honest estimate from research. **No invent.** Other-book prices may inform range; they do not hard-kill. |
-| **Structure balance** | **No dog+HC autopilot.** Favourites, mid-odds ML/HUB, totals, BTTS are first-class. Underdog handicaps only when research supports cover — not as the default shape of every seat. |
-| **Research seats hard** | Orchestrator **must spawn** research-seat subagents (N=2–4 when shortlist ≥4). **Orchestrator-only “I researched myself” without seats = process miss → do not auto-log.** |
-| **Sources quality** | Match-specific URLs only (or honest `NO_WEB=`). Homepage roots are invalid as sole evidence. |
+**Stale at INIT:** KO **>5 min ago** (Europe/Oslo) → ledger auto-closes `untradable`. No research. `live=yes` still **collects** live; it does **not** mean place into a 51st-minute game.
 
-Reference: `nt-betting-tracker/playbook.md` Stage 1/2; `docs/robust_betting_protocol_v2.md` volume (3–6 quality); export zip skills: rough EV `> 1.05`.
+**Do not reopen** Wave U `missing_evidence` in Wave L.
 
-### Stage 1 — mandatory gap table
+**Pass wait (not the same for U and L):**
 
-After collect, **before** shortlist finalization:
+| Wave | Seat writes JSON | Parent waits at most | Then |
+|------|------------------|----------------------|------|
+| **U** | **3:00** | **4 min — APPLY at T+4:00 even if seats are still running. Do not wait for a late “good” file.** | APPLY whatever exists |
+| **L** | **8:00** | **8 min** target · **12 min** hard | APPLY whatever exists |
 
-1. Count n by **market family** and by **sport** from `nt-betting-tracker/bet_log.csv` (use Notes `cat=` when present).  
-2. Print a **gap table** in chat (and note in `DESK_RUN_*.md`): family/sport | n | on board this run?  
-3. Build shortlist so **≥ half** of seats (or ≥ 4 when shortlist ≥ 8) are **zero/thin** families when those markets exist on the dump.  
-4. Never skip scanning: DNB, HC, Games/sets, BB totals, map HC/totals, player props, corners/cards, thin sports (snooker, darts, CS, golf outright only if mid-odds).
+Missing seat file after that wait → orchestrator writes `missing_evidence` for that slice (not another agent). **Do not** apply the U 4-minute wait to L. Later KOs paid for an 8–12 minute dig.
 
-### Stage 2 — research seats
+**Wave-2 / re-scan vs clock:** if the trigger is true but remaining wall time is below the table, **do not spawn**. Close leftover unfinished rows **in this band** as `missing_evidence` and go to pipeline. Time-box close is **not** fail-closed. Fail-closed “skip wave-2 → no mutator” applies only when you had time and skipped anyway.
 
-- Assign **≥1 research seat** explicitly to **explore/thin** candidates when any exist on board.  
-- Tag Notes with `explore=zero|thin` when placing a learning seat.  
-- Familiar-only research is allowed as fill — not as the whole layer when thin options exist.
+**Settle-learn:** if ≥3 matches just settled, orchestrator writes the `learn=` table in **<60s** (no 4-minute seats). Spawn settle-learn seats only when **≤2 matches** and ≥3 min remain before collect.
 
-### Stage 4 — portfolio construction (hard)
+**Seat web:** U = **≤2 P1 pulls per event** (see `research-seat.md` vital pair). L = max 1–2 lookups, deeper ok. Scan quota `min(4, n_mid)` is **board lines**. U seats write at T+3:00. L seats write at T+8:00. Unread events on that seat → `missing_evidence`.
 
-When building the final place set (subject to daily risk / min stake 10):
+**Two mutator pulses:** auto-log after U pipeline and **print PLACE_THESE in chat** before starting L. Then again after L if L ran. Empty L after a real pass = `waveL_empty`, not a failed night if U logged.
 
-1. **Prefer explore:** if any research seat returned placeable with `explore` family (n&lt;3) and EV ≥ explore bar + sources → **include ≥1 such seat** before filling remaining risk with familiar HUB/ML/BTTS/O2.5/GamesTotal.  
-2. **Do not** fill the slip with **2× same familiar family** (e.g. 2× GamesTotal) while a different zero/thin placeable seat was available at EV ≥ explore bar.  
-3. Cap: max **2** per category still applies; for familiar families prefer **≤1** while exploration mandate is on, unless no other placeable exists.  
-4. **Explore fail:** no **honest +EV** zero/thin seat after research → still place **familiar** +EV seats; write `explore_status: fail` only for the novel half, **not** as an excuse for empty slip when familiar +EV exists.  
-5. **Never** invent a novel market not on the odds dump.  
-6. **Never** reject a seat **only** because NT is shorter than another book (note it; place if research EV &gt; 0).
+**Do not** fold Stage 1c into the collect+INIT **45s / 90s** box. **Do not** steal Wave L’s 8 / 12 clock for `machine_board`. 1c is optional, CPU-only, **2s target / 5s hard abort**. Abort = no partial file + `machine_board=aborted`; seats continue. Card audit still stands.
 
-### Stage 8 — reply extras
+## Canonical path (code is law)
 
-Add after Portfolio:
-
-- **Gap table** (or “unchanged from Stage 1”)  
-- **explore_status:** `ok` (logged ≥1 zero/thin) | `fail` (none cleared) | `n/a` (can_bet halt / empty collect)  
-- Which logged seats are `explore=zero|thin` vs familiar
-
-### Phase F hard checklist (do not skip — fail closed)
-
-Before **mutator** / auto-log, the orchestrator **must** have done all of:
-
-1. **Collect honesty** — read CLI banner `--- collect honesty ---` (`n_events_raw_in_window_prematch`, live count, sports outside window). State in Stage 8 reply whether board is window-thin vs collect failure.  
-2. **`assess_board`** — run Python `from nt_bridge.board_quality import assess_board` on structured events + shortlist `cat` tags; if `rebuild_shortlist`, rebuild once; do not mutator on HUB-only slip when diversify markets exist.  
-3. **Research seats** — spawn **≥2 and ≤4** parallel research-seat subagents (task tool; contract in `research-seat.md`) for the shortlist; each seat returns match-specific `sources=` or honest `NO_WEB=`. **If zero research seats ran → do not auto-log** (halt or `--hold` only). State `n_seats_spawned` in Stage 8.  
-4. **Settle-learn seats (Stage 0c)** — if ≥1 newly settled bet: spawn settle-learn seats (`settle-learn-seat.md`), one per bet; **if zero seats when settles>0 → do not collect**. State `n_settle_learn_seats_spawned`.  
-5. **Settlement sources** — every settled row: `result_sources=` or `NO_WEB_RESULT=` from seats.  
-6. **Duplicate open** — `append_pending` refuses `DUPLICATE_OPEN_REFUSED`; never force double-log.  
-7. **Exploration mandate** — Stage 1 gap table; ≥1 zero/thin when available; no 2× familiar while thin unused; `explore_status`.  
-8. **Structure balance** — no all-dog+HC multi-seat slip when other structures clear; Stage 8 structure tags.  
-9. **Fresh odds + learnings** — this-run `collection_path`; learning.json + edges opened; price re-lock at mutator.
-
-**Events:** emit progress via:
-
-```powershell
-python run_nt.py desk-event --stage <start|settle|learn|can_bet|collect|stage1|research|portfolio|auto_log|place_these|done|halt> --status ok|warn|error|skipped [--detail "{...}"] [--halt]
+```
+collect (once; auto rates-prefetch unless --no-rates — audit rides along; do NOT call machine_board from collect)
+  → python -m nt_bridge.board_coverage --collection … --json outbox/board_coverage_<stamp>.json
+  → python -m nt_bridge.coverage_ledger --init --coverage … --out outbox/coverage_ledger_<stamp>.json
+       (urgency on every row; stale closed untradable)
+  → Stage 1c (optional, after INIT, before Wave U seat_pack):
+       python -m nt_bridge.machine_board --collection … --rates outbox/rates_<stamp>.json --coverage outbox/board_coverage_<stamp>.json --out outbox/machine_board_<stamp>.json
+       (--rates / --machine-board / --out default from collection stamp)
+  → Wave U: python -m nt_bridge.seat_pack --collection … --band urgent --ledger LEDGER --out-dir outbox/seat_packs_<stamp>_U
+       research-seat × N_u write outbox/research_seat_<ID>_<stamp>_U.json
+       APPLY --wave U --seats-dir outbox --run-id <stamp>
+       desk-pipeline --wave U --seats-dir outbox --run-id <stamp> --ledger PATH
+       pack → auto-log → PLACE_THESE
+  → Skip L? (no later / risk<10 / 1B full / hold|dry)
+  → python -m nt_bridge.coverage_ledger --apply --ledger PATH --wave L
+  → Wave L: python -m nt_bridge.seat_pack --collection … --band later --ledger LEDGER --out-dir outbox/seat_packs_<stamp>_L
+       research-seat × N_l write outbox/research_seat_<ID>_<stamp>_L.json
+       APPLY --wave L --seats-dir outbox --run-id <stamp>
+       desk-pipeline --wave L --seats-dir outbox --run-id <stamp> --ledger PATH
+       pack → auto-log again
 ```
 
-Log path: `data/state/desk_run_events.jsonl`.
+Fail closed (no mutator): empty collect · unassigned after init · `wave2_should_run` and wave-2 skipped · assigned event with no seat row after the last pass · desk-pipeline not run.
 
-**hold / dry:**
+`--no-rates` / prefetch fail / tennis `ok` card without `h2h_n_deduped`: print `audit_miss=`; **do not invent flags**; **do not** add this to the fail-closed list (night still completes). Orchestrator already prints the prefetch trap table (PR2) before seats — 1c is not required for that table. Missing/quarantined `machine_board` → `seat_pack` joins **card** `blocking_by_side` only. No new yes-gate. Never auto-place NT.
 
-| Mode | Research | append_pending | PLACE_THESE |
-|------|----------|----------------|------------|
-| normal | yes | **yes** (mutator) | final + bet_ids |
-| `hold` | yes | **no** `append_pending` | proposed only |
-| `dry=yes` | yes | **no** | proposed only |
+Honest empty (mutator no-ops, empty PLACE_THESE): `coverage_complete` · re-scan done **or** re-scan pool empty · 0 pipeline survivors.
+
+**Mutation monopoly:** only the mutator step may `append_pending`. Research / portfolio never mutate the log.
 
 ## Required arguments
 
 | Arg | Required | Meaning |
 |-----|----------|---------|
-| `from` | **Yes** | Kick-off window start Europe/Oslo (`HH:MM` or `YYYY-MM-DD HH:MM`) |
+| `from` | **Yes** | Kick-off window start Europe/Oslo |
 | `to` | **Yes** | Kick-off window end Europe/Oslo |
-| `live` | **Yes** | `yes` \| `no` |
-| `date` | No | Calendar day for HH:MM window (default: today Europe/Oslo) |
-| `hold` | No | Research + PLACE_THESE only; **no** `append_pending` |
-| `dry` | No | Same as hold for mutator (no append); still emit events |
-| `odds` | No | Path to existing odds dump; skip collect (still after Stage 0) |
+| `live` | **Yes** | `yes` \| `no` — default operator intent is **prematch + live together** |
+| `date` | No | Calendar day for HH:MM (default today Europe/Oslo) |
+| `hold` / `dry` | No | Research + coverage + wave-2 + re-scan still run; mutator does not append |
+| `odds` | No | Existing dump; skip collect (still after Stage 0) |
 
-Example: `/desk-run from=14:00 to=23:00 live=yes`
+Halt if `from`, `to`, or `live` is missing. No silent default window.
 
-**Halt immediately** if `from`, `to`, or `live` is missing. No silent default window.
+Hold / dry / NT closed: coverage + Wave U research + wave-2 still run; mutator does not append. **Skip Wave L** after a hold/dry U pulse.
 
-## Stage order (hard law)
+## Stage 0 — results → settle → learn → can_bet
 
-### 0a — Detect results update
+**Both result files:** `inbox/results.txt` **and** `nt-betting-tracker/inbox/results.txt`. Sync with `nt_bridge.desk_tight.sync_dirty_results` (copy the dirty one onto the other) before settle. Tonight (2026-08-13) the tracker inbox was clean while the root inbox was dirty — settle saw nothing.
 
-- Read `nt-betting-tracker/inbox/results.txt` (also root `inbox/results.txt` junction).
-- Dirty if any non-comment, non-blank body line exists (see `nt_bridge/results_dirty.py` helpers).
-- Freeform multi-line blocks are the **default** user format (also pipe/CSV).
+**Tight?** First KO in the window **<12 min** away (Europe/Oslo) **or** operator said “tight”. Helper: `nt_bridge.desk_tight.is_tight(now, first_ko, operator_tight=…)`.
 
-### 0b — Settle if updates
+### Tight path (KO <12 min)
 
-If dirty:
+0a. Sync dirty results (both paths) → settle first. Never scan new odds while unprocessed results sit.
+0b. `python nt-betting-tracker/scripts/settle_from_results.py --archive` then `python run_nt.py refresh` then `python run_nt.py assert-can-bet`. Target **<45s**.
+0c. **Skip** post-settlement-learning-reviewer and **do not run** `settle-learn-check` before collect.
+0d. `can_bet=false` → STOP (no collect).
+0e. NT hours same as below.
+0f. After the **first** `PLACE_THESE` is printed in operator chat: write `learn=` table + `nt-betting-tracker/rounds/YYYY-MM-DD_settle_learn_<hhmm>.md`. `may_update_edges` only for `process_miss` / `mixed`. Never delay U for that.
 
-```powershell
-python nt-betting-tracker/scripts/settle_from_results.py --archive
-```
+Tight path (KO <12 min): **always run audit** (in 1a, inside collect). Run 1c only if the **5s abort** still leaves U write slack. Do **not** skip audit.
 
-- Open-risk settle set: Result `Pending` **or** `ConfirmedPlaced` (not `Abandoned`).
-- Re-read `bet_log.csv` + `current_bankroll.md`. Confirm open-risk count dropped.
-- **MISS on any result line** → report; default **STOP** before collect.
-- If results clean/empty → note “no settlements” and continue.
+### Plenty of time (≥15 min to first KO)
 
-Then project state:
+0a. Dirty results on **either** inbox path → settle first.
+0b. `python nt-betting-tracker/scripts/settle_from_results.py --archive` then `python run_nt.py refresh`
+0c. **post-settlement-learning-reviewer** + settle-learn seats **one per unique match**. `settle-learn-check --n-settled N --n-matches M --n-seats M` exit 1 → do not collect. Print `learn=` table. If ≥3 matches just settled, orchestrator writes the `learn=` table in **<60s** (no 4-minute seats).
+0d. `python run_nt.py assert-can-bet` — exit 1 → STOP after learning (no collect).
+0e. NT closed ≈ 03:00–07:00 Europe/Oslo. **02:50 ≤ t < 06:00:** settle-only halt (no collect / no mutator) unless operator overrides. **06:00–07:00:** collect+research OK; mutator dry by default.
 
-```powershell
-python run_nt.py refresh
-```
-
-### 0c — Learning D (same turn as settle)
-
-**Always** run **post-settlement-learning-reviewer** in the same turn as any settle batch (not optional, not deferred). Then **nt-learning-reviewer** if edges/tracker change.
-
-#### Hard: settle-learn subagents (operator mandate 2026-08-01)
-
-After any settle batch with **≥1** newly settled bet, **before** Stage 0d:
-
-1. Spawn **settle-learn seats** (see `settle-learn-seat.md`) — **one seat per settled bet** (parallel, N≤6).  
-2. Each seat **must** web-research post-match score/key events vs pre-bet thesis and return `learn=` + `result_sources=` / `NO_WEB_RESULT=`.  
-3. **Fail closed:** if ≥1 settle and **zero** settle-learn seats spawned → do **not** proceed to collect (complete learning first or halt).  
-4. Orchestrator-only `learn=monitor` without seat work is a **process miss**.
-
-#### Required: `learn=` classification table (hard)
-
-After every settle batch (including zero-MISS clean settles), **before** Stage 0d `assert-can-bet`:
-
-1. **Chat** — print a learning table with **one row per settled bet**, each with exactly one `learn=` token (never silent-skip; if no settles this turn, one-line “no settlements — learning N/A”).
-2. **Round file** — the settlement round note under `nt-betting-tracker/rounds/` **must** include the same `learn=` table (Match | Selection | Result | P/L | learn= | edge allowed? | result_sources/NO_WEB_RESULT). Prefer the DESK_RUN learning section shape.
-3. Do **not** proceed to collect / Stage 1 until (1) and (2) are done for that settle batch.
-
-Classify each settled bet with exactly one:
-
-| Token | Meaning | May update `sport_edges_and_filters.md` |
-|-------|---------|----------------------------------------|
-| `learn=process_miss` | Should have been knowable pre-match | **Yes** (additive, sample discipline) |
-| `learn=unforeseeable` | Not fairly knowable / pure variance / late news | **No** |
-| `learn=mixed` | Both | **Only process_miss half** |
-| `learn=monitor` | Unclear / small sample | **No** hard edge |
-
-**Edge gate (hard)** — use `nt_bridge.learning_tags.may_update_edges(learn)`:
-
-```text
-may_update_edges("process_miss") → True  (may propose additive edges)
-may_update_edges("mixed")        → True  (process_miss half only)
-may_update_edges("unforeseeable")→ False
-may_update_edges("monitor")      → False
-may_update_edges(None)           → False
-```
-
-```text
-unforeseeable | monitor → no additive edges from that bet alone
-process_miss            → may propose additive edges
-mixed                   → may propose only process_miss clause
-```
-
-**Hard (when tools work):** post-match verification → every settled row in the learn= table must include `result_sources=https://…|…` **or** `NO_WEB_RESULT=timeout|no_results|offline|user_skip`. Freeform `results.txt` alone is not enough without one of these tokens in the round table.
-
-**Notes path (optional):** prefer the round settlement file for `learn=` audit. If the classic log has an 8th Notes column, you may also append a short `learn=…` token via `settle_bet` additional_note or a Notes helper — **only when clean** (do not bloat Notes; Short Notes Rule). Round file remains the required SSOT for the classification table.
-
-### 0d — can_bet halt
-
-```powershell
-python run_nt.py assert-can-bet
-```
-
-- Exit **0** → continue.
-- Exit **1** (`can_bet` false/missing) → **STOP after learning** (no collect, no new picks). Still deliver Stage 0 + learning + halt reason in the reply.
-
-Print remaining risk / daily cap from the command output (and `data/state/risk.json` if needed).
-
-### 1 — Collect (unless `--odds`) — **fresh SSOT every run**
-
-If `odds` path supplied: use that dump; skip network collect; rebuild structured odds if needed (`scripts/inbox_odds_to_structured.py` / refresh path).
-
-Else:
+## Stage 1 — Collect (this-run SSOT)
 
 ```powershell
 python run_nt.py collect --from <from> --to <to> --live <yes|no> [--date YYYY-MM-DD]
 ```
 
-- Empty board / non-zero exit → **fail closed**; do **not** invent a board.
-- Expect dump under `nt-betting-tracker/inbox/odds/current_odds_*.txt` with `Sport:`, `Kick-off:`, `Event:`.
-- Structured: `data/odds/latest.json`, `artifacts/odds_structured.json`.
+Empty / non-zero exit → fail closed. `--odds` skips network collect. Mutator re-locks prices from **this** collection only.
 
-**Odds SSOT hard law (operator mandate 2026-08-01):**
+`collect` already calls `rates-prefetch` unless `--no-rates`. Card audit rides along in 1a. **Do not** call `machine_board` from collect.
 
-1. **This-run collect** (or explicit `--odds` path printed in Stage 8) is the **only** price SSOT for Stage 1–5.  
-2. **Forbidden:** reusing a previous session’s collection / shortlist / PLACE_THESE prices.  
-3. **Pre-mutator price lock:** immediately before each `append_pending`, re-read the **current** collection JSON (or dump) and use **exact market string + odds** still on that board. If line moved or missing → re-research or drop.  
-4. Stage 8 must print `collection_path=` / dump path used.
-
-### 2 — Stage 1 rough EV scan
-
-- Parse every market in the dump (`nt-betting-workflow` Stage 1).
-- **Learning input (hard):** load `data/state/learning.json` gap/mults + `nt-betting-tracker/sport_edges_and_filters.md` (or docs twin) and print a **1-line “learnings applied”** note (which edges/mults informed shortlist). Thin n → note “mults locked ×1.0”.  
-- **Exploration:** print **gap table** (family/sport n from `bet_log.csv`); bias shortlist toward **zero/thin** families on this board (see **Exploration mandate**).  
-- Flag rough positive EV (prob × odds > 1.05+) or misprices.
-- Shortlist **8–15** candidates with rough EV + why. Never skip a major market category **or** zero/thin families present on the dump.
-- **Market identity hard:** distinguish **DNB** (`Uavgjort tilbakebetales`) vs **Dobbelsjanse** vs **HUB** vs **HC** — never log one market with another’s odds (e.g. DNB Start @3.90 ≠ Dobbelsjanse HU @2.55).
-- **Board quality gate (Phase F):** run `assess_board` on structured events + shortlist (`cat` tags). If `rebuild_shortlist`, force diversify across TOTALS/BTTS/ML/HC/GAMES when those markets exist. If the dump is essentially HUB-only with no diversify markets, re-collect once or accept thin board honestly — **do not** invent non-board markets. Never silently ship 2× HUB football when other sports/markets are on the board.
-- Web sources are **evidence**, not a reason to shrink the portfolio to fewer market types.
-- Emit: `desk-event --stage stage1 --status ok|warn`.
-
-### 3 — Stage 2 deep research + live web (**research-seat** × N≤4)
-
-- **Hard:** Spawn parallel **research-seat** subagents via the task/spawn tool (see `research-seat.md`); **N = min(4, max(2, ceil(shortlist/4)))** when shortlist ≥ 4. Cap **N ≤ 4**.
-- **Fail closed:** If **zero** research-seat agents were actually spawned this turn → **do not auto-log** (halt or hold only). Orchestrator solo skim is **not** Stage 2.
-- **Pass into every seat:** path to **this-run** collection JSON; excerpts from `learning.json` (sport/market mults + n) and `sport_edges_and_filters.md` for assigned sports; forbid homepage sources.
-- **≥1 seat** must cover **explore/thin** candidates when any exist on the board.
-- **≥1 seat** must explicitly evaluate **fav / mid ML-HUB / totals / BTTS / DNB** candidates (not only dog+HC).
-- Invoke **betting-value-calculator** for EV/stakes (orchestrator or seat).
-- Best-effort live web per shortlisted seat — **match-specific** pages.
-- Before mutator, every candidate Notes string **must** append either:
-  - `sources=https://…|https://…` — pipe-separated absolute **match-level** https URLs, **or**
-  - `NO_WEB=timeout|no_results|offline|user_skip`
-- **Invalid sources:** bare domain homes (`https://www.hltv.org/`, `https://lol.fandom.com/`, `https://www.mlb.com/`) as the only evidence.
-- Explore seats: also tag `explore=zero|thin` and `cat=` family name.
-- If both tokens appear, prefer `sources=`.
-- Prefer **drop seat** over log without a sources token **or** `NO_WEB=` (web is evidence, not a hard block).
-- Hard filters: max **2** per category; ≥ **2** sports/types when slip size ≥2 **and** risk allows ≥2; stake **≥ 10 NOK**; phase band + daily/portfolio caps; no doubles in 1A.
-- **Do not** use sharp-book comparison as hard reject.
-- **Research seats never append Pending.**
-- Emit: `desk-event --stage research --status ok` with detail including `n_seats_spawned`.
-
-### 4 — Portfolio
-
-- Final place set only: min stake 10 NOK, diversification, daily/phase caps from `config.yaml` + `current_bankroll.md` / `risk.json`.
-- **Exploration portfolio law:** ≥1 zero/thin seat when research cleared one at explore EV bar; do not 2× familiar family while another thin placeable is unused; on empty novel set → `explore_status: fail` (still may place familiar edges).
-- **Anti dog+HC slip:** if slip size ≥ 3 and **every** placeable is underdog+handicap (map/frame/runline dog), **rebuild** — require at least one non-dog-HC seat when such a placeable exists on the research outputs (fav ML/HUB, total, BTTS, even money).
-- Skills sole author — never invent Pending rows outside this research path.
-- Portfolio agent: **proposal only** (no append).
-- Emit: `desk-event --stage portfolio --status ok`.
-
-### 5 — Auto-log via **mutator** (unless `--hold` / dry)
-
-**Do not wait for “Confirm A”.** After Stage 2 portfolio is ready, mutator appends immediately unless `hold` / `dry` / user said do not log. See `mutator.md`.
-
-**Learning mults (when n≥10 stable in `data/state/learning.json`):** mutator applies `nt_bridge.learning_mults.suggest_stake_nok` using sport/market/band `stake_mult` (clamp phase 10–12 NOK). Tag Notes with `learn_stake=` / `learn_mult_*`. Thin buckets stay ×1.0 → stake 10.
+## Stage 1b — Board coverage + ledger INIT
 
 ```powershell
-python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending <match_kickoff_date> <match> <selection> <odds> <stake> "p_model=…; EV=…; sources=https://…|…"
+python -m nt_bridge.board_coverage --collection <collection_*.json> --out outbox/board_coverage_<stamp>.md --json outbox/board_coverage_<stamp>.json
+python -m nt_bridge.coverage_ledger --init --coverage outbox/board_coverage_<stamp>.json --out outbox/coverage_ledger_<stamp>.json
 ```
 
-- **Date** = Kick-off calendar day from odds (script resolves when possible), **not** session “today”.
-- One `append_pending` per seat; Result=`Pending`.
-- **Price lock:** odds and selection strings **must** match this-run collection; re-verify immediately before each append.
-- Round notes → `nt-betting-tracker/rounds/YYYY-MM-DD_*.md`.
-- If `--hold` / `dry`: write PLACE_THESE / DESK_RUN with proposed portfolio only; **no** append.
+- Parse **ALL** events (not angle-hunt). Mid-band 1.45–2.80 is inventory, not a product ban.
+- After init: **0 unassigned**; every row has `seat_id` (stale `"-"`, later deferred `"L"`). Any unassigned → fail closed.
+- Print `n_urgent` / `n_later` / `n_stale`. Stale is already closed.
+- `N_u = min(n_research_seats(n_urgent), 4)`. Football on the **urgent** slice still gets a seat.
+- `rich_board` is **display only** — not a fill or wave-2 trigger.
+- Print gap table (family/sport n from `bet_log.csv`) for learning context. It does **not** force a thin-family quota.
 
-### 6 — Refresh Lumina projection
+`assess_board`: rebuild a HUB-only shortlist when other families exist. Do not invent non-board markets.
+
+## Stage 1c — optional `machine_board` (after INIT, before Wave U `seat_pack`)
 
 ```powershell
+python -m nt_bridge.machine_board --collection <collection_*.json> --rates outbox/rates_<stamp>.json --coverage outbox/board_coverage_<stamp>.json --out outbox/machine_board_<stamp>.json
+```
+
+`--rates` / `--machine-board` / `--out` default from the collection stamp. Target **2s**, hard abort **5s**. On abort or exception: do not write a partial file; print `machine_board=aborted`; continue. No HTTP. Optional trap artifact — G1–G7 do **not** depend on it. `ev_machine` is never seat `p_model`.
+
+## Stage 2 — Research seats
+
+Spawn **N** research-seat subagents (`research-seat.md`) **per wave**. Wave U seats see **only urgent**. Wave L seats see **only later**. **Zero seats spawned in a wave that has events → no auto-log for that wave.** If both bands are empty (all stale), empty PLACE_THESE.
+
+Each seat gets: this-run collection path · **band** (`urgent`|`later`) · coverage slice · `event_key` list · mid-band inventory (`seat_pack --band …`) · learning.json + edges for assigned sports.
+
+Every assigned event: a **reject/place row** with `event_key` and a **closed** reason (or a placeable). Silence leaves the event `assigned` (unfinished).
+
+Closed `reject_reason`: `no_mid_band` · `no_honest_ev` · `missing_evidence` · `untradable` · `already_open` · `not_packed` · `invalid_row`. Any other string or a missing reason = unfinished.
+
+Place bar: **EV > 0** (`p_model × odds − 1`) for **every** family after floors. Match-path `sources=` or honest `NO_WEB=`. No TODAY DISCIPLINE floor hike. No explore-0.02 hunting license.
+
+Floors (family stays legal if it fails):
+
+| Who | Must have |
+|-----|-----------|
+| Every placeable | match, selection, odds, `p0`, `p_model`, `EV`, `cat` · sources/`NO_WEB=` · EV > 0 |
+| Football goals | λ or xG; `cannot_estimate` / `prior_only` → not placeable; P1 host when rates claimed |
+| ExactSets | ≥1 numeric 3-set / hold-serve / H2H-BO3 field **and n≥5**. Blog-only = `missing_evidence` |
+| Corners / cards / 1H totals | team rate or period-goal numbers |
+| MLB / WNBA totals | starter or pace/total number |
+| HUB / ML (any sport) | universal bar **plus** tennis line-side audit flags (`favorite_vs_h2h_dog` / `h2h_vs_form_conflict`) |
+
+Football seat when FB is on the dump (prematch and/or live). Specialty seat when specialty markets exist. Structure-balance seat always. **No dog+HC autopilot.**
+
+Seats never append. Apply:
+
+```powershell
+python -m nt_bridge.coverage_ledger --apply --ledger outbox/coverage_ledger_<stamp>.json --seats-dir outbox --run-id <stamp> --wave U
+python -m nt_bridge.coverage_ledger --status --ledger outbox/coverage_ledger_<stamp>.json
+```
+
+Seats write `outbox/research_seat_<ID>_<stamp>_U.json` (Wave L: `_L.json`). Do **not** reuse untagged `_<stamp>.json` across pulses.
+
+## Stage 3b — Wave-2 (finish the file)
+
+**Fires** only if `--status` says `wave2_should_run` **inside the current band** (`wave=U` or `wave=L`):
+
+- an event **in this band** is `unassigned` or `assigned` without a row, **or**
+- a sport **in this band** has zero finished rows, **or**
+- a row in this band is `invalid_row`
+
+**Does not fire** because `n_logged < 3`, remaining daily risk, or `rich_board`. Does **not** pull later events into Wave U, or U `missing_evidence` into Wave L.
+
+Spawn **2–4** new seats (hard max 8, not exceeding unfinished-in-band) on **only unfinished events in this band**. Max **one** wave-2 **per wave**. APPLY again.
+
+**Fail closed:** trigger true, **≥120s remain**, and wave-2 skipped → **no mutator**.  
+If **<120s remain:** do not spawn; close unfinished as `missing_evidence`; continue to pipeline.
+
+## Stage 4 — desk-pipeline (only seat → ticket path)
+
+```powershell
+python run_nt.py desk-pipeline --seats-dir outbox --run-id <stamp> --wave U --ledger outbox/coverage_ledger_<stamp>.json
+```
+
+Wave L: `--apply --wave L` (no seats) **before** L research, then `--wave L` on APPLY and desk-pipeline.
+
+Floors + honest-EV rank. **Not** `SUSPENDED_FAMILIES` as a hard zero. **Not** `enforce_core_share` as a reject. **Not** `EV × data_quality × maturity × (1 − repetition)` as a kill. **Not** learning `action=ban` on this path.
+
+Match-sim stays advisory and **fail-closed on `prior_only` football goals**.
+
+Then `--status --n-survivors <n>`. If `rescan_should_run` **and time remains** (U clock, or **≥2 min** on L soft clock):
+
+- Pool **in:** `missing_evidence`; `invalid_row`; `no_mid_band` only if the event still has other listed markets.
+- Pool **out:** finished `no_honest_ev` (p_model + p0 + sources/`NO_WEB=`); `untradable`; `already_open`; `not_packed`.
+- Rank pool by **board facts** (data-rich sport, `n_mid_band`, core families), not seat EV. Up to **12** events, **2–3** seats. **Once.**
+- APPLY + desk-pipeline again.
+
+Wave-3 does not exist. Ticket count never retriggers wave-2 or re-scan.
+
+## Stage 5–7 — Pack + mutator + PLACE_THESE
+
+Walk pipeline survivors in honest-EV order. Take if: exact market+odds still on this-run collection · not `DUPLICATE_OPEN` / not a third open seat on the match · remaining daily risk ≥ 10 · phase max-per-round not full (1B: 4) · stake in phase band (10–15). Learning mults stay **×1.0** until tags parse on real leaves.
+
+When the **next two** candidates are within **0.03 EV**, prefer a different `cat=` or sport. Shape gates that stay: no all-dog+HC slip when another structure cleared; homepage-only `sources=` refused.
+
+Skipped survivors → ledger `rejected` / `not_packed` (finished; out of re-scan). Packed → `placed` (or would-have-appended on hold/dry).
+
+**Auto-log immediately after each wave’s pipeline** unless `hold` / `dry` / NT closed / user said do not log. No Confirm-A. Wave U writes `PLACE_THESE` first; Wave L appends a second pulse if it ran.
+
+```powershell
+python nt-betting-tracker/scripts/safe_bet_log_edit.py append_pending …
 python run_nt.py refresh
 ```
 
-Rebuilds `data/bets.csv` + `data/state/*` from classic SSOT. Operator may Refresh Data in LuminaNT.
+Write `outbox/PLACE_THESE.md` + `outbox/DESK_RUN_YYYY-MM-DD.md`. Print place-ack ids.
 
-### 7 — PLACE_THESE + place-ack checklist
+0 survivors after coverage + re-scan → `full_coverage_empty` · empty PLACE_THESE · do not invent.
 
-Write (overwrite each run):
+## Stage 8 — required fields
 
-| Artifact | Path |
-|----------|------|
-| Place sheet | `outbox/PLACE_THESE.md` |
-| Run checklist | `outbox/DESK_RUN_YYYY-MM-DD.md` (session calendar day Europe/Oslo) |
+`elapsed_u=` · `elapsed_l=` · `n_urgent=` · `n_later=` · `n_stale=` · `wave=` · `waveL_empty=yes|no` · `wave_l_skip_reason=` · `coverage_complete` · `n_unfinished` · `wave2` · `rescan` · `n_survivors` · `n_logged` · `full_coverage_empty=yes|no` · reject-reason histogram · `collection_path=` · `n_h2h_inflated=` · `n_fav_vs_h2h_dog=` · `audit_miss=` · `machine_board=ok|missing|aborted` · `machine_board_ms=`
 
-**Templates (copy structure from each run):**
+Also: Stage 0 / learning / can_bet / NT hours / n_seats_spawned / football seat ran? / sources confirm / place-ack line.
 
-- `docs/templates/PLACE_THESE_TEMPLATE.md` → fill → `outbox/PLACE_THESE.md`
-- `docs/templates/DESK_RUN_TEMPLATE.md` → fill → `outbox/DESK_RUN_YYYY-MM-DD.md`
+## Phase G (unchanged)
 
-#### PLACE_THESE content
+Max **2** open seats per match · dog+HC share check before append · homepage `sources=` refused · settle-learn one seat per match · min stake **10** · phase 1B band · daily cap · Date = kick-off calendar day.
 
-- Header: place on NT **manually**, then place-ack command.
-- Table: Match | Selection | Odds | Stake | EV | Grade | bet_id (or row key) | Notes tokens.
-- Empty portfolio: explicit NO BETS row (do not invent).
-
-#### Place-ack checklist (always print in chat + DESK_RUN)
-
-After operator places on Oddsen:
-
-```text
-python run_nt.py place-ack --ids <id>[,<id>…]
+```powershell
+python run_nt.py portfolio-check --seats-json …
+python run_nt.py settle-learn-check --n-settled N --n-matches M --n-seats M
 ```
 
-Include every newly logged Pending `bet_id` (from sync / ledger / PLACE_THESE table). If hold / no log: print proposed table only and omit live place-ack ids (or note “not logged — no place-ack yet”).
+## Ban: post-loss EV floor bumps
 
-Abandon path (not placed):
-
-```text
-python run_nt.py abandon --ids <id> --reason not_placed
-```
-
-### 8 — Operator reply (mandatory sections)
-
-End every desk-run turn with:
-
-1. **Args** — from / to / live / date / hold / dry / odds  
-2. **Stage 0** — settled count (or none); MISS if any  
-3. **Learning D** — `learn=` table + **n_settle_learn_seats_spawned**; edge proposals only if `may_update_edges` else “none”  
-4. **can_bet** — true/false + remaining risk; halt reason if stopped  
-5. **Collect meta** — n_events, **collection_path / dump path (this-run SSOT)**; or “skipped (halt)”  
-6. **Learnings applied** — one line: learning.json mults + edges consulted  
-7. **Portfolio** — table + bet_ids (or hold / empty); structure tags; mark `explore=` seats  
-8. **Exploration** — gap table + `explore_status` + **n_seats_spawned**  
-9. **Sources** — confirm each logged seat has match-level `sources=` or `NO_WEB=`  
-10. **Next** — place-ack command line with ids  
-
-If halted early (MISS / can_bet / empty collect): still print learning + halt reason; skip collect/research/log.
-
-## Sources rules (summary)
-
-| Phase | Required token |
-|-------|----------------|
-| Stage 2 place | `sources=` **or** `NO_WEB=` before auto-log |
-| Stage 0 results | `result_sources=` **or** `NO_WEB_RESULT=` best-effort |
-| Learning | `learn=process_miss\|unforeseeable\|mixed\|monitor` per settled bet |
-
-Auto-log does **not** skip Stage 2 web or sources tokens.
+**Forbidden:** TODAY DISCIPLINE / “prefer ≥0.04 today” / any informal floor above **EV > 0**. Re-estimate `p_model` from match facts only.
 
 ## Anti-patterns (never)
 
-- Invent odds board when collect empty or failed  
-- Wait for “Confirm A” before `append_pending` (unless `--hold` / user hold)  
-- Auto-place or browser/API submit on Norsk Tipping  
-- Silent default collect window  
-- Skip learning print after settle  
-- Update edges from `unforeseeable` / `monitor` alone  
-- Hand-edit `data/bets.csv` as primary (refresh from classic)  
-- Ops Recommend inventing Pending rows  
-- **Skip Stage 1 gap table** while exploration mandate is on  
-- **Fill slip with 2× familiar family** (e.g. 2× GamesTotal / HUB) while a different zero/thin placeable seat cleared EV bar  
-- **Silent familiar-only portfolio** when novel markets existed — must set `explore_status: fail` with reason if none cleared  
-- **Skip research-seat spawn** and auto-log from orchestrator-only skim  
-- **Skip settle-learn seats** after settles and invent `learn=` without post-match research  
-- **Dog+HC autopilot** — multi-seat slip of only underdog handicaps when other structures cleared research  
-- **Fake sources** — homepage-only URLs dressed up as Stage 2 evidence  
-- **Stale odds** — prices from a prior collect/session not re-locked this run  
-- **Market confusion** — DNB vs Dobbelsjanse vs HUB vs HC mixed up (wrong odds on wrong market)  
-- **Ignore learnings** — never open `learning.json` / `sport_edges_and_filters.md` on shortlist
+- Invent a board when collect is empty
+- Wait for Confirm A before `append_pending` (unless hold)
+- Auto-place on Norsk Tipping
+- Skip ledger INIT or leave `unassigned` after init
+- Wave-2 because `n_logged < 3` / remaining risk / `rich_board`
+- Skip wave-2 when `wave2_should_run` **and ≥120s remain**
+- Skip the one re-scan when `rescan_should_run` **and ≥90s remain**
+- Let Wave U exceed **~7 min** from collect
+- Cut Wave L to the U 4-minute seat wait, or start the L clock at collect (L is **8 / 12 from L start**)
+- Keep Wave L past the **12 min** soft stop **from L start**
+- Wait more than **4 minutes** for **Wave U** seats (L wait is **8 / 12**)
+- Wait past U **T+4:00** for a late seat file (APPLY what exists; ignore late JSON)
+- Place a ticket whose kick-off was **>5 min ago** (stale — already closed at INIT)
+- Spawn 5–8 research seats in one wave
+- Reopen Wave U `missing_evidence` in Wave L
+- Pack later events into a Wave U seat (`seat_pack --band urgent` only)
+- Treat empty slip as process success (legal only as `full_coverage_empty`)
+- Park ExactSets / corners / 1H / thin families
+- Apply learning `ban` or core-share reject on desk-pipeline
+- TODAY DISCIPLINE EV floor
+- Homepage-only `sources=`
+- Skip football seat when Football is on the dump
+- Treat `live=yes` as live-only
+- Mutate the log from a research seat
+- Stale odds from a prior collect
+- Expand collect+INIT **45s / 90s** to include Stage 1c
+- Steal Wave L clock for `machine_board`
+- Call `machine_board` from collect
+- Invent `audit_miss` flags or fail-close the night on `--no-rates` / missing 1c
+- Treat `ev_machine` / machine +EV as tickets / extra yes-gate
 
-## Related skills
+## Related
 
-| Skill | Role under desk-run |
-|-------|---------------------|
-| `nt-betting-workflow` | Stage 1–2 narrative detail (sub-steps) |
+| Skill / doc | Role |
+|-------------|------|
+| `research-seat.md` | Seat contract + closed reject table |
+| `mutator.md` | append_pending monopoly |
+| `docs/QUALITY_MODE.md` | Floors, not parks |
+| `nt-betting-workflow` | Partial days; full day with window → this skill |
 | `betting-value-calculator` | EV / stakes |
-| `nt-bet-log-manager` | append_pending / settle discipline |
-| `nt-bankroll-tracker` | Equity / open risk verify |
-| `post-settlement-learning-reviewer` | Stage 0c same-turn learning |
-| `nt-learning-reviewer` | Edge tracker when process_miss allows |
+| `post-settlement-learning-reviewer` | Stage 0c |
 
-For partial days (settle-only, research-only), you may use `nt-betting-workflow` alone — but **full day with window** → this skill.
+Events: `python run_nt.py desk-event --stage … --status ok|warn|error|skipped`
