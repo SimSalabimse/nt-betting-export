@@ -106,11 +106,7 @@ def h2h_empirical_over(
 
 def merge_h2h(existing: Any, incoming: Any, *, sport: str = "") -> dict[str, Any]:
     """Union H2H rows then sport-split dedupe. Never prefer raw list length."""
-    from nt_bridge.h2h_audit import (
-        collect_match_rows,
-        dedupe_h2h_matches,
-        rebuild_gf_lists,
-    )
+    from nt_bridge.h2h_audit import collect_match_rows, dedupe_h2h_matches
 
     a = dict(existing) if isinstance(existing, dict) else {}
     b = dict(incoming) if isinstance(incoming, dict) else {}
@@ -144,29 +140,22 @@ def merge_h2h(existing: Any, incoming: Any, *, sport: str = "") -> dict[str, Any
                 vals.append(n)
         return vals
 
+    # Oriented provider lists only — no listed-home rebuild without team names.
     prior_h, prior_a = _gf(a, "home_gf"), _gf(a, "away_gf")
     inc_h, inc_a = _gf(b, "home_gf"), _gf(b, "away_gf")
     if len(inc_h) > len(prior_h):
         prior_h = inc_h
     if len(inc_a) > len(prior_a):
         prior_a = inc_a
+    if prior_h:
+        out["home_gf"] = prior_h
+    if prior_a:
+        out["away_gf"] = prior_a
 
     union = collect_match_rows(a) + collect_match_rows(b)
     unique = dedupe_h2h_matches(union, sport) if union else []
-    tennis = "tennis" in (sport or "").lower()
 
     if unique:
-        rebuilt_h, rebuilt_a = rebuild_gf_lists(unique, "", "")
-        if tennis:
-            out["home_gf"] = rebuilt_h or prior_h
-            out["away_gf"] = rebuilt_a or prior_a
-        else:
-            out["home_gf"] = (
-                prior_h if len(prior_h) > len(rebuilt_h) else (rebuilt_h or prior_h)
-            )
-            out["away_gf"] = (
-                prior_a if len(prior_a) > len(rebuilt_a) else (rebuilt_a or prior_a)
-            )
         out["matches"] = unique
         if isinstance(a.get("h2h"), list) or isinstance(b.get("h2h"), list):
             out["h2h"] = unique
@@ -176,10 +165,6 @@ def merge_h2h(existing: Any, incoming: Any, *, sport: str = "") -> dict[str, Any
         out["h2h_n"] = len(unique)
         out["inflated"] = len(union) > len(unique)
     else:
-        if prior_h:
-            out["home_gf"] = prior_h
-        if prior_a:
-            out["away_gf"] = prior_a
         n_gf = max(len(prior_h), len(prior_a))
         if n_gf:
             out["played"] = n_gf
@@ -188,6 +173,12 @@ def merge_h2h(existing: Any, incoming: Any, *, sport: str = "") -> dict[str, Any
             if max(pa, pb):
                 out["played"] = max(pa, pb)
 
-    if out.get("wins") in (None, "", []) and b.get("wins") not in (None, "", []):
-        out["wins"] = b["wins"]
+    wins = _as_int(a.get("wins"))
+    if wins is None:
+        wins = _as_int(b.get("wins"))
+    if wins is not None:
+        cap = out.get("played")
+        if cap is not None and wins > int(cap):
+            wins = int(cap)
+        out["wins"] = wins
     return out

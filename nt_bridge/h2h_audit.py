@@ -1,8 +1,4 @@
-"""Sport-split H2H unique-meeting rewrite on rates cards.
-
-Mutates the card SSOT before specialty/football finalize. Does not score
-tennis ML and does not attach line-side blocking flags.
-"""
+"""Sport-split H2H unique-meeting rewrite on rates cards."""
 
 from __future__ import annotations
 

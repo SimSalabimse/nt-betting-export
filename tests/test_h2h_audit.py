@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from nt_bridge.fotmob import _h2h_home_wins
-from nt_bridge.h2h_audit import audit_card, dedupe_h2h_matches
+from nt_bridge.h2h_audit import audit_card, dedupe_h2h_matches, row_date_key
 from nt_bridge.h2h_goals import h2h_never_cleared, merge_h2h
 from nt_bridge.rates_prefetch import derive_flags
 
@@ -64,6 +64,52 @@ def test_fotmob_gf_plus_fs_matches_never_cleared():
     audit_card(card)
     assert card["h2h"]["home_gf"] == [0, 1, 0]
     assert h2h_never_cleared(card, home=True, thresh=2)
+
+
+def test_merge_keeps_fotmob_gf_when_both_have_matches():
+    """Production FotMob writes oriented gf + matches; empty-name rebuild must not win."""
+    fotmob = {
+        "played": 3,
+        "wins": 0,
+        "home_gf": [0, 1, 0],
+        "away_gf": [2, 1, 2],
+        "matches": [
+            {"home": "Lommel", "away": "Charleroi", "score": "0-2", "our": 0, "opp": 2},
+            {"home": "Charleroi", "away": "Lommel", "score": "1-1", "our": 1, "opp": 1},
+            {"home": "Lommel", "away": "Charleroi", "score": "0-3", "our": 0, "opp": 3},
+        ],
+    }
+    flash = {
+        "played": 2,
+        "wins": 0,
+        "home_gf": [0, 1],
+        "matches": [
+            {"home": "Lommel", "away": "Charleroi", "score": "0-2"},
+            {"home": "Charleroi", "away": "Lommel", "score": "1-1"},
+        ],
+    }
+    merged = merge_h2h(fotmob, flash, sport="Football")
+    assert merged["home_gf"] == [0, 1, 0]
+    assert merged["away_gf"] == [2, 1, 2]
+    card = {
+        "sport": "Football",
+        "home": "Lommel",
+        "away": "Charleroi",
+        "h2h": merged,
+    }
+    audit_card(card)
+    assert max(card["h2h"]["home_gf"]) < 2
+    assert h2h_never_cleared(card, home=True, thresh=2)
+
+
+def test_ku_ka_are_not_dates():
+    assert row_date_key({"KU": "1", "KA": "Clay"}) is None
+    assert row_date_key({"KU": 1, "KA": 1}) is None
+    rows = [
+        {"home": "A", "away": "B", "score": "1-1", "KU": "1"},
+        {"home": "A", "away": "B", "score": "1-1", "KU": "1"},
+    ]
+    assert len(dedupe_h2h_matches(rows, "Football")) == 2
 
 
 def test_tennis_undated_reverse_and_dup_two_zero():
