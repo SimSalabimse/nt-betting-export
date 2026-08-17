@@ -533,6 +533,121 @@ def _tennis_rate_sample_ok(pl: dict[str, Any]) -> bool:
     return n is not None and n >= 5
 
 
+_FLAG_RESOLUTION = {
+    "favorite_vs_h2h_dog": "place_h2h_dog",
+    "h2h_vs_form_conflict": "place_leader",
+}
+_LEGAL_PLACE_BASIS = frozenset({"form", "rank", "injury", "live_state"})
+
+
+def _attached_forms(pl: dict[str, Any]) -> tuple[Any, Any]:
+    """Home/away form from attached card fields only."""
+    fh, fa = pl.get("form_home"), pl.get("form_away")
+    if fh not in (None, "", []) or fa not in (None, "", []):
+        return fh, fa
+    fl = pl.get("form_last_5")
+    if isinstance(fl, dict):
+        return fl.get("home"), fl.get("away")
+    return None, None
+
+
+def _form_for_name(pl: dict[str, Any], who: Any) -> Any:
+    if not who:
+        return None
+    from nt_bridge.h2h_audit import selection_is
+
+    home = str(pl.get("home") or "")
+    away = str(pl.get("away") or "")
+    fh, fa = _attached_forms(pl)
+    probe = {"home": home, "away": away}
+    if home and selection_is({**probe, "selection": home}, who):
+        return fh
+    if away and selection_is({**probe, "selection": away}, who):
+        return fa
+    return None
+
+
+def _card_ranks(pl: dict[str, Any]) -> tuple[Any, Any] | None:
+    """Ranks only from attached card nests — ignore seat rank_home."""
+    for nest in (pl.get("rates"), pl.get("card"), pl.get("evidence")):
+        if not isinstance(nest, dict):
+            continue
+        rh, ra = nest.get("rank_home"), nest.get("rank_away")
+        if rh not in (None, "", []) and ra not in (None, "", []):
+            return rh, ra
+    return None
+
+
+def _dog_form_beats_fav(pl: dict[str, Any]) -> bool:
+    from nt_bridge.h2h_audit import form_win_rate
+
+    mp = pl.get("ml_pair") if isinstance(pl.get("ml_pair"), dict) else {}
+    dw = form_win_rate(_form_for_name(pl, mp.get("h2h_dog")))
+    fw = form_win_rate(_form_for_name(pl, mp.get("favorite")))
+    if dw is None or fw is None:
+        return False
+    return dw >= fw
+
+
+def _basis_ok(flag: str, spec: dict[str, Any], pl: dict[str, Any]) -> bool:
+    basis = spec.get("basis")
+    if not isinstance(basis, str) or basis not in _LEGAL_PLACE_BASIS:
+        return False
+    if flag == "h2h_vs_form_conflict" and basis == "form":
+        return False
+    if basis == "live_state":
+        return pl.get("is_live") is True
+    if basis == "injury":
+        return str(pl.get("injury_conf") or "").lower() == "dual"
+    if basis == "rank":
+        return _card_ranks(pl) is not None
+    if basis == "form":
+        if spec.get("resolution") == "place_h2h_dog":
+            return _dog_form_beats_fav(pl)
+        return any(x not in (None, "", []) for x in _attached_forms(pl))
+    return False
+
+
+def _audit_floor(pl: dict[str, Any]) -> str:
+    """Tennis line-side flags + invented H2H n. Never gate on flat blocking_flags."""
+    from nt_bridge.h2h_audit import blocking_for_selection
+
+    n_used = _as_int(pl.get("h2h_n_used"))
+    n_ok = _as_int(pl.get("h2h_n_deduped"))
+    if n_used is not None and n_ok is not None and n_used > n_ok:
+        return "no_honest_ev"
+
+    blocking = blocking_for_selection(
+        pl,
+        {
+            "blocking_by_side": pl.get("blocking_by_side") or {},
+            "home": pl.get("home"),
+            "away": pl.get("away"),
+            "ml_pair": pl.get("ml_pair") or {},
+            "sport": pl.get("sport"),
+        },
+    )
+    if not blocking:
+        return ""
+    addressed = pl.get("addressed_flags") or {}
+    if not isinstance(addressed, dict):
+        return "no_honest_ev"
+    for flag in blocking:
+        spec = addressed.get(flag) if isinstance(addressed.get(flag), dict) else None
+        if spec is None:
+            return "no_honest_ev"
+        want = _FLAG_RESOLUTION.get(flag)
+        if want is None or spec.get("resolution") != want:
+            return "no_honest_ev"
+        if flag == "h2h_vs_form_conflict" and spec.get("basis") == "form":
+            return "no_honest_ev"
+        if spec.get("basis") == "live_state" and pl.get("is_live") is not True:
+            return "no_honest_ev"
+        if not _basis_ok(flag, spec, pl):
+            return "no_honest_ev"
+    return ""
+
+
 def evidence_floor_reason(pl: dict[str, Any]) -> str:
     """Closed reject reason if the evidence floor fails, else \"\".
 
@@ -604,6 +719,10 @@ def evidence_floor_reason(pl: dict[str, Any]) -> str:
         starter = pl.get("starter") or pl.get("starter_name")
         if not starter and not _has_numeric_field(pl, _US_TOTAL_KEYS_NUM):
             return "missing_evidence"
+
+    audit = _audit_floor(pl)
+    if audit:
+        return audit
 
     if ev <= 0:
         return "no_honest_ev" if complete_bar else "missing_evidence"
