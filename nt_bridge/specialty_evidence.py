@@ -32,6 +32,12 @@ SPECIALTY_COPY_KEYS = (
     "hold_serve_n",
     "lambda_1h_home",
     "lambda_1h_away",
+    "h2h_n_raw",
+    "h2h_n_deduped",
+    "audit_flags",
+    "blocking_by_side",
+    "ml_pair",
+    "is_live",
 )
 
 
@@ -170,6 +176,14 @@ def copy_specialty_onto_placeable(
         pl["sport"] = card.get("sport")
     for k in SPECIALTY_COPY_KEYS:
         if k == "sport":
+            continue
+        if k == "is_live":
+            if "is_live" not in pl and "is_live" in card:
+                pl["is_live"] = bool(card.get("is_live"))
+            continue
+        if k in {"blocking_by_side", "ml_pair", "audit_flags"}:
+            if pl.get(k) is None and card.get(k) is not None:
+                pl[k] = card.get(k)
             continue
         if pl.get(k) in (None, "", []) and card.get(k) not in (None, "", []):
             pl[k] = card.get(k)

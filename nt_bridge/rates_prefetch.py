@@ -443,6 +443,18 @@ def attach_rates_to_placeable(
             "source": rates.get("lambda_source")
             or _card_source_url(card, "fotmob", "flashscore", "fbref", "understat"),
         }
+    # Side map + diagnostics only — never a flat blocking list on every line.
+    for k in (
+        "h2h_n_raw",
+        "h2h_n_deduped",
+        "audit_flags",
+        "blocking_by_side",
+        "ml_pair",
+    ):
+        if pl.get(k) is None and card.get(k) is not None:
+            pl[k] = card.get(k)
+    if "is_live" not in pl and "is_live" in card:
+        pl["is_live"] = bool(card.get("is_live"))
     return pl
 
 
@@ -751,7 +763,7 @@ def prefetch_collection(
         )
         errors.extend(fb_err)
 
-    from nt_bridge.h2h_audit import audit_card
+    from nt_bridge.h2h_audit import audit_card, audit_counters, format_trap_table
 
     ev_by_key = {event_key(e): e for e in events}
     _h2h_flags = {"h2h_home_fortress", "h2h_home_never_2", "h2h_away_never_2"}
@@ -785,6 +797,17 @@ def prefetch_collection(
     from nt_bridge.rates_needed import audit_cards
 
     coverage_audit = audit_cards(events, cards)
+    audit_stats = audit_counters(cards)
+    trap_txt = format_trap_table(audit_stats.get("traps") or [])
+    if trap_txt:
+        print(trap_txt, file=sys.stderr)
+    print(
+        f"n_h2h_inflated={audit_stats['n_h2h_inflated']} "
+        f"n_fav_vs_h2h_dog={audit_stats['n_fav_vs_h2h_dog']} "
+        f"n_ml_pair_incomplete={audit_stats['n_ml_pair_incomplete']} "
+        f"audit_miss={audit_stats['audit_miss']}",
+        file=sys.stderr,
+    )
 
     providers = ["fotmob"]
     if use_flashscore:
@@ -810,6 +833,10 @@ def prefetch_collection(
         "n_unmatched": sum(1 for c in cards if not c.get("ok")),
         "errors": errors,
         "coverage_audit": coverage_audit,
+        "n_h2h_inflated": audit_stats["n_h2h_inflated"],
+        "n_fav_vs_h2h_dog": audit_stats["n_fav_vs_h2h_dog"],
+        "n_ml_pair_incomplete": audit_stats["n_ml_pair_incomplete"],
+        "audit_miss": audit_stats["audit_miss"],
         "cards": cards,
     }
 
@@ -1627,6 +1654,10 @@ def main(argv: list[str] | None = None) -> int:
                     "missing": (payload.get("coverage_audit") or {}).get("missing")
                     or [],
                 },
+                "n_h2h_inflated": payload.get("n_h2h_inflated"),
+                "n_fav_vs_h2h_dog": payload.get("n_fav_vs_h2h_dog"),
+                "n_ml_pair_incomplete": payload.get("n_ml_pair_incomplete"),
+                "audit_miss": payload.get("audit_miss"),
                 "errors": payload["errors"],
             },
             indent=2,
