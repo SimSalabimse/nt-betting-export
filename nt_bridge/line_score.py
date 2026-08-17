@@ -366,6 +366,7 @@ def score_selection(
     card: dict[str, Any] | None,
     *,
     cat: str = "",
+    markets: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     p0 = p0_from_odds(odds)
     if p0 is None:
@@ -385,7 +386,8 @@ def score_selection(
     if card and lambda_usable(card.get("lambda_home"), card.get("lambda_away")):
         lh = float(card["lambda_home"])
         la = float(card["lambda_away"])
-        markets = _markets_from_matrix(_score_matrix(lh, la))
+        if markets is None:
+            markets = _markets_from_matrix(_score_matrix(lh, la))
         home = str(card.get("home") or "")
         away = str(card.get("away") or "")
         if (not home or not away) and " - " in str(card.get("match") or ""):

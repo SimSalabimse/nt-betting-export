@@ -27,6 +27,10 @@ KNOWN_COMMANDS = frozenset(
         "control-signals",
         "desk-event",
         "desk_event",
+        "rates-prefetch",
+        "rates_prefetch",
+        "machine-board",
+        "machine_board",
     }
 )
 
@@ -35,6 +39,8 @@ _CMD_ALIASES = {
     "place_ack": "place-ack",
     "assert_can_bet": "assert-can-bet",
     "desk_event": "desk-event",
+    "rates_prefetch": "rates-prefetch",
+    "machine_board": "machine-board",
 }
 
 
@@ -47,7 +53,7 @@ def _unsupported(cmd: str) -> int:
         "assert-can-bet, "
         "research board/ready, recommend (guidance), "
         "capital status|segments, calibrate rebuild|report, control-signals list "
-        "(unfreeze/emit soft-refuse), desk-event.",
+        "(unfreeze/emit soft-refuse), desk-event, rates-prefetch, machine-board.",
         file=sys.stderr,
     )
     return 1
@@ -288,6 +294,33 @@ def build_parser() -> argparse.ArgumentParser:
     p_de.add_argument("--halt", action="store_true")
     p_de.add_argument("--tail", type=int, default=None)
 
+    p_rates = sub.add_parser(
+        "rates-prefetch",
+        help="Prefetch match-facts cards (FotMob / Flashscore / …)",
+    )
+    p_rates.add_argument("--collection", required=True, help="collection_*.json path")
+    p_rates.add_argument("--out", default="", help="outbox/rates_<stamp>.json")
+    p_rates.add_argument("--max-workers", type=int, default=8)
+    p_rates.add_argument("--no-network", action="store_true")
+    p_rates.add_argument("--no-flashscore", action="store_true")
+    p_rates.add_argument("--no-mlb", action="store_true")
+    p_rates.add_argument("--no-f1", action="store_true")
+    p_rates.add_argument("--no-espn", action="store_true")
+    p_rates.add_argument("--no-liquipedia", action="store_true")
+    p_rates.add_argument("--no-understat", action="store_true")
+    p_rates.add_argument("--no-fbref", action="store_true")
+
+    p_mb = sub.add_parser(
+        "machine-board",
+        help="Stage 1c optional machine_board (p0/λ EV + H2H trap table)",
+    )
+    p_mb.add_argument("--collection", required=True, help="collection_*.json path")
+    p_mb.add_argument("--rates", default="", help="outbox/rates_<stamp>.json")
+    p_mb.add_argument(
+        "--coverage", default="", help="outbox/board_coverage_<stamp>.json"
+    )
+    p_mb.add_argument("--out", default="", help="outbox/machine_board_<stamp>.json")
+
     return parser
 
 
@@ -432,5 +465,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
         # Re-parse in command module for consistent flags
         return desk_event_run(raw[1:])
+    if args.cmd == "rates-prefetch":
+        from nt_bridge.rates_prefetch import main as rates_prefetch_main
+
+        return rates_prefetch_main(raw[1:])
+    if args.cmd == "machine-board":
+        from nt_bridge.machine_board import main as machine_board_main
+
+        return machine_board_main(raw[1:])
 
     return _unsupported(str(args.cmd))

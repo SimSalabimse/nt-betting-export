@@ -122,10 +122,14 @@ def enrich_mid_lines(
     *,
     event: dict[str, Any] | None = None,
     card: dict[str, Any] | None = None,
+    machine_index: dict[tuple[Any, ...], dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """Add p0, selection, dig_order_rank; sort by soft dig order then odds."""
     from nt_bridge.h2h_audit import blocking_for_selection
 
+    ek = ""
+    if event:
+        ek = str(event.get("event_key") or event_key(event))
     out: list[dict[str, Any]] = []
     for r in mid:
         odds = float(r.get("odds") or 0)
@@ -149,6 +153,17 @@ def enrich_mid_lines(
             }
             # Card side map only — never machine_board, never audit_flags.
             row["blocking_flags"] = blocking_for_selection(pl, card)
+        if machine_index and ek:
+            from nt_bridge.machine_board import join_machine_line, lookup_machine_line
+
+            rec = lookup_machine_line(
+                machine_index,
+                event_key_s=ek,
+                selection=str(row["selection"]),
+                family=fam,
+                odds=odds if odds else None,
+            )
+            join_machine_line(row, rec)
         out.append(row)
     out.sort(key=lambda x: (_family_sort_key(str(x.get("family"))), float(x.get("odds") or 99)))
     return out
@@ -174,11 +189,15 @@ def _rates_cards_for_collection(
 
 
 def pack_event_for_seat(
-    ev: dict[str, Any], card: dict[str, Any] | None = None
+    ev: dict[str, Any],
+    card: dict[str, Any] | None = None,
+    machine_index: dict[tuple[Any, ...], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """One event inventory block for a research seat."""
     mid_raw = extract_mid_band_markets(ev)
-    mid = enrich_mid_lines(mid_raw, event=ev, card=card)
+    mid = enrich_mid_lines(
+        mid_raw, event=ev, card=card, machine_index=machine_index
+    )
     n_mid = len(mid)
     quota = scan_quota(n_mid)
     fam_counts = Counter(str(r.get("family")) for r in mid)
@@ -273,11 +292,26 @@ def build_seat_packs(
     day: str | None = None,
     ledger_path: str | Path | None = None,
     rates_path: str | Path | None = None,
+    machine_board_path: str | Path | None = None,
 ) -> dict[str, Any]:
     """Build full seat packs from a collection JSON."""
     path = Path(collection_path)
     events, meta = load_collection_payload(path)
     rates_cards = _rates_cards_for_collection(path, rates_path)
+    stem = path.stem
+    stamp = stem.replace("collection_", "", 1) if stem.startswith("collection_") else ""
+    mb_path = machine_board_path
+    if mb_path is None:
+        mb_path = Path("outbox") / f"machine_board_{stamp or 'latest'}.json"
+    machine_index: dict[tuple[Any, ...], dict[str, Any]] = {}
+    if mb_path:
+        from nt_bridge.machine_board import (
+            index_machine_board,
+            load_machine_board_for_join,
+        )
+
+        payload = load_machine_board_for_join(mb_path, stamp or None)
+        machine_index = index_machine_board(payload)
     wf = window_from if window_from is not None else meta.get("window_from")
     wt = window_to if window_to is not None else meta.get("window_to")
     dy = day if day is not None else meta.get("day")
@@ -353,6 +387,7 @@ def build_seat_packs(
             pack_event_for_seat(
                 ev,
                 card=rates_cards.get(str(ev.get("event_key") or event_key(ev))),
+                machine_index=machine_index or None,
             )
             for ev in sl
         ]
@@ -610,6 +645,18 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Coverage ledger — use INIT urgency + clock (no wall-clock reclassify)",
     )
+    p.add_argument(
+        "--rates",
+        dest="rates",
+        default=None,
+        help="Rates cards JSON (default outbox/rates_<stamp>.json)",
+    )
+    p.add_argument(
+        "--machine-board",
+        dest="machine_board",
+        default=None,
+        help="machine_board JSON (default outbox/machine_board_<stamp>.json)",
+    )
     args = p.parse_args(argv)
 
     hot = [x.strip() for x in (args.hot_families or "").split(",") if x.strip()] or None
@@ -623,6 +670,8 @@ def main(argv: list[str] | None = None) -> int:
         window_to=args.window_to,
         day=args.day,
         ledger_path=args.ledger,
+        rates_path=args.rates,
+        machine_board_path=args.machine_board,
     )
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M")
