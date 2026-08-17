@@ -425,3 +425,37 @@ def test_set_winner_does_not_replace_match_vinner():
     assert card["ml_pair"]["market"] == "Vinner"
     assert card["ml_pair"]["home_odds"] == 1.70
     assert card["ml_pair"]["away_odds"] == 2.10
+
+
+def test_kart_vinner_does_not_replace_match_vinner():
+    event = {
+        "sport": "LoL",
+        "home": "Unicorns of Love Sexy Edition",
+        "away": "TeamOrangeGaming",
+        "markets": [
+            {
+                "market": "Vinner",
+                "outcomes": [
+                    {"outcome": "Unicorns of Love Sexy Edition", "odds": 1.18},
+                    {"outcome": "TeamOrangeGaming", "odds": 3.9},
+                ],
+            },
+            {
+                "market": "1. Kart - vinner",
+                "outcomes": [
+                    {"outcome": "Unicorns of Love Sexy Edition", "odds": 1.10},
+                    {"outcome": "TeamOrangeGaming", "odds": 5.3},
+                ],
+            },
+        ],
+    }
+    card = {
+        "sport": "LoL",
+        "home": "Unicorns of Love Sexy Edition",
+        "away": "TeamOrangeGaming",
+    }
+    audit_card(card, event=event)
+    assert card["ml_pair"]["ok"] is True
+    assert card["ml_pair"]["market"] == "Vinner"
+    assert card["ml_pair"]["home_odds"] == 1.18
+    assert card["ml_pair"]["away_odds"] == 3.9

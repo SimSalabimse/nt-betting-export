@@ -345,7 +345,7 @@ def _outcome_odds(outcome: dict[str, Any]) -> float:
 
 def _match_ml_name(name: str) -> bool:
     t = (name or "").lower()
-    if any(bad in t for bad in ("omgang", "sett", "set ", "map")):
+    if any(bad in t for bad in ("omgang", "sett", "set ", "map", "kart")):
         return False
     return "vinner" in t or "kampvinner" in t or "hub" in t
 
@@ -463,7 +463,7 @@ def extract_two_way_ml(
         return incomplete
     leader, loser = _h2h_leader_loser(cd, home, away)
     favorite = best.get("favorite")
-    # Disagreement: market dog (longer price) is the H2H-dog ticket (Tauson).
+    # Market long side when favorite ≠ H2H leader.
     if favorite and leader and favorite != leader:
         dog = away if favorite == home else home
     else:
