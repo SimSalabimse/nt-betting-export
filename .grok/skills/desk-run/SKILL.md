@@ -196,7 +196,7 @@ Floors (family stays legal if it fails):
 | ExactSets | ≥1 numeric 3-set / hold-serve / H2H-BO3 field **and n≥5**. Blog-only = `missing_evidence` |
 | Corners / cards / 1H totals | team rate or period-goal numbers |
 | MLB / WNBA totals | starter or pace/total number |
-| HUB / ML (any sport) | universal bar **plus** tennis line-side audit flags (`favorite_vs_h2h_dog` / `h2h_vs_form_conflict`) |
+| HUB / ML | universal bar **plus** tennis line-side audit flags (`favorite_vs_h2h_dog` / `h2h_vs_form_conflict`; football HUB is not this gate) |
 
 Football seat when FB is on the dump (prematch and/or live). Specialty seat when specialty markets exist. Structure-balance seat always. **No dog+HC autopilot.**
 

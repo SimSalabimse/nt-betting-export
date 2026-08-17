@@ -151,8 +151,12 @@ def enrich_mid_lines(
                 "ml_pair": card.get("ml_pair"),
                 "blocking_by_side": card.get("blocking_by_side"),
             }
-            # Card side map only — never machine_board, never audit_flags.
+            # Card side map + honest n — never machine_board, never audit_flags.
             row["blocking_flags"] = blocking_for_selection(pl, card)
+            if card.get("h2h_n_deduped") is not None:
+                row["h2h_n_deduped"] = card["h2h_n_deduped"]
+            if card.get("h2h_n_raw") is not None:
+                row["h2h_n_raw"] = card["h2h_n_raw"]
         if machine_index and ek:
             from nt_bridge.machine_board import join_machine_line, lookup_machine_line
 
@@ -201,7 +205,7 @@ def pack_event_for_seat(
     n_mid = len(mid)
     quota = scan_quota(n_mid)
     fam_counts = Counter(str(r.get("family")) for r in mid)
-    return {
+    block: dict[str, Any] = {
         "event": str(ev.get("event") or ev.get("name") or ""),
         "event_key": ev.get("event_key") or event_key(ev),
         "urgency": ev.get("urgency"),
@@ -234,6 +238,12 @@ def pack_event_for_seat(
             ],
         },
     }
+    if card:
+        if card.get("h2h_n_deduped") is not None:
+            block["h2h_n_deduped"] = card["h2h_n_deduped"]
+        if card.get("h2h_n_raw") is not None:
+            block["h2h_n_raw"] = card["h2h_n_raw"]
+    return block
 
 
 def filter_events_for_band(

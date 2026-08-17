@@ -226,6 +226,9 @@ def test_favorite_outside_midband_still_flags_h2h_dog():
     )
     assert dog_rows
     assert "favorite_vs_h2h_dog" in (dog_rows[0].get("blocking_flags") or [])
+    assert card.get("h2h_n_deduped") is not None
+    assert dog_rows[0].get("h2h_n_deduped") == card["h2h_n_deduped"]
+    assert packed.get("h2h_n_deduped") == card["h2h_n_deduped"]
 
 
 def test_hub_draw_skipped():

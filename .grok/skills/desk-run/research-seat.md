@@ -8,6 +8,31 @@ Tennis pack lines carry `h2h_n_deduped` and `blocking_flags`. You may not invent
 
 Placed row on a blocked selection: `addressed_flags.<flag>.resolution` must be the matching `place_*` (`favorite_vs_h2h_dog` → `place_h2h_dog`; `h2h_vs_form_conflict` → `place_leader`). `resolution=reject` on a placeable → drop. `h2h_n_used` ≤ `h2h_n_deduped`. `ev_machine=0` is **not** `no_honest_ev`.
 
+| Place `basis` | Legal when |
+|---------------|------------|
+| `form` | Fav-vs-dog only (`place_h2h_dog`). Dog last-5 W% ≥ favorite. **Illegal** for `h2h_vs_form_conflict`. |
+| `injury` | `injury_conf=dual` (U `injury_conf=single` is T2 for REP — it does **not** address a blocking flag). |
+| `rank` | Both ranks on the **card** (not seat-invented `rank_home`). |
+| `live_state` | `is_live=true` on the pack event. Missing / prematch → illegal. |
+| **Illegal** | `surface` · `h2h_only` · `reject` · missing · prose-only |
+
+Dual-side Tauson (dog ∪ leader) still needs a **non-form** basis for `h2h_vs_form_conflict`.
+
+```json
+{
+  "match": "Noskova L. - Tauson C.",
+  "selection": "Vinner: Tauson, Clara",
+  "odds": 2.75,
+  "cat": "ML",
+  "h2h_n_used": 2,
+  "addressed_flags": {
+    "favorite_vs_h2h_dog": {"resolution": "place_h2h_dog", "basis": "injury"},
+    "h2h_vs_form_conflict": {"resolution": "place_leader", "basis": "injury"}
+  },
+  "injury_conf": "dual"
+}
+```
+
 ## Time box (Wave U ≠ Wave L — 2026-08-13)
 
 Parent passes `urgent` or `later`. **Do not use the U 3/4-minute box on a later seat.**
@@ -75,10 +100,6 @@ Every seat **must** write machine-readable JSON under `outbox/research_seat_<ID>
       "p_model_source": "match_sim_or_rates",
       "cycle_pressure": "soft_search_order",
       "Tier_winner": "T1",
-      "h2h_n_used": 2,
-      "addressed_flags": {
-        "favorite_vs_h2h_dog": {"resolution": "place_h2h_dog", "basis": "injury"}
-      },
       "notes": "compact tokens only"
     }
   ],
@@ -134,7 +155,8 @@ Each seat receives `outbox/seat_packs_…/seat_A.json` (etc.) with **every** mid
 |-------|---------|
 | `n_mid_band` | count of mid-band lines on event |
 | `scan_quota` | `min(4, n_mid_band)` — minimum lines to evaluate (time budget) |
-| `mid_band_lines[]` | `family`, `market`, `outcome`, `odds`, **`p0=1/odds`**, `selection` (exact NT string) |
+| `mid_band_lines[]` | `family`, `market`, `outcome`, `odds`, **`p0=1/odds`**, `selection` (exact NT string), `blocking_flags`, `h2h_n_deduped` (from rates card when present) |
+| event block | `is_live`, `h2h_n_deduped` / `h2h_n_raw` (same card *n*; do not invent) |
 | soft dig order | CORNERS → 1H → TEAM_TOTALS → ExactSets/SET → MAP → BTTS → HUB/ML → TOTALS last |
 
 **Scan law:**
@@ -367,7 +389,7 @@ Quote **exact** outcome@odds from the collection. Prefer mid-band **1.45–2.80*
 | **REP** (For/Against + Tier_winner) | **yes** on placeables — see `evidence-rep.md` |
 | **cycle_pressure** | **yes** on placeables: `none` \| `soft_search_order` \| `hot_still_best` |
 | sources= or NO_WEB= | **yes** (one of them) on placeables |
-| `h2h_n_used` | yes when the pack has `h2h_n_deduped` — must be ≤ that *n* |
+| `h2h_n_used` | yes when the pack event/line has `h2h_n_deduped` — must be ≤ that *n* (do not invent) |
 | `addressed_flags` | yes when `blocking_flags` is non-empty on a placeable — `resolution=place_*` matching the flag’s side |
 | reject | true + reason if event dropped |
 
